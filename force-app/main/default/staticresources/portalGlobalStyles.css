@@ -1,0 +1,232 @@
+.siteforceStarterBody .cCenterPanel.slds-m-top--x-large {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.siteforceStarterBody .slds-p-horizontal--medium {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.comm-content-header.comm-layout-column {
+    padding-top: 0 !important;
+}
+
+.siteforceContentArea .comm-layout-column:not(:empty) {
+    padding-top: 0 !important;
+}
+
+/* ─── Layout Width Overrides ─────────────────────────────────── */
+.slds-container_x-large, .slds-container_large, .slds-container_center,
+.cCenterPanel, .comm-content-header, .comm-layout-column, .slds-col--padded {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Ensure the wrapper also expands and breaks out of any theme constraints */
+.siteforceStarterBody .c-dashboard-header,
+.siteforceServiceBody .c-dashboard-header {
+    width: 100vw !important;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw !important;
+    margin-right: -50vw !important;
+}
+
+/* ─── Content Centering Helper ────────────────────────────────── */
+.content-center-1440 {
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+}
+
+/* ─── Page Header Offset for Floating Logo ─────────────────── */
+.content-center-1440 > div:first-of-type {
+    padding-left: 130px !important;
+}
+
+.main-content {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Force body and layout to take full screen background */
+.siteforceContentArea, .comm-layout-column {
+    background-color: transparent !important;
+}
+
+body {
+    background-color: #f8fafc !important;
+}
+
+/* ─── Global Input & Form Styles ──────────────────────────────── */
+.custom-input, .custom-select, .custom-textarea {
+    width: 100% !important;
+    background-color: #F9FAFB !important;
+    border: 1px solid #D1D5DB !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    font-size: 0.95rem !important;
+    color: #1e293b !important;
+    transition: all 0.2s ease !important;
+    outline: none !important;
+}
+
+.custom-input:focus, .custom-select:focus, .custom-textarea:focus {
+    background-color: #ffffff !important;
+    border: 1px solid #475569 !important;
+    box-shadow: 0 0 0 4px rgba(71, 85, 105, 0.05) !important;
+}
+
+.custom-label {
+    display: block !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    margin-bottom: 8px !important;
+}
+
+/* ─── Global Fixed Header Overrides ────────────────────────── */
+.header-container {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    z-index: 10000 !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Add padding to body so content isn't hidden behind the fixed header */
+body:not(.comm-page-login) {
+    padding-top: 56px !important;
+}
+
+body.comm-page-login {
+    padding-top: 0 !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: transparent !important;
+}
+
+/* Hide SEO assistant and other hidden regions that might cause scroll on login */
+body.comm-page-login community_builder-seo-assistant,
+body.comm-page-login community_layout-hidden-region,
+body.comm-page-login .component-wrapper-spacer {
+    display: none !important;
+}
+
+/* Remove max-width and internal spacing for the login page containers */
+body.comm-page-login .columns-content.lwc-6j9an5vbrcd,
+body.comm-page-login .lwc-6j9an5vbrcd-host.comm-section-container {
+    max-width: none !important;
+    width: 100% !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Force hide any residual header/footer regions on the login page */
+body.comm-page-login header, 
+body.comm-page-login footer,
+body.comm-page-login .header-container {
+    display: none !important;
+}
+
+/* ─── Layout Refinement ──────────────────────────────────────── */
+/* Adds a comfortable gap between the fixed header and page content */
+.main-content {
+    padding-top: 2rem !important;
+    /* padding-left: 3rem !important; */
+    /* padding-bottom: 3rem !important; */
+}
+
+/* Restore some horizontal padding for content containers */
+/* .slds-container_x-large, .slds-container_center, .cCenterPanel {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+} */
+
+/* Ensure the layout columns have consistent spacing */
+.comm-layout-column:not(:empty) {
+    padding-top: 1.5rem !important;
+}
+
+@media (max-width: 768px) {
+    .slds-container_x-large, .slds-container_center, .cCenterPanel {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    
+    .main-content {
+        padding-top: 1.5rem !important;
+    }
+}
+
+@media only screen and (max-width: 1450px) {
+    .slds-p-horizontal--large, 
+    .slds-p-horizontal_large {
+        padding-right: 1.5rem !important;
+        padding-left: 1.5 !important;
+    }
+}
+
+/* ─── Global Page Titles & Subtitles ────────────────────────── */
+.page-title {
+    font-size: 1.5rem !important;
+    font-weight: 500 !important;
+    color: #111827 !important;
+    line-height: 1.1 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.page-subtitle {
+    font-size: 1rem !important;
+    color: #6B7280 !important;
+    font-weight: 400 !important;
+    margin-top: 4px !important;
+    margin-bottom: 0 !important;
+}
+
+/* ─── Back Button Custom Styling ──────────────────────────────── */
+.btn-back, .back-btn {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    cursor: pointer !important;
+    padding: 8px !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 8px !important; /* Perfect square with subtle rounded corners */
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* Back Button Hover Style */
+.btn-back:hover, .back-btn:hover {
+    background-color: #F3F4F6 !important; /* Elegant slate-200 square hover */
+    color: #0f172a !important;
+    transform: none !important;
+}
+
+/* Adapt lightning-icon color */
+.btn-back lightning-icon, .back-btn lightning-icon {
+    --slds-c-icon-color-foreground: #475569 !important;
+}
+
+.btn-back:hover lightning-icon, .back-btn:hover lightning-icon {
+    --slds-c-icon-color-foreground: #0f172a !important;
+}
+
+

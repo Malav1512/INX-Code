@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>In_review_must_be_selected</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(Status),
+    OR(
+        /* If coming from Draft status, only allow In Review */
+        AND(
+            TEXT(PRIORVALUE(Status)) = &apos;Draft&apos;,
+            TEXT(Status) != &apos;In Review&apos;
+        ),
+        /* If coming from Approved or Rejected, only allow Draft */
+        AND(
+            OR(
+                TEXT(PRIORVALUE(Status)) = &apos;Approved&apos;,
+                TEXT(PRIORVALUE(Status)) = &apos;Rejected&apos;
+            ),
+            TEXT(Status) != &apos;Draft&apos;
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>From Draft you can only move to In Review. From Approved or Rejected you can only move to Draft.</errorMessage>
+</ValidationRule>

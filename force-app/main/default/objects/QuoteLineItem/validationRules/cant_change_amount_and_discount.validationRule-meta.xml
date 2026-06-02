@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>cant_change_amount_and_discount</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(ISPICKVAL(Quote.Status, &quot;Approved&quot;),
+    ISPICKVAL(Quote.Status, &quot;Presented&quot;),
+    ISPICKVAL(Quote.Status, &quot;Rejected&quot;),
+    ISPICKVAL(Quote.Status, &quot;Accepted&quot;),
+    ISPICKVAL(Quote.Status, &quot;Denied&quot;),
+    ISPICKVAL(Quote.Status, &quot;Cancelled	&quot;)
+)</errorConditionFormula>
+    <errorMessage>Please update your quote status as Draft than only you can update the Discount and Sales Price.</errorMessage>
+</ValidationRule>

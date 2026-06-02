@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Days_to_Pay__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(Payment_Terms__c, 
+&quot;PP&quot;, 21,
+&quot;LC&quot;,21,
+&quot;N15&quot;,29,
+&quot;N30&quot;,44,
+&quot;N45&quot;,59,
+&quot;N60&quot;,74,
+&quot;N90&quot;,104,
+&quot;N120&quot;,134,
+&quot;50/50&quot;,21,
+0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Days to Pay</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

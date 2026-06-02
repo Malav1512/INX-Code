@@ -1,0 +1,11 @@
+<template>
+    <div class={cardClass} onclick={handleCardClick}>
+        <div class={iconClass}>
+            <lightning-icon icon-name={category.icon} size="small" variant="inverse"></lightning-icon>
+        </div>
+        <div class="card-content slds-m-top_medium">
+            <h3 class="category-title">{category.title}</h3>
+            <p class="category-subtitle">{category.subtitle}</p>
+        </div>
+    </div>
+</template>

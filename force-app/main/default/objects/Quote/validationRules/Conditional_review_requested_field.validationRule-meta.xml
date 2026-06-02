@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Conditional_review_requested_field</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT($Permission.Revenue_cloud_user),
+
+    /* There is a discount */
+    Actual_Discount__c &gt; 0,
+    
+    /* Status is changing to In Review */
+    ISPICKVAL(Status, &apos;In Review&apos;),
+    
+    /* Previous status was Draft */
+    TEXT(PRIORVALUE(Status)) = &apos;Draft&apos;,
+    
+    /* Review_Requested_for__c is blank */
+    ISBLANK(Review_Requested_for__c)
+)</errorConditionFormula>
+    <errorMessage>Please Mention the reason of Approval. e.g 10% Discount given, Lumpsum Discount given</errorMessage>
+</ValidationRule>

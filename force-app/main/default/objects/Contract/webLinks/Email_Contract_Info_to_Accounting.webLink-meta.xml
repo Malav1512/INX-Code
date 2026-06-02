@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_Contract_Info_to_Accounting</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>Email Contract Info to Accounting</masterLabel>
+    <openType>noSidebar</openType>
+    <protected>false</protected>
+    <url>/_ui/core/email/author/EmailAuthor?rtype=003&amp;p3_lkid={!Contract.Id}&amp;retURL=%2F{!Contract.Id}&amp;p5={!$User.Email}&amp;p24=order@invixium.com&amp;template_id=00X1C000002O1ZO</url>
+</WebLink>

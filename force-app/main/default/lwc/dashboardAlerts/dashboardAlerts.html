@@ -1,0 +1,32 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="slds-grid slds-wrap slds-gutters_small slds-m-bottom_large" style="position: relative; min-height: 80px;">
+            <lightning-spinner alternative-text="Loading alerts..." size="medium" variant="brand"></lightning-spinner>
+        </div>
+    </template>
+
+    <template if:false={isLoading}>
+        <template if:true={hasAlerts}>
+            <div class="slds-grid slds-wrap slds-gutters_small slds-m-bottom_large">
+                <template for:each={alerts} for:item="alert">
+                    <div key={alert.id} class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-m-bottom_small">
+                        <div class={alert.containerClass}>
+                            <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread">
+                                <div class="slds-grid">
+                                    <lightning-icon icon-name={alert.icon} size="x-small" class="alert-icon slds-m-right_small"></lightning-icon>
+                                    <div>
+                                        <div class="alert-title">{alert.title}</div>
+                                        <div class="slds-grid slds-grid_vertical-align-center">
+                                            <span class="alert-time slds-m-right_small">{alert.time}</span>
+                                            <span class={alert.badgeClass}>{alert.severity}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </template>
+</template>

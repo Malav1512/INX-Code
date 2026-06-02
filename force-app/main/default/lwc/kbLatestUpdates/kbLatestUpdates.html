@@ -1,0 +1,22 @@
+<template>
+    <div class="latest-updates-panel slds-p-around_large">
+        <h3 class="updates-header">Latest Updates</h3>
+        <ul class="updates-list slds-m-top_small">
+            <template if:true={hasUpdates}>
+                <template for:each={formattedUpdates} for:item="upd">
+                    <li key={upd.Id} class="update-bullet-item">
+                        {upd.Title__c}
+                        <template if:true={upd.Link__c}>
+                            &nbsp;<a href="#" class="update-inline-link" data-url={upd.Link__c} onclick={handleUpdateClick}>{upd.linkLabel}</a>
+                        </template>
+                    </li>
+                </template>
+            </template>
+            <template if:false={hasUpdates}>
+                <li class="update-bullet-item">
+                    No new updates at this time. More updates coming soon...
+                </li>
+            </template>
+        </ul>
+    </div>
+</template>

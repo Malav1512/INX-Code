@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Date_of_Quarter__c</fullName>
+    <formula>IF(CloseDate &gt;= DATE(YEAR(TODAY()),1,1) &amp;&amp; CloseDate &lt;= DATE(YEAR(TODAY()),3,31) , DATE(YEAR(TODAY()),3,31),
+
+IF(CloseDate &gt;= DATE(YEAR(TODAY()),4,1) &amp;&amp; CloseDate &lt;= DATE(YEAR(TODAY()),6,30) , DATE(YEAR(TODAY()),6,30),
+
+IF(CloseDate &gt;= DATE(YEAR(TODAY()),7,1) &amp;&amp; CloseDate &lt;= DATE(YEAR(TODAY()),9,30) , DATE(YEAR(TODAY()),9,30),
+
+IF(CloseDate &gt;= DATE(YEAR(TODAY()),10,1) &amp;&amp; CloseDate &lt;= DATE(YEAR(TODAY()),12,31) , DATE(YEAR(TODAY()),12,31),
+
+null))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Last Date of Quarter</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

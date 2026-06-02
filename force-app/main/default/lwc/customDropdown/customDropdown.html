@@ -1,0 +1,35 @@
+<template>
+    <div class="dropdown-container" data-id="dropdown-container">
+        <!-- Input Selector Box -->
+        <div 
+            class={triggerClass}
+            onclick={toggleDropdown}
+            onkeydown={handleKeyDown}
+            data-id="dropdown-trigger"
+            tabindex="0"
+        >
+            <span class={selectedLabelClass}>{selectedLabel}</span>
+            <span class="chevron-icon">
+                <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 1L6 6L11 1" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </div>
+
+        <!-- Options Dropdown Menu -->
+        <template if:true={isOpen}>
+            <div class="dropdown-menu" data-id="dropdown-menu">
+                <template for:each={formattedOptions} for:item="opt">
+                    <div 
+                        key={opt.value} 
+                        class={opt.class}
+                        data-value={opt.value}
+                        onclick={selectOption}
+                    >
+                        {opt.label}
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

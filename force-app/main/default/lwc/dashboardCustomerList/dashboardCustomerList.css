@@ -1,0 +1,67 @@
+.section-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #111827;
+    line-height: 24px;
+}
+
+.section-subtitle {
+    font-size: 14px;
+    color: #747474;
+    font-weight: 400;
+    margin-top: 4px;
+    line-height: 20px;
+}
+
+
+.customer-card-parent {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #0000001A;
+    height: 100%;
+}
+
+.btn-chevron {
+    --slds-c-button-color-background: #F3F4F6 !important;
+    --slds-c-button-color-border: transparent !important;
+    --slds-c-button-color-background-hover: #E5E7EB !important;
+    --slds-c-button-color-border-hover: transparent !important;
+    --slds-c-button-color-border-focus: transparent !important;
+    --slds-c-button-color-border-active: transparent !important;
+    --lightning-button-color-background: #F3F4F6 !important;
+    --lightning-button-color-border: transparent !important;
+    --lightning-button-color-background-hover: #E5E7EB !important;
+    --lightning-button-color-border-hover: transparent !important;
+}
+
+.btn-chevron :deep(button) {
+    background-color: #F3F4F6 !important;
+    border: none !important;
+    border-color: transparent !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.btn-chevron :deep(button:hover) {
+    background-color: #E5E7EB !important;
+    border: none !important;
+    border-color: transparent !important;
+}
+/* --- Empty State --- */
+.empty-state-container {
+    min-height: 150px;
+    width: 100%;
+}
+.empty-icon {
+    --slds-c-icon-color-foreground: #94a3b8;
+}
+.empty-state-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-top: 0.5rem;
+}
+.empty-state-subtitle {
+    font-size: 0.85rem;
+    color: #64748b;
+}

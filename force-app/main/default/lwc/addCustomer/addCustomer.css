@@ -1,0 +1,354 @@
+/* ─── General Wrapper ─────────────────────────────────────────── */
+.add-customer-wrapper {
+    background: #f8fafc;
+    min-height: 100vh;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ─── Header Row ─────────────────────────────────────────────── */
+.header-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-icon-svg {
+    --slds-c-icon-color-foreground-default: #1e293b;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.page-subtitle {
+    font-size: 0.95rem;
+    color: #6B7280;
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+/* ─── Form Card & Section Titles ─────────────────────────────── */
+.form-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+}
+
+.section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* ─── Custom Label & Input ───────────────────────────────────── */
+.custom-label {
+    display: block;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 14px;
+    letter-spacing: 0px;
+    color: #111827;
+    margin-bottom: 8px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.custom-input {
+    width: 100%;
+    padding: 10px 14px;
+    background: #F9FAFB;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.custom-input:focus {
+    border-color: #475569;
+}
+.custom-input::placeholder {
+    color: #94a3b8;
+}
+
+/* ─── Item Cards Grid (Contacts / Servers / Devices) ─────────── */
+.cards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.item-card {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    padding: 16px;
+    min-width: 260px;
+    max-width: 320px;
+    flex: 0 0 auto;
+    transition: box-shadow 0.2s;
+}
+.item-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.item-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.item-card-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.item-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.item-icon-svg {
+    --slds-c-icon-color-foreground-default: #475569;
+}
+
+.item-card-title-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-card-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.item-card-sub {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.item-card-meta {
+    margin-top: 10px;
+    padding-left: 48px; /* Aligned with text after icon */
+}
+
+.item-meta-text {
+    font-size: 0.82rem;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* ─── Remove (×) Button ──────────────────────────────────────── */
+.btn-remove {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    color: #dc2626;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+    transition: color 0.2s, transform 0.15s;
+    flex-shrink: 0;
+}
+.btn-remove:hover {
+    color: #b91c1c;
+    transform: scale(1.15);
+}
+
+/* ─── Status Badge (small, for servers) ──────────────────────── */
+.status-badge-small {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+/* ─── + Add Button ───────────────────────────────────────────── */
+.btn-add {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-add:hover {
+    background: #f8fafc;
+}
+
+/* ─── Empty State ────────────────────────────────────────────── */
+.empty-state {
+    text-align: center;
+    padding: 2rem 0;
+    color: #94a3b8;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* ─── Footer Actions ─────────────────────────────────────────── */
+.footer-actions {
+    padding: 16px 0;
+    border-top: 1px solid #f0f0f0;
+}
+
+.btn-cancel {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-cancel:hover {
+    background: #f8fafc;
+}
+
+.btn-submit {
+    background: #ff6b35;
+    border: none;
+    color: #fff;
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(255, 107, 53, 0.2);
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.btn-submit:hover {
+    background: #e55a2b;
+    box-shadow: 0 6px 12px -2px rgba(255, 107, 53, 0.3);
+}
+
+/* ─── Spinner ────────────────────────────────────────────────── */
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 0;
+}
+
+/* ─── Modal Styles ───────────────────────────────────────────── */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 2rem 1rem;
+}
+
+@media (max-height: 700px) {
+    .modal-backdrop {
+        align-items: flex-start;
+    }
+}
+
+.modal-card {
+    background: #fff;
+    border-radius: 16px;
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: none;
+    border: none;
+    font-size: 1.75rem;
+    color: #64748b;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.modal-close:hover { color: #0f172a; }
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-top: 0.5rem;
+}
+
+.btn-ghost {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-orange-action {
+    background: #ff6b35;
+    border: none;
+    color: #fff;
+    padding: 10px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(255, 107, 53, 0.2);
+}
+
+.error-msg {
+    color: #ef4444; /* red-500 */
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+}

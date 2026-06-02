@@ -1,0 +1,157 @@
+<template>
+    <div class="category-manager-container">
+        <!-- Header Actions -->
+        <div class="manager-header slds-m-bottom_medium slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+            <div>
+                <h3 class="manager-title">Categories Configuration</h3>
+                <p class="manager-subtitle">Manage category groups and their order for this module. Drag to sort.</p>
+            </div>
+            <lightning-button 
+                label="New Category" 
+                icon-name="utility:add" 
+                variant="brand-outline" 
+                onclick={handleNewCategory}>
+            </lightning-button>
+        </div>
+
+        <!-- Categories Accordion / List -->
+        <div class="categories-list" ondragover={handleDragOver} ondrop={handleDrop}>
+            <template if:false={hasCategories}>
+                <div class="empty-state slds-p-around_large slds-text-align_center">
+                    <p class="slds-text-color_weak">No categories created for this module yet.</p>
+                </div>
+            </template>
+            
+            <template if:true={hasCategories}>
+                <template for:each={orderedCategories} for:item="cat" for:index="index">
+                    <div 
+                        key={cat.Id} 
+                        class={cat.rowClass}
+                        draggable="true"
+                        data-id={cat.Id}
+                        data-index={index}
+                        ondragstart={handleDragStart}
+                        ondragend={handleDragEnd}>
+                        
+                        <!-- Drag Handle -->
+                        <div class="drag-handle-col">
+                            <lightning-icon icon-name="utility:rows" size="xx-small" class="drag-icon"></lightning-icon>
+                        </div>
+
+                        <!-- Category Details -->
+                        <div class="details-col">
+                            <div class="slds-grid slds-grid_vertical-align-center">
+                                <span class="cat-name">{cat.Name}</span>
+                                <template if:true={cat.Parent_Category__c}>
+                                    <span class="parent-tag">Sub of: {cat.parentName}</span>
+                                </template>
+                            </div>
+                            <span class="cat-desc slds-line-clamp_1">{cat.Description__c}</span>
+                        </div>
+
+                        <!-- Badge -->
+                        <div class="badge-col">
+                            <span class="type-badge">{cat.Category_Type__c}</span>
+                        </div>
+
+                        <!-- Active Toggle -->
+                        <div class="active-col">
+                            <lightning-input 
+                                type="toggle" 
+                                checked={cat.Active__c} 
+                                message-toggle-active="" 
+                                message-toggle-inactive=""
+                                data-id={cat.Id} 
+                                onchange={handleActiveToggle}
+                                label=""
+                                variant="label-hidden">
+                            </lightning-input>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="actions-col">
+                            <lightning-button-icon 
+                                icon-name="utility:edit" 
+                                size="small" 
+                                variant="bare" 
+                                alternative-text="Edit" 
+                                onclick={handleEditCategory}
+                                data-id={cat.Id}>
+                            </lightning-button-icon>
+                            <lightning-button-icon 
+                                icon-name="utility:delete" 
+                                size="small" 
+                                variant="bare" 
+                                alternative-text="Delete" 
+                                onclick={handleDeleteCategory}
+                                data-id={cat.Id}
+                                class="delete-btn">
+                            </lightning-button-icon>
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </div>
+
+        <!-- Create/Edit Modal -->
+        <template if:true={isModalOpen}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header modal-header">
+                        <lightning-button-icon 
+                            icon-name="utility:close" 
+                            class="slds-modal__close" 
+                            variant="bare-inverse" 
+                            onclick={closeModal} 
+                            alternative-text="Close">
+                        </lightning-button-icon>
+                        <h2 class="slds-modal__title slds-hyphenate modal-title">{modalTitle}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium modal-body">
+                        <div class="slds-grid slds-wrap slds-gutters_small">
+                            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                <lightning-input 
+                                    label="Category Name" 
+                                    value={modalData.Name} 
+                                    onchange={handleInputChange} 
+                                    data-field="Name" 
+                                    required>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <lightning-combobox
+                                    label="Parent Category (Optional)"
+                                    value={modalData.Parent_Category__c}
+                                    options={parentCategoryOptions}
+                                    onchange={handleInputChange}
+                                    data-field="Parent_Category__c">
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <lightning-input 
+                                    label="Category Type (e.g. general, help, info)" 
+                                    value={modalData.Category_Type__c} 
+                                    onchange={handleInputChange} 
+                                    data-field="Category_Type__c">
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                <lightning-textarea 
+                                    label="Description" 
+                                    value={modalData.Description__c} 
+                                    onchange={handleInputChange} 
+                                    data-field="Description__c">
+                                </lightning-textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer modal-footer">
+                        <lightning-button label="Cancel" onclick={closeModal} class="slds-m-right_small"></lightning-button>
+                        <lightning-button label="Save" variant="brand" onclick={handleSave} disabled={isSaving}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Create_QUote</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>New Quote</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>https://invixium.lightning.force.com/lightning/o/Quote/new?count=1&amp;nooverride=1&amp;useRecordTypeCheck=1&amp;navigationLocation=RELATED_LIST&amp;uid=17287115698578635&amp;backgroundContext=%2Flightning%2Fr%2FOpportunity%2F{!Opportunity.Id}%2Fview&amp;defaultFieldValues=Name={!URLENCODE(Opportunity.Name)},OpportunityId={!Opportunity.Id},AccountId={!Opportunity.AccountId},BillingName={!Account.Name},BillingCountryCode={!Account.BillingCountryCode},BillingStateCode={!Account.BillingStateCode},BillingStreet={!URLENCODE(Account.BillingStreet)},BillingCity={!Account.BillingCity},BillingPostalCode={!Account.BillingPostalCode},ShippingName={!Account.Name},ShippingStreet={!URLENCODE(Account.BillingStreet)},ShippingCountryCode={!Account.BillingCountryCode},ShippingStateCode={!Account.BillingStateCode},ShippingCity={!Account.BillingCity},ShippingPostalCode={!Account.BillingPostalCode}</url>
+</WebLink>

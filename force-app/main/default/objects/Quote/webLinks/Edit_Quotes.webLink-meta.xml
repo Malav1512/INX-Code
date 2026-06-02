@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Edit_Quotes</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Edit Quote</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>https://invixium.lightning.force.com/lightning/r/Quote/{!Quote.Id}/edit?count=1&amp;backgroundContext=%2Flightning%2Fr%2FQuote%2F{!Quote.Id}%2Fview</url>
+</WebLink>

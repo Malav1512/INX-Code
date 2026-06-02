@@ -1,0 +1,403 @@
+.create-case-wrapper {
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+.page-title { font-size: 1.5rem; font-weight: 500; color: #111827; }
+.page-subtitle { font-size: 1rem; color: #6B7280; font-weight: 400; }
+
+.form-card, .info-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+}
+
+.tips-card { background: #fff7ed; border: 1px solid #fed7aa; }
+
+.custom-label {
+    display: block;
+    font-family: Euclid Circular A, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 14px;
+    leading-trim: NONE;
+    line-height: 14px;
+    letter-spacing: 0px;
+    color: #111827;
+    margin-bottom: 8px;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.custom-input, .custom-select, .custom-textarea {
+    width: 100%;
+    padding: 8px 12px;
+    background: #F9FAFB;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #0f172a;
+    outline: none;
+    appearance: none;
+}
+
+.custom-textarea { height: 120px; resize: vertical; }
+.custom-input::placeholder { color: #94a3b8; }
+
+.info-title { font-size: 1.1rem; font-weight: 800; color: #1e293b; }
+
+.tip-icon { --slds-c-icon-color-foreground-default: #f97316; }
+
+.tip-list { padding-left: 1.2rem; }
+.tip-list li {
+    color: #475569;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    position: relative;
+    list-style: none;
+}
+.tip-list li::before {
+    content: "•";
+    color: #f97316;
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+.sla-label { font-size: 0.9rem; font-weight: 600; color: #475569; display: flex; align-items: center; }
+.sla-value { font-size: 0.9rem; font-weight: 800; color: #1e293b; }
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+.dot.high { background: #ef4444; }
+.dot.medium { background: #f59e0b; }
+.dot.low { background: #10b981; }
+
+.btn-cancel {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.btn-submit {
+    background: #ff6b35;
+    border: none;
+    color: #fff;
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(255, 107, 53, 0.2);
+}
+
+/* ─── End User Case Creation Custom Styles ─── */
+.eu-form-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.eu-form-header {
+    border-bottom: 1px solid #F3F4F6;
+    padding-bottom: 16px;
+}
+
+.eu-form-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.eu-form-subtitle {
+    font-size: 13.5px;
+    color: #6B7280;
+    margin: 4px 0 0 0;
+}
+
+.eu-form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.eu-form-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1F2937;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.eu-form-input:focus {
+    border-color: #000000;
+    background: #ffffff;
+}
+
+.eu-form-textarea {
+    width: 100%;
+    height: 120px;
+    padding: 12px 16px;
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1F2937;
+    outline: none;
+    resize: vertical;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.eu-form-textarea:focus {
+    border-color: #000000;
+    background: #ffffff;
+}
+
+.eu-field-hint {
+    font-size: 12.5px;
+    color: #6B7280;
+    margin-top: 4px;
+}
+
+/* Attachments Dropzone */
+.eu-dropzone {
+    border: 2px dashed #D1D5DB;
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    background-color: #F9FAFB;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.eu-dropzone:hover, .eu-dropzone.drag-over {
+    border-color: #000000;
+    background-color: #F3F4F6;
+}
+
+.eu-dropzone.drag-over .eu-upload-icon {
+    transform: translateY(-4px);
+    transition: transform 0.2s ease;
+}
+
+.eu-upload-icon {
+    --role-primary: #6B7280;
+}
+
+.eu-dropzone:hover .eu-upload-icon {
+    --role-primary: #000000;
+}
+
+.eu-dropzone-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #374151;
+    margin: 8px 0 2px 0;
+}
+
+.eu-dropzone-subtitle {
+    font-size: 12.5px;
+    color: #9CA3AF;
+    margin: 0;
+}
+
+/* Actions */
+.eu-form-actions {
+    border-top: 1px solid #F3F4F6;
+    padding-top: 20px;
+}
+
+.eu-btn-cancel {
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.eu-btn-cancel:hover {
+    background-color: #F9FAFB;
+}
+
+.eu-btn-submit {
+    background-color: #FF5C00;
+    color: #FFFFFF;
+    border: none;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 4px 6px -1px rgba(255, 92, 0, 0.2);
+}
+
+.eu-btn-submit:hover {
+    background-color: #E05200;
+}
+
+.eu-btn-submit:active {
+    transform: translateY(1px);
+}
+
+/* Sidebar Info Cards */
+.eu-info-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.eu-tips-card {
+    background-color: #FFF7ED;
+    border: 1px solid #FED7AA;
+}
+
+.eu-info-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.eu-tip-icon {
+    --slds-c-icon-color-foreground-default: #F97316;
+}
+
+.eu-tip-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.eu-tip-list li {
+    font-size: 13.5px;
+    color: #374151;
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.eu-tip-list li::before {
+    content: "•";
+    color: #F97316;
+    font-weight: bold;
+    font-size: 18px;
+    position: absolute;
+    left: 0;
+    top: -2px;
+}
+
+.eu-tip-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Expected Response Times Card */
+.eu-sla-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.eu-sla-item:last-child {
+    border-bottom: none;
+}
+
+.eu-sla-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #374151;
+    display: flex;
+    align-items: center;
+}
+
+.eu-sla-value {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.eu-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 10px;
+    display: inline-block;
+}
+
+.eu-dot.high { background-color: #EF4444; }
+.eu-dot.medium { background-color: #F59E0B; }
+.eu-dot.low { background-color: #9CA3AF; }
+
+/* Selected Files list styling */
+.selected-files-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.selected-file-item {
+    background-color: #F3F4F6;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    transition: background-color 0.2s;
+}
+
+.selected-file-item:hover {
+    background-color: #E5E7EB;
+}
+
+.file-name {
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 8px;
+    font-weight: 500;
+}
+
+.btn-remove-file {
+    background: none;
+    border: none;
+    color: #9CA3AF;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 4px;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.btn-remove-file:hover {
+    color: #EF4444;
+}
+

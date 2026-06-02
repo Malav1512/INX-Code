@@ -1,0 +1,80 @@
+.alert-banner-red {
+    background: #fff;
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 1px solid #DC2626;
+    transition: all 0.2s ease;
+}
+
+.alert-banner-orange {
+    background: #fff;
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 1px solid #F59E0B;
+    transition: all 0.2s ease;
+}
+
+
+.alert-banner-high {
+    border-left: 4px solid #DC2626;
+}
+
+.alert-banner-medium {
+    border-left: 4px solid #F59E0B;
+}
+
+.alert-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #101828;
+    line-height: 18.67px;
+}
+
+.alert-time {
+    font-size: 14px; 
+    font-weight: 400;
+    color: #6B7280;
+    line-height: 21px;
+}
+
+.badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: capitalize;
+}
+
+.badge-red { background: #FEE2E2; color: #DC2626; }
+.badge-orange { background: #FEF3C7; color: #D97706; }
+
+.alert-icon {
+    --slds-c-icon-color-foreground: #DC2626;
+    --slds-c-icon-color-foreground-default: #DC2626;
+    --slds-c-icon-size: 1rem;
+    margin-top: 2px;
+}
+
+.alert-banner-medium .alert-icon {
+    --slds-c-icon-color-foreground: #F59E0B;
+    --slds-c-icon-color-foreground-default: #F59E0B;
+}
+
+/* ─── Empty State ────────────────────────────────────────────── */
+.empty-state-container {
+    min-height: 150px;
+    width: 100%;
+}
+.empty-icon {
+    --slds-c-icon-color-foreground: #94a3b8;
+}
+.empty-state-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-top: 0.5rem;
+}
+.empty-state-subtitle {
+    font-size: 0.85rem;
+    color: #64748b;
+}

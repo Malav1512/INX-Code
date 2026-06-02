@@ -1,0 +1,402 @@
+<template>
+    <div class="customer-detail-wrapper">
+        <!-- <c-dashboard-header></c-dashboard-header> -->
+
+        <template if:true={isLoading}>
+            <div class="slds-align_absolute-center" style="height: 400px; position: relative; width: 100%;">
+                <lightning-spinner alternative-text="Loading Details..." size="large" variant="brand"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <main class="slds-p-around_large main-content">
+                <div class="slds-container_x-large slds-container_center content-center-1440">
+                    
+                    <!-- 1. Header with Back Button and Actions -->
+                    <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread header-container-page">
+                        <div class="slds-grid slds-grid_vertical-align-center">
+                            <button class="back-btn" onclick={handleBack}>
+                                <lightning-icon icon-name="utility:chevronleft" size="small" class="back-icon-svg"></lightning-icon>
+                            </button>
+                            <div class="slds-m-left_medium">
+                                <h1 class="customer-name">{customer.name}</h1>
+                                <p class="customer-id">{customer.custId}</p>
+                            </div>
+                        </div>
+                        <div class="slds-grid slds-grid_vertical-align-center header-actions">
+                            <button class="btn-secondary slds-m-right_small" onclick={handleCreateCase}>
+                                <lightning-icon icon-name="utility:add" size="xx-small" class="btn-icon-black slds-m-right_x-small"></lightning-icon>
+                                Create Case
+                            </button>
+                            <button class="btn-primary-orange" onclick={handleEdit}>
+                                <lightning-icon icon-name="utility:edit" size="xx-small" class="btn-icon-white slds-m-right_x-small"></lightning-icon>
+                                Edit Customer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Stats Row -->
+                    <div class="slds-grid slds-wrap slds-gutters_medium slds-m-bottom_large stats-row">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small">
+                            <div class="stat-card-detail slds-p-around_medium">
+                                <div class="stat-icon-box-detail stat-orange-bg">
+                                    <lightning-icon icon-name="standard:service_resource" size="small" class="icon-orange-svg"></lightning-icon>
+                                </div>
+                                <div class="slds-m-left_medium">
+                                    <p class="stat-value-detail">{customer.serverCount}</p>
+                                    <p class="stat-label-detail">Servers</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small">
+                            <div class="stat-card-detail slds-p-around_medium">
+                                <div class="stat-icon-box-detail stat-blue-bg">
+                                    <lightning-icon icon-name="utility:key" size="small" class="icon-blue-svg"></lightning-icon>
+                                </div>
+                                <div class="slds-m-left_medium">
+                                    <p class="stat-value-detail">{customer.licenseCount}</p>
+                                    <p class="stat-label-detail">Licenses</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small">
+                            <div class="stat-card-detail slds-p-around_medium">
+                                <div class="stat-icon-box-detail stat-yellow-bg">
+                                    <lightning-icon icon-name="standard:case" size="small" class="icon-yellow-svg"></lightning-icon>
+                                </div>
+                                <div class="slds-m-left_medium">
+                                    <p class="stat-value-detail">{customer.ticketCount}</p>
+                                    <p class="stat-label-detail">Open Cases</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small">
+                            <div class="stat-card-detail slds-p-around_medium">
+                                <div class="stat-icon-box-detail stat-green-bg">
+                                    <lightning-icon icon-name="utility:check" size="small" class="icon-green-svg"></lightning-icon>
+                                </div>
+                                <div class="slds-m-left_medium">
+                                    <div class="status-badge-inline slds-m-bottom_xx-small">{customer.status}</div>
+                                    <p class="stat-label-detail">Account Status</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Navigation Tabs (Capsule Style) -->
+                    <div class="tabs-container slds-m-bottom_large">
+                        <button class={detailsTabClass} data-tab="details" onclick={handleTabClick}>Details</button>
+                        <button class={contactsTabClass} data-tab="contacts" onclick={handleTabClick}>Contacts ({customer.contactCount})</button>
+                        <button class={serversTabClass} data-tab="servers" onclick={handleTabClick}>Servers ({customer.serverCount})</button>
+                        <button class={licensesTabClass} data-tab="licenses" onclick={handleTabClick}>Licenses ({customer.licenseTotal})</button>
+                        <button class={devicesTabClass} data-tab="devices" onclick={handleTabClick}>Devices ({customer.deviceCount})</button>
+                        <button class={casesTabClass} data-tab="cases" onclick={handleTabClick}>Cases ({customer.totalCases})</button>
+                    </div>
+
+                    <!-- 4. Tab Content -->
+                    <div class="info-card-main slds-p-around_large">
+                        
+                        <!-- Details Tab -->
+                        <template if:true={isDetailsActive}>
+                            <h2 class="card-section-title slds-m-bottom_large">Customer Information</h2>
+                            <div class="slds-grid slds-wrap slds-gutters_xx-large">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_large">
+                                    <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_small">
+                                        <lightning-icon icon-name="utility:company" size="xx-small" class="field-icon slds-m-right_x-small"></lightning-icon>
+                                        <span class="field-label">Customer Name</span>
+                                    </div>
+                                    <p class="field-value">{customer.name}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_large">
+                                    <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_small">
+                                        <lightning-icon icon-name="utility:location" size="xx-small" class="field-icon slds-m-right_x-small"></lightning-icon>
+                                        <span class="field-label">Location</span>
+                                    </div>
+                                    <p class="field-value">{customer.location}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-m-bottom_large">
+                                    <span class="field-label-block slds-m-bottom_small">Address</span>
+                                    <p class="field-value">{customer.address}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <span class="field-label-block slds-m-bottom_small">Last Activity</span>
+                                    <p class="field-value">{customer.lastActivity}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <span class="field-label-block slds-m-bottom_small">Added Date</span>
+                                    <p class="field-value">{customer.addedDate}</p>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Contacts Tab -->
+                        <template if:true={isContactsActive}>
+                            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_large">
+                                <h2 class="card-section-title slds-m-bottom_none">Contact Persons</h2>
+                                <button class="btn-primary-orange" onclick={handleOpenContactModal}>
+                                    <lightning-icon icon-name="utility:add" size="xx-small" class="btn-icon-white slds-m-right_x-small"></lightning-icon>
+                                    Add Contact
+                                </button>
+                            </div>
+                            <template for:each={contacts} for:item="contact">
+                                <div key={contact.id} class="contact-item-card slds-p-around_large slds-m-bottom_medium">
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        <div class="contact-avatar slds-m-right_large">
+                                            <lightning-icon icon-name="utility:user" size="small"></lightning-icon>
+                                        </div>
+                                        <div class="slds-col">
+                                            <h3 class="contact-name">{contact.name}</h3>
+                                            <p class="contact-role">{contact.role}</p>
+                                            <div class="slds-grid slds-m-top_small contact-info-row">
+                                                <div class="slds-grid slds-grid_vertical-align-center slds-m-right_xx-large">
+                                                    <lightning-icon icon-name="utility:email" size="xx-small" class="slds-m-right_x-small"></lightning-icon>
+                                                    <span>{contact.email}</span>
+                                                </div>
+                                                <div class="slds-grid slds-grid_vertical-align-center">
+                                                    <lightning-icon icon-name="utility:call" size="xx-small" class="slds-m-right_x-small"></lightning-icon>
+                                                    <span>{contact.phone}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </template>
+
+                        <!-- Servers Tab -->
+                        <template if:true={isServersActive}>
+                            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_large">
+                                <h2 class="card-section-title slds-m-bottom_none">Servers</h2>
+                                <button class="btn-primary-orange" onclick={handleOpenServerModal}>
+                                    <lightning-icon icon-name="utility:add" size="xx-small" class="btn-icon-white slds-m-right_x-small"></lightning-icon>
+                                    Add Server
+                                </button>
+                            </div>
+                            <div class="slds-grid slds-wrap slds-gutters_medium">
+                                <template for:each={servers} for:item="server">
+                                    <div key={server.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_medium">
+                                        <div class="server-item-card slds-p-around_large">
+                                            <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                                                <h3 class="server-name">{server.name}</h3>
+                                                <span class="status-badge-active">{server.status}</span>
+                                            </div>
+                                            <p class="server-code">{server.code}</p>
+                                            <div class="slds-grid slds-grid_vertical-align-center slds-m-top_medium">
+                                                <lightning-icon icon-name="utility:key" size="xx-small" class="slds-m-right_x-small server-icon"></lightning-icon>
+                                                <span class="server-license-text">{server.licenseCount} Licenses</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <!-- Licenses Tab -->
+                        <template if:true={isLicensesActive}>
+                            <h2 class="card-section-title slds-m-bottom_large">Licenses</h2>
+                            <template for:each={licenses} for:item="license">
+                                <div key={license.id} class="license-item-card slds-p-around_large slds-m-bottom_medium">
+                                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_medium">
+                                                <h3 class="license-name slds-m-right_small">{license.name}</h3>
+                                                <span class="status-badge-active">Active</span>
+                                            </div>
+                                            <div class="slds-grid slds-wrap slds-gutters_medium columns-grid">
+                                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 column-item">
+                                                    <p class="license-field-label">Server</p>
+                                                    <p class="license-field-value">{license.server}</p>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 column-item">
+                                                    <p class="license-field-label">Type</p>
+                                                    <p class="license-field-value">{license.type}</p>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 column-item">
+                                                    <p class="license-field-label">Activated</p>
+                                                    <p class="license-field-value">{license.activated}</p>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 column-item">
+                                                    <p class="license-field-label">Expires</p>
+                                                    <p class="license-field-value">{license.expires}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="slds-col slds-size_2-of-12 slds-grid slds-grid_align-end">
+                                            <button class="btn-download">
+                                                <lightning-icon icon-name="utility:download" size="xx-small" class="btn-icon-black slds-m-right_x-small"></lightning-icon>
+                                                Download
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </template>
+
+                        <!-- Devices Tab -->
+                        <template if:true={isDevicesActive}>
+                            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_large">
+                                <h2 class="card-section-title slds-m-bottom_none">Assigned Devices</h2>
+                                <button class="btn-primary-orange" onclick={handleOpenDeviceModal}>
+                                    <lightning-icon icon-name="utility:add" size="xx-small" class="btn-icon-white slds-m-right_x-small"></lightning-icon>
+                                    Select Devices
+                                </button>
+                            </div>
+                            <table class="slds-table slds-table_cell-buffer slds-no-row-hover custom-table">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th>Name</th>
+                                        <th>Serial Number</th>
+                                        <th>Type</th>
+                                        <th>Last Modified</th>
+                                        <th>Firmware Version</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={devices} for:item="device">
+                                        <tr key={device.id} class="slds-hint-parent">
+                                            <td class="table-cell-bold">{device.name}</td>
+                                            <td>{device.serial}</td>
+                                            <td><span class="type-pill">{device.type}</span></td>
+                                            <td>{device.lastModified}</td>
+                                            <td>{device.version}</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </template>
+
+                        <!-- Cases Tab -->
+                        <template if:true={isCasesActive}>
+                            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_xx-large">
+                                <h2 class="card-section-title">Support Cases</h2>
+                                <button class="btn-primary-orange" onclick={handleCreateCase}>
+                                    <lightning-icon icon-name="utility:add" size="xx-small" class="icon-white slds-m-right_x-small"></lightning-icon>
+                                    Create Ticket
+                                </button>
+                            </div>
+                            <template for:each={cases} for:item="caseItem">
+                                <div key={caseItem.id} class="case-item-card slds-p-around_large slds-m-bottom_medium">
+                                    <div class="slds-grid slds-m-bottom_small">
+                                        <h3 class="case-ticket-id slds-m-right_small">{caseItem.ticketId}</h3>
+                                        <span class="status-badge-open slds-m-right_small">{caseItem.status}</span>
+                                        <span class="priority-badge-high">{caseItem.priority}</span>
+                                    </div>
+                                    <h4 class="case-title slds-m-bottom_small">{caseItem.title}</h4>
+                                    <p class="case-date">Created: {caseItem.created}</p>
+                                </div>
+                            </template>
+                        </template>
+
+                    </div>
+
+                </div>
+            </main>
+        </template>
+        <!-- Add Contact Modal -->
+        <template if:true={isContactModalOpen}>
+            <div class="modal-backdrop">
+                <section class="modal-card slds-p-around_large">
+                    <button class="modal-close" onclick={handleCloseContactModal}>×</button>
+                    <h2 class="modal-title slds-m-bottom_large">Add Contact Person</h2>
+                    <div class="modal-body">
+                        <div class="slds-m-bottom_medium">
+                            <label class="custom-label">Name *</label>
+                            <input type="text" placeholder="Contact name" class="custom-input" value={contactName} onchange={handleContactNameChange}>
+                            <template if:true={modalErrors.name}>
+                                <p class="error-msg">{modalErrors.name}</p>
+                            </template>
+                        </div>
+                        <div class="slds-m-bottom_medium">
+                            <label class="custom-label">Email *</label>
+                            <input type="email" placeholder="email@example.com" class="custom-input" value={contactEmail} onchange={handleContactEmailChange}>
+                            <template if:true={modalErrors.email}>
+                                <p class="error-msg">{modalErrors.email}</p>
+                            </template>
+                        </div>
+                        <div class="slds-m-bottom_medium">
+                            <label class="custom-label">Designation *</label>
+                            <input type="text" placeholder="Job title" class="custom-input" value={contactRole} onchange={handleContactRoleChange}>
+                            <template if:true={modalErrors.role}>
+                                <p class="error-msg">{modalErrors.role}</p>
+                            </template>
+                        </div>
+                        <div class="slds-m-bottom_medium">
+                            <label class="custom-label">Mobile *</label>
+                            <input type="tel" placeholder="+1 (XXX) XXX-XXXX" class="custom-input" value={contactPhone} onchange={handleContactPhoneChange}>
+                            <template if:true={modalErrors.phone}>
+                                <p class="error-msg">{modalErrors.phone}</p>
+                            </template>
+                        </div>
+                        <div class="slds-grid slds-grid_align-end slds-m-top_large">
+                            <button class="btn-ghost slds-m-right_medium" onclick={handleCloseContactModal}>Cancel</button>
+                            <button class="btn-orange-action" onclick={handleCreateContactSubmit}>Add Contact</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </template>
+
+        <!-- Add Server Modal -->
+        <template if:true={isServerModalOpen}>
+            <div class="modal-backdrop">
+                <section class="modal-card slds-p-around_large">
+                    <button class="modal-close" onclick={handleCloseServerModal}>×</button>
+                    <h2 class="modal-title slds-m-bottom_large">Add Server</h2>
+                    <div class="modal-body">
+                        <div class="slds-m-bottom_medium">
+                            <label class="custom-label">Server Name *</label>
+                            <input type="text" placeholder="Production Server 1" class="custom-input" value={serverName} onchange={handleServerNameChange}>
+                            <template if:true={serverModalErrors.name}>
+                                <p class="error-msg">{serverModalErrors.name}</p>
+                            </template>
+                        </div>
+                        <div class="slds-m-bottom_medium">
+                            <label class="custom-label">Server ID *</label>
+                            <input type="text" placeholder="e.g. 1001" class="custom-input" value={serverId} onchange={handleServerIdChange}>
+                            <template if:true={serverModalErrors.serverId}>
+                                <p class="error-msg">{serverModalErrors.serverId}</p>
+                            </template>
+                        </div>
+                        <div class="slds-m-bottom_medium slds-grid slds-grid_vertical-align-center">
+                            <input type="checkbox" id="server-status" checked={isServerActive} onchange={handleServerStatusChange} style="width: 18px; height: 18px; margin-right: 8px; cursor: pointer;">
+                            <label class="custom-label" for="server-status" style="margin-bottom: 0; cursor: pointer;">Active</label>
+                        </div>
+                        <div class="slds-grid slds-grid_align-end slds-m-top_large">
+                            <button class="btn-ghost slds-m-right_medium" onclick={handleCloseServerModal}>Cancel</button>
+                            <button class="btn-orange-action" onclick={handleCreateServerSubmit}>Add Server</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </template>
+
+        <!-- Select Devices Modal -->
+        <template if:true={isDeviceModalOpen}>
+            <div class="modal-backdrop">
+                <section class="modal-card slds-p-around_large">
+                    <button class="modal-close" onclick={handleCloseDeviceModal}>×</button>
+                    <h2 class="modal-title slds-m-bottom_large">Select Devices</h2>
+                    <div class="modal-body">
+                        <div class="slds-m-bottom_medium">
+                            <label class="custom-label">Select Device *</label>
+                            <c-custom-dropdown
+                                options={deviceOptions}
+                                value={selectedDeviceId}
+                                placeholder="Choose a device..."
+                                name="device"
+                                onchange={handleDeviceChange}
+                            ></c-custom-dropdown>
+                            <template if:true={deviceModalErrors.deviceId}>
+                                <p class="error-msg">{deviceModalErrors.deviceId}</p>
+                            </template>
+                        </div>
+                        <div class="slds-grid slds-grid_align-end slds-m-top_large">
+                            <button class="btn-ghost slds-m-right_medium" onclick={handleCloseDeviceModal}>Cancel</button>
+                            <button class="btn-orange-action" onclick={handleAssignDeviceSubmit}>Assign Device</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </template>
+    </div>
+</template>

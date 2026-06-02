@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stp_Sales_users_to_chng_to_Last_3_Stages</fullName>
+    <active>false</active>
+    <errorConditionFormula>AND(OR(
+    TEXT(StageName) = &quot;PO Received&quot;,
+    TEXT(StageName) = &quot;Cash Received/Terms&quot;,
+    TEXT(StageName) = &quot;Shipped&quot;),
+
+$User.Id &lt;&gt; &quot;00515000007Fj5j&quot;,
+$User.Id &lt;&gt; &quot;00515000006Y6gC&quot;
+)</errorConditionFormula>
+    <errorMessage>You do not have rights to update the opportunity to this stage. Please contact Jayant Pathak to modify it for you.</errorMessage>
+</ValidationRule>

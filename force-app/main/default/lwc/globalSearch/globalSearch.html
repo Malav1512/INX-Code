@@ -1,0 +1,87 @@
+<template>
+    <div class="search-results-wrapper">
+        <!-- <c-dashboard-header></c-dashboard-header> -->
+        
+        <main class="slds-p-around_large main-content">
+            <div class="slds-container_x-large slds-container_center content-center-1440">
+                
+                <!-- 1. Search Header -->
+                <div class="slds-m-bottom_xx-large">
+                    <h1 class="search-query-title">Results for "<span class="text-orange">{searchKey}</span>"</h1>
+                    <p class="search-meta">Found {totalResults} results across 4 modules</p>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters_large">
+                    
+                    <!-- 2. Left Column: Categories -->
+                    <aside class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_large">
+                        <div class="category-card slds-p-around_medium">
+                            <h2 class="category-title">CATEGORIES</h2>
+                            <ul class="category-list">
+                                <li class="category-item active">All Results <span class="count">12</span></li>
+                                <li class="category-item">Customers <span class="count">3</span></li>
+                                <li class="category-item">Servers <span class="count">2</span></li>
+                                <li class="category-item">Tickets <span class="count">4</span></li>
+                                <li class="category-item">Knowledge Base <span class="count">3</span></li>
+                            </ul>
+                        </div>
+                    </aside>
+
+                    <!-- 3. Right Column: Result Items -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-4">
+                        
+                        <!-- Customer Results -->
+                        <div class="result-section slds-m-bottom_large">
+                            <h3 class="section-title">Customers</h3>
+                            <template for:each={customerResults} for:item="res">
+                                <div key={res.id} class="result-card slds-m-bottom_small">
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        <lightning-icon icon-name="standard:account" size="small" class="slds-m-right_medium icon-brand"></lightning-icon>
+                                        <div>
+                                            <p class="result-name text-link">{res.name}</p>
+                                            <p class="result-sub">Location: {res.location} | Active Servers: {res.servers}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Ticket Results -->
+                        <div class="result-section slds-m-bottom_large">
+                            <h3 class="section-title">Support Tickets</h3>
+                            <template for:each={ticketResults} for:item="res">
+                                <div key={res.id} class="result-card slds-m-bottom_small">
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        <lightning-icon icon-name="standard:case" size="small" class="slds-m-right_medium icon-orange"></lightning-icon>
+                                        <div>
+                                            <p class="result-name text-link">{res.subject}</p>
+                                            <p class="result-sub">Case #{res.caseNo} | Status: {res.status} | Priority: {res.priority}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Knowledge Base -->
+                        <div class="result-section slds-m-bottom_large">
+                            <h3 class="section-title">Knowledge Base</h3>
+                            <template for:each={kbResults} for:item="res">
+                                <div key={res.id} class="result-card slds-m-bottom_small">
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        <lightning-icon icon-name="standard:knowledge" size="small" class="slds-m-right_medium icon-blue"></lightning-icon>
+                                        <div>
+                                            <p class="result-name text-link">{res.title}</p>
+                                            <p class="result-sub">{res.snippet}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</template>

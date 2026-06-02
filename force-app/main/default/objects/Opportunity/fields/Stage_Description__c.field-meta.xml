@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stage_Description__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(  ISPICKVAL(StageName, &quot;Blue Bird&quot;) ,&quot;Non core products or third party products or custom solution&quot;, 
+IF(  ISPICKVAL(StageName, &quot;Prospect&quot;) ,&quot;Initial contact has been made and initial qualification completed - Should not remain at this stage for more than 10 days&quot;, 
+IF(  ISPICKVAL(StageName, &quot;Interested&quot;) ,&quot;Definite interest from customer&quot;, 
+IF(  ISPICKVAL(StageName, &quot;Budget&quot;) ,&quot;There is confirmed need and budget&quot;, 
+IF(  ISPICKVAL(StageName, &quot;Qualified&quot;) ,&quot;Presentation and/or demo has been made and customer is deciding which IXM product is shortlisted&quot;, 
+IF(  ISPICKVAL(StageName, &quot;Proposal&quot;) ,&quot;Proposal submitted which is mandatory for opportunities over $25k - POC has been completed if required - Should not remain at this stage for more than 7 days&quot;, 
+IF(  ISPICKVAL(StageName, &quot;Negotiation&quot;) ,&quot;IXM Proposal meets customer needs and decision makers have been identified - Should not remain at this stage for more than 7 days&quot;, 
+IF(  ISPICKVAL(StageName, &quot;Verbal Commitment&quot;) ,&quot;All terms are agreed and PO is in final approval - Should not remain at this stage for more than 7 days&quot;, 
+IF(  ISPICKVAL(StageName, &quot;Order Received&quot;) ,&quot;Order received but customer does not have credit terms&quot;, 
+IF(  ISPICKVAL(StageName, &quot;Payment Received&quot;) ,&quot;Customer has credit terms or partial/full payment has been received&quot;, &quot; &quot;)))))))) ) )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Stage Description</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

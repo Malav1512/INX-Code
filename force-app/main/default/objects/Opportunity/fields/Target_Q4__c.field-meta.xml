@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Target_Q4__c</fullName>
+    <businessStatus>Hidden</businessStatus>
+    <externalId>false</externalId>
+    <formula>IF(AND(ISPICKVAL(Region__c , &quot;Middle East&quot;), Owner.Id = &quot;00515000006YK9c&quot;),595000, 
+IF(AND(ISPICKVAL(Region__c , &quot;Europe&quot;), Owner.Id = &quot;00515000006YK9c&quot;),105000, 
+IF(AND(ISPICKVAL(Region__c , &quot;APAC&quot;), Owner.Id = &quot;00515000006YK9c&quot;),120000, 
+IF(AND(ISPICKVAL(Region__c , &quot;Africa&quot;), Owner.Id = &quot;00515000006YK9c&quot;),50000, 
+IF(AND(ISPICKVAL(Region__c , &quot;India&quot;), Owner.Id = &quot;00515000006Yhpz&quot;),399230, 
+IF(AND(ISPICKVAL(Region__c , &quot;APAC - BC&quot;), Owner.Id = &quot;00515000006Yhpz&quot;),0, 
+IF(AND(ISPICKVAL(Region__c , &quot;UAE&quot;), Owner.Id = &quot;00515000007FjRz&quot;),162456, 
+IF(AND(ISPICKVAL(Region__c , &quot;House&quot;), Owner.Id = &quot;00515000007FjPK&quot;),62500, 
+IF(AND(ISPICKVAL(Region__c , &quot;NA&quot;), Owner.Id = &quot;00515000006YKAV&quot;),97500,NULL)))))))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Target Q4</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lock_Quote</fullName>
+    <active>true</active>
+    <errorConditionFormula>Opportunity.Account.Lock_Related_Records__c = true</errorConditionFormula>
+    <errorMessage>Quote cannot be created or updated because the account&apos;s approval status is currently pending.</errorMessage>
+</ValidationRule>

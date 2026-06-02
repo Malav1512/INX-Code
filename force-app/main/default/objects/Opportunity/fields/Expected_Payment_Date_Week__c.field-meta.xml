@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expected_Payment_Date_Week__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( YEAR( Expected_Payment_Date__c ) = 2020,(MFLOOR(( Expected_Payment_Date__c  -DATEVALUE(&apos;2019-12-29&apos;))/7))+1,
+IF( YEAR( Expected_Payment_Date__c ) = 2021,(MFLOOR(( Expected_Payment_Date__c  -DATEVALUE(&apos;2020-12-27&apos;))/7))+1,
+IF( YEAR( Expected_Payment_Date__c ) = 2022,(MFLOOR(( Expected_Payment_Date__c  -DATEVALUE(&apos;2021-12-26&apos;))/7))+1,0)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Expected Payment Date Week</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

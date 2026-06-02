@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Billing_And_End_Customer_Type</fullName>
+    <active>false</active>
+    <description>If Engagement Model is &apos;Known End Customer via Distributor/SI/ACM&apos;, validates that Billing Account is Distributor/System Integrator/ACM and End Customer is End User.</description>
+    <errorConditionFormula>AND(
+ISPICKVAL(Engagement_Model__c, &quot;End Customer via Partner&quot;),
+NOT(
+AND(
+ISPICKVAL(Account.Type, &quot;Distributor&quot;) ||
+ISPICKVAL(Account.Type, &quot;System Integrator&quot;) ||
+ISPICKVAL(Account.Type, &quot;ACM&quot;),
+ISPICKVAL(End_Customer__r.Type, &quot;End User&quot;)
+)
+)
+)</errorConditionFormula>
+    <errorMessage>When Engagement Model is &apos;Known End Customer via Distributor/SI/ACM&apos;, Billing Account must be Distributor, System Integrator, or ACM, and End Customer must be End User.</errorMessage>
+</ValidationRule>

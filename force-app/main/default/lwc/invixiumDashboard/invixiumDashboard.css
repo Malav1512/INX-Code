@@ -1,0 +1,269 @@
+.dashboard-wrapper {
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+.main-content {
+    background: #f8fafc;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #111827;
+    line-height: 1.1;
+}
+
+.page-subtitle {
+    font-size: 1rem;
+    color: #6B7280;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+/* ─── Custom Button Styling ───────────────────────────────────────── */
+.add-btn {
+    --slds-c-button-inverse-color-background: #000;
+    --slds-c-button-inverse-color-border: #000;
+    --slds-c-button-inverse-color-background-hover: #1a1a1a;
+}
+
+.add-btn :deep(button) {
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/* ─── End User Dashboard Welcome ──────────────────────────────────── */
+.welcome-box {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+}
+.welcome-title-small {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.welcome-title-large {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 4px;
+    letter-spacing: -0.02em;
+}
+
+/* ─── End User Stat Cards ─────────────────────────────────────────── */
+.stat-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s ease-in-out;
+}
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+    border-color: #cbd5e1;
+}
+.icon-box-container {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.icon-orange { background: #FFF7ED; --slds-c-icon-color-foreground: #EA580C; }
+.icon-green { background: #F0FDF4; --slds-c-icon-color-foreground: #16A34A; }
+.icon-yellow { background: #FEFCE8; --slds-c-icon-color-foreground: #CA8A04; }
+.icon-blue { background: #F0F9FF; --slds-c-icon-color-foreground: #0284C7; }
+
+.stat-value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+}
+.stat-label {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* ─── Support & Licensing Content Panel ──────────────────────────── */
+.content-panel {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    margin-top: 1.5rem;
+}
+.panel-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+.btn-new-ticket {
+    background: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: background 0.2s ease;
+}
+.btn-new-ticket:hover {
+    background: #1a1a1a;
+}
+.btn-icon {
+    --slds-c-icon-color-foreground: #ffffff;
+}
+
+/* Capsule Subtabs Navigation */
+.tabs-wrapper {
+    background: #f1f5f9;
+    border-radius: 100px;
+    padding: 4px;
+    display: inline-block;
+}
+.sub-tab {
+    background: transparent;
+    color: #475569;
+    border: none;
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sub-tab:hover {
+    color: #0f172a;
+}
+.sub-tab.active {
+    background: #000000;
+    color: #ffffff;
+}
+.sub-tab.active .tab-icon {
+    --slds-c-icon-color-foreground: #ffffff;
+}
+.tab-icon {
+    --slds-c-icon-color-foreground: #475569;
+}
+
+/* ─── List Item Cards ────────────────────────────────────────────── */
+.list-item-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+.list-item-card:hover {
+    transform: translateX(3px);
+    border-color: #cbd5e1;
+    background: #ffffff;
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+}
+.item-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+}
+.item-subject {
+    font-size: 13px;
+    color: #334155;
+    font-weight: 600;
+}
+.item-footer {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Action Buttons */
+.action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.action-btn:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    transform: scale(1.05);
+}
+.action-icon {
+    --slds-c-icon-color-foreground: #475569;
+}
+
+/* Badges */
+.badge {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 6px;
+    display: inline-block;
+    line-height: 1.3;
+}
+.badge-red { background: #fee2e2; color: #ef4444; }
+.badge-orange { background: #fef3c7; color: #d97706; }
+.badge-blue { background: #dbeafe; color: #3b82f6; }
+
+.status-badge {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 6px;
+    display: inline-block;
+    line-height: 1.3;
+}
+.status-open { background: #e0f2fe; color: #0284c7; }
+.status-in-progress { background: #fef3c7; color: #d97706; }
+.status-resolved { background: #dcfce7; color: #16a34a; }
+.status-closed { background: #f1f5f9; color: #475569; }
+.status-active { background: #dcfce7; color: #16a34a; }
+.status-expired { background: #fee2e2; color: #ef4444; }
+
+/* Empty state panel */
+.empty-state-panel {
+    min-height: 180px;
+    background: #f8fafc;
+    border: 2px dashed #e2e8f0;
+    border-radius: 12px;
+}
+.empty-icon {
+    --slds-c-icon-color-foreground: #94a3b8;
+}
+.empty-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 8px;
+}
+.empty-subtitle {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+}

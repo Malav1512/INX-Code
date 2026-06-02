@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Engagement_Model__c</fullName>
+    <description>This Picklist will mention Customer Engagement Model</description>
+    <label>Engagement Model</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Multi-SI (RFP)</fullName>
+                <default>false</default>
+                <label>Multi-SI (RFP)</label>
+            </value>
+            <value>
+                <fullName>Direct</fullName>
+                <default>false</default>
+                <label>Direct</label>
+            </value>
+            <value>
+                <fullName>End Customer via Distributor</fullName>
+                <default>false</default>
+                <label>End Customer via Distributor</label>
+            </value>
+            <value>
+                <fullName>End Customer via SI</fullName>
+                <default>false</default>
+                <label>End Customer via SI</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

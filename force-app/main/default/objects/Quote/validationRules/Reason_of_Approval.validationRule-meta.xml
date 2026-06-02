@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_of_Approval</fullName>
+    <active>false</active>
+    <errorConditionFormula>IF( ISPICKVAL(Status ,&quot;In Review&quot;) &amp;&amp;  ( Review_Requested_for__c = NULL ),true , false)</errorConditionFormula>
+    <errorDisplayField>Review_Requested_for__c</errorDisplayField>
+    <errorMessage>Please mention reason for review. Example: Incoterm update, Payment Term Update, New Customer, Offering Discount etc.</errorMessage>
+</ValidationRule>

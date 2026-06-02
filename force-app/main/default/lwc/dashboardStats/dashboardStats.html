@@ -1,0 +1,22 @@
+<template>
+    <div class="slds-grid slds-wrap slds-gutters_small">
+        <template for:each={stats} for:item="stat">
+            <div key={stat.label} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-large-size_1-of-6 slds-m-bottom_small">
+                <div class="stat-card slds-grid slds-grid_vertical-align-center">
+                    <div class={stat.iconClass}>
+                        <template if:true={stat.isCustomIcon}>
+                            <img src={stat.customIconUrl} alt={stat.label} class="stat-custom-icon" />
+                        </template>
+                        <template if:false={stat.isCustomIcon}>
+                            <lightning-icon icon-name={stat.icon} size="small" class="stat-icon"></lightning-icon>
+                        </template>
+                    </div>
+                    <div class="slds-m-left_medium">
+                        <div class="stat-value">{stat.value}</div>
+                        <div class="stat-label">{stat.label}</div>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

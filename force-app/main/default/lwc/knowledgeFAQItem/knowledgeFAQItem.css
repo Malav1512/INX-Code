@@ -1,0 +1,25 @@
+.faq-item {
+    border-bottom: 1px solid #0000001A;
+    background: #fff;
+}
+
+.faq-item:last-child {
+    border-bottom: none;
+}
+
+.cursor-pointer { cursor: pointer; }
+
+.category-badge {
+    background: #f1f5f9;
+    color: #6B7280;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.faq-question { font-size: 14px; font-weight: 500; color: #111827; }
+
+.faq-answer { font-size: 14px; color: #6B7280; line-height: 1.6; }
+
+.chevron-icon { --slds-c-icon-color-foreground-default: #9CA3AF; }

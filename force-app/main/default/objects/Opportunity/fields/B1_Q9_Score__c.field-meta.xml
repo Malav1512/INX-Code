@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B1_Q9_Score__c</fullName>
+    <description>Score - Do you believe this EU will award to the lowest price product OR is the EU looking for a solution which is high quality, secure, rugged and has references of large scale deployment globally</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Score - Do you believe this EU will award to the lowest price product OR is the EU looking for a solution which is high quality, secure, rugged and has references of large scale deployment globally</inlineHelpText>
+    <label>B1-Q9 Score</label>
+    <precision>2</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

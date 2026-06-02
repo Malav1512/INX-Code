@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>isMigrationEnable__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>keep this true when migration in on and false when normal functioning is enabled</description>
+    <label>isMigrationEnable</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

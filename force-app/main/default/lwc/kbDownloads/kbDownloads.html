@@ -1,0 +1,203 @@
+<template>
+    <div class="content-header-box">
+        <h2 class="pane-title">{displayTitle}</h2>
+        <p class="pane-description">{displayDescription}</p>
+    </div>
+
+    <!-- Capsule Pill Filters -->
+    <div class="capsule-pills-row slds-m-bottom_medium">
+        <template for:each={downloadsPills} for:item="pill">
+            <button key={pill.name} class={pill.className} data-tab={pill.name} onclick={handleDownloadsSubTabSelect}>
+                {pill.name}
+            </button>
+        </template>
+    </div>
+
+    <!-- ==================== IXM WEB RELEASES VIEW ==================== -->
+    <template if:true={isReleasesView}>
+        <div class="downloads-sub-pane-details slds-m-bottom_medium">
+            <span class="sub-pane-title">{downloadsSectionTitle}</span>
+            <span class="sub-pane-subtitle">{downloadsSectionSubtitle}</span>
+        </div>
+
+        <template if:true={hasReleaseCards}>
+            <div class="release-cards-grid">
+                <template for:each={releaseCards} for:item="card">
+                    <div key={card.id} class="release-card">
+                        <div class="release-card-header">
+                            <div class="release-card-icon-box">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2563eb" stroke-width="1.5">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                </svg>
+                            </div>
+                            <div class="release-card-title-row">
+                                <span class="release-card-title">{card.title}</span>
+                                <span class="release-card-date">Released {card.released}</span>
+                            </div>
+                            <template if:true={card.isLatest}>
+                                <span class="release-latest-badge">Latest</span>
+                            </template>
+                        </div>
+                        <p class="release-card-desc">{card.description}</p>
+                        <span class="release-card-size">Size: {card.size}</span>
+                        <div class="release-card-actions">
+                            <button class="dl-primary-btn" data-url={card.downloadUrl} onclick={handleDownload}>
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="dl-svg-icon">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                Download
+                            </button>
+                            <template if:true={card.hasSecondaryAction}>
+                                <button class="dl-secondary-btn" data-url={card.secondaryUrl} onclick={handleSecondaryAction}>
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="dl-svg-icon">
+                                        <path d="M12 2L9 7l-5 1 3.5 3.5L7 17l5-2.5L17 17l-.5-5.5L20 8l-5-1z"></path>
+                                    </svg>
+                                    {card.secondaryLabel}
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <template if:false={hasReleaseCards}>
+            <div class="empty-state-box slds-text-align_center slds-p-around_large">
+                <span class="empty-state-text">No releases found</span>
+            </div>
+        </template>
+    </template>
+
+    <!-- ==================== FIRMWARE VIEW ==================== -->
+    <template if:true={isFirmwareView}>
+        <div class="downloads-sub-pane-details slds-m-bottom_medium">
+            <span class="sub-pane-title">{downloadsSectionTitle}</span>
+            <span class="sub-pane-subtitle">{downloadsSectionSubtitle}</span>
+        </div>
+
+        <div class="accordion-list">
+            <template if:true={hasFirmware}>
+                <template for:each={filteredFirmwareList} for:item="sec">
+                    <div key={sec.id} class="accordion-row-item">
+                        <div class="accordion-header cursor-pointer" data-section={sec.id} onclick={toggleSection}>
+                            <div class="accordion-left">
+                                <lightning-icon icon-name={sec.chevronIcon} size="xx-small" class="chevron-icon slds-m-right_small"></lightning-icon>
+                                <span class="accordion-title">{sec.category}</span>
+                            </div>
+                            <lightning-icon icon-name={sec.rightChevronIcon} size="xx-small" class="accordion-right-chevron"></lightning-icon>
+                        </div>
+                        <template if:true={sec.isOpen}>
+                            <div class="accordion-body slds-p-around_large">
+                                <div class="firmware-cards-grid">
+                                    <template for:each={sec.files} for:item="fw">
+                                        <div key={fw.id} class="firmware-card">
+                                            <!-- Purple icon area -->
+                                            <div class="firmware-card-icon-area">
+                                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#7C3AED" stroke-width="2">
+                                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                                </svg>
+                                            </div>
+                                            <!-- Card info -->
+                                            <div class="firmware-card-info">
+                                                <div class="firmware-version-row">
+                                                    <span class="firmware-version">{fw.version}</span>
+                                                    <template if:true={fw.isLatest}>
+                                                        <span class="firmware-latest-badge">Latest</span>
+                                                    </template>
+                                                </div>
+                                                <span class="firmware-date">{fw.date}</span>
+                                                <p class="firmware-desc">{fw.description}</p>
+                                                <span class="firmware-size">({fw.size})</span>
+                                            </div>
+                                            <!-- Download button -->
+                                            <button class="firmware-download-btn" data-url={fw.downloadUrl} onclick={handleDownload}>
+                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="dl-svg-icon">
+                                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                                </svg>
+                                                Download
+                                            </button>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </template>
+            <template if:false={hasFirmware}>
+                <div class="empty-state-box slds-text-align_center slds-p-around_large">
+                    <span class="empty-state-text">No firmware found</span>
+                </div>
+            </template>
+        </div>
+    </template>
+
+    <!-- ==================== RESOURCES VIEW ==================== -->
+    <template if:true={isResourcesView}>
+        <div class="search-container slds-m-bottom_medium">
+            <svg class="search-input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" placeholder="Search resources..." class="search-input-field" value={searchTerm} oninput={handleSearchKeyChange} />
+        </div>
+
+        <div class="accordion-list">
+            <template if:true={hasResources}>
+                <template for:each={filteredResourcesList} for:item="sec">
+                    <div key={sec.id} class="accordion-row-item">
+                        <div class="accordion-header cursor-pointer" data-section={sec.id} onclick={toggleSection}>
+                            <div class="accordion-left">
+                                <lightning-icon icon-name={sec.chevronIcon} size="xx-small" class="chevron-icon slds-m-right_small"></lightning-icon>
+                                <span class="accordion-title">{sec.category}</span>
+                            </div>
+                            <lightning-icon icon-name={sec.rightChevronIcon} size="xx-small" class="accordion-right-chevron"></lightning-icon>
+                        </div>
+                        <template if:true={sec.isOpen}>
+                            <div class="accordion-body slds-p-around_large">
+                                <div class="resource-cards-grid">
+                                    <template for:each={sec.files} for:item="file">
+                                        <div key={file.id} class="resource-card">
+                                            <div class="resource-card-icon-area">
+                                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#2563eb" stroke-width="2">
+                                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                                </svg>
+                                            </div>
+                                            <div class="resource-card-info">
+                                                <span class="resource-card-title">{file.title}</span>
+                                                <span class="resource-card-size">({file.size})</span>
+                                            </div>
+                                            <button class="resource-download-btn" data-url={file.downloadUrl} onclick={handleDownload}>
+                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="dl-svg-icon">
+                                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                                </svg>
+                                                Download
+                                            </button>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </template>
+            <template if:false={hasResources}>
+                <div class="empty-state-box slds-text-align_center slds-p-around_large">
+                    <span class="empty-state-text">No resources found</span>
+                </div>
+            </template>
+        </div>
+    </template>
+</template>

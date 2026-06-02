@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IF_Closed_Lost_Fill_Details</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND (IsClosed , 
+NOT(IsWon), 
+OR(ISPICKVAL(Lost_Reason__c ,&quot;&quot;),
+ISPICKVAL(Lost_Stage__c ,&quot;&quot;)))</errorConditionFormula>
+    <errorMessage>Please pick the Lost Reason and Lost Stage (Description of the fields added into help section with &quot;?&quot; sign besides the field name)</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Blank_Pricebook_RLM</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+$Permission.Revenue_cloud_user,
+NOT(ISBLANK(AccountId)),
+ISBLANK(Account.Price_Book_revenue__c)
+)</errorConditionFormula>
+    <errorMessage>The Billing Account does not have a Pricebook assigned. 
+Please assign a Pricebook on the Account before creating the Opportunity.</errorMessage>
+</ValidationRule>

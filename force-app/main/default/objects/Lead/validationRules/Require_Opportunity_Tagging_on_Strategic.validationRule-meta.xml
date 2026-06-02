@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Opportunity_Tagging_on_Strategic</fullName>
+    <active>true</active>
+    <description>Require Opportunity Tagging when moving Lead Status to Strategic Focus. Applies as a server-side guarantee even if UI bypassed.</description>
+    <errorConditionFormula>AND(
+            ISPICKVAL(Status, &quot;MQL&quot;),
+            ISBLANK(TEXT(Opportunity_Tagging__c))
+        )</errorConditionFormula>
+    <errorMessage>Please fill the Opportunity Tagging field before marking Converted as complete.</errorMessage>
+</ValidationRule>

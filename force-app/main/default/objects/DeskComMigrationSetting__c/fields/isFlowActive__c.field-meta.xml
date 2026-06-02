@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>isFlowActive__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>this value if true when all the flow are active and false if its flows are inactive</description>
+    <label>isFlowActive</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

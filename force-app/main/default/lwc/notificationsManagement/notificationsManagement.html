@@ -1,0 +1,178 @@
+<template>
+    <div class="notifications-page-wrapper">
+        <main class="slds-p-around_large main-content">
+            <div class="slds-container_x-large slds-container_center content-center-1440">
+                
+                <!-- Header -->
+                <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_large">
+                    <div class="slds-col">
+                        <h1 class="page-title">Notifications</h1>
+                        <p class="page-subtitle">Manage and track your portal updates</p>
+                    </div>
+                    <div class="slds-col">
+                        <button class="mark-all-read-btn" onclick={handleMarkAllRead}>
+                            <lightning-icon icon-name="utility:check" size="xx-small" class="btn-icon slds-m-right_xx-small"></lightning-icon>
+                            Mark All as Read
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Grid -->
+                <div class="slds-grid slds-wrap slds-gutters_medium">
+                    <!-- Left Column: Search & Filters -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <div class="filter-panel slds-p-around_medium">
+                            <h3 class="panel-section-title slds-m-bottom_medium">Search & Filters</h3>
+                            
+                            <!-- Search -->
+                            <div class="search-input-box slds-m-bottom_medium">
+                                <lightning-icon icon-name="utility:search" size="xx-small" class="search-icon-inside"></lightning-icon>
+                                <input type="text" placeholder="Search notifications..." class="filter-search-input" value={searchKey} oninput={handleSearchChange}>
+                            </div>
+
+                            <!-- Filter Tabs / Links -->
+                            <div class="filter-list">
+                                <button class={allFilterClass} data-filter="all" onclick={handleFilterSelect}>
+                                    <span class="filter-name">All Notifications</span>
+                                    <span class="filter-count">{allCount}</span>
+                                </button>
+                                <button class={unreadFilterClass} data-filter="unread" onclick={handleFilterSelect}>
+                                    <span class="filter-name">Unread</span>
+                                    <span class="filter-count">{unreadCount}</span>
+                                </button>
+                                <button class={highFilterClass} data-filter="high" onclick={handleFilterSelect}>
+                                    <span class="filter-name">High Priority</span>
+                                    <span class="filter-count">{highCount}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Notifications List -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12">
+                        <div class="notifications-list-card">
+                            <template if:true={hasNotifications}>
+                                <div class="notifications-container">
+                                    <template for:each={filteredNotifications} for:item="notif">
+                                        <div key={notif.id} class={notif.itemClass} data-id={notif.id} onclick={handleNotifClick}>
+                                            <div class="notif-row">
+                                                <div class="notif-content-block">
+                                                    <div class="notif-header-info">
+                                                        <h4 class="notif-title">{notif.title}</h4>
+                                                        <span class="notif-time-badge">{notif.time}</span>
+                                                    </div>
+                                                    <p class="notif-message">{notif.body}</p>
+                                                    <div class="notif-meta-tags slds-m-top_small">
+                                                        <span class={notif.badgeClass}>{notif.priority}</span>
+                                                        <span class="type-tag slds-m-left_small">{notif.type}</span>
+                                                    </div>
+                                                </div>
+                                                <div class="notif-action-block slds-grid slds-grid_vertical-align-center">
+                                                    <template if:true={notif.unread}>
+                                                        <span class="unread-status-dot"></span>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                            <template if:false={hasNotifications}>
+                                <div class="empty-state slds-p-around_xx-large slds-text-align_center">
+                                    <lightning-icon icon-name="utility:notification_settings" size="large" class="empty-icon"></lightning-icon>
+                                    <h4 class="empty-title slds-m-top_medium">No notifications found</h4>
+                                    <p class="empty-desc">You are all caught up! No notifications match the selected filters.</p>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Detail Modal -->
+    <template if:true={showModal}>
+        <div class="modal-backdrop">
+            <div class="modal-card">
+                <!-- Modal Header -->
+                <div class="modal-header slds-p-around_medium slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                    <div>
+                        <h2 class="modal-title">{selectedNotif.title}</h2>
+                        <p class="modal-subtitle">notif-{selectedNotif.id}</p>
+                    </div>
+                    <div class="slds-grid slds-grid_vertical-align-center">
+                        <span class={modalPriorityBadgeClass}>{selectedNotif.priority}</span>
+                        <button class="modal-close-btn slds-m-left_medium" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" size="x-small" class="close-icon"></lightning-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body slds-p-around_medium">
+                    <!-- Alert for High Priority -->
+                    <template if:true={isHighPriority}>
+                        <div class="high-priority-alert slds-p-around_medium slds-m-bottom_medium slds-grid slds-grid_vertical-align-start">
+                            <lightning-icon icon-name="utility:warning" size="small" class="alert-icon slds-m-right_small"></lightning-icon>
+                            <div>
+                                <h4 class="alert-title">High Priority Notification</h4>
+                                <p class="alert-desc">This notification requires immediate attention. Please review and take appropriate action.</p>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Section: Details -->
+                    <div class="modal-section slds-m-bottom_medium">
+                        <h3 class="section-title">Notification Details</h3>
+                        <div class="slds-grid slds-wrap slds-m-top_small">
+                            <div class="slds-size_1-of-2">
+                                <span class="detail-label">Type</span>
+                                <p class="detail-value">{selectedNotif.type}</p>
+                            </div>
+                            <div class="slds-size_1-of-2">
+                                <span class="detail-label">Time</span>
+                                <p class="detail-value">{selectedNotif.time}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-divider slds-m-vertical_medium"></div>
+
+                    <!-- Section: Message -->
+                    <div class="modal-section slds-m-bottom_medium">
+                        <h3 class="section-title">Message</h3>
+                        <p class="message-content slds-m-top_small">{selectedNotif.body}</p>
+                    </div>
+
+                    <div class="modal-divider slds-m-vertical_medium"></div>
+
+                    <!-- Section: Status -->
+                    <div class="modal-section">
+                        <h3 class="section-title">Status</h3>
+                        <div class="slds-grid slds-wrap slds-m-top_small">
+                            <div class="slds-size_1-of-2">
+                                <span class="detail-label">Priority Level</span>
+                                <p class="detail-value">{priorityLabel}</p>
+                            </div>
+                            <div class="slds-size_1-of-2">
+                                <span class="detail-label">Read Status</span>
+                                <p class="detail-value">{readStatusLabel}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Actions -->
+                <div class="modal-footer slds-p-around_medium slds-grid slds-grid_align-end">
+                    <button class="modal-btn outline-btn slds-m-right_small" onclick={closeModal}>Close</button>
+                    <template if:true={selectedNotif.unread}>
+                        <button class="modal-btn outline-btn slds-m-right_small" onclick={markSelectedAsRead}>Mark as Read</button>
+                    </template>
+                    <button class="modal-btn solid-btn" onclick={handleRedirect}>{redirectButtonLabel}</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

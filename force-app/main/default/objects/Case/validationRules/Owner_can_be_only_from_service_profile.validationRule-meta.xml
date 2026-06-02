@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Owner_can_be_only_from_service_profile</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISCHANGED(OwnerId),
+				NOT(
+								OR(
+												 Owner:User.Profile.Name = &apos;Service Cloud Administrator&apos;,
+												 Owner:User.Profile.Name = &apos;Service Supervisor&apos;,
+												 Owner:User.Profile.Name = &apos;Technical Service Agent&apos;
+								)
+				),
+				ISBLANK(Owner:Queue.Id)
+			)</errorConditionFormula>
+    <errorDisplayField>OwnerId</errorDisplayField>
+    <errorMessage>owner can be only a queue  or the profile related to support users</errorMessage>
+</ValidationRule>

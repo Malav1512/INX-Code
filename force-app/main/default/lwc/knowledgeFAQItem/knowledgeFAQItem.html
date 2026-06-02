@@ -1,0 +1,25 @@
+<template>
+    <div class="faq-item">
+        <div class="slds-grid slds-grid_vertical-align-center slds-p-vertical_medium slds-p-horizontal_small cursor-pointer" onclick={toggleAccordion}>
+            <div class="slds-col slds-grow-none slds-m-right_medium">
+                <span class="category-badge">{faq.category}</span>
+            </div>
+            <div class="slds-col">
+                <h4 class="faq-question">{faq.question}</h4>
+            </div>
+            <div class="slds-col slds-grow-none">
+                <lightning-icon 
+                    icon-name={iconName} 
+                    size="xx-small" 
+                    class="chevron-icon">
+                </lightning-icon>
+            </div>
+        </div>
+        
+        <template if:true={isOpen}>
+            <div class="faq-answer slds-p-around_medium slds-p-top_none slds-m-left_large">
+                <p>{faq.answer}</p>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,234 @@
+<template>
+    <div class="renewal-page-wrapper" style="position: relative; min-height: 400px;">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading Renewals..." size="large" variant="brand"></lightning-spinner>
+        </template>
+        
+        <template if:false={isLoading}>
+            <main class="slds-p-around_large main-content">
+                <div class="slds-container_x-large slds-container_center content-center-1440">
+                    
+                    <!-- 1. Page Header -->
+                    <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_large">
+                        <div class="slds-grid slds-grid_vertical-align-center">
+                            <div class="slds-col slds-grow-none slds-m-right_medium">
+                                <button class="back-btn" onclick={handleBack}>
+                                    <lightning-icon icon-name="utility:back" size="x-small"></lightning-icon>
+                                </button>
+                            </div>
+                            <div class="slds-col">
+                                <h1 class="page-title">ASC Renewals</h1>
+                                <p class="page-subtitle">Stay updated with upcoming ASC renewals and expirations</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Stats Row -->
+                    <div class="slds-grid slds-wrap slds-gutters_medium slds-m-bottom_large">
+                        <template for:each={stats} for:item="stat">
+                            <div key={stat.label} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_medium">
+                                <div class="stat-card-detail slds-p-around_medium">
+                                    <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread">
+                                        <div class="slds-col">
+                                            <div class="stat-label-detail">{stat.label}</div>
+                                            <div class="stat-value-detail">{stat.value}</div>
+                                        </div>
+                                        <div class="slds-col">
+                                            <div class={stat.iconBgClass}>
+                                                <lightning-icon icon-name={stat.iconName} size="small"></lightning-icon>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- 3. Renewals List -->
+                    <div class="renewals-list">
+                        <template if:true={hasRenewals}>
+                            <template for:each={renewals} for:item="ren">
+                                <div key={ren.ascId} class={ren.cardClass} onclick={handleCardClick} data-id={ren.ascId} style="cursor: pointer;">
+                                    <!-- Top Row: ID, Customer, Expiry, Contact + Badge -->
+                                    <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-grid_align-spread">
+                                        <div class="slds-col slds-size_1-of-1 slds-large-size_8-of-12">
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-col slds-size_1-of-2 slds-large-size_3-of-12 slds-m-bottom_small">
+                                                    <div class="field-label">ASC ID</div>
+                                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                                        <div class="field-value">{ren.ascId}</div>
+                                                        <template if:true={ren.isFeatured}>
+                                                            <span class="featured-badge slds-m-left_x-small">Featured</span>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-2 slds-large-size_3-of-12 slds-m-bottom_small">
+                                                    <div class="field-label">Customer</div>
+                                                    <div class="field-grid slds-grid_vertical-align-center">
+                                                        <lightning-icon icon-name="utility:company" size="xx-small" class="slds-m-right_xx-small field-icon"></lightning-icon>
+                                                        <div class="field-value">{ren.customer}</div>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-2 slds-large-size_3-of-12 slds-m-bottom_small">
+                                                    <div class="field-label">Expiry Date</div>
+                                                    <div class="field-grid slds-grid_vertical-align-center">
+                                                        <lightning-icon icon-name="utility:event" size="xx-small" class="slds-m-right_xx-small field-icon"></lightning-icon>
+                                                        <div class="field-value">{ren.expiryDate}</div>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-2 slds-large-size_3-of-12 slds-m-bottom_small">
+                                                    <div class="field-label">Contact</div>
+                                                    <div class="field-grid slds-grid_vertical-align-center">
+                                                        <lightning-icon icon-name="utility:user" size="xx-small" class="slds-m-right_xx-small field-icon"></lightning-icon>
+                                                        <div class="field-value">{ren.contact}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12 slds-text-align_right slds-m-bottom_small">
+                                            <span class={ren.badgeClass}>{ren.daysLeft} days left</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Bottom Row: Alert Message (Conditional) -->
+                                    <template if:true={ren.isCritical}>
+                                        <div class="slds-m-top_medium alert-message-row">
+                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                <lightning-icon icon-name="utility:info" size="xx-small" class="slds-m-right_x-small alert-icon"></lightning-icon>
+                                                <span class="alert-text">{ren.alertMessage}</span>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </template>
+                        <template if:false={hasRenewals}>
+                            <div class="slds-align_absolute-center slds-p-around_x-large empty-state-container">
+                                <div class="slds-text-align_center">
+                                    <lightning-icon icon-name="utility:clock" size="large" class="slds-m-bottom_small empty-icon"></lightning-icon>
+                                    <p class="empty-state-title">No ASC renewals found</p>
+                                    <p class="empty-state-subtitle">There are no upcoming ASC renewals to display</p>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- 4. ASC Renewal Details Modal -->
+                    <template if:true={isModalOpen}>
+                        <div class="modal-backdrop">
+                            <section class="modal-card slds-p-around_large">
+                                <!-- Close button in upper right -->
+                                <button class="modal-close" onclick={handleCloseModal} title="Close Modal">×</button>
+                                
+                                <!-- Modal Header -->
+                                <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_medium">
+                                    <div>
+                                        <div class="slds-grid slds-grid_vertical-align-center">
+                                            <h2 class="modal-title">ASC Renewal Details</h2>
+                                            <template if:true={selectedRenewal.isFeatured}>
+                                                <span class="featured-badge modal-featured-badge slds-m-left_small">Featured</span>
+                                            </template>
+                                        </div>
+                                        <p class="modal-subtitle">{selectedRenewal.ascId}</p>
+                                    </div>
+                                    <div>
+                                        <span class={selectedRenewal.badgeClass}>{selectedRenewal.daysLeft} days left</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Alert Box (Critical Priority Level Warning) -->
+                                <template if:true={selectedRenewal.isCritical}>
+                                    <div class="modal-alert-box slds-m-bottom_large">
+                                        <div class="slds-grid slds-grid_vertical-align-start">
+                                            <lightning-icon icon-name="utility:error" size="small" class="modal-alert-icon slds-m-right_small"></lightning-icon>
+                                            <div>
+                                                <div class="modal-alert-title">Immediate Action Required</div>
+                                                <div class="modal-alert-text">This ASC renewal expires in {selectedRenewal.daysLeft} days. Please contact the customer immediately.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                                
+                                <!-- Modal Content Grid -->
+                                <div class="modal-info-grid">
+                                    <!-- Section 1: Customer Information -->
+                                    <div class="modal-section-title slds-m-bottom_small">Customer Information</div>
+                                    <div class="slds-grid slds-wrap slds-m-bottom_large">
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="modal-field-label">Customer Name</div>
+                                            <div class="modal-field-value">{selectedRenewal.customer}</div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="modal-field-label">Contact Person</div>
+                                            <div class="modal-field-value">{selectedRenewal.contact}</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Section 2: License Information -->
+                                    <div class="modal-section-title slds-m-bottom_small">License Information</div>
+                                    <div class="slds-grid slds-wrap slds-m-bottom_large">
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="modal-field-label">License Type</div>
+                                            <div class="modal-field-value">{selectedRenewal.licenseType}</div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="modal-field-label">Server</div>
+                                            <div class="modal-field-value">{selectedRenewal.serverName}</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Section 2.5: Bundled Features -->
+                                    <template if:true={selectedRenewal.isFeatured}>
+                                        <div class="modal-section-title slds-m-bottom_small">Bundled Features</div>
+                                        <div class="slds-grid slds-wrap slds-m-bottom_large">
+                                            <div class="slds-col slds-size_1-of-1">
+                                                <div class="slds-grid slds-wrap slds-m-top_xx-small">
+                                                    <template for:each={selectedRenewal.features} for:item="feature">
+                                                        <span key={feature} class="feature-tag slds-m-right_small slds-m-bottom_small">{feature}</span>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    
+                                    <!-- Section 3: Renewal Dates -->
+                                    <div class="modal-section-title slds-m-bottom_small">Renewal Dates</div>
+                                    <div class="slds-grid slds-wrap slds-m-bottom_large">
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="modal-field-label">Expiry Date</div>
+                                            <div class="modal-field-value">{selectedRenewal.expiryDate}</div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="modal-field-label">Last Renewal</div>
+                                            <div class="modal-field-value">{selectedRenewal.lastRenewalDate}</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Section 4: Status -->
+                                    <div class="modal-section-title slds-m-bottom_small">Status</div>
+                                    <div class="slds-grid slds-wrap slds-m-bottom_large">
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="modal-field-label">Priority Level</div>
+                                            <div class="modal-field-value">{selectedRenewal.priorityLevel}</div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="modal-field-label">Days Remaining</div>
+                                            <div class="modal-field-value">{selectedRenewal.daysLeft} days</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Modal Footer -->
+                                <div class="modal-footer slds-m-top_large slds-grid slds-grid_align-end">
+                                    <button class="btn-secondary slds-m-right_small" onclick={handleCloseModal}>Close</button>
+                                    <button class="btn-primary-orange" onclick={handleInitiateRenewal}>Initiate Renewal Process</button>
+                                </div>
+                            </section>
+                        </div>
+                    </template>
+
+                </div>
+            </main>
+        </template>
+    </div>
+</template>

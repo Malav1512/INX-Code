@@ -1,0 +1,34 @@
+<template>
+    <div class="case-card" onclick={handleCardClick} style="cursor: pointer;">
+        <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+            <div class="slds-grid slds-grid_vertical-align-center">
+                <span class="case-number slds-m-right_small">{caseData.caseNumber}</span>
+                <span class={priorityClass}>{caseData.priority}</span>
+                <span class={statusClass}>{caseData.status}</span>
+            </div>
+            <span class={slaClass}>{caseData.slaStatus}</span>
+        </div>
+
+        <h3 class="case-subject slds-m-bottom_small">{caseData.subject}</h3>
+
+        <div class="slds-grid slds-wrap case-details slds-m-bottom_medium">
+            <div class="slds-col slds-size_1-of-2 slds-m-bottom_xx-small">
+                <span class="detail-label">Customer:</span> <span class="detail-value">{caseData.customer}</span>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-m-bottom_xx-small">
+                <span class="detail-label">Server:</span> <span class="detail-value">{caseData.server}</span>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <span class="detail-label">Category:</span> <span class="detail-value">{caseData.category}</span>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <span class="detail-label">Assigned:</span> <span class="detail-value">{caseData.assigned}</span>
+            </div>
+        </div>
+
+        <div class="card-footer slds-grid slds-grid_align-spread">
+            <span class="footer-text">Created: {caseData.createdDate}</span>
+            <span class="footer-text bold">SLA: {caseData.slaTime}</span>
+        </div>
+    </div>
+</template>

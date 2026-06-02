@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Past_Date_Expiry</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+				OR(
+				ISCHANGED(ExpirationDate),
+								ISNEW()
+				),
+				ExpirationDate &lt; TODAY()
+)</errorConditionFormula>
+    <errorDisplayField>ExpirationDate</errorDisplayField>
+    <errorMessage>Expiry date can not be a date in Past</errorMessage>
+</ValidationRule>

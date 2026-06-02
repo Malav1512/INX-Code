@@ -1,0 +1,203 @@
+<template>
+    <!-- ═══════════════════════════════════════════════════════════════════
+         Partner Module Access Manager — Professional Admin UI
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <!-- Premium Advanced Header -->
+    <div class="slds-page-header custom-premium-header">
+        <div class="slds-page-header__row">
+            <div class="slds-page-header__col-title">
+                <div class="slds-media">
+                    <div class="slds-media__figure">
+                        <lightning-icon icon-name="standard:portal" size="medium"></lightning-icon>
+                    </div>
+                    <div class="slds-media__body">
+                        <div class="slds-page-header__name">
+                            <div class="slds-page-header__name-title">
+                                <h1>
+                                    <span class="slds-text-title_caps custom-header-eyebrow">Portal
+                                        Administration</span>
+                                    <span class="slds-page-header__title slds-truncate">Partner Module Access
+                                        Manager</span>
+                                </h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-page-header__col-actions">
+                <div class="slds-page-header__controls">
+                    <div class="slds-page-header__control">
+                        <lightning-button-icon icon-name="utility:refresh" variant="border-filled"
+                            onclick={handleRefresh} tooltip="Refresh Data">
+                        </lightning-button-icon>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slds-page-header__row slds-page-header__row_gutters">
+            <div class="slds-page-header__col-details">
+                <ul class="slds-page-header__detail-row">
+                    <li class="slds-page-header__detail-block">
+                        <div class="slds-text-title slds-truncate">Total Partners</div>
+                        <div class="slds-text-heading_small">{partnerCount}</div>
+                    </li>
+                    <!-- <li class="slds-page-header__detail-block">
+                        <div class="slds-text-title slds-truncate">Current Filter</div>
+                        <div class="slds-text-heading_small slds-truncate">{filterTerm || 'None'}</div>
+                    </li> -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container slds-p-around_medium">
+
+        <!-- Toolbar -->
+        <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_medium">
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-input type="search" variant="label-hidden" placeholder="Search partners..."
+                    value={filterTerm} onchange={handleFilterChange} class="search-input">
+                </lightning-input>
+            </div>
+            <div class="slds-col slds-m-left_medium">
+                <p class="slds-text-body_small slds-text-color_weak">
+                    Showing <strong>{filteredCount}</strong> of {partnerCount} accounts
+                </p>
+            </div>
+        </div>
+
+        <!-- Partner Table -->
+        <div class="slds-card table-card">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th class="slds-text-title_caps" scope="col" style="width: 3rem;"></th>
+                        <th class="slds-text-title_caps" scope="col" style="width: 25%;">Partner Name</th>
+                        <th class="slds-text-title_caps" scope="col" style="width: 15%;">Type</th>
+                        <th class="slds-text-title_caps" scope="col" style="width: 15%;">Industry</th>
+                        <th class="slds-text-title_caps" scope="col" style="width: 15%;">Account #</th>
+                        <th class="slds-text-title_caps" scope="col">Access Progress</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={filteredPartners} for:item="partner">
+                        <template if:true={partner.accountId}>
+                            <!-- Row -->
+                            <tr key={partner.accountId} class={partner.rowClass} data-id={partner.accountId}
+                                onclick={handleRowClick}>
+                                <td>
+                                    <lightning-button-icon icon-name={partner.chevronIcon} variant="bare" size="small">
+                                    </lightning-button-icon>
+                                </td>
+                                <td>
+                                    <div class="slds-truncate partner-name-cell" title={partner.name}>
+                                        <lightning-icon icon-name="standard:account" size="x-small"
+                                            class="slds-m-right_x-small"></lightning-icon>
+                                        <strong>{partner.name}</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="slds-badge">{partner.accountType}</span>
+                                </td>
+                                <td class="slds-truncate">{partner.industry}</td>
+                                <td class="slds-truncate">{partner.accountNumber}</td>
+                                <td>
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        <div class="slds-col">
+                                            <lightning-progress-bar value={partner.accessPercentage} size="x-small"
+                                                variant="base">
+                                            </lightning-progress-bar>
+                                        </div>
+                                        <div class="slds-col slds-no-flex slds-m-left_small access-text">
+                                            {partner.enabledModuleCount}/{partner.totalModuleCount}
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Expanded Detail -->
+                            <template if:true={partner.isExpanded}>
+                                <tr key={partner.expandedKey} class="expanded-row">
+                                    <td colspan="6" class="expanded-cell">
+                                        <div class="expanded-panel slds-p-around_medium">
+
+                                            <!-- Module Loading -->
+                                            <template if:true={partner.isLoadingModules}>
+                                                <div class="slds-p-around_large slds-align_absolute-center">
+                                                    <lightning-spinner alternative-text="Loading..."
+                                                        size="small"></lightning-spinner>
+                                                </div>
+                                            </template>
+
+                                            <!-- Module Content -->
+                                            <template if:false={partner.isLoadingModules}>
+                                                <div
+                                                    class="slds-grid slds-grid_align-spread slds-m-bottom_medium slds-grid_vertical-align-center">
+                                                    <div class="slds-col">
+                                                        <!-- <h3 class="slds-text-heading_small">Module Configuration</h3> -->
+                                                        <!-- <p class="slds-text-body_small slds-text-color_weak">Toggle visibility for this partner</p> -->
+                                                    </div>
+                                                    <div class="slds-col">
+                                                        <lightning-button-group>
+                                                            <lightning-button label="Enable All" variant="neutral"
+                                                                icon-name="utility:check" data-id={partner.accountId}
+                                                                onclick={handleEnableAll}></lightning-button>
+                                                            <lightning-button label="Disable All" variant="neutral"
+                                                                icon-name="utility:close" data-id={partner.accountId}
+                                                                onclick={handleDisableAll}></lightning-button>
+                                                        </lightning-button-group>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Module Grid (Max 4 per line) -->
+                                                <div class="slds-grid slds-wrap slds-gutters_small">
+                                                    <template for:each={partner.modules} for:item="mod">
+                                                        <div key={mod.moduleId}
+                                                            class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-large-size_1-of-6 slds-m-bottom_medium">
+                                                            <div class="module-item-plain">
+                                                                <div class="slds-grid slds-grid_vertical-align-center">
+                                                                    <div class="slds-col slds-truncate">
+                                                                        <div
+                                                                            class="slds-grid slds-grid_vertical-align-center">
+                                                                            <span
+                                                                                class="slds-text-title_bold slds-truncate slds-m-right_x-small"
+                                                                                title={mod.label}>{mod.label}</span>
+                                                                            <lightning-input type="toggle" label=""
+                                                                                variant="label-hidden"
+                                                                                checked={mod.enabled}
+                                                                                message-toggle-active=""
+                                                                                message-toggle-inactive=""
+                                                                                data-account-id={partner.accountId}
+                                                                                data-module-id={mod.moduleId}
+                                                                                onchange={handleToggle}>
+                                                                            </lightning-input>
+                                                                        </div>
+                                                                        <!-- <div class="slds-text-body_small slds-text-color_weak slds-truncate">{mod.apiName}</div> -->
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </template>
+                                                </div>
+
+                                                <!-- Save Action -->
+                                                <div
+                                                    class="slds-m-top_medium slds-p-top_medium slds-border_top slds-grid slds-grid_align-end">
+                                                    <lightning-button variant="brand" label="Save"
+                                                        icon-name="utility:save" data-id={partner.accountId}
+                                                        onclick={handleSave} disabled={isSaving}>
+                                                    </lightning-button>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </template>
+                        </template>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</template>

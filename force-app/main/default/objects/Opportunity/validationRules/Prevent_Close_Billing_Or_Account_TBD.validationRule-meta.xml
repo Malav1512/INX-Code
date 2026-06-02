@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Close_Billing_Or_Account_TBD</fullName>
+    <active>false</active>
+    <description>Prevents closing an Opportunity if billing is pending or the Account name is &apos;TBD&apos;.</description>
+    <errorConditionFormula>AND(
+IsClosed,
+ISPICKVAL(Engagement_Model__c, &quot;Enterprise RFP (Multi-SI)&quot;),
+OR(
+Billing_TBD__c = TRUE,
+Account.Name = &quot;TBD&quot;
+)
+)</errorConditionFormula>
+    <errorMessage>You cannot close this Opportunity while billing details are pending or the related Account name is &apos;TBD&apos;.</errorMessage>
+</ValidationRule>

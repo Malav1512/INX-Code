@@ -1,0 +1,163 @@
+<template>
+    <div class="customer-mgmt-wrapper">
+        <main class="slds-p-around_large main-content">
+            <div class="slds-container_x-large slds-container_center content-center-1440">
+
+                <!-- 1. Page Header -->
+                <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread header-container-page-cm">
+                    <div class="slds-col">
+                        <h1 class="page-title">Customer Management</h1>
+                        <p class="page-subtitle">Manage your customer accounts and details</p>
+                    </div>
+                    <div class="slds-col">
+                        <button class="btn-primary-orange" onclick={handleAddCustomer}>
+                            <lightning-icon icon-name="utility:add" size="xx-small" class="btn-icon-white slds-m-right_x-small"></lightning-icon>
+                            Add Customer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Stats Row -->
+                <div class="slds-grid slds-wrap slds-gutters_medium slds-m-bottom_large stats-row">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small">
+                        <div class="stat-card slds-p-around_medium">
+                            <div class="stat-icon-box stat-blue-bg">
+                                <lightning-icon icon-name="standard:account" size="small" class="icon-blue-svg"></lightning-icon>
+                            </div>
+                            <div class="slds-m-left_medium">
+                                <p class="stat-value">{totalCustomersCount}</p>
+                                <p class="stat-label">Total Customers</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small">
+                        <div class="stat-card slds-p-around_medium">
+                            <div class="stat-icon-box stat-green-bg">
+                                <lightning-icon icon-name="utility:check" size="small" class="icon-green-svg"></lightning-icon>
+                            </div>
+                            <div class="slds-m-left_medium">
+                                <p class="stat-value">{activeCustomersCount}</p>
+                                <p class="stat-label">Active</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small">
+                        <div class="stat-card slds-p-around_medium">
+                            <div class="stat-icon-box stat-orange-bg">
+                                <lightning-icon icon-name="standard:service_resource" size="small" class="icon-orange-svg"></lightning-icon>
+                            </div>
+                            <div class="slds-m-left_medium">
+                                <p class="stat-value">{totalServersCount}</p>
+                                <p class="stat-label">Total Servers</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small">
+                        <div class="stat-card slds-p-around_medium">
+                            <div class="stat-icon-box stat-yellow-bg">
+                                <lightning-icon icon-name="standard:case" size="small" class="icon-yellow-svg"></lightning-icon>
+                            </div>
+                            <div class="slds-m-left_medium">
+                                <p class="stat-value">{totalOpenTicketsCount}</p>
+                                <p class="stat-label">Open Tickets</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. All Customers Card Container -->
+                <div class="customer-card-parent">
+                    <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread filter-bar">
+                        <div class="slds-col">
+                            <h2 class="filter-header-title">All Customers</h2>
+                        </div>
+                        <div class="slds-col search-box">
+                            <lightning-icon icon-name="utility:search" size="x-small" class="search-icon"></lightning-icon>
+                            <input type="text" placeholder="Search by name, ID, or contact..." class="custom-search-input" oninput={handleSearch}>
+                        </div>
+                    </div>
+
+                    <!-- 4. Customers Grid -->
+                    <template if:true={hasFilteredCustomers}>
+                        <div class="slds-grid slds-wrap slds-gutters_medium">
+                            <template for:each={filteredCustomers} for:item="cust">
+                                <div key={cust.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_large">
+                                    <div class="customer-card">
+                                        <div class="card-header slds-p-around_medium">
+                                            <div class="slds-grid slds-grid_align-spread">
+                                                <div class="slds-grid slds-grid_vertical-align-center">
+                                                    <div class="cust-icon-box">
+                                                        <lightning-icon icon-name="standard:account" size="small" class="cust-icon-svg"></lightning-icon>
+                                                    </div>
+                                                    <div class="slds-m-left_small">
+                                                        <h3 class="cust-name">{cust.name}</h3>
+                                                        <p class="cust-id">{cust.custId}</p>
+                                                    </div>
+                                                </div>
+                                                <div class={cust.statusClass}>{cust.status}</div>
+                                            </div>
+
+                                            <div class="slds-m-top_medium card-meta-section">
+                                                <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_x-small">
+                                                    <lightning-icon icon-name="utility:location" size="xx-small" class="meta-icon"></lightning-icon>
+                                                    <span class="meta-text">{cust.location}</span>
+                                                </div>
+                                                <div class="slds-grid slds-grid_vertical-align-center">
+                                                    <span class="meta-label">Contact:</span>
+                                                    <span class="meta-contact-text slds-m-left_x-small">{cust.contact}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="card-metrics slds-p-horizontal_medium slds-p-vertical_small">
+                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                <!-- Servers Count -->
+                                                <div class="slds-grid slds-grid_vertical-align-center metric-item slds-m-right_medium">
+                                                    <lightning-icon icon-name="utility:connected_apps" size="xx-small" class="metric-icon"></lightning-icon>
+                                                    <span class="metric-value slds-m-left_xx-small">{cust.serverCount}</span>
+                                                </div>
+                                                <!-- Licenses Count -->
+                                                <div class="slds-grid slds-grid_vertical-align-center metric-item slds-m-right_medium">
+                                                    <span class="metric-label">Licenses:</span>
+                                                    <span class="metric-value slds-m-left_xx-small">{cust.licenseCount}</span>
+                                                </div>
+                                                <!-- Tickets Count -->
+                                                <template if:true={cust.ticketCount}>
+                                                    <div class="slds-grid slds-grid_vertical-align-center metric-item">
+                                                        <lightning-icon icon-name="utility:case" size="xx-small" class="metric-icon-orange"></lightning-icon>
+                                                        <span class="metric-value-orange slds-m-left_xx-small">{cust.ticketCount}</span>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+
+                                        <div class="card-actions slds-grid slds-p-around_medium">
+                                            <button class="action-btn outline-btn slds-m-right_small" data-id={cust.custId} onclick={handleView}>
+                                                <lightning-icon icon-name="utility:preview" size="xx-small" class="btn-icon-black slds-m-right_x-small"></lightning-icon>
+                                                View
+                                            </button>
+                                            <button class="action-btn outline-btn" data-id={cust.custId} onclick={handleEdit}>
+                                                <lightning-icon icon-name="utility:edit" size="xx-small" class="btn-icon-black slds-m-right_x-small"></lightning-icon>
+                                                Edit
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:false={hasFilteredCustomers}>
+                        <div class="slds-align_absolute-center slds-p-around_large empty-state-container">
+                            <div class="slds-text-align_center">
+                                <lightning-icon icon-name="utility:people" size="large" class="slds-m-bottom_small empty-icon"></lightning-icon>
+                                <p class="empty-state-title">No customers found</p>
+                                <p class="empty-state-subtitle">Try adjusting your search or add a new customer</p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</template>

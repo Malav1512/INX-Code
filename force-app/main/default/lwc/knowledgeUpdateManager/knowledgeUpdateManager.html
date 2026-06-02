@@ -1,0 +1,181 @@
+<template>
+    <div class="update-manager-container">
+        <!-- Header Actions -->
+        <div class="manager-header slds-m-bottom_medium slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+            <div>
+                <h3 class="manager-title">Portal Updates & Announcements</h3>
+                <p class="manager-subtitle">Manage system alerts and news banner updates shown on the portal. Drag rows to reorder.</p>
+            </div>
+            <lightning-button 
+                label="New Update Banner" 
+                icon-name="utility:add" 
+                variant="brand" 
+                onclick={handleNewUpdate}>
+            </lightning-button>
+        </div>
+
+        <!-- Updates List (Table layout with D&D) -->
+        <div class="updates-list" ondragover={handleDragOver} ondrop={handleDrop}>
+            <template if:false={hasUpdates}>
+                <div class="empty-state slds-p-around_large slds-text-align_center">
+                    <p class="slds-text-color_weak">No updates or announcements created yet.</p>
+                </div>
+            </template>
+
+            <template if:true={hasUpdates}>
+                <!-- Header row (Static) -->
+                <div class="list-header-row slds-grid">
+                    <div class="drag-handle-col"></div>
+                    <div class="title-col">Title & Description</div>
+                    <div class="type-col">Type</div>
+                    <div class="date-col">Expiry Date</div>
+                    <div class="active-col">Active</div>
+                    <div class="actions-col">Actions</div>
+                </div>
+
+                <template for:each={orderedUpdates} for:item="upd" for:index="index">
+                    <div 
+                        key={upd.Id} 
+                        class={upd.rowClass}
+                        draggable="true"
+                        data-id={upd.Id}
+                        data-index={index}
+                        ondragstart={handleDragStart}
+                        ondragend={handleDragEnd}>
+                        
+                        <!-- Drag Handle -->
+                        <div class="drag-handle-col">
+                            <lightning-icon icon-name="utility:rows" size="xx-small" class="drag-icon"></lightning-icon>
+                        </div>
+
+                        <!-- Title and Description -->
+                        <div class="title-col">
+                            <span class="upd-title">{upd.Title__c}</span>
+                            <span class="upd-desc slds-line-clamp_1">{upd.Description__c}</span>
+                            <template if:true={upd.Link__c}>
+                                <a href={upd.Link__c} target="_blank" class="upd-link">{upd.Link__c}</a>
+                            </template>
+                        </div>
+
+                        <!-- Type Badge -->
+                        <div class="type-col">
+                            <span class="type-tag">{upd.Update_Type__c}</span>
+                        </div>
+
+                        <!-- Expiry Date -->
+                        <div class="date-col">
+                            <span class={upd.expiryClass}>{upd.formattedExpiry}</span>
+                        </div>
+
+                        <!-- Active Switch -->
+                        <div class="active-col">
+                            <lightning-input 
+                                type="toggle" 
+                                checked={upd.Active__c} 
+                                message-toggle-active="" 
+                                message-toggle-inactive=""
+                                data-id={upd.Id} 
+                                onchange={handleActiveToggle}
+                                label=""
+                                variant="label-hidden">
+                            </lightning-input>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="actions-col">
+                            <lightning-button-icon 
+                                icon-name="utility:edit" 
+                                size="small" 
+                                variant="bare" 
+                                alternative-text="Edit" 
+                                onclick={handleEditUpdate}
+                                data-id={upd.Id}>
+                            </lightning-button-icon>
+                            <lightning-button-icon 
+                                icon-name="utility:delete" 
+                                size="small" 
+                                variant="bare" 
+                                alternative-text="Delete" 
+                                onclick={handleDeleteUpdate}
+                                data-id={upd.Id}
+                                class="delete-btn">
+                            </lightning-button-icon>
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </div>
+
+        <!-- Create/Edit Modal -->
+        <template if:true={isModalOpen}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header modal-header">
+                        <lightning-button-icon 
+                            icon-name="utility:close" 
+                            class="slds-modal__close" 
+                            variant="bare-inverse" 
+                            onclick={closeModal} 
+                            alternative-text="Close">
+                        </lightning-button-icon>
+                        <h2 class="slds-modal__title modal-title">{modalTitle}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium modal-body">
+                        <div class="slds-grid slds-wrap slds-gutters_small">
+                            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                <lightning-input 
+                                    label="Announcement Title" 
+                                    value={modalData.Title__c} 
+                                    onchange={handleInputChange} 
+                                    data-field="Title__c" 
+                                    required>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <lightning-combobox
+                                    label="Update Type"
+                                    value={modalData.Update_Type__c}
+                                    options={typeOptions}
+                                    onchange={handleInputChange}
+                                    data-field="Update_Type__c"
+                                    required>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <lightning-input 
+                                    label="Expiry Date (Leave empty for indefinite)" 
+                                    type="date"
+                                    value={modalData.Expiry_Date__c} 
+                                    onchange={handleInputChange} 
+                                    data-field="Expiry_Date__c">
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                <lightning-input 
+                                    label="Target Link (Action URL)" 
+                                    value={modalData.Link__c} 
+                                    onchange={handleInputChange} 
+                                    data-field="Link__c">
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                <lightning-textarea 
+                                    label="Alert Description" 
+                                    value={modalData.Description__c} 
+                                    onchange={handleInputChange} 
+                                    data-field="Description__c"
+                                    required>
+                                </lightning-textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer modal-footer">
+                        <lightning-button label="Cancel" onclick={closeModal} class="slds-m-right_small"></lightning-button>
+                        <lightning-button label="Save" variant="brand" onclick={handleSave} disabled={isSaving}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

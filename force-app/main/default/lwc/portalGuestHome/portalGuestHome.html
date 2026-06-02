@@ -1,0 +1,124 @@
+<template>
+    <div class="guest-page">
+
+        <!-- 2. HERO BANNER -->
+        <section class="hero-banner">
+            <img src={heroBannerUrl} alt="IXM WEB 3.0 - Our Biggest Release Yet" class="hero-banner-img">
+            <a href="javascript:void(0);" class="hero-download-btn" onclick={handleDownloadNow}>Download Now</a>
+        </section>
+
+        <!-- 3. WELCOME SECTION -->
+        <section class="welcome-section">
+            <div class="welcome-inner">
+                <div class="welcome-left">
+                    <h2 class="welcome-title">Welcome to the Invixium Customer Portal</h2>
+                    <p class="welcome-body">
+                        This portal is available exclusively for <u>Invixium Customers</u> and provides access to a curated library of assets and data sheets designed to
+                        streamline your onboarding process and give you quick access to important manuals, documents, firmware, and support resources.
+                    </p>
+                    <p class="welcome-body">
+                        Should you require any assistance or simply have a comment about how we can improve your experience, please feel free to reach out at
+                        <br>
+                        <lightning-icon icon-name="utility:email" size="xx-small" class="email-icon"></lightning-icon>
+                        <a href="mailto:experience@invixium.com" class="email-link">experience@invixium.com</a>.
+                    </p>
+                    <button class="access-kb-btn" onclick={scrollToKnowledgeBase}>
+                        <lightning-icon icon-name="utility:chevronright" size="xx-small" class="btn-icon-white"></lightning-icon>
+                        Access Knowledge Base →
+                    </button>
+                </div>
+                <div class="welcome-right">
+                    <h3 class="available-heading">WHAT'S AVAILABLE</h3>
+                    <ul class="available-list">
+                        <li class="available-item">
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Feature Description Documents</strong> – Individual FDDs for every hardware and software feature, easy to search and navigate.
+                            </div>
+                        </li>
+                        <li class="available-item">
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Downloads &amp; Resources</strong> – IXM WEB software, device firmware, datasheets, installation guides, and marketing kits.
+                            </div>
+                        </li>
+                        <li class="available-item">
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Videos &amp; Webinars</strong> – Product demonstrations, best-practice recordings, and step-by-step feature tutorials.
+                            </div>
+                        </li>
+                        <li class="available-item">
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Policies &amp; Support Docs</strong> – Warranty, RMA, and support policy documentation in one place.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. KNOWLEDGE BASE CATEGORIES -->
+        <section class="kb-section" data-id="kb-section">
+            <div class="kb-inner">
+                <h2 class="kb-title">Knowledge Base</h2>
+                <p class="kb-subtitle">Select a category to explore resources and documentation</p>
+
+                <template if:true={isLoading}>
+                    <div class="kb-loader">
+                        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+                    </div>
+                </template>
+
+                <template if:false={isLoading}>
+                    <template if:true={hasModules}>
+                        <div class="kb-grid">
+                            <template for:each={modulesList} for:item="mod">
+                                <div key={mod.Id} class="kb-card" onclick={handleCardClick} data-id={mod.Id} style="cursor: pointer;">
+                                    <div class={mod.iconCircleClass}>
+                                        <lightning-icon icon-name={mod.Icon__c} size="small" class={mod.iconClass}></lightning-icon>
+                                    </div>
+                                    <h3 class="kb-card-title">{mod.Name}</h3>
+                                    <p class="kb-card-subtitle">{mod.Subtitle__c}</p>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:false={hasModules}>
+                        <div class="kb-empty">
+                            <p>No knowledge base categories available at this time.</p>
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </section>
+
+        <!-- 5. IXM WEB HELP + LATEST UPDATES -->
+        <section class="help-updates-section">
+            <div class="help-updates-inner">
+                <div class="help-card">
+                    <h3 class="section-heading">IXM WEB Help</h3>
+                    <div class="manual-card">
+                        <div class="manual-card-visual">
+                            <span class="new-badge">NEW</span>
+                            <h4 class="manual-product-name">IXM WEB</h4>
+                            <p class="manual-label">User Manual</p>
+                            <button class="open-manual-btn" onclick={handleOpenManual}>
+                                OPEN
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="updates-card">
+                    <c-kb-latest-updates updates={allUpdates}></c-kb-latest-updates>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FOOTER -->
+        <footer class="guest-footer">
+            <p>© 2026 Invixium. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </footer>
+    </div>
+</template>

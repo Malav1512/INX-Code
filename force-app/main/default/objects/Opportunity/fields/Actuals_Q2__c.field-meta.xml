@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Actuals_Q2__c</fullName>
+    <businessStatus>Hidden</businessStatus>
+    <externalId>false</externalId>
+    <formula>IF(CEILING((MONTH(CloseDate)-0)/3)=2, 
+IF( 
+OR( 
+ISPICKVAL(StageName, &quot;PO Received&quot;), 
+ISPICKVAL(StageName, &quot;Cash Received/Terms&quot;), 
+ISPICKVAL(StageName, &quot;Shipped&quot;)) 
+,Amount,0),0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Actuals - Q2</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

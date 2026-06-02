@@ -1,0 +1,133 @@
+<template>
+    <div class="reports-page-wrapper">
+        <main class="main-content slds-p-around_large">
+            <div class="slds-container_x-large slds-container_center content-center-1440">
+                
+                <!-- 1. Page Header -->
+                <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_large">
+                    <div class="slds-col">
+                        <template if:true={selectedFolder}>
+                            <nav role="navigation" aria-label="Breadcrumbs">
+                                <ol class="slds-breadcrumb slds-list_horizontal slds-wrap slds-m-bottom_xx-small">
+                                    <li class="slds-breadcrumb__item">
+                                        <a href="#" class="breadcrumb-link" onclick={handleBackToFolders}>{parentFolderCategoryName}</a>
+                                    </li>
+                                    <li class="slds-breadcrumb__item breadcrumb-active">
+                                        <span>{selectedFolder}</span>
+                                    </li>
+                                </ol>
+                            </nav>
+                        </template>
+                        <h1 class="page-title">{pageTitle}</h1>
+                        <p class="page-subtitle">{pageSubtitle}</p>
+                    </div>
+                    <div class="slds-col slds-grid slds-grid_vertical-align-center">
+                        <div class="search-container">
+                            <lightning-icon icon-name="utility:search" size="xx-small" class="search-icon"></lightning-icon>
+                            <input type="text" placeholder={searchPlaceholder} class="search-input" value={searchKey} oninput={handleSearchChange}>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-wrap main-layout-box">
+                    <!-- 2. Left Sidebar -->
+                    <aside class="sidebar slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_medium">
+                        <div class="sidebar-section">
+                            <h2 class="sidebar-category">REPORTS</h2>
+                            <ul class="nav-list">
+                                <li class={recentClass} data-category="recent" onclick={handleCategorySelect}>Recent</li>
+                                <li class={createdByMeClass} data-category="created_by_me" onclick={handleCategorySelect}>Created by Me</li>
+                                <li class={privateReportsClass} data-category="private_reports" onclick={handleCategorySelect}>Private Reports</li>
+                                <li class={allReportsClass} data-category="all_reports" onclick={handleCategorySelect}>All Reports</li>
+                            </ul>
+                        </div>
+                        <div class="sidebar-section">
+                            <h2 class="sidebar-category">FOLDERS</h2>
+                            <ul class="nav-list">
+                                <li class={allFoldersClass} data-category="all_folders" onclick={handleCategorySelect}>All Folders</li>
+                                <li class={foldersCreatedByMeClass} data-category="folders_created_by_me" onclick={handleCategorySelect}>Created by Me</li>
+                                <li class={sharedFoldersClass} data-category="shared_folders" onclick={handleCategorySelect}>Shared with Me</li>
+                            </ul>
+                        </div>
+                        <div class="sidebar-section">
+                            <h2 class="sidebar-category">FAVORITES</h2>
+                            <ul class="nav-list">
+                                <li class={allFavoritesClass} data-category="all_favorites" onclick={handleCategorySelect}>All Favorites</li>
+                            </ul>
+                        </div>
+                    </aside>
+
+                    <!-- 3. Main Content Table -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-4 table-container slds-p-left_medium">
+                        <div class="report-table-card">
+                            <template if:true={hasItems}>
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th>{nameColumnHeader}</th>
+                                            <th>Description <lightning-icon icon-name="utility:chevrondown" size="xx-small"></lightning-icon></th>
+                                            <th>Folder</th>
+                                            <th>Created By</th>
+                                            <th>Created On <lightning-icon icon-name="utility:chevrondown" size="xx-small"></lightning-icon></th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={filteredItems} for:item="item">
+                                            <tr key={item.id} class={item.rowClass}>
+                                                <td class="report-name-cell" onclick={handleRowClick} data-id={item.id} data-name={item.name} data-type={item.itemType}>
+                                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                                        <lightning-icon icon-name={item.iconName} size="small" class="slds-m-right_small list-row-icon"></lightning-icon>
+                                                        <span>{item.name}</span>
+                                                    </div>
+                                                </td>
+                                                <td class="grey-text">{item.description}</td>
+                                                <td>{item.folder}</td>
+                                                <td>{item.createdBy}</td>
+                                                <td>{item.createdOn}</td>
+                                                <td>
+                                                    <lightning-button-menu 
+                                                        alternative-text="Show menu" 
+                                                        menu-alignment="right" 
+                                                        icon-size="xx-small" 
+                                                        variant="border-filled" 
+                                                        onselect={handleActionSelect} 
+                                                        data-id={item.id} 
+                                                        data-name={item.name} 
+                                                        data-type={item.itemType}>
+                                                        <template if:false={item.isFolder}>
+                                                            <lightning-menu-item value="run" label="Run"></lightning-menu-item>
+                                                            <lightning-menu-item value="edit" label="Edit"></lightning-menu-item>
+                                                            <lightning-menu-item value="subscribe" label="Subscribe"></lightning-menu-item>
+                                                            <lightning-menu-item value="export" label="Export"></lightning-menu-item>
+                                                            <lightning-menu-item value="delete" label="Delete"></lightning-menu-item>
+                                                        </template>
+                                                        <template if:true={item.isFolder}>
+                                                            <lightning-menu-item value="share" label="Share"></lightning-menu-item>
+                                                            <lightning-menu-item value="rename" label="Rename"></lightning-menu-item>
+                                                            <lightning-menu-item value="edit" label="Edit"></lightning-menu-item>
+                                                            <lightning-menu-item value="delete" label="Delete"></lightning-menu-item>
+                                                        </template>
+                                                    </lightning-button-menu>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </template>
+                            <template if:false={hasItems}>
+                                <div class="empty-state-container slds-p-around_xx-large slds-text-align_center">
+                                    <lightning-icon icon-name="utility:analytics" size="large" class="empty-icon-reports"></lightning-icon>
+                                    <h3 class="empty-title slds-m-top_medium">No items found</h3>
+                                    <p class="empty-desc slds-m-top_x-small">We couldn't find any reports or folders matching the selected category and search filters.</p>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</template>
+

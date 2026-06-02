@@ -1,0 +1,154 @@
+.category-manager-container {
+    padding: 1rem;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 1.5rem;
+}
+
+.manager-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.15rem;
+    font-family: 'Euclid Circular A', -apple-system, sans-serif;
+}
+
+.manager-subtitle {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.categories-list {
+    margin-top: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    overflow: hidden;
+}
+
+.empty-state {
+    background: #ffffff;
+}
+
+.category-row {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    transition: all 0.2s;
+    cursor: grab;
+}
+
+.category-row:last-child {
+    border-bottom: none;
+}
+
+.category-row:hover {
+    background: #f8fafc;
+}
+
+.category-row.dragging {
+    opacity: 0.5;
+    background: #eff6ff;
+    border: 1px dashed #3b82f6;
+}
+
+.drag-handle-col {
+    width: 32px;
+    display: flex;
+    align-items: center;
+    color: #94a3b8;
+}
+
+.drag-handle-col:hover {
+    color: #475569;
+}
+
+.details-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.cat-name {
+    font-weight: 600;
+    color: #0f172a;
+    font-size: 0.95rem;
+}
+
+.parent-tag {
+    font-size: 0.7rem;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 0.1rem 0.4rem;
+    border-radius: 9999px;
+    margin-left: 0.5rem;
+    font-weight: 500;
+}
+
+.cat-desc {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-top: 0.1rem;
+}
+
+.badge-col {
+    width: 100px;
+    text-align: center;
+}
+
+.type-badge {
+    font-size: 0.75rem;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.active-col {
+    width: 60px;
+    display: flex;
+    justify-content: center;
+}
+
+.actions-col {
+    width: 70px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.actions-col lightning-button-icon {
+    --sds-c-icon-color-foreground-default: #64748b;
+}
+
+.actions-col lightning-button-icon:hover {
+    --sds-c-icon-color-foreground-default: #0f172a;
+}
+
+.delete-btn:hover {
+    --sds-c-icon-color-foreground-default: #ef4444 !important;
+}
+
+/* Modal Styling */
+.modal-header {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-title {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.modal-body {
+    background: #ffffff;
+}
+
+.modal-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Has_Related_Quotelineitems</fullName>
+    <active>false</active>
+    <errorConditionFormula>ISCHANGED(QuoteAccountId)&amp;&amp; TotalPrice &gt; 0</errorConditionFormula>
+    <errorDisplayField>QuoteAccountId</errorDisplayField>
+    <errorMessage>You cannot modify the Account on quotes which have quote line items.
+If you want than remove the line items.</errorMessage>
+</ValidationRule>

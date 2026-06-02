@@ -1,0 +1,39 @@
+<template>
+    <div class="slds-grid slds-wrap slds-gutters_small slds-m-bottom_large" style="position: relative; min-height: 250px;">
+        <template if:true={isLoading}>
+            <div class="slds-align_absolute-center spinner-container" style="height: 250px; width: 100%;">
+                <lightning-spinner alternative-text="Loading Charts..." size="medium" variant="brand"></lightning-spinner>
+            </div>
+        </template>
+        
+        <template if:false={isLoading}>
+            <!-- Case Status Pie Chart -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-m-bottom_small">
+                <div class="chart-card">
+                    <div class="slds-m-bottom_medium">
+                        <h2 class="chart-title">Case Status Overview</h2>
+                        <p class="chart-subtitle">Current case distribution</p>
+                    </div>
+                    
+                    <div class="chart-wrapper">
+                        <canvas class="pie-chart-canvas" lwc:dom="manual"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Server Growth Bar Chart -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-m-bottom_small">
+                <div class="chart-card">
+                    <div class="slds-m-bottom_medium">
+                        <h2 class="chart-title">Server Growth</h2>
+                        <p class="chart-subtitle">Monthly server deployment trends</p>
+                    </div>
+
+                    <div class="chart-wrapper">
+                        <canvas class="bar-chart-canvas" lwc:dom="manual"></canvas>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

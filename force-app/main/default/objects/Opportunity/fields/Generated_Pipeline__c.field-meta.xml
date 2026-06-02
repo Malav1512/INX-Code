@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Generated_Pipeline__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISPICKVAL(StageName,&quot;Blue Bird&quot;),&quot;Pipeline&quot;,
+IF(ISPICKVAL(StageName,&quot;Prospect&quot;),&quot;Pipeline&quot;,
+IF(ISPICKVAL(StageName,&quot;Interested&quot;),&quot;Pipeline&quot;,
+IF(ISPICKVAL(StageName,&quot;Budget&quot;),&quot;Pipeline&quot;,
+IF(ISPICKVAL(StageName,&quot;Qualified&quot;),&quot;Pipeline&quot;,
+IF(ISPICKVAL(StageName,&quot;Proposal&quot;),&quot;Pipeline&quot;,
+IF(ISPICKVAL(StageName,&quot;Negotiation&quot;),&quot;Pipeline&quot;,
+IF(ISPICKVAL(StageName,&quot;Verbal Commitment&quot;),&quot;Pipeline&quot;,
+IF(ISPICKVAL(StageName,&quot;Payment Received&quot;),&quot;Generated&quot;,
+IF(ISPICKVAL(StageName,&quot;Order Received&quot;),&quot;Generated&quot;,&quot;Pipeline&quot;))))))))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Generated/Pipeline</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

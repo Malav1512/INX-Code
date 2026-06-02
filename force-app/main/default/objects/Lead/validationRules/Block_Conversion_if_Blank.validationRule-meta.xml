@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Block_Conversion_if_Blank</fullName>
+    <active>true</active>
+    <description>Block conversion of lead if Technical Contact details, Address, Phone are missing</description>
+    <errorConditionFormula>AND(IsConverted,
+OR(
+ISBLANK(Email),
+ISBLANK(Country)
+))</errorConditionFormula>
+    <errorMessage>You need to fill out Email, Address, Phone to move forward with lead conversion process</errorMessage>
+</ValidationRule>

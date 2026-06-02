@@ -1,0 +1,2511 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>migrated_Cases</fullName>
+    <active>true</active>
+    <businessProcess>Desk</businessProcess>
+    <description>this record type is created for the migrated cases so we can show different feed view</description>
+    <label>migrated Cases</label>
+    <picklistValues>
+        <picklist>Agent_Feedback_Score__c</picklist>
+        <values>
+            <fullName>1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Current_Case_Owner__c</picklist>
+        <values>
+            <fullName>Engineering</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>L2 Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>L3 Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>None</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Defect_Code__c</picklist>
+        <values>
+            <fullName>AMC Request for Devices</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ASC Request for IXM WEB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Accessories Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Activate Different IXM WEB Instance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Aramco Hardware issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Aramco Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Business Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CONVERT License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Configuration Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control4 Driver Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control4 Driver Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control4 Driver Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control4 Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Convert SDK License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credance Tab Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence 3 Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence Hardware Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TAB Firmware Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TAB License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TAB Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TAB Requirement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TAB Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TWO Firmware Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TWO Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TWO License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TWO Requirement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TWO Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customization Feature Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customization License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customization Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customization Release</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customization Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customization Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customized Firmware Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customized IXM WEB Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Database Migration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Demo%2FPOC License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Requirement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Warranty Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Digital Card License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Documentation Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dynamic QR Code License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ECO release</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Extended Warranty Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Feature Enhancement Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Feature Support Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Firmware Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Firmware Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Firmware Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Forget IXM WEB Login Credentials</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hardware Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hardware connection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Health Premium License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Health Standard License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM APP License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM LINK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM LINK Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM Link - Sync Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM Link Integration Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM Mobile App Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM Mobile App Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM TIME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM TIME License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM TIME Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM TIME Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB %26 Firmware Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB %26 Firmware Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB %26 Firmware Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB - Offline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Activation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Key replacement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Password Recovery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Server Migration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB WEBINAR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Installation or INGUIDE Requirement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal release</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Link Configuration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lumidigm USB Sensor Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lumidigm USB Sensor Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MAC Address Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MERGE Sensor Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MOFA Site query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobile Face Enrolment License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Multiple Modules License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Feature Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OSDP Configuration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Online Activation of IXM WEB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other - Clarification on ASC %2F Warranty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other - Customer on hold%2Frelease</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Packaging Quality Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Please Select</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Portal Access request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Professional Service Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project status</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ROSTO - Hardware Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ROSTO Configuration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ROSTO Firmware Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Required ASC details</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDK Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDK Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDK Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDK2 Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDK2 Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDK2 Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Savant Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Savant Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secugen USB Sensor Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secugen USB Sensor Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secure Relay Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secure Relay Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Order Updates</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Site Details</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Stock Return</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>THERMAL E-KIT Calibration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TITAN GEN2 Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TOUCH 2 Face License</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TOUCH 2 Face License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TRANSLATE License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Temperature Not Detected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Training Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - Feature Support Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - Firmware Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - Firmware Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - IXM WEB %26 Firmware Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - IXM WEB Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - IXM WEB Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - Reporting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard- Device Offline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VMS Demo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VMS License</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Visitor Module License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vulnerability Scan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vulnerable application</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wiegand Configuration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wiring Connection Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wrong Device Sent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ECO_ECN_Applied__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Hardware_Device_Category__c</picklist>
+        <values>
+            <fullName>ACP_LED lines damaged</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Android Crash</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Audio Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Battery Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Boot-Up Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Camera Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Card Reader Damaged</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Crack on front-shell</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Database Error</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Hang Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Door Relay Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Faulty IO Cables</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Input Wiegand Line Damaged</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LCD Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mechanical Defect</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Microphone Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Moist issue in Device</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NAND Corruption</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Ethernet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Output Wiegand Line Damaged</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Physically Damaged</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Power Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Proximity Sensor Defect</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Random Reboot Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SPIO Line Damaged</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sensor Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Speaker Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>White LCD</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>IXM_WEB_Issue__c</picklist>
+        <values>
+            <fullName>Active Directory Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bonjour Service Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Database Configuration Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Discovery Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Group Sync Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM Convert Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM LINK Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM Report Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Performance Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Service Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Upgradation Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Installation Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>License Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Machine Code Changes Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Smart Card Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Template Transfer Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transaction Log Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Translate Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UI %26 UX Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>USB Sensor Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Video Surveillance Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WEB Cloud Issue</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Labels_Pickval__c</picklist>
+        <values>
+            <fullName>1 Day Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E20%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E3%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E3%2E0%2E1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E4%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E4%2E9%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30 Days RMA Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>7 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>8 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>8 hours</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9 Hours</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Abandoned Chats</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auto_resolved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CSCM-Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CSCM_Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Call_Reminder_Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case_Open_Reminder_Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control4 Driver v109</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control4 Driver v115</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control4 Driver v120</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Csat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engineering Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engineering Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Escalated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Feedback</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal_Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>L1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>L2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>L3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>License_Key</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>License_Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>License_Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Logs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>More Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Negative Feedback</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Fault Found</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Department Dependency</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Department Dependency Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Out of Office Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending_Reminder_1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending_Reminder_2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending_Reminder_Final</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA_Approval</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA_Approval_Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA_Cancel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA_Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA_Notification_Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA_Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Report_Request_Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sample Macros</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Order Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Order Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Order without TS Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Skype</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spam</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Team Viewer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transguard</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Translate_Request_Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trial_Key</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>survey_sent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>License_Module__c</picklist>
+        <values>
+            <fullName>Report</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Translate</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Origin</picklist>
+        <values>
+            <fullName>Customer Portal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Skype</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Website</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WhatsApp</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Priority</picklist>
+        <values>
+            <fullName>1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>6</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>8</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Product_Feedback_Score__c</picklist>
+        <values>
+            <fullName>1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>RMA_Status__c</picklist>
+        <values>
+            <fullName>Device Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Initiated</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Repaired</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replacement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shipping Back</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Reapir</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>RMA_by_Business_Category__c</picklist>
+        <values>
+            <fullName>Enterprise Access</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IOT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Smart Home</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Time %26 Attendance</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason</picklist>
+        <values>
+            <fullName>Complex functionality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing problem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Instructions not clear</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New problem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>User didn%27t attend training</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_for_delay_in_RMA__c</picklist>
+        <values>
+            <fullName>Account On Hold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ECO%2FECN Not Released</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engineering Instruction Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ops is busy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Part%28s%29 Unavailable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment Not Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment On Hold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ship Out Approval</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sales_Service_as_product__c</picklist>
+        <values>
+            <fullName>Bronze</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diamond</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Platinum</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Silver</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Feature Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Question</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Warranty_Satus_c__c</picklist>
+        <values>
+            <fullName>Mixed Warranty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Out of Warranty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Warranty</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>custom_category__c</picklist>
+        <values>
+            <fullName>AMC Request for Devices</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AMC Request for IXM WEB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ARAMCO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Accessories Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Activate Different IXM WEB Instance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Connection Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control4 Driver Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control4 Driver Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control4 Driver Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control4 Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credance Tab Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence 3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence Hardware Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TAB Firmware Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TAB Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TAB Requirement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TAB Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TWO Firmware Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TWO Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TWO Requirement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credence TWO Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customization Feature Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customization License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customization Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customization Release</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customization Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customization Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customized Firmware Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customized IXM WEB Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Installation Problems</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Requirement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Serial Number Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Documentation Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ECO Release</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Enrollment Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Feature Enhancement Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Feature Support Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Firmware Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Firmware Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Firmware Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Forget IXM WEB Login Credentials</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hardware Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM Convert Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM LINK Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM Link- Sync Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM TIME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM TIME Configuration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM TIME Customization query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM TIME v1 Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM TIME v1 Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB %26 Firmware Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB %26 Firmware Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB %26 Firmware Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Configuration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Key replacement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Password Recovery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Server Migration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB WEBINAR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM WEB%2FFirmware Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal Release</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Link Configuration%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lumidigm USB Sensor Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lumidigm USB Sensor Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MAC Address Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MERGE Sensor Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MOFA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Feature Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OSDP Configuration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Online Activation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other - Clarification on ASC %2FWarranty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Packaging Quality Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Portal Access request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Presale Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Professional Service Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Query from Ringcenral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA Status Enquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ROSTO - Configuration query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ROSTO - Firmware Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ROSTO - Hardware Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Report Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Report Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Required ASC details</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDK Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDK Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDK Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDK2 Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDK2 Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDK2 Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Enquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Savant Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Savant Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secugen USB Sensor Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secugen USB Sensor Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secure Relay Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Order Updates</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Site Details</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Stock Return</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TITAN FACE ROC UPGRADE RELEASE 2%2E2%2E40%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TITAN GEN2 Firmware</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TITAN GEN2 Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TITAN Thermal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TITAN Thermal Calibration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TOUCH 2 Face License</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Third Party Integration Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Third Party Software%2FTool Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Training Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - Feature Support Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - Firmware Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - Firmware Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - IXM API Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - IXM WEB %26 Firmware Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - IXM WEB Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - IXM WEB Troubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - Reporting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TransGuard - Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VMS Demo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VMS License Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vulnerabilities</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vulnerability Report</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Warranty Policy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wiegand Configuration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wiring Connection Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wrong Device Sent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>custom_firmware_version__c</picklist>
+        <values>
+            <fullName>1%2E1%2E6%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E1%2E7%2E1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E12%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E14%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E20%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E3%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E6%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E3%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E4%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E4%2E10%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E4%2E9%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E5%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E5%2E2%2E6</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E5%2E5%2E8</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E6%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E7%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E8%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E9%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E9%2E10%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E9%2E20%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E9%2E3%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E1%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E2%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E2%2E16%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E2%2E50%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E3%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E3%2E5%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E3%2E7%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E4%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E4%2E10%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E4%2E14%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E4%2E21%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E4%2E22%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E4%2E3%2E0</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>custom_ixm_web_version__c</picklist>
+        <values>
+            <fullName>1%2E1%2E6%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E1%2E7%2E1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E10%2E1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E14%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E16%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E16%2E1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E20%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E3%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E6%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E7%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E3%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E4%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E4%2E9%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E5%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E5%2E2%2E6</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E5%2E3%2E6</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E5%2E5%2E8</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E6%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E7%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E7%2E25%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E7%2E28%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E7%2E30%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E7%2E32%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E7%2E8%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E0%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E1%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E2%2E11%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2E2%2E23%2E0</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>custom_rma_category__c</picklist>
+        <values>
+            <fullName>Advance Replacement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IO Cable Replacement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invixium Certified Product</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Normal RMA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Please Select</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Preapproved RMA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recall Devices</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Return for Credit</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>custom_rma_devices_sent_to__c</picklist>
+        <values>
+            <fullName>Canada</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>India</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Please Select</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>custom_rma_status__c</picklist>
+        <values>
+            <fullName>Cancel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Initiated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA On Hold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refurbish</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replacement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shipping Back</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Burning</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Repaired</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>test_labels_1__c</picklist>
+        <values>
+            <fullName>1 Day Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E2%2E20%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E3%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E3%2E0%2E1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E4%2E0%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2E4%2E9%2E0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30 Days RMA Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>7 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>8 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>8 hours</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9 Days Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9 Hours</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Abandoned Chats</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auto_resolved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CSCM-Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CSCM_Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Call_Reminder_Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case_Open_Reminder_Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control4 Driver v109</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control4 Driver v115</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Control4 Driver v120</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Csat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engineering Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engineering Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Escalated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Feedback</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal_Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>License_Key</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>License_Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>License_Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Logs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>More Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Negative Feedback</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Fault Found</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Department Dependency</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Department Dependency Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Out of Office Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending_Reminder_1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending_Reminder_2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending_Reminder_Final</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA_Approval</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA_Approval_Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA_Cancel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA_Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA_Initiated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA_Notification_Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMA_Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Report_Request_Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sample Macros</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Skype</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spam</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Team Viewer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Test</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transguard</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Translate_Request_Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trial_Key</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>survey_sent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

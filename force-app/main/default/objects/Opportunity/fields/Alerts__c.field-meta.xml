@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Alerts__c</fullName>
+    <businessStatus>Hidden</businessStatus>
+    <externalId>false</externalId>
+    <formula>IF (OR(ISPICKVAL(Focus_List__c,&quot;&quot;)),
+        IMAGE(&quot;/img/samples/flag_yellow.gif&quot; , &apos;Yellow&apos; ,12,12) &amp; &apos; Focus is not set to Yes or No. Please update the value.&apos; &amp; BR(),
+        NULL)
+&amp;
+IF (OR(ISPICKVAL(Region__c,&quot;&quot;)),
+        IMAGE(&quot;/img/samples/flag_yellow.gif&quot; , &apos;Yellow&apos; ,12,12) &amp; &apos; Region is not selected. Please update the value.&apos; &amp; BR(),
+        NULL)
+&amp;
+IF (OR(Sales_Target__c=&quot;&quot;),
+        IMAGE(&quot;/img/samples/flag_yellow.gif&quot; , &apos;Yellow&apos; ,12,12) &amp; &apos; Sales Target is not selected. Please update the value.&apos; &amp; BR(),
+        NULL)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Alerts</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

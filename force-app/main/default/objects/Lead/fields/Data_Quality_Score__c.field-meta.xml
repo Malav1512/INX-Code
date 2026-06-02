@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Quality_Score__c</fullName>
+    <externalId>false</externalId>
+    <formula>If(ISBLANK(Title),0,5)+
+If(ISBLANK(Street),0,10)+
+If(ISBLANK(Country),0,15)+
+If(ISBLANK(City),0,10)+
+If(ISBLANK(Email),0,15)+
+If(ISBLANK(LastName),0,15)+
+If(ISBLANK(Phone),0,15)+
+If(ISBLANK(Website),0,15)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Data Quality Score</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,192 @@
+<template>
+    <div class="module-manager-container">
+        <!-- Header Actions -->
+        <div class="manager-header slds-m-bottom_medium slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+            <div>
+                <h2 class="manager-title">Workspace Modules</h2>
+                <p class="manager-subtitle">Drag and drop cards to reorder tabs. Toggle active status to publish/hide tabs instantly.</p>
+            </div>
+
+        </div>
+
+        <!-- Modules List (Drag & Drop) -->
+        <div class="modules-grid slds-grid slds-wrap slds-gutters_small" ondragover={handleDragOver} ondrop={handleDrop}>
+            <template for:each={orderedModules} for:item="mod" for:index="index">
+                <div 
+                    key={mod.Id} 
+                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-m-bottom_medium"
+                    draggable="true"
+                    data-id={mod.Id}
+                    data-index={index}
+                    ondragstart={handleDragStart}
+                    ondragend={handleDragEnd}>
+                    
+                    <div class={mod.cardClass}>
+                        <!-- Drag Handle & Actions -->
+                        <div class="card-header slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                            <div class="drag-handle slds-m-right_small" title="Drag to reorder">
+                                <lightning-icon icon-name="utility:rows" size="xx-small" class="drag-icon"></lightning-icon>
+                            </div>
+                            <div class="actions">
+                                <lightning-button-icon 
+                                    icon-name="utility:edit" 
+                                    size="small" 
+                                    variant="bare" 
+                                    alternative-text="Edit" 
+                                    onclick={handleEditModule}
+                                    data-id={mod.Id}
+                                    class="slds-m-right_xx-small">
+                                </lightning-button-icon>
+
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="card-body">
+                            <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_small">
+                                <div class={mod.iconCircleClass}>
+                                    <lightning-icon icon-name={mod.Icon__c} size="small" class="mod-icon"></lightning-icon>
+                                </div>
+                                <div class="slds-m-left_small">
+                                    <h3 class="module-name">{mod.Name}</h3>
+                                    <p class="module-api">{mod.API_Name__c}</p>
+                                </div>
+                            </div>
+                            <p class="module-desc slds-line-clamp_2">{mod.Description__c}</p>
+                        </div>
+
+                        <!-- Card Footer -->
+                        <div class="card-footer slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                            <span class="sequence-badge">Order: {mod.Sequence__c}</span>
+                            <div class="slds-form-element">
+                                <label class="slds-checkbox_toggle slds-grid">
+                                    <span class="slds-form-element__label slds-m-bottom_none toggle-label">Active</span>
+                                    <input 
+                                        type="checkbox" 
+                                        checked={mod.Active__c} 
+                                        data-id={mod.Id}
+                                        onchange={handleActiveToggle} />
+                                    <span class="slds-checkbox_faux_container">
+                                        <span class="slds-checkbox_faux"></span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Create/Edit Modal -->
+        <template if:true={isModalOpen}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header modal-header">
+                        <lightning-button-icon 
+                            icon-name="utility:close" 
+                            class="slds-modal__close" 
+                            variant="bare-inverse" 
+                            onclick={closeModal} 
+                            alternative-text="Close">
+                        </lightning-button-icon>
+                        <h2 class="slds-modal__title slds-hyphenate modal-title">{modalTitle}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium modal-body">
+                        <div class="slds-grid slds-wrap slds-gutters_small">
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <lightning-input 
+                                    label="Module Name" 
+                                    value={modalData.Name} 
+                                    onchange={handleInputChange} 
+                                    data-field="Name" 
+                                    required>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <lightning-input 
+                                    label="API Name (Used for routing)" 
+                                    value={modalData.API_Name__c} 
+                                    onchange={handleInputChange} 
+                                    data-field="API_Name__c" 
+                                    required
+                                    disabled={isEditMode}>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                <lightning-input 
+                                    label="Subtitle" 
+                                    value={modalData.Subtitle__c} 
+                                    onchange={handleInputChange} 
+                                    data-field="Subtitle__c">
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                <lightning-textarea 
+                                    label="Description" 
+                                    value={modalData.Description__c} 
+                                    onchange={handleInputChange} 
+                                    data-field="Description__c">
+                                </lightning-textarea>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <lightning-combobox
+                                    label="Lightning Icon" 
+                                    value={modalData.Icon__c} 
+                                    options={iconOptions}
+                                    onchange={handleInputChange} 
+                                    data-field="Icon__c"
+                                    required>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <lightning-combobox
+                                    label="Icon Color Class" 
+                                    value={modalData.Icon_Color__c} 
+                                    options={iconColorOptions}
+                                    onchange={handleInputChange} 
+                                    data-field="Icon_Color__c"
+                                    required>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <lightning-combobox
+                                    label="Theme Color" 
+                                    value={modalData.Theme_Color__c} 
+                                    options={themeColorOptions}
+                                    onchange={handleInputChange} 
+                                    data-field="Theme_Color__c"
+                                    required>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <lightning-combobox
+                                    label="Layout Type (Routing Style)" 
+                                    value={modalData.Layout_Type__c} 
+                                    options={layoutTypeOptions}
+                                    onchange={handleInputChange} 
+                                    data-field="Layout_Type__c"
+                                    required>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                <lightning-combobox
+                                    label="Visibility Role" 
+                                    value={modalData.Visibility_Role__c} 
+                                    options={visibilityRoleOptions}
+                                    onchange={handleInputChange} 
+                                    data-field="Visibility_Role__c"
+                                    required>
+                                </lightning-combobox>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer modal-footer">
+                        <lightning-button label="Cancel" onclick={closeModal} class="slds-m-right_small"></lightning-button>
+                        <lightning-button label="Save" variant="brand" onclick={handleSave} disabled={isSaving}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

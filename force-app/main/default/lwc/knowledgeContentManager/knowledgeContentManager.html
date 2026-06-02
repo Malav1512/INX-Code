@@ -1,0 +1,450 @@
+<template>
+    <div class="content-manager-container">
+        <!-- Header Actions & Filters -->
+        <div class="manager-header slds-m-bottom_medium">
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
+                <div>
+                    <h3 class="manager-title">Content Articles</h3>
+                    <p class="manager-subtitle">Manage articles, videos, FAQs, and downloads. Drag cards to sort within categories.</p>
+                </div>
+                <lightning-button 
+                    label="New Article / Content" 
+                    icon-name="utility:add" 
+                    variant="brand" 
+                    onclick={handleNewArticle}>
+                </lightning-button>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-bar slds-grid slds-gutters_small slds-grid_vertical-align-end">
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-combobox
+                        label="Filter by Category"
+                        value={selectedCategoryFilter}
+                        options={categoryFilterOptions}
+                        onchange={handleCategoryFilterChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-input
+                        label="Search Content"
+                        type="search"
+                        value={searchTerm}
+                        onchange={handleSearchChange}
+                        placeholder="Search Title, Subtitle, Tags...">
+                    </lightning-input>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grouped Articles View -->
+        <div class="categories-content-grid">
+            <template if:false={hasArticles}>
+                <div class="empty-state slds-p-around_large slds-text-align_center">
+                    <p class="slds-text-color_weak">No articles found matching filters.</p>
+                </div>
+            </template>
+
+            <template if:true={hasArticles}>
+                <template for:each={groupedArticles} for:item="group">
+                    <div key={group.categoryId} class="category-block slds-m-bottom_large">
+                        <div class="category-block-header slds-m-bottom_small">
+                            <span class="block-title">{group.categoryName}</span>
+                            <span class="block-count">({group.articles.length} items)</span>
+                        </div>
+
+                        <!-- Draggable Cards List -->
+                        <div 
+                            class="articles-cards-grid slds-grid slds-wrap slds-gutters_small" 
+                            data-cat-id={group.categoryId}
+                            ondragover={handleDragOver} 
+                            ondrop={handleDrop}>
+                            
+                            <template for:each={group.articles} for:item="art" for:index="index">
+                                <div 
+                                    key={art.Id} 
+                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-m-bottom_small"
+                                    draggable="true"
+                                    data-id={art.Id}
+                                    data-cat-id={group.categoryId}
+                                    data-index={index}
+                                    ondragstart={handleDragStart}
+                                    ondragend={handleDragEnd}>
+
+                                    <div class={art.cardClass}>
+                                        <!-- Header Actions -->
+                                        <div class="art-card-header slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                            <div class="drag-handle" title="Drag to sort within category">
+                                                <lightning-icon icon-name="utility:rows" size="xx-small" class="drag-icon"></lightning-icon>
+                                            </div>
+                                            <div class="actions">
+                                                <lightning-button-icon 
+                                                    icon-name="utility:copy" 
+                                                    size="small" 
+                                                    variant="bare" 
+                                                    alternative-text="Clone" 
+                                                    onclick={handleCloneArticle}
+                                                    data-id={art.Id}
+                                                    title="Clone Article"
+                                                    class="slds-m-right_xx-small">
+                                                </lightning-button-icon>
+                                                <lightning-button-icon 
+                                                    icon-name="utility:edit" 
+                                                    size="small" 
+                                                    variant="bare" 
+                                                    alternative-text="Edit" 
+                                                    onclick={handleEditArticle}
+                                                    data-id={art.Id}
+                                                    class="slds-m-right_xx-small">
+                                                </lightning-button-icon>
+                                                <lightning-button-icon 
+                                                    icon-name="utility:delete" 
+                                                    size="small" 
+                                                    variant="bare" 
+                                                    alternative-text="Delete" 
+                                                    onclick={handleDeleteArticle}
+                                                    data-id={art.Id}
+                                                    class="delete-btn">
+                                                </lightning-button-icon>
+                                            </div>
+                                        </div>
+
+                                        <!-- Card Content -->
+                                        <div class="art-card-body">
+                                            <h4 class="art-title slds-line-clamp_2" title={art.Title__c}>{art.Title__c}</h4>
+                                            <p class="art-subtitle slds-line-clamp_2">{art.Subtitle__c}</p>
+
+                                            <!-- Metadata Indicators -->
+                                            <div class="art-metadata-box slds-m-top_small">
+                                                <template if:true={art.Item_Type__c}>
+                                                    <span class="meta-tag">{art.Item_Type__c}</span>
+                                                </template>
+                                                <template if:true={art.Version__c}>
+                                                    <span class="meta-tag ver-tag">v{art.Version__c}</span>
+                                                </template>
+                                                <template if:true={art.Featured__c}>
+                                                    <span class="meta-tag featured-tag">★ Featured</span>
+                                                </template>
+                                                <template if:true={art.Is_Quick_Link__c}>
+                                                    <span class="meta-tag quick-tag">🔗 Quick Link</span>
+                                                </template>
+                                            </div>
+                                        </div>
+
+                                        <!-- Card Footer -->
+                                        <div class="art-card-footer slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                            <span class="last-modified">Modified: {art.formattedDate}</span>
+                                            <span class={art.statusClass}>{art.statusLabel}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </div>
+
+        <!-- Edit/Create Modal -->
+        <template if:true={isModalOpen}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header modal-header">
+                        <lightning-button-icon 
+                            icon-name="utility:close" 
+                            class="slds-modal__close" 
+                            variant="bare-inverse" 
+                            onclick={closeModal} 
+                            alternative-text="Close">
+                        </lightning-button-icon>
+                        <h2 class="slds-modal__title modal-title">{modalTitle}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium modal-body">
+                        <lightning-tabset variant="scoped">
+                            <!-- Tab 1: General Info -->
+                            <lightning-tab label="General Details">
+                                <div class="slds-grid slds-wrap slds-gutters_small">
+                                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                        <lightning-input 
+                                            label={titleLabel} 
+                                            value={modalData.Title__c} 
+                                            onchange={handleInputChange} 
+                                            data-field="Title__c" 
+                                            required>
+                                        </lightning-input>
+                                    </div>
+                                    <template if:false={isFaqLayout}>
+                                        <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                            <lightning-input 
+                                                label="Subtitle / Short Description" 
+                                                value={modalData.Subtitle__c} 
+                                                onchange={handleInputChange} 
+                                                data-field="Subtitle__c">
+                                            </lightning-input>
+                                        </div>
+                                    </template>
+                                    <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                        <lightning-combobox
+                                            label="Category"
+                                            value={selectedParentCategoryId}
+                                            options={parentCategorySelectOptions}
+                                            onchange={handleParentCategoryChange}
+                                            required>
+                                        </lightning-combobox>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                        <lightning-combobox
+                                            label="Sub Category (Optional)"
+                                            value={selectedSubCategoryId}
+                                            options={subCategorySelectOptions}
+                                            onchange={handleSubCategoryChange}
+                                            disabled={isSubCategoryDisabled}>
+                                        </lightning-combobox>
+                                    </div>
+                                    <template if:false={isFaqLayout}>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-input 
+                                                label="Item Type (e.g. Firmware, Video, FAQ)" 
+                                                value={modalData.Item_Type__c} 
+                                                onchange={handleInputChange} 
+                                                data-field="Item_Type__c">
+                                            </lightning-input>
+                                        </div>
+                                    </template>
+                                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                        <lightning-input 
+                                            label="Search Keywords (comma separated)" 
+                                            value={modalData.Search_Keywords__c} 
+                                            onchange={handleInputChange} 
+                                            data-field="Search_Keywords__c">
+                                        </lightning-input>
+                                    </div>
+                                </div>
+                            </lightning-tab>
+
+                            <!-- Tab 2: Media & Links -->
+                            <template if:true={showMediaTab}>
+                                <lightning-tab label="Media & Links">
+                                    <div class="slds-grid slds-wrap slds-gutters_small">
+                                        <template if:true={showThumbnailField}>
+                                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                                <lightning-input 
+                                                    label="Thumbnail URL" 
+                                                    value={modalData.Thumbnail_URL__c} 
+                                                    onchange={handleInputChange} 
+                                                    data-field="Thumbnail_URL__c">
+                                                </lightning-input>
+                                            </div>
+                                        </template>
+                                        <template if:true={showVideoFields}>
+                                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                                <lightning-input 
+                                                    label="Video URL" 
+                                                    value={modalData.Video_URL__c} 
+                                                    onchange={handleInputChange} 
+                                                    data-field="Video_URL__c">
+                                                </lightning-input>
+                                            </div>
+                                        </template>
+                                        <template if:true={showFileFields}>
+                                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                                <lightning-input 
+                                                    label="File URL" 
+                                                    value={modalData.File_URL__c} 
+                                                    onchange={handleInputChange} 
+                                                    data-field="File_URL__c">
+                                                </lightning-input>
+                                            </div>
+                                        </template>
+                                        <template if:true={showExternalLinkField}>
+                                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                                <lightning-input 
+                                                    label="External Link" 
+                                                    value={modalData.External_Link__c} 
+                                                    onchange={handleInputChange} 
+                                                    data-field="External_Link__c">
+                                                </lightning-input>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </lightning-tab>
+                            </template>
+
+                            <!-- Tab 3: Versioning & Downloads -->
+                            <template if:true={showVersioningTab}>
+                                <lightning-tab label="Versioning & Downloads">
+                                    <div class="slds-grid slds-wrap slds-gutters_small">
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-input 
+                                                label="Version" 
+                                                value={modalData.Version__c} 
+                                                onchange={handleInputChange} 
+                                                data-field="Version__c">
+                                            </lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-input 
+                                                label="Release Date" 
+                                                type="date"
+                                                value={modalData.Release_Date__c} 
+                                                onchange={handleInputChange} 
+                                                data-field="Release_Date__c">
+                                            </lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-input 
+                                                label="File Size (e.g. 15.4 MB)" 
+                                                value={modalData.File_Size__c} 
+                                                onchange={handleInputChange} 
+                                                data-field="File_Size__c">
+                                            </lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-input 
+                                                label="File Type (e.g. ZIP, PDF)" 
+                                                value={modalData.File_Type__c} 
+                                                onchange={handleInputChange} 
+                                                data-field="File_Type__c">
+                                            </lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-input 
+                                                label="Download Button Label" 
+                                                value={modalData.Download_Label__c} 
+                                                onchange={handleInputChange} 
+                                                data-field="Download_Label__c">
+                                            </lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <!-- Blank space -->
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-input 
+                                                label="Secondary Action Button Label" 
+                                                value={modalData.Secondary_Action_Label__c} 
+                                                onchange={handleInputChange} 
+                                                data-field="Secondary_Action_Label__c">
+                                            </lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-input 
+                                                label="Secondary Action Button URL" 
+                                                value={modalData.Secondary_Action_URL__c} 
+                                                onchange={handleInputChange} 
+                                                data-field="Secondary_Action_URL__c">
+                                            </lightning-input>
+                                        </div>
+                                    </div>
+                                </lightning-tab>
+                            </template>
+
+                            <!-- Tab 4: Rich Text & Settings -->
+                            <lightning-tab label={publishTabLabel}>
+                                <div class="slds-grid slds-wrap slds-gutters_small">
+                                    <template if:true={showRichTextBody}>
+                                        <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                            <label class="slds-form-element__label">{contentLabel}</label>
+                                            <lightning-input-rich-text 
+                                                value={modalData.Content__c} 
+                                                onchange={handleContentChange}>
+                                            </lightning-input-rich-text>
+                                        </div>
+                                    </template>
+                                    <template if:false={isFaqLayout}>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-input 
+                                                label="Visibility Roles" 
+                                                value={modalData.Visibility_Role__c} 
+                                                onchange={handleInputChange} 
+                                                data-field="Visibility_Role__c">
+                                            </lightning-input>
+                                        </div>
+                                    </template>
+                                    <div class={publishToggleClass}>
+                                        <lightning-input 
+                                            type="toggle" 
+                                            label="Published / Visible" 
+                                            checked={modalData.Published__c} 
+                                            onchange={handleCheckboxChange} 
+                                            data-field="Published__c"
+                                            message-toggle-active="Published" 
+                                            message-toggle-inactive="Draft">
+                                        </lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                        <lightning-input 
+                                            type="toggle" 
+                                            label="Featured" 
+                                            checked={modalData.Featured__c} 
+                                            onchange={handleCheckboxChange} 
+                                            data-field="Featured__c">
+                                        </lightning-input>
+                                    </div>
+                                    <template if:false={isFaqLayout}>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-input 
+                                                type="toggle" 
+                                                label="Is Quick Link" 
+                                                checked={modalData.Is_Quick_Link__c} 
+                                                onchange={handleCheckboxChange} 
+                                                data-field="Is_Quick_Link__c">
+                                            </lightning-input>
+                                        </div>
+                                    </template>
+                                </div>
+                            </lightning-tab>
+
+                            <!-- Tab 5: Audience Visibility -->
+                            <lightning-tab label="Audience Visibility">
+                                <div class="slds-grid slds-wrap slds-gutters_small">
+                                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                        <lightning-radio-group
+                                            name="audienceGroup"
+                                            label="Who can view this document?"
+                                            options={audienceOptions}
+                                            value={articleAudience}
+                                            onchange={handleAudienceChange}
+                                            type="button">
+                                        </lightning-radio-group>
+                                    </div>
+                                    
+                                    <template if:true={showUserSelection}>
+                                        <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                            <label class="slds-form-element__label">Select partner portal users who CAN view this document (uncheck to restrict):</label>
+                                            <div class="user-selection-box slds-m-top_x-small">
+                                                <template if:true={isLoadingUsers}>
+                                                    <lightning-spinner alternative-text="Loading Partner Users..." size="small"></lightning-spinner>
+                                                </template>
+                                                <template if:false={isLoadingUsers}>
+                                                    <div class="users-checkbox-grid">
+                                                        <template for:each={partnerUsers} for:item="u">
+                                                            <div key={u.Id} class="user-checkbox-item">
+                                                                <lightning-input 
+                                                                    type="checkbox" 
+                                                                    label={u.Name} 
+                                                                    checked={u.isSelected}
+                                                                    data-user-id={u.Id}
+                                                                    onchange={handleUserCheckboxChange}>
+                                                                </lightning-input>
+                                                                <span class="user-username">({u.Username})</span>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </lightning-tab>
+                        </lightning-tabset>
+                    </div>
+                    <footer class="slds-modal__footer modal-footer">
+                        <lightning-button label="Cancel" onclick={closeModal} class="slds-m-right_small"></lightning-button>
+                        <lightning-button label="Save" variant="brand" onclick={handleSave} disabled={isSaving}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partner_Name__c</fullName>
+    <label>Partner Name</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Revenue_By__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>RGB</fullName>
+                <default>false</default>
+                <label>RGB</label>
+            </value>
+            <value>
+                <fullName>Security Centre International</fullName>
+                <default>false</default>
+                <label>Security Centre International</label>
+            </value>
+            <value>
+                <fullName>Biometrics + Bell</fullName>
+                <default>false</default>
+                <label>Biometrics + Bell</label>
+            </value>
+            <value>
+                <fullName>SysNet</fullName>
+                <default>false</default>
+                <label>SysNet</label>
+            </value>
+            <value>
+                <fullName>Logit</fullName>
+                <default>false</default>
+                <label>Logit</label>
+            </value>
+            <value>
+                <fullName>Control 4</fullName>
+                <default>false</default>
+                <label>Control 4</label>
+            </value>
+            <value>
+                <fullName>Aveka</fullName>
+                <default>false</default>
+                <label>Aveka</label>
+            </value>
+            <value>
+                <fullName>IDCube</fullName>
+                <default>false</default>
+                <label>IDCube</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Partner</controllingFieldValue>
+            <valueName>RGB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Partner</controllingFieldValue>
+            <valueName>Security Centre International</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Partner</controllingFieldValue>
+            <valueName>Biometrics + Bell</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Partner</controllingFieldValue>
+            <valueName>SysNet</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Partner</controllingFieldValue>
+            <valueName>Logit</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Partner</controllingFieldValue>
+            <valueName>Control 4</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Partner</controllingFieldValue>
+            <valueName>Aveka</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Partner</controllingFieldValue>
+            <valueName>IDCube</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

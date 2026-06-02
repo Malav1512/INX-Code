@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Days_Calculation__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(Last_Date_of_Quarter__c - Today() &lt; 0 , NULL , TEXT(Last_Date_of_Quarter__c - Today()))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Days Calculation</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

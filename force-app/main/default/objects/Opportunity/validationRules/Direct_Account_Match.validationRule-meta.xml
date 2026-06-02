@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Direct_Account_Match</fullName>
+    <active>false</active>
+    <description>Ensures Account and End Customer are the same when Engagement Model is Direct.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Engagement_Model__c, &quot;Direct&quot;), AccountId &lt;&gt; End_Customer__c)</errorConditionFormula>
+    <errorMessage>End Customer and Billing Account fields must be same for Direct Engagement</errorMessage>
+</ValidationRule>

@@ -1,0 +1,103 @@
+<template>
+    <div class={backdropClass}>
+        <div class={containerClass}>
+            <div class={cardClass}>
+                
+                <!-- Close Button -->
+                <template if:false={isInline}>
+                    <button class="close-modal-btn" onclick={handleClose} title="Close">✕</button>
+                </template>
+
+                <!-- Loading Spinner -->
+                <template if:true={isLoading}>
+                    <div class="slds-align_absolute-center slds-p-around_large spinner-container" style="min-height: 200px; position: relative;">
+                        <lightning-spinner alternative-text="Loading Feedback..." size="medium" variant="brand"></lightning-spinner>
+                    </div>
+                </template>
+
+                <template if:false={isLoading}>
+                    <template if:false={isSubmitted}>
+                        <div class="slds-p-around_medium text-center">
+                            
+                            <!-- Premium Star Icon Circle -->
+                            <div class="orange-circle-icon slds-m-bottom_small">
+                                <svg class="star-icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FF7A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                </svg>
+                            </div>
+                            
+                            <h2 class="feedback-title">{modalTitle}</h2>
+                            <p class="feedback-subtitle slds-m-bottom_large">Your feedback for Case <span class="case-no">{caseNumber}</span> helps us improve.</p>
+
+                            <!-- Rating Categories -->
+                            <div class="categories-list">
+                                <template for:each={categories} for:item="category">
+                                    <div key={category.key} class="category-row">
+                                        <label class="category-label">{category.label}</label>
+                                        <div class={starsRowClass} onmouseleave={handleMouseLeave}>
+                                            <template for:each={category.stars} for:item="star">
+                                                <span 
+                                                    key={star.id} 
+                                                    class={star.class} 
+                                                    onclick={handleRatingClick}
+                                                    onmouseenter={handleMouseEnter} 
+                                                    data-category={category.key} 
+                                                    data-star-id={star.id}
+                                                >★</span>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+
+                            <!-- Comment Box -->
+                            <div class="comment-box slds-m-bottom_large">
+                                <textarea 
+                                    class="custom-textarea" 
+                                    placeholder="Your comments (optional)..." 
+                                    oninput={handleCommentChange}
+                                    value={comment}
+                                    disabled={isAlreadySubmitted}
+                                ></textarea>
+                            </div>
+
+                            <!-- Validation Error Message -->
+                            <template if:true={errorMessage}>
+                                <div class="error-box slds-m-bottom_medium">
+                                    {errorMessage}
+                                </div>
+                            </template>
+
+                            <!-- Submit/Close Button -->
+                            <template if:false={isAlreadySubmitted}>
+                                <button class="btn-submit" onclick={handleSubmit}>Submit Feedback</button>
+                            </template>
+                            <template if:true={isAlreadySubmitted}>
+                                <template if:false={isInline}>
+                                    <button class="btn-submit btn-secondary-feedback" onclick={handleClose}>Close Feedback</button>
+                                </template>
+                            </template>
+                        </div>
+                    </template>
+
+                    <!-- Success State -->
+                    <template if:true={isSubmitted}>
+                        <div class="slds-p-around_medium text-center success-state-box">
+                            <div class="success-icon-circle slds-m-bottom_medium">
+                                <svg class="check-icon-svg" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <h2 class="feedback-title">Thank You!</h2>
+                            <p class="feedback-subtitle slds-m-bottom_large">Your feedback has been recorded successfully.</p>
+                            <template if:false={isInline}>
+                                <button class="btn-close-success" onclick={handleClose}>Close Dialog</button>
+                            </template>
+                        </div>
+                    </template>
+                </template>
+
+            </div>
+        </div>
+    </div>
+</template>

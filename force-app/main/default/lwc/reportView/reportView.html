@@ -1,0 +1,169 @@
+<template>
+    <div class="report-view-wrapper">
+        <main class="slds-p-around_large main-content">
+            <div class="slds-container_x-large slds-container_center content-center-1440">
+                
+                <!-- 1. Header Section -->
+
+                    <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_large slds-grid_align-spread">
+                        <div>
+                            <p class="report-breadcrumb">Report: {reportType}</p>
+                            <h1 class="report-title">{reportName}</h1>
+                        </div>
+                        <div class="slds-grid slds-grid_vertical-align-center header-action-bar">
+                            <!-- Figma Header Buttons -->
+                            <button class="btn-ghost slds-m-right_x-small" onclick={handleEdit}>
+                                <lightning-icon icon-name="utility:edit" size="xx-small" class="slds-m-right_xx-small btn-icon"></lightning-icon>
+                                Enable Field Editing
+                            </button>
+                            <button class="icon-btn slds-m-right_x-small" onclick={handleSearchToggle} title="Search">
+                                <lightning-icon icon-name="utility:search" size="xx-small"></lightning-icon>
+                            </button>
+                            <button class="icon-btn slds-m-right_x-small" onclick={handleFilterToggle} title="Filters">
+                                <lightning-icon icon-name="utility:filterList" size="xx-small"></lightning-icon>
+                            </button>
+                            <button class="icon-btn" onclick={handleRefresh} title="Refresh">
+                                <lightning-icon icon-name="utility:refresh" size="xx-small"></lightning-icon>
+                            </button>
+                        </div>
+                    </div>
+              
+
+                <!-- 2. Chart Section -->
+                <template if:true={isChartAvailable}>
+                    <div class="chart-card slds-p-around_large slds-m-bottom_medium">
+                        <div class="slds-grid slds-grid_align-end slds-m-bottom_small">
+                            <button class="icon-btn-small" onclick={toggleChartVisibility} title="Hide Chart">
+                                <lightning-icon icon-name="utility:slider" size="xx-small"></lightning-icon>
+                            </button>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas class="report-chart-canvas" lwc:dom="manual"></canvas>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:false={showChart}>
+                    <div class="slds-grid slds-grid_align-end slds-m-bottom_medium">
+                        <button class="btn-ghost" onclick={toggleChartVisibility}>Show Chart</button>
+                    </div>
+                </template>
+
+                <!-- 3. Grouped Table Section -->
+                <div class="table-card">
+                    <div class="slds-scrollable_x">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th class="w-40"><input type="checkbox" onchange={handleSelectAll} checked={isAllSelected}></th>
+                                    <template for:each={columnsWithSort} for:item="col">
+                                        <th key={col.fieldName} onclick={handleSort} data-field={col.fieldName} class="sortable-header">
+                                            <span class="slds-m-right_xx-small">{col.label}</span>
+                                            <lightning-icon icon-name={col.sortIcon} size="xx-small" class={col.sortIconClass}></lightning-icon>
+                                        </th>
+                                    </template>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={groupedReportData} for:item="group">
+                                    <!-- Group Header -->
+                                    <tr class="group-header" key={group.id} onclick={toggleGroupCollapse} data-status={group.status} style="cursor: pointer;">
+                                        <td colspan={colspanCount}>
+                                            <lightning-icon icon-name={group.chevronIcon} size="xx-small" class="slds-m-right_xx-small group-chevron"></lightning-icon>
+                                            <span class="group-name">{group.displayName}</span>
+                                        </td>
+                                    </tr>
+ 
+                                    <!-- Group Rows (Detail Rows Toggle) -->
+                                    <template if:true={group.isRowsVisible}>
+                                        <template for:each={group.rows} for:item="row">
+                                            <tr key={row.id}>
+                                                <td><input type="checkbox" checked={row.isSelected} onchange={handleRowSelect} data-id={row.id}></td>
+                                                <template for:each={row.cells} for:item="cell">
+                                                    <td key={cell.key} class={cell.class}>
+                                                        <template if:true={cell.isBoolean}>
+                                                            <template if:true={cell.booleanValue}>
+                                                                <div class="check-icon-wrapper">
+                                                                    <lightning-icon icon-name="utility:check" size="xx-small" class="check-icon"></lightning-icon>
+                                                                </div>
+                                                            </template>
+                                                            <template if:false={cell.booleanValue}>
+                                                                <span class="muted-text">-</span>
+                                                            </template>
+                                                        </template>
+                                                        <template if:false={cell.isBoolean}>
+                                                            <template if:true={cell.isDash}>
+                                                                <span class="muted-text">-</span>
+                                                            </template>
+                                                            <template if:false={cell.isDash}>
+                                                                <span onclick={handleCellClick} data-value={cell.value} data-class={cell.class}>{cell.value}</span>
+                                                            </template>
+                                                        </template>
+                                                    </td>
+                                                </template>
+                                            </tr>
+                                        </template>
+                                    </template>
+ 
+                                    <!-- Subtotal Row -->
+                                    <template if:true={group.isSubtotalVisible}>
+                                        <tr class="subtotal-row" key={group.id}>
+                                            <td colspan="1"></td>
+                                            <td colspan={subtotalColspan} class="subtotal-cell">
+                                                <span class="subtotal-label">Subtotal</span>
+                                                <span class="subtotal-val">{group.count} records</span>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </template>
+ 
+                                <!-- Grand Total Row -->
+                                <template if:true={showGrandTotal}>
+                                    <tr class="grand-total-row">
+                                        <td colspan={colspanCount} class="grand-total-cell">
+                                            <span class="grand-label">Grand Total ({totalRowCount} records)</span>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 4. Footer Toggles (Nested in Card) -->
+                    <div class="report-card-footer slds-p-around_medium">
+                        <div class="slds-grid slds-grid_vertical-align-center">
+                            <div class="toggle-group slds-m-right_large">
+                                <span>Row Counts</span>
+                                <label class="switch slds-m-left_small">
+                                    <input type="checkbox" checked={showRowCounts} onchange={handleRowCountsToggle}>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-group slds-m-right_large">
+                                <span>Detail Rows</span>
+                                <label class="switch slds-m-left_small">
+                                    <input type="checkbox" checked={showDetailRows} onchange={handleDetailRowsToggle}>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-group slds-m-right_large">
+                                <span>Subtotals</span>
+                                <label class="switch slds-m-left_small">
+                                    <input type="checkbox" checked={showSubtotals} onchange={handleSubtotalsToggle}>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-group">
+                                <span>Grand Total</span>
+                                <label class="switch slds-m-left_small">
+                                    <input type="checkbox" checked={showGrandTotal} onchange={handleGrandTotalToggle}>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</template>

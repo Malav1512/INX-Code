@@ -1,0 +1,328 @@
+<template>
+    <div class="case-page-wrapper">
+        <!-- 1. Reusable Header -->
+        <!-- <c-dashboard-header></c-dashboard-header> -->
+
+        <main class="slds-p-around_large main-content">
+            <div class="slds-container_x-large slds-container_center content-center-1440">
+
+                <!-- ==================== END USER VIEW ==================== -->
+                <template if:true={isEndUser}>
+                    <!-- End User Header Section -->
+                    <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_large">
+                        <div class="slds-col">
+                            <h1 class="page-title">My Support Tickets</h1>
+                            <p class="page-subtitle">Track and manage your support requests</p>
+                        </div>
+                        <div class="slds-col">
+                            <button class="add-btn-black" onclick={handleCreateCase}>
+                                <lightning-icon icon-name="utility:add" size="xx-small" class="add-icon-white slds-m-right_x-small"></lightning-icon>
+                                New Ticket
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- End User Filter Section -->
+                    <div class="filters-bar slds-p-horizontal_medium slds-p-vertical_small slds-m-bottom_large slds-grid slds-grid_vertical-align-center slds-grid_align-spread">
+                        <div class="slds-grid slds-grid_vertical-align-center filter-label-wrapper">
+                            <lightning-icon icon-name="utility:filterList" size="x-small" class="filter-icon slds-m-right_small"></lightning-icon>
+                            <span class="filter-label-text">Filters</span>
+                        </div>
+                        <div class="slds-grid slds-grid_vertical-align-center">
+                            <div class="slds-m-right_small filter-dropdown-wrapper">
+                                <c-custom-dropdown
+                                    options={severityOptions}
+                                    value={priorityFilter}
+                                    name="severity"
+                                    onchange={handlePriorityChange}
+                                    placeholder="All Severities"
+                                ></c-custom-dropdown>
+                            </div>
+                            <div class="filter-dropdown-wrapper">
+                                <c-custom-dropdown
+                                    options={statusOptionsEndUser}
+                                    value={statusFilter}
+                                    name="status"
+                                    onchange={handleStatusChange}
+                                    placeholder="All Statuses"
+                                ></c-custom-dropdown>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loader -->
+                    <template if:true={isLoading}>
+                        <div style="position: relative; min-height: 200px;">
+                            <lightning-spinner alternative-text="Loading..." size="large" variant="brand"></lightning-spinner>
+                        </div>
+                    </template>
+
+                    <!-- End User Cards Grid View -->
+                    <template if:false={isLoading}>
+                        <div class="slds-grid slds-wrap slds-gutters_large">
+                            <template for:each={paginatedCases} for:item="caseItem">
+                                <div key={caseItem.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-m-bottom_large">
+                                    <div class="ticket-card" data-id={caseItem.id} onclick={handleCaseClick}>
+                                        <!-- Card Header -->
+                                        <div class="card-header-row slds-grid slds-grid_align-spread slds-m-bottom_small">
+                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                <div class="ticket-icon-box slds-m-right_small">
+                                                    <lightning-icon icon-name="utility:case" size="xx-small" class="ticket-card-icon"></lightning-icon>
+                                                </div>
+                                                <div>
+                                                    <span class="ticket-id">{caseItem.displayCaseNumber}</span>
+                                                    <span class="ticket-date slds-m-left_small">{caseItem.createdDate}</span>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <span class={caseItem.priorityClass}>{caseItem.priority}</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Card Body (Subject) -->
+                                        <div class="card-body-row slds-m-vertical_medium">
+                                            <h3 class="ticket-subject" title={caseItem.subject}>{caseItem.subject}</h3>
+                                        </div>
+
+                                        <!-- Card Footer -->
+                                        <div class="card-footer-row slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                            <div>
+                                                <span class={caseItem.statusClass}>{caseItem.status}</span>
+                                            </div>
+                                            <div class="ticket-updated-time">
+                                                {caseItem.lastUpdatedText}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Empty State -->
+                        <template if:false={filteredCases.length}>
+                            <div class="slds-align_absolute-center slds-p-around_large empty-state-container">
+                                <div class="slds-text-align_center">
+                                    <lightning-icon icon-name="utility:search" size="large" class="slds-m-bottom_small empty-icon"></lightning-icon>
+                                    <p class="empty-state-title">No tickets found</p>
+                                    <p class="empty-state-subtitle">Try adjusting your filters or search query</p>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- End User Pagination -->
+                        <template if:true={filteredCases.length}>
+                            <div class="pagination-footer slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-p-top_medium slds-m-top_small">
+                                <div class="showing-text">
+                                    Showing {showingStart} to {showingEnd} of {totalCasesCount} tickets
+                                </div>
+                                <div class="pagination-controls slds-grid slds-grid_vertical-align-center">
+                                    <button class="pag-btn" disabled={isFirstPage} onclick={handlePrevious} title="Previous Page">
+                                        <lightning-icon icon-name="utility:chevronleft" size="xx-small" class="pag-arrow-icon"></lightning-icon>
+                                    </button>
+                                    
+                                    <template for:each={pageNumbers} for:item="pg">
+                                        <button key={pg.number} data-page={pg.number} class={pg.className} onclick={handlePageClick}>
+                                            {pg.number}
+                                        </button>
+                                    </template>
+                                    
+                                    <button class="pag-btn" disabled={isLastPage} onclick={handleNext} title="Next Page">
+                                        <lightning-icon icon-name="utility:chevronright" size="xx-small" class="pag-arrow-icon"></lightning-icon>
+                                    </button>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+                </template>
+
+                <!-- ==================== PARTNER VIEW ==================== -->
+                <template if:false={isEndUser}>
+                    <!-- 2. Header Section -->
+                    <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_large">
+                        <div class="slds-col">
+                            <h1 class="page-title">Case Management</h1>
+                            <p class="page-subtitle">Track and manage support cases</p>
+                        </div>
+                        <div class="slds-col">
+                            <lightning-button label="Create Case" icon-name="utility:add" variant="inverse" class="add-btn"
+                                onclick={handleCreateCase}>
+                            </lightning-button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Case Statistics Row -->
+                    <c-dashboard-stats stats={caseStats}></c-dashboard-stats>
+
+                    <!-- 4. Filter & Search Bar -->
+                    <div class="filter-section slds-m-top_large" style="position: relative; min-height: 250px;">
+                        <template if:true={isLoading}>
+                            <lightning-spinner alternative-text="Loading Cases..." size="large" variant="brand"></lightning-spinner>
+                        </template>
+                        
+                        <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-p-horizontal_medium slds-p-vertical_small filter-header">
+                            <div class="slds-col">
+                                <h2 class="filter-title">All Cases</h2>
+                            </div>
+                            <div class="slds-col slds-grid slds-grid_vertical-align-center">
+                                <div class="slds-m-right_small filter-dropdown-wrapper">
+                                    <c-custom-dropdown
+                                        options={statusOptions}
+                                        value={statusFilter}
+                                        name="status"
+                                        onchange={handleStatusChange}
+                                        placeholder="All Status"
+                                    ></c-custom-dropdown>
+                                </div>
+                                <div class="slds-m-right_small filter-dropdown-wrapper">
+                                    <c-custom-dropdown
+                                        options={priorityOptions}
+                                        value={priorityFilter}
+                                        name="priority"
+                                        onchange={handlePriorityChange}
+                                        placeholder="All Priority"
+                                    ></c-custom-dropdown>
+                                </div>
+                                <div class="search-container-real">
+                                    <lightning-icon icon-name="utility:search" size="xx-small"
+                                        class="slds-m-right_small search-icon-inside"></lightning-icon>
+                                    <input type="text" placeholder="Search cases..." class="search-input-real" oninput={handleSearch}>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. Case Table View -->
+                        <div class="table-container slds-p-horizontal_medium slds-p-bottom_medium slds-p-top_small">
+                            <div class="table-responsive">
+                                <table class="custom-cases-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Case ID</th>
+                                            <th>Title</th>
+                                            <th>Customer</th>
+                                            <th class="slds-text-align_center">Priority</th>
+                                            <th class="slds-text-align_center">Status</th>
+                                            <th>Category</th>
+                                            <th>Assigned To</th>
+                                            <th>Created Date</th>
+                                            <th class="slds-text-align_center">SLA Status</th>
+                                            <th class="slds-text-align_center">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={paginatedCases} for:item="caseItem">
+                                            <tr key={caseItem.id} class="case-row">
+                                                <td class="cell-case-id">
+                                                    {caseItem.caseNumber}
+                                                </td>
+                                                <td class="cell-title" title={caseItem.subject}>{caseItem.subject}</td>
+                                                <td class="cell-customer">{caseItem.customer}</td>
+                                                <td class="slds-text-align_center">
+                                                    <span class={caseItem.priorityClass}>{caseItem.priority}</span>
+                                                </td>
+                                                <td class="slds-text-align_center">
+                                                    <span class={caseItem.statusClass}>{caseItem.status}</span>
+                                                </td>
+                                                <td class="cell-category">{caseItem.category}</td>
+                                                <td class="cell-assigned">{caseItem.assigned}</td>
+                                                <td class="cell-date">{caseItem.createdDate}</td>
+                                                <td class="slds-text-align_center">
+                                                    <span class={caseItem.slaClass}>{caseItem.slaStatus}</span>
+                                                </td>
+                                                <td class="slds-text-align_center cell-actions">
+                                                    <button class="action-btn-eye slds-m-right_xx-small" data-id={caseItem.id} onclick={handleCaseClick} title="View Case Details">
+                                                        <lightning-icon icon-name="utility:preview" size="xx-small" class="eye-icon"></lightning-icon>
+                                                    </button>
+                                                    <template if:true={caseItem.isClosed}>
+                                                        <button class="action-btn-feedback" data-case-number={caseItem.caseNumber} onclick={handleOpenFeedback} title="Give Feedback">
+                                                            <lightning-icon icon-name="utility:favorite" size="xx-small" class="feedback-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                    <template if:false={caseItem.isClosed}>
+                                                        <button class="action-btn-close" data-id={caseItem.id} data-case-number={caseItem.caseNumber} onclick={handleOpenCloseModal} title="Close Case">
+                                                            <lightning-icon icon-name="utility:close" size="xx-small" class="close-case-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Empty State -->
+                            <template if:false={filteredCases.length}>
+                                <div class="slds-align_absolute-center slds-p-around_large empty-state-container">
+                                    <div class="slds-text-align_center">
+                                        <lightning-icon icon-name="utility:search" size="large" class="slds-m-bottom_small empty-icon"></lightning-icon>
+                                        <p class="empty-state-title">No cases found</p>
+                                        <p class="empty-state-subtitle">Try adjusting your filters or search query</p>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <!-- 6. Pagination Footer -->
+                            <template if:true={filteredCases.length}>
+                                <div class="pagination-footer slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-p-top_medium slds-m-top_small">
+                                    <div class="showing-text">
+                                        Showing {showingStart} to {showingEnd} of {totalCasesCount} cases
+                                    </div>
+                                    <div class="pagination-controls slds-grid slds-grid_vertical-align-center">
+                                        <button class="pag-btn" disabled={isFirstPage} onclick={handlePrevious} title="Previous Page">
+                                            <lightning-icon icon-name="utility:chevronleft" size="xx-small" class="pag-arrow-icon"></lightning-icon>
+                                        </button>
+                                        
+                                        <template for:each={pageNumbers} for:item="pg">
+                                            <button key={pg.number} data-page={pg.number} class={pg.className} onclick={handlePageClick}>
+                                                {pg.number}
+                                            </button>
+                                        </template>
+                                        
+                                        <button class="pag-btn" disabled={isLastPage} onclick={handleNext} title="Next Page">
+                                            <lightning-icon icon-name="utility:chevronright" size="xx-small" class="pag-arrow-icon"></lightning-icon>
+                                        </button>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Case Feedback Modal Dialog -->
+     <template if:true={isFeedbackModalOpen}>
+         <c-case-feedback 
+             case-number={selectedCaseNumber} 
+             onclose={handleCloseFeedback}
+         ></c-case-feedback>
+     </template>
+
+     <!-- Custom Close Case Confirmation Modal -->
+     <template if:true={isCloseModalOpen}>
+         <div class="modal-backdrop">
+             <div class="confirm-modal-container">
+                 <div class="confirm-card text-center slds-p-around_large">
+                     <button class="close-modal-btn" onclick={handleCloseCloseModal} title="Cancel">✕</button>
+                     
+                     <div class="red-circle-icon slds-m-bottom_medium">
+                         <svg class="close-icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                             <circle cx="12" cy="12" r="10"></circle>
+                             <line x1="15" y1="9" x2="9" y2="15"></line>
+                             <line x1="9" y1="9" x2="15" y2="15"></line>
+                         </svg>
+                     </div>
+                     
+                     <h3 class="confirm-title slds-m-bottom_small">Close Case {selectedCaseNumber}?</h3>
+                     <p class="confirm-subtitle slds-m-bottom_large">Are you sure you want to close this case? This action will mark the case as resolved and cannot be undone.</p>
+                     
+                     <div class="confirm-actions">
+                         <button class="btn-cancel" onclick={handleCloseCloseModal}>No, Keep Open</button>
+                         <button class="btn-confirm-close" onclick={handleConfirmCloseCase}>Yes, Close Case</button>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </template>
+ </template>

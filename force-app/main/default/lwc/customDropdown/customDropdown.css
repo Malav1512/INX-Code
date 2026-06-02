@@ -1,0 +1,138 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+.dropdown-container {
+    position: relative;
+    width: 100%;
+    /* Keep dropdown above surrounding content */
+}
+
+.dropdown-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 8px 12px;
+    background: #F9FAFB;
+    border: 1.5px solid #d1d5db;
+    border-radius: 6px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease-in-out;
+    box-sizing: border-box;
+}
+
+.dropdown-trigger:hover:not(.disabled) {
+    border-color: #9ca3af;
+}
+
+.dropdown-trigger:focus,
+.dropdown-trigger.open {
+    /* border-color: #ff6b35; */
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+    outline: none;
+}
+
+.dropdown-trigger:not(:focus):not(.open) {
+    background: #F9FAFB;
+}
+
+.dropdown-trigger.disabled {
+    background: #f3f4f6;
+    border-color: #e5e7eb;
+    cursor: not-allowed;
+    color: #9ca3af;
+}
+
+.dropdown-trigger.error {
+    border-color: #ef4444;
+}
+
+.selected-value {
+    font-size: 0.95rem;
+    color: #6B7280;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 8px;
+}
+
+.selected-value.placeholder {
+    color: #6B7280;
+    font-weight: 400;
+}
+
+.chevron-icon {
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s ease-in-out;
+    flex-shrink: 0;
+}
+
+.dropdown-trigger.open .chevron-icon {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 100%;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    padding: 6px;
+    z-index: 9999; /* Ensure options appear on top of all forms and tables */
+    box-sizing: border-box;
+}
+
+/* Custom Scrollbar for Options List */
+.dropdown-menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dropdown-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.dropdown-option {
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: #374151;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    margin-bottom: 2px;
+    box-sizing: border-box;
+}
+
+.dropdown-option:last-child {
+    margin-bottom: 0;
+}
+
+.dropdown-option:hover {
+    background: #f3f4f6;
+    color: #111827;
+}
+
+.dropdown-option.selected-option {
+    background: #e5e7eb;
+    color: #111827;
+}

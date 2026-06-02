@@ -1,0 +1,160 @@
+.module-manager-container {
+    padding: 1rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.manager-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a1f36;
+    margin-bottom: 0.25rem;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.manager-subtitle {
+    font-size: 0.875rem;
+    color: #4f566b;
+}
+
+.modules-grid {
+    margin-top: 1.5rem;
+    min-height: 200px;
+}
+
+.module-card {
+    background: #ffffff;
+    border: 1px solid #e3e8ee;
+    border-radius: 10px;
+    padding: 1.25rem;
+    transition: all 0.25s ease-in-out;
+    position: relative;
+    cursor: grab;
+}
+
+.module-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border-color: #c1c9d2;
+}
+
+.module-card.dragging {
+    opacity: 0.4;
+    border: 2px dashed #639;
+    cursor: grabbing;
+}
+
+.active-card {
+    border-left: 4px solid #10b981;
+}
+
+.inactive-card {
+    border-left: 4px solid #9ca3af;
+    background: #f8fafc;
+}
+
+.card-header {
+    margin-bottom: 0.75rem;
+}
+
+.drag-handle {
+    cursor: grab;
+    color: #a3acb9;
+    transition: color 0.2s;
+}
+
+.drag-handle:hover {
+    color: #4f566b;
+}
+
+.actions lightning-button-icon {
+    --sds-c-icon-color-foreground-default: #8792a2;
+}
+
+.actions lightning-button-icon:hover {
+    --sds-c-icon-color-foreground-default: #3c4257;
+}
+
+.delete-btn:hover {
+    --sds-c-icon-color-foreground-default: #ef4444;
+}
+
+.icon-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fef3c7;
+}
+
+/* Color mappings matching existing portal styling */
+.icon-orange { background: #fff7ed; --sds-c-icon-color-foreground-default: #f97316; }
+.icon-blue { background: #eff6ff; --sds-c-icon-color-foreground-default: #3b82f6; }
+.icon-green { background: #f0fdf4; --sds-c-icon-color-foreground-default: #10b981; }
+.icon-purple { background: #faf5ff; --sds-c-icon-color-foreground-default: #a855f7; }
+.icon-red { background: #fef2f2; --sds-c-icon-color-foreground-default: #ef4444; }
+.icon-teal { background: #f0fdfa; --sds-c-icon-color-foreground-default: #14b8a6; }
+
+.module-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #1a1f36;
+    margin: 0;
+}
+
+.module-api {
+    font-size: 0.75rem;
+    color: #8792a2;
+    margin: 0;
+    font-family: monospace;
+}
+
+.module-desc {
+    font-size: 0.85rem;
+    color: #4f566b;
+    height: 38px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.card-footer {
+    border-top: 1px solid #f4f6f8;
+    padding-top: 0.75rem;
+    font-size: 0.8rem;
+}
+
+.sequence-badge {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.toggle-label {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* Modal styles */
+.modal-header {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-title {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.modal-body {
+    background: #ffffff;
+}
+
+.modal-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}

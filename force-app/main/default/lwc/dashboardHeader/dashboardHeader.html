@@ -1,0 +1,427 @@
+<template>
+    <template if:true={showHeader}>
+        <header class="header-container">
+            <div
+                class="header-inner slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-p-horizontal_large">
+                <!-- Left: Logo and Nav -->
+                <div class="slds-grid slds-grid_vertical-align-center">
+                    <div class={logoContainerClass}>
+                        <img src={partnerLogoUrl} alt="Invixium Logo" class={primaryLogoClass}>
+                        <img src={stickyLogoUrl} alt="Invixium Logo" class={secondaryLogoClass}>
+                    </div>
+
+                    <nav class="nav-menu">
+                        <ul class="slds-list_horizontal">
+                            <!-- Guest User Navigation -->
+                            <template if:true={isGuestUser}>
+                                <li class={homeClass}>
+                                    <a href="javascript:void(0);" onclick={handleHomeClick}>Home</a>
+                                </li>
+                                <li class={knowledgeClass}>
+                                    <a href="javascript:void(0);" onclick={handleKnowledgeClick}>Knowledge Base</a>
+                                </li>
+                            </template>
+
+                            <!-- Authenticated Navigation -->
+                            <template if:false={isGuestUser}>
+                                <!-- Standard Partner Navigation -->
+                                <template if:false={isEndUser}>
+                                    <li class={homeClass}>
+                                        <a href="javascript:void(0);" onclick={handleHomeClick}>Home</a>
+                                    </li>
+                                    <template if:true={showCases}>
+                                        <li class={casesClass}>
+                                            <a href="javascript:void(0);" onclick={handleCasesClick}>Cases</a>
+                                            <span class="badge-count">{openCasesCount}</span>
+                                        </li>
+                                    </template>
+                                    <template if:true={showDevices}>
+                                        <li class={devicesClass}>
+                                            <a href="javascript:void(0);" onclick={handleDevicesClick}>Devices</a>
+                                        </li>
+                                    </template>
+                                    <template if:true={showKnowledge}>
+                                        <li class={knowledgeClass}>
+                                            <a href="javascript:void(0);" onclick={handleKnowledgeClick}>Knowledge Base</a>
+                                        </li>
+                                    </template>
+                                    <template if:true={showReports}>
+                                        <li class={reportsClass}>
+                                            <a href="javascript:void(0);" onclick={handleReportsClick}>Reports</a>
+                                        </li>
+                                    </template>
+                                </template>
+
+                                <!-- End User (Customer) Navigation -->
+                                <template if:true={isEndUser}>
+                                    <li class={homeClass}>
+                                        <a href="javascript:void(0);" onclick={handleHomeClick}>Home</a>
+                                    </li>
+                                    <li class={casesClass}>
+                                        <a href="javascript:void(0);" onclick={handleCasesClick}>My Cases</a>
+                                        <span class="badge-count">{openCasesCount}</span>
+                                    </li>
+                                    <li class={licensesClass}>
+                                        <a href="javascript:void(0);" onclick={handleLicensesClick}>License History</a>
+                                    </li>
+                                </template>
+                            </template>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Right: Actions and Profile -->
+                <div class="slds-grid slds-grid_vertical-align-center">
+                    <template if:true={isGuestUser}>
+                        <button class="login-btn-header" onclick={handleLoginClick}>Login</button>
+                    </template>
+
+                    <template if:false={isGuestUser}>
+                        <div class="header-search slds-m-right_large">
+                        <lightning-icon icon-name="utility:search" size="xx-small"
+                            class="search-icon-nav"></lightning-icon>
+                        <input type="text" placeholder="Search Cases, Customers, Devices..." class="nav-search-input"
+                            oninput={handleSearch} onfocus={handleFocus} onblur={handleBlur} value={searchQuery}>
+                        <template if:true={searchQuery}>
+                            <button class="clear-search-btn" onclick={clearSearch}>
+                                <lightning-icon icon-name="utility:clear" size="xx-small"
+                                    class="clear-icon"></lightning-icon>
+                            </button>
+                        </template>
+
+                        <!-- Global Search Dropdown Popover -->
+                        <template if:true={showSearchResults}>
+                            <div class="search-results-dropdown">
+                                <div class="search-results-inner">
+                                    <template if:true={isSearching}>
+                                        <div class="search-loading slds-p-around_medium slds-text-align_center slds-grid slds-grid_vertical-align-center slds-grid_align-center" style="position: relative; min-height: 60px;">
+                                            <lightning-spinner alternative-text="Searching..." size="small" variant="brand" style="transform: scale(0.7);"></lightning-spinner>
+                                            <span class="searching-text slds-m-left_large">Searching...</span>
+                                        </div>
+                                    </template>
+                                    <template if:false={isSearching}>
+                                        <template if:true={hasSearchResults}>
+                                            <div class="results-list">
+                                                <template for:each={searchResults} for:item="res">
+                                                    <div key={res.id} class="result-item" data-id={res.id} data-type={res.type} onclick={handleResultClick}>
+                                                        <div class="slds-grid slds-grid_vertical-align-center">
+                                                            <div class={res.iconClass}>
+                                                                <lightning-icon icon-name={res.iconName} size="small" class="result-icon"></lightning-icon>
+                                                            </div>
+                                                            <div class="result-text slds-m-left_small">
+                                                                <p class="result-title">{res.title}</p>
+                                                                <p class="result-subtitle">
+                                                                    {res.subtitle}
+                                                                    <template if:true={res.secondaryInfo}> • {res.secondaryInfo}</template>
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                        <template if:false={hasSearchResults}>
+                                            <div class="no-results slds-p-around_medium slds-text-align_center">
+                                                <p class="no-results-title">No results found</p>
+                                                <p class="no-results-desc">We couldn't find anything matching "{searchQuery}"</p>
+                                            </div>
+                                        </template>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div class="notification-wrapper slds-m-right_medium">
+                        <div class="icon-trigger" onclick={toggleNotifications}>
+                            <lightning-icon icon-name="utility:notification" size="x-small"
+                                class="nav-icon-bell"></lightning-icon>
+                            <template if:true={unreadCount}>
+                                <span class="notification-badge">{unreadCount}</span>
+                            </template>
+                        </div>
+
+                        <template if:true={showNotifications}>
+                            <div class="notification-dropdown">
+                                <div class="dropdown-header slds-p-around_medium">
+                                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                        <div>
+                                            <h3 class="dropdown-title">Notifications</h3>
+                                            <p class="dropdown-unread-count">{unreadCountText}</p>
+                                        </div>
+                                        <div class="slds-grid slds-grid_vertical-align-center">
+                                            <button class="mark-read-btn slds-m-right_medium"
+                                                onclick={markAllAsRead}>Mark all as read</button>
+                                            <button class="close-notif-btn" onclick={toggleNotifications}>
+                                                <lightning-icon icon-name="utility:close" size="xx-small"
+                                                    class="close-icon"></lightning-icon>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="notification-list">
+                                    <template if:true={hasNotifications}>
+                                        <template for:each={formattedNotifications} for:item="notif">
+                                            <div key={notif.id} class={notif.itemClass} data-id={notif.id}
+                                                onclick={handleNotifClick}>
+                                                <div class="notif-row">
+                                                    <div class="notif-content">
+                                                        <h4 class="notif-title">{notif.title}</h4>
+                                                        <p class="notif-body">{notif.body}</p>
+                                                        <div class="notif-footer-row slds-m-top_x-small">
+                                                            <span class="notif-time">{notif.time}</span>
+                                                            <span class={notif.badgeClass}>{notif.priority}</span>
+                                                        </div>
+                                                    </div>
+                                                    <template if:true={notif.unread}>
+                                                        <div class="unread-dot"></div>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </template>
+                                    <template if:false={hasNotifications}>
+                                        <div class="empty-state-dropdown slds-p-around_medium slds-text-align_center">
+                                            <lightning-icon icon-name="utility:notification_settings" size="small" class="empty-icon"></lightning-icon>
+                                            <p class="empty-title slds-m-top_small">No notifications</p>
+                                            <p class="empty-desc">You are all caught up!</p>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="dropdown-footer slds-p-around_small">
+                                    <button class="view-all-btn" onclick={navigateToAllNotifications}>View all
+                                        notifications</button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Modal Backdrop for Details (Image 2) -->
+                    <template if:true={showModal}>
+                        <div class="modal-backdrop">
+                            <div class="modal-card">
+                                <!-- Modal Header -->
+                                <div
+                                    class="modal-header slds-p-around_medium slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                    <div>
+                                        <h2 class="modal-title">{selectedNotif.title}</h2>
+                                        <p class="modal-subtitle">notif-{selectedNotif.id}</p>
+                                    </div>
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        <span class={modalPriorityBadgeClass}>{selectedNotif.priority}</span>
+                                        <button class="modal-close-btn slds-m-left_medium" onclick={closeModal}>
+                                            <lightning-icon icon-name="utility:close" size="x-small"
+                                                class="close-icon"></lightning-icon>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Modal Body -->
+                                <div class="modal-body slds-p-around_medium">
+                                    <!-- High Priority Alert -->
+                                    <template if:true={isHighPriority}>
+                                        <div
+                                            class="high-priority-alert slds-p-around_medium slds-m-bottom_medium slds-grid slds-grid_vertical-align-start">
+                                            <lightning-icon icon-name="utility:warning" size="small"
+                                                class="alert-icon slds-m-right_small"></lightning-icon>
+                                            <div>
+                                                <h4 class="alert-title">High Priority Notification</h4>
+                                                <p class="alert-desc">This notification requires immediate attention.
+                                                    Please review and take appropriate action.</p>
+                                            </div>
+                                        </div>
+                                    </template>
+
+                                    <!-- Section: Details -->
+                                    <div class="modal-section slds-m-bottom_medium">
+                                        <h3 class="section-title">Notification Details</h3>
+                                        <div class="slds-grid slds-wrap slds-m-top_small">
+                                            <div class="slds-size_1-of-2">
+                                                <span class="detail-label">Type</span>
+                                                <p class="detail-value">{selectedNotif.type}</p>
+                                            </div>
+                                            <div class="slds-size_1-of-2">
+                                                <span class="detail-label">Time</span>
+                                                <p class="detail-value">{selectedNotif.time}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="modal-divider slds-m-vertical_medium"></div>
+
+                                    <!-- Section: Message -->
+                                    <div class="modal-section slds-m-bottom_medium">
+                                        <h3 class="section-title">Message</h3>
+                                        <p class="message-content slds-m-top_small">{selectedNotif.body}</p>
+                                    </div>
+
+                                    <div class="modal-divider slds-m-vertical_medium"></div>
+
+                                    <!-- Section: Status -->
+                                    <div class="modal-section">
+                                        <h3 class="section-title">Status</h3>
+                                        <div class="slds-grid slds-wrap slds-m-top_small">
+                                            <div class="slds-size_1-of-2">
+                                                <span class="detail-label">Priority Level</span>
+                                                <p class="detail-value">{priorityLabel}</p>
+                                            </div>
+                                            <div class="slds-size_1-of-2">
+                                                <span class="detail-label">Read Status</span>
+                                                <p class="detail-value">{readStatusLabel}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Modal Footer Actions -->
+                                <div class="modal-footer slds-p-around_medium slds-grid slds-grid_align-end">
+                                    <button class="modal-btn outline-btn slds-m-right_small"
+                                        onclick={closeModal}>Close</button>
+                                    <template if:true={selectedNotif.unread}>
+                                        <button class="modal-btn outline-btn slds-m-right_small"
+                                            onclick={markSelectedAsRead}>Mark as Read</button>
+                                    </template>
+                                    <button class="modal-btn solid-btn"
+                                        onclick={handleRedirect}>{redirectButtonLabel}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Profile Edit Modal -->
+                    <template if:true={showProfileModal}>
+                        <div class="modal-backdrop">
+                            <div class="profile-modal-card">
+                                <!-- Modal Header -->
+                                <div class="profile-modal-header slds-p-around_medium slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                    <div>
+                                        <h2 class="profile-modal-title">Update Profile</h2>
+                                        <p class="profile-modal-subtitle">Update your profile information below.</p>
+                                    </div>
+                                    <button class="profile-modal-close-btn" onclick={closeProfileModal}>
+                                        <lightning-icon icon-name="utility:close" size="x-small" class="close-icon-svg"></lightning-icon>
+                                    </button>
+                                </div>
+
+                                <!-- Modal Body -->
+                                <div class="profile-modal-body slds-p-around_medium">
+                                    <!-- Profile Photo Upload -->
+                                    <div class="profile-photo-section slds-m-bottom_medium">
+                                        <div class="profile-photo-container">
+                                            <div class="profile-photo-wrapper">
+                                                <template if:true={userPhotoUrl}>
+                                                    <img src={userPhotoUrl} alt="Profile Photo" class="modal-avatar-img">
+                                                </template>
+                                                <template if:false={userPhotoUrl}>
+                                                    <div class="modal-avatar-initials">{userInitials}</div>
+                                                </template>
+                                                <!-- Hover Overlay -->
+                                                <div class="photo-overlay" onclick={triggerPhotoUpload}>
+                                                    <lightning-icon icon-name="utility:camera" size="small" class="photo-camera-icon"></lightning-icon>
+                                                </div>
+                                            </div>
+                                            <div class="profile-photo-info">
+                                                <p class="profile-photo-subtitle">PNG, JPG or GIF (max 2MB)</p>
+                                                <div class="upload-btn-container">
+                                                    <button class="profile-photo-upload-btn" onclick={triggerPhotoUpload} disabled={isSavingProfile}>
+                                                        Upload New
+                                                    </button>
+                                                    <template if:true={isUploadingPhoto}>
+                                                        <span class="uploading-text slds-m-left_small">Uploading...</span>
+                                                    </template>
+                                                </div>
+                                                <input type="file" accept="image/png, image/jpeg, image/gif" class="slds-hide" onchange={handleFileChange} disabled={isSavingProfile}>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="slds-m-bottom_medium">
+                                        <label class="custom-field-label">First Name</label>
+                                        <input type="text" class="custom-field-input" value={firstNameVal} oninput={handleFirstNameChange} placeholder="First Name">
+                                    </div>
+                                    <div class="slds-m-bottom_medium">
+                                        <label class="custom-field-label">Last Name</label>
+                                        <input type="text" class="custom-field-input" value={lastNameVal} oninput={handleLastNameChange} placeholder="Last Name">
+                                    </div>
+                                    <div class="slds-m-bottom_medium">
+                                        <label class="custom-field-label">Email</label>
+                                        <input type="email" class="custom-field-input" value={emailVal} oninput={handleEmailChange} placeholder="john.doe@example.com">
+                                    </div>
+                                </div>
+
+                                <!-- Modal Footer -->
+                                <div class="profile-modal-footer slds-p-around_medium slds-grid slds-grid_align-end">
+                                    <button class="profile-modal-btn profile-outline-btn slds-m-right_small" onclick={closeProfileModal} disabled={isSavingProfile}>Cancel</button>
+                                    <button class="profile-modal-btn profile-solid-btn" onclick={handleUpdateProfile} disabled={isSavingProfile}>
+                                        <template if:true={isSavingProfile}>Updating...</template>
+                                        <template if:false={isSavingProfile}>Update Profile</template>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <div class="profile-wrapper">
+                        <div class="profile-container slds-grid slds-grid_vertical-align-center"
+                            onclick={toggleProfileMenu}>
+                            <template if:true={userPhotoUrl}>
+                                <img src={userPhotoUrl} alt="User Profile" class="avatar-img slds-m-right_small">
+                            </template>
+                            <template if:false={userPhotoUrl}>
+                                <div class="avatar slds-m-right_small">{userInitials}</div>
+                            </template>
+                            <span class="user-name">{userName}</span>
+                        </div>
+
+                        <!-- Profile Dropdown Popover (ProfileBar) -->
+                        <template if:true={showProfileMenu}>
+                            <div class="profile-dropdown-overlay" onclick={closeProfileMenu}></div>
+                            <div class="profile-dropdown-card">
+                                <!-- Popover Header -->
+                                <div class="profile-dropdown-header slds-p-horizontal_medium slds-p-vertical_small slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                    <div>
+                                        <h3 class="profile-menu-title">Profile</h3>
+                                        <p class="profile-menu-subtitle">Account settings</p>
+                                    </div>
+                                    <button class="close-profile-menu-btn" onclick={closeProfileMenu}>
+                                        <lightning-icon icon-name="utility:close" size="xx-small" class="close-icon-svg"></lightning-icon>
+                                    </button>
+                                </div>
+                                
+                                <!-- User Info Area -->
+                                <div class="profile-user-info-row slds-p-around_medium slds-grid slds-grid_vertical-align-center">
+                                    <template if:true={userPhotoUrl}>
+                                        <img src={userPhotoUrl} alt="User Profile" class="avatar-img-large slds-m-right_medium">
+                                    </template>
+                                    <template if:false={userPhotoUrl}>
+                                        <div class="profile-avatar-large slds-m-right_medium">
+                                            {userFirstInitial}
+                                        </div>
+                                    </template>
+                                    <div class="profile-text-info">
+                                        <h4 class="profile-display-name">{userName}</h4>
+                                        <p class="profile-display-email">{userEmail}</p>
+                                        <p class="profile-display-role">{userTitle}</p>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="profile-menu-actions slds-p-horizontal_medium slds-p-bottom_medium">
+                                    <button class="profile-action-capsule slds-m-bottom_small" onclick={openProfileModal}>
+                                        <lightning-icon icon-name="utility:user" size="x-small" class="action-icon-svg"></lightning-icon>
+                                        <span>Update Profile</span>
+                                    </button>
+                                    <button class="profile-action-capsule signout-action-capsule" onclick={handleLogout}>
+                                        <lightning-icon icon-name="utility:logout" size="x-small" class="action-icon-svg signout-icon-svg"></lightning-icon>
+                                        <span>Sign Out</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </header>
+    </template>
+</template>

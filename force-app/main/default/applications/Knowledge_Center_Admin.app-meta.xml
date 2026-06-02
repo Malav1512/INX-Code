@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#2563eb</headerColor>
+    </brand>
+    <formFactors>Large</formFactors>
+    <label>Knowledge Center Admin</label>
+    <navType>Standard</navType>
+    <tabs>Knowledge_Center_CMS</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

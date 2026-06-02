@@ -1,0 +1,196 @@
+/* Premium IXM WEB User Manual Styles */
+.manual-layout-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items: start;
+    margin-top: 8px;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.manual-left-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.manual-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 10px 0;
+}
+
+.manual-description {
+    font-size: 13px;
+    color: #4b5563;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.manual-included-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.manual-included-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin: 0 0 10px 0;
+}
+
+.manual-included-list {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin: 0;
+}
+
+.manual-included-list li {
+    font-size: 12.5px;
+    color: #1e40af;
+    line-height: 1.7;
+    margin-bottom: 6px;
+}
+
+.manual-included-list li:last-child {
+    margin-bottom: 0;
+}
+
+.manual-access-btn {
+    background: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    width: fit-content;
+    transition: background 0.2s ease;
+}
+
+.manual-access-btn:hover {
+    background: #1f2937;
+}
+
+.manual-btn-icon {
+    stroke: #ffffff;
+}
+
+.manual-metadata-footer {
+    display: flex;
+    gap: 48px;
+    margin-top: 32px;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 20px;
+}
+
+.meta-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.meta-info-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.meta-info-value {
+    font-size: 11.5px;
+    color: #6b7280;
+    line-height: 1.4;
+}
+
+.support-email-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.support-email-link:hover {
+    text-decoration: underline;
+}
+
+.manual-right-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.quicklinks-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 16px 0;
+}
+
+.quicklinks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.quicklink-item-row {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quicklink-item-row:hover {
+    transform: translateX(4px);
+    border-color: #3b82f6;
+    background: #eff6ff;
+    box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.08);
+}
+
+.quicklink-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quicklink-icon {
+    color: #6b7280;
+    transition: color 0.2s ease;
+}
+
+.quicklink-item-row:hover .quicklink-icon {
+    color: #3b82f6;
+}
+
+.quicklink-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+    transition: color 0.2s ease;
+}
+
+.quicklink-item-row:hover .quicklink-text {
+    color: #2563eb;
+}
+
+@media (max-width: 768px) {
+    .manual-layout-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .manual-metadata-footer {
+        flex-direction: column;
+        gap: 16px;
+    }
+}

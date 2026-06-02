@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pricebook_type__c</fullName>
+    <label>Pricebook type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>MST 1</fullName>
+                <default>false</default>
+                <label>MST 1</label>
+            </value>
+            <value>
+                <fullName>MST 2</fullName>
+                <default>false</default>
+                <label>MST 2</label>
+            </value>
+            <value>
+                <fullName>MST 3</fullName>
+                <default>false</default>
+                <label>MST 3</label>
+            </value>
+            <value>
+                <fullName>MST 4</fullName>
+                <default>false</default>
+                <label>MST 4</label>
+            </value>
+            <value>
+                <fullName>SH Dealer</fullName>
+                <default>false</default>
+                <label>SH Dealer</label>
+            </value>
+            <value>
+                <fullName>SH Distributor</fullName>
+                <default>false</default>
+                <label>SH Distributor</label>
+            </value>
+            <value>
+                <fullName>SHPBMNA</fullName>
+                <default>false</default>
+                <label>SHPBMNA</label>
+            </value>
+            <value>
+                <fullName>SHPBMA</fullName>
+                <default>false</default>
+                <label>SHPBMA</label>
+            </value>
+            <value>
+                <fullName>PBMSI</fullName>
+                <default>false</default>
+                <label>PBMSI</label>
+            </value>
+            <value>
+                <fullName>PBMB</fullName>
+                <default>false</default>
+                <label>PBMB</label>
+            </value>
+            <value>
+                <fullName>PBMS</fullName>
+                <default>false</default>
+                <label>PBMS</label>
+            </value>
+            <value>
+                <fullName>PBMG</fullName>
+                <default>false</default>
+                <label>PBMG</label>
+            </value>
+            <value>
+                <fullName>End User/MSRP</fullName>
+                <default>false</default>
+                <label>End User/MSRP</label>
+            </value>
+            <value>
+                <fullName>Access End User</fullName>
+                <default>false</default>
+                <label>Access End User</label>
+            </value>
+            <value>
+                <fullName>SI ROW - System Integrator</fullName>
+                <default>false</default>
+                <label>SI ROW - System Integrator</label>
+            </value>
+            <value>
+                <fullName>DIST ROW - Sub-Distributor</fullName>
+                <default>false</default>
+                <label>DIST ROW - Sub-Distributor</label>
+            </value>
+            <value>
+                <fullName>VAR ROW - Distributor</fullName>
+                <default>false</default>
+                <label>VAR ROW - Distributor</label>
+            </value>
+            <value>
+                <fullName>SI NA - System Integrator</fullName>
+                <default>false</default>
+                <label>SI NA - System Integrator</label>
+            </value>
+            <value>
+                <fullName>ACM NA - Access Control Manufacter</fullName>
+                <default>false</default>
+                <label>ACM NA - Access Control Manufacter</label>
+            </value>
+            <value>
+                <fullName>VAR NA - Distributor</fullName>
+                <default>false</default>
+                <label>VAR NA - Distributor</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

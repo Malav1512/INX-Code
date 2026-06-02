@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Color__c</fullName>
+    <label>Product Color</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Brushed Aluminum</fullName>
+                <default>false</default>
+                <label>BA - Brushed Aluminum</label>
+            </value>
+            <value>
+                <fullName>BL - Black</fullName>
+                <default>false</default>
+                <label>BL - Black</label>
+            </value>
+            <value>
+                <fullName>BLC - Black w/ Chrome</fullName>
+                <default>false</default>
+                <label>BLC - Black w/ Chrome</label>
+            </value>
+            <value>
+                <fullName>Black and Copper</fullName>
+                <default>false</default>
+                <label>BLCP - Black w/ Copper</label>
+            </value>
+            <value>
+                <fullName>BLT - Black w/ Titanium</fullName>
+                <default>false</default>
+                <label>BLT - Black w/ Titanium</label>
+            </value>
+            <value>
+                <fullName>WHG - White w/ Gold</fullName>
+                <default>false</default>
+                <label>WHG - White w/ Gold</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

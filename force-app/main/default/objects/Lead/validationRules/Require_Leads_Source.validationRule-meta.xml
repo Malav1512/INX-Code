@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Leads_Source</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL( Leads_Source__c , &quot; &quot;)</errorConditionFormula>
+    <errorDisplayField>Leads_Source__c</errorDisplayField>
+    <errorMessage>Leads source cannot be blank</errorMessage>
+</ValidationRule>

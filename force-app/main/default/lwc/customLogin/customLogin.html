@@ -1,0 +1,115 @@
+<template>
+    <div class="particles-container" lwc:dom="manual"></div>
+    <!-- 1. LOGIN VIEW -->
+    <template if:false={isForgotPasswordView}>
+        <div class="login-wrapper slds-grid slds-grid_vertical slds-grid_vertical-align-center slds-grid_align-center">
+            <div class="login-card slds-p-around_xx-large">
+                <!-- Icon Header -->
+                <div class="slds-grid slds-grid_vertical slds-grid_vertical-align-center slds-m-bottom_large">
+                    <div class="user-icon-circle slds-m-bottom_medium">
+                        <lightning-icon icon-name="utility:user" size="medium" class="icon-white"></lightning-icon>
+                    </div>
+                    <h1 class="portal-title">Invixium Portal</h1>
+                    <p class="portal-subtitle">Sign in to access your account</p>
+                </div>
+
+                <!-- Form -->
+                <div class="login-form">
+                    <template if:true={errorMessage}>
+                        <div class="error-msg slds-m-bottom_medium">{errorMessage}</div>
+                    </template>
+
+                    <div class="slds-form-element slds-m-bottom_medium">
+                        <label class="input-label" for="username">Email</label>
+                        <div class="input-container">
+                            <lightning-icon icon-name="utility:email" size="xx-small" class="input-icon"></lightning-icon>
+                            <input type="text" id="username" placeholder="partner@example.com" class="custom-input-login"
+                                value={username} oninput={handleUsernameChange}>
+                        </div>
+                    </div>
+
+                    <div class="slds-form-element slds-m-bottom_large">
+                        <label class="input-label" for="password">Password</label>
+                        <div class="input-container">
+                            <lightning-icon icon-name="utility:lock" size="xx-small" class="input-icon"></lightning-icon>
+                            <input type={passwordInputType} id="password" placeholder="••••••••" class="custom-input-login"
+                                value={password} oninput={handlePasswordChange}>
+                            <lightning-icon icon-name={passwordIconName} size="xx-small"
+                                class="input-icon-right" onclick={togglePasswordVisibility} style="cursor: pointer;"></lightning-icon>
+                        </div>
+                    </div>
+
+                    <button class="sign-in-btn slds-m-bottom_medium" onclick={handleLogin}>Sign In</button>
+
+                    <!-- Footer Links -->
+                    <div class="slds-grid slds-grid_vertical slds-grid_vertical-align-center">
+                        <a href="javascript:void(0);" class="footer-link slds-m-bottom_x-small"
+                            onclick={handleForgotPasswordClick}>Forgot your password?</a>
+                        <a href="javascript:void(0);" class="footer-link"
+                            onclick={handleBackToHome}>Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 2. FORGOT PASSWORD VIEW -->
+    <template if:true={isForgotPasswordView}>
+        <div class="login-wrapper slds-grid slds-grid_vertical slds-grid_vertical-align-center slds-grid_align-center">
+            <div class="login-card slds-p-around_xx-large">
+                <!-- Icon Header -->
+                <div class="slds-grid slds-grid_vertical slds-grid_vertical-align-center slds-m-bottom_large">
+                    <div class="user-icon-circle slds-m-bottom_medium">
+                        <lightning-icon icon-name="utility:email" size="medium" class="icon-white"></lightning-icon>
+                    </div>
+                    <h1 class="portal-title">Forgot Password</h1>
+                    <p class="portal-subtitle">
+                        <template if:false={isResetLinkSent}>
+                            Enter your email address and we'll send you a reset link
+                        </template>
+                        <template if:true={isResetLinkSent}>
+                            Check your email to reset your password
+                        </template>
+                    </p>
+                </div>
+
+                <!-- Form -->
+                <div class="login-form">
+                    <template if:true={forgotPasswordError}>
+                        <div class="error-msg slds-m-bottom_medium">{forgotPasswordError}</div>
+                    </template>
+
+                    <template if:false={isResetLinkSent}>
+                        <div class="slds-form-element slds-m-bottom_large">
+                            <label class="input-label" for="forgot-email">Email Address</label>
+                            <div class="input-container">
+                                <lightning-icon icon-name="utility:email" size="xx-small" class="input-icon"></lightning-icon>
+                                <input type="email" id="forgot-email" placeholder="your-email@example.com" class="custom-input-login"
+                                    value={forgotPasswordEmail} oninput={handleForgotEmailChange}>
+                            </div>
+                        </div>
+
+                        <button class="sign-in-btn slds-m-bottom_medium" onclick={handleSendResetLink} disabled={isSendingReset}>
+                            <template if:true={isSendingReset}>Sending...</template>
+                            <template if:false={isSendingReset}>Send Reset Link</template>
+                        </button>
+                    </template>
+
+                    <template if:true={isResetLinkSent}>
+                        <div class="success-msg slds-m-bottom_large">
+                            Reset link has been sent successfully. Please check your inbox.
+                        </div>
+                    </template>
+
+                    <!-- Back to Login Link -->
+                    <div class="slds-grid slds-grid_vertical slds-grid_vertical-align-center">
+                        <a href="javascript:void(0);" class="footer-link" onclick={handleBackToLogin}>
+                            <lightning-icon icon-name="utility:back" size="xx-small" class="link-icon"></lightning-icon>
+                            Back to Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

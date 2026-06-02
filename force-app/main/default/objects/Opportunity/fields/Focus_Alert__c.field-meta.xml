@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Focus_Alert__c</fullName>
+    <businessStatus>Hidden</businessStatus>
+    <externalId>false</externalId>
+    <formula>IF(Last_Date_of_Quarter__c - Today() &lt; 30, IMAGE(&quot;/img/samples/flag_red.gif&quot;, &quot;red&quot;, 15, 15) &amp; &quot;   Only few days remaining for the Quarter end, please close the opportunity ASAP.&quot;&amp; BR(),IMAGE(&quot;/img/samples/flag_green.gif&quot;, &quot;green&quot;, 15, 15) &amp; TEXT(Last_Date_of_Quarter__c - Today()) &amp; &quot; days left in Quarter End&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Focus Alert</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

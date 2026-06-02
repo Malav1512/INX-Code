@@ -1,0 +1,197 @@
+.content-header-box {
+    margin-bottom: 20px;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.pane-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.pane-description {
+    font-size: 13px;
+    font-weight: 400;
+    color: #4b5563;
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+/* Search Bar */
+.search-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 20px;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.search-input-field {
+    width: 100%;
+    height: 42px;
+    padding: 0 16px 0 44px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #111827;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.search-input-field:focus {
+    background: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.search-input-field::placeholder {
+    color: #9ca3af;
+}
+
+.search-input-icon {
+    position: absolute;
+    left: 14px;
+    color: #9ca3af;
+    pointer-events: none;
+}
+
+/* Accordion */
+.accordion-list {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.accordion-row-item {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.accordion-row-item:last-child {
+    border-bottom: none;
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: #ffffff;
+    transition: background 0.2s ease;
+    cursor: pointer;
+}
+
+.accordion-header:hover {
+    background: #f9fafb;
+}
+
+.accordion-left {
+    display: flex;
+    align-items: center;
+}
+
+.accordion-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.chevron-icon {
+    --slds-c-icon-color-foreground: #111827;
+}
+
+.accordion-right-chevron {
+    --slds-c-icon-color-foreground: #9ca3af;
+}
+
+.accordion-body {
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* Videos Grid Layout */
+.video-grid-container {
+    padding: 4px 0;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.video-card-item {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.video-card-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+}
+
+.video-card-thumbnail {
+    background: #dbeafe;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background 0.3s ease;
+}
+
+.video-card-item:hover .video-card-thumbnail {
+    background: #93c5fd;
+}
+
+.play-circle-overlay {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.06);
+    transition: all 0.2s ease;
+}
+
+.video-card-item:hover .play-circle-overlay {
+    transform: scale(1.08);
+}
+
+.play-svg {
+    color: #3b82f6;
+    margin-left: 2px;
+}
+
+.video-card-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.video-card-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.3;
+}
+
+.video-card-date {
+    font-size: 10px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/* Empty State */
+.empty-state-box {
+    background: #f9fafb;
+    border-radius: 8px;
+    border: 1px dashed #cbd5e1;
+    margin: 12px 0;
+}
+
+.empty-state-text {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 500;
+}

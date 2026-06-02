@@ -1,0 +1,962 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Cloud_User</fullName>
+    <active>true</active>
+    <label>Sales Cloud User</label>
+    <picklistValues>
+        <picklist>Access_Systems__c</picklist>
+        <values>
+            <fullName>Avigilon</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Brivo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Feenics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Galaxy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gallagher</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Genetec</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Honeywell - ProWatch</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Honeywell - WinPak</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JCI - CCure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LenelS2 - NetBox</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LenelS2 - OnGuard</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nedap</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Open Options</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paxton</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RS2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Schneider - Access Expert</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Schneider - Security Expert</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>AccountSource</picklist>
+        <values>
+            <fullName>Advertisement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Business Cards</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CP Login</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaigns</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Employee Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>External Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IXM Web Activation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phone-in</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public Relations</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchase Lists</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Registered Project</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Seminar - Internal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Seminar - Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Social Media</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Walk-in</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Website</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Word of mouth</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Incoterms__c</picklist>
+        <values>
+            <fullName>CIF DEST</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DAP ORIGIN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DDP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DESTINATION</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EXW%2C Toronto</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Industry</picklist>
+        <values>
+            <fullName>Aerospace %26 Defense</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Agriculture</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Banking</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Biotechnology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chemicals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Communications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Construction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consulting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Datacenters</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Energy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Enterprise%2FCorporate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entertainment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Environmental</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Food %26 Beverage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Healthcare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Higher Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Home Automation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hospitality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IT Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>K-12 Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Machinery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Media</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mining</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not For Profit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OEM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pharmaceuticals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recreation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Security%2C Surveillance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shipping</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sports Venue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telecommunications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Time %26 Attendance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transportation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Utilities</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Lead_Source__c</picklist>
+        <values>
+            <fullName>Advertisement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Business Cards</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaigns</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Employee Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>External Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public Relations</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchase Lists</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Registered Project</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Seminar - Internal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Seminar - Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Social Media</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Website</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Word of mouth</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Lead_Status__c</picklist>
+        <values>
+            <fullName>Contacted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Donkey</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MQL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Nurturable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SQL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Nurturable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Strategic Focus</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Ownership</picklist>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Private</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subsidiary</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payment_Terms__c</picklist>
+        <values>
+            <fullName>1%25 10 N30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10%25-40%25-50%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10%25-90%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10%2F90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>100%25 Advance with PO</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>10DAYS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>120 DAYS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15DAYS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%25 10 N30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20%25 %2F 80%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20%2F20%2F60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>21 DAYS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25%25 75%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25%25%2F75%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25%25%2F75%25N30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30%25-30%25-40%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30%2570%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30%2F70</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30DAYS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30DAYS%2C 10%25 HB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>40%25-60%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>40%2530%2530%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>40-60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>45DAYS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50%25 25%25 25%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50%25 45%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50%25 50%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50%25 50%25 NET 30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50%25%2F50%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50%25-50%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50%2F50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>60%25-40%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>60DAYS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>70%25 - 30%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>90DAYS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CAD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CUSTOM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IMMEDIATE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>INTERNAL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LC-45</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LC-SIGHT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N15</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N45</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N60%2B10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NET 120 DAYS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NET 180 DAYS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NET 50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Set</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PRE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PREPAY 30%2F20%2F50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Special terms%2C see notes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TBD</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rating</picklist>
+        <values>
+            <fullName>Cold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hot</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Warm</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Region__c</picklist>
+        <values>
+            <fullName>ASEAN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Africa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Africa SH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Asia SH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Europe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Europe SH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>House</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>India</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>India SH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Intercompany</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LatAm</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ME SH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mara</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Middle East</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>North_America</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pacific</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saudi Arabia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>South Africa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>South India</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UAE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UAE SH</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reseller_Class__c</picklist>
+        <values>
+            <fullName>ACM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consultant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dealer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>End User</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Installer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sub-distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>System Integrator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Value Added Reseller</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>SLA__c</picklist>
+        <values>
+            <fullName>Gold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Platinum</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Silver</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>ACM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>End User</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>System Integrator</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Vertical__c</picklist>
+        <values>
+            <fullName>Access</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Hitachi Finger vein</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IoT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Time%2FAttendance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Visitor Management</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>pw_cc__BillingAddressStatus__c</picklist>
+        <values>
+            <fullName>Ambiguous</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Corrected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not checked</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Not matched</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Parsed but not found</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verified</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>pw_cc__ShippingAddressStatus__c</picklist>
+        <values>
+            <fullName>Ambiguous</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Corrected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not checked</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Not matched</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Parsed but not found</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verified</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

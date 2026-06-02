@@ -1,0 +1,381 @@
+/* General Wrapper and Fonts */
+.customer-mgmt-wrapper {
+    background: #f7f8fa;
+    min-height: 100vh;
+    color: #111827;
+}
+
+.content-center-1440 {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* Page Header */
+.header-container-page-cm {
+    margin-bottom: 2rem;
+}
+
+.page-title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 27px;
+    color: #111827;
+    margin: 0;
+}
+
+.page-subtitle {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 16px;
+    margin: 0;
+}
+
+.btn-primary-orange {
+    background: #fd6533;
+    color: #fff;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(253, 101, 51, 0.2);
+    --slds-c-icon-color-foreground: #fff;
+}
+
+.btn-primary-orange:hover {
+    background: #e04f1e;
+    box-shadow: 0 6px 8px -1px rgba(253, 101, 51, 0.3);
+}
+
+/* Stat Cards */
+.stat-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    height: 92px;
+    padding: 16px;
+    transition: all 0.2s ease-in-out;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.stat-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Stat Icon Backgrounds & Foreground Colors */
+.stat-blue-bg {
+    background: #dbeafe;
+    --slds-c-icon-color-foreground: #2563eb;
+    --slds-c-icon-color-background: transparent;
+}
+
+.stat-green-bg {
+    background: #dcfce7;
+    --slds-c-icon-color-foreground: #10b981;
+    --slds-c-icon-color-background: transparent;
+}
+
+.stat-orange-bg {
+    background: rgba(253, 101, 51, 0.13);
+    --slds-c-icon-color-foreground: #fd6533;
+    --slds-c-icon-color-background: transparent;
+}
+
+.stat-yellow-bg {
+    background: #fef9c2;
+    --slds-c-icon-color-foreground: #d97706;
+    --slds-c-icon-color-background: transparent;
+}
+
+/* Force LWC to respect custom backgrounds for standard icons inside stat boxes */
+.stat-icon-box lightning-icon {
+    --slds-c-icon-color-background: transparent;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 600;
+    color: #111827;
+    line-height: 30px;
+    margin: 0;
+}
+
+.stat-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: #6b7280;
+    line-height: 16px;
+    margin: 0;
+}
+
+/* All Customers Card Container */
+.customer-card-parent {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    height: 100%;
+}
+
+.filter-bar {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.filter-header-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #111827;
+    margin: 0;
+}
+
+.search-box {
+    position: relative;
+    width: 320px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    --slds-c-icon-color-foreground: #6b7280;
+}
+
+.custom-search-input {
+    width: 100%;
+    background: #f3f3f5;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    height: 36px;
+    padding: 4px 12px 4px 40px;
+    font-size: 14px;
+    color: #111827;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.custom-search-input::placeholder {
+    color: #6b7280;
+}
+
+.custom-search-input:focus {
+    border-color: #fd6533;
+    background: #fff;
+    box-shadow: 0 0 0 2px rgba(253, 101, 51, 0.15);
+}
+
+/* Customer Card */
+.customer-card {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.customer-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.cust-icon-box {
+    width: 48px;
+    height: 48px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    --slds-c-icon-color-background: transparent;
+    --slds-c-icon-color-foreground: #6b7280;
+}
+
+.cust-icon-box lightning-icon {
+    --slds-c-icon-color-background: transparent;
+}
+
+.cust-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+    line-height: 24px;
+}
+
+.cust-id {
+    font-size: 12px;
+    font-weight: 400;
+    color: #6b7280;
+    margin: 0;
+    line-height: 16px;
+}
+
+/* Status Badges */
+.status-active {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+}
+
+/* Card Meta Section */
+.card-meta-section {
+    margin-top: 1rem;
+}
+
+.meta-icon {
+    --slds-c-icon-color-foreground: #6b7280;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.meta-text {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 20px;
+}
+
+.meta-label {
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 400;
+}
+
+.meta-contact-text {
+    font-size: 12px;
+    color: #111827;
+    font-weight: 400;
+}
+
+/* Card Metrics */
+.card-metrics {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    background: transparent;
+    padding: 12px 16px;
+}
+
+.metric-item {
+    display: flex;
+    align-items: center;
+}
+
+.metric-icon {
+    --slds-c-icon-color-foreground: #6b7280;
+    flex-shrink: 0;
+}
+
+.metric-icon-orange {
+    --slds-c-icon-color-foreground: #f54900;
+    flex-shrink: 0;
+}
+
+.metric-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: #111827;
+}
+
+.metric-value-orange {
+    font-size: 14px;
+    font-weight: 500;
+    color: #f54900;
+}
+
+.metric-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: #6b7280;
+    margin-right: 4px;
+}
+
+/* Card Actions */
+.card-actions {
+    background: #fff;
+    padding: 16px;
+    border-top: none;
+}
+
+.action-btn {
+    flex: 1;
+    height: 32px;
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    font-weight: 500;
+    font-size: 14px;
+    color: #111827;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    --slds-c-icon-color-foreground: #111827;
+}
+
+.action-btn:hover {
+    background: #f9fafb;
+    border-color: #d1d5db;
+}
+
+/* Utility styles */
+.btn-icon-white {
+    --slds-c-icon-color-foreground: #fff;
+}
+
+/* --- Empty State --- */
+.empty-state-container {
+    min-height: 150px;
+    width: 100%;
+}
+.empty-icon {
+    --slds-c-icon-color-foreground: #94a3b8;
+}
+.empty-state-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-top: 0.5rem;
+}
+.empty-state-subtitle {
+    font-size: 0.85rem;
+    color: #64748b;
+}

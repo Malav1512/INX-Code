@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2_Q9_Score__c</fullName>
+    <description>Score - Are there any integrations with third party systems (Access Control, HRMS, or VMS) required? Please provide the name of the provider, software name, and version</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Score - Are there any integrations with third party systems (Access Control, HRMS, or VMS) required? Please provide the name of the provider, software name, and version</inlineHelpText>
+    <label>B2-Q9 Score</label>
+    <precision>2</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
