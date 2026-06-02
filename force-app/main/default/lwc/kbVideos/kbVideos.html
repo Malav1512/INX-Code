@@ -64,16 +64,19 @@
 
     <!-- Video Player Modal -->
     <template if:true={isVideoModalOpen}>
-        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large" aria-modal="true" style="z-index: 9999;">
-            <div class="slds-modal__container" style="max-width: 900px; width: 90%;">
-                <header class="slds-modal__header slds-modal__header_empty">
-                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeVideoModal}>
+        <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 999999; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.75);">
+            <div style="width: 90%; max-width: 900px; background: #000; border-radius: 8px; overflow: hidden; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                
+                <!-- Header with Close Button -->
+                <div style="display: flex; justify-content: flex-end; padding: 10px; position: absolute; top: 0; right: 0; z-index: 10;">
+                    <button class="btn-back slds-button slds-button_icon slds-button_icon-inverse" title="Close" onclick={closeVideoModal} style="background: rgba(0,0,0,0.5); border-radius: 50%;">
                         <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small"></lightning-icon>
                         <span class="slds-assistive-text">Close</span>
                     </button>
-                </header>
-                <div class="slds-modal__content slds-p-around_none" style="background: #000; position: relative; padding-top: 56.25%;">
-                    <!-- 16:9 Aspect Ratio Container -->
+                </div>
+                
+                <!-- Video Container -->
+                <div style="position: relative; padding-top: 56.25%; width: 100%;">
                     <iframe 
                         src={currentVideoUrl} 
                         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
@@ -82,7 +85,6 @@
                     </iframe>
                 </div>
             </div>
-        </section>
-        <div class="slds-backdrop slds-backdrop_open" style="z-index: 9998;"></div>
+        </div>
     </template>
 </template>
