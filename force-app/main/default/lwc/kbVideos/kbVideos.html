@@ -64,7 +64,7 @@
 
     <!-- Video Player Modal -->
     <template if:true={isVideoModalOpen}>
-        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large" aria-modal="true">
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large" aria-modal="true" style="z-index: 9999;">
             <div class="slds-modal__container" style="max-width: 900px; width: 90%;">
                 <header class="slds-modal__header slds-modal__header_empty">
                     <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeVideoModal}>
@@ -83,6 +83,6 @@
                 </div>
             </div>
         </section>
-        <div class="slds-backdrop slds-backdrop_open"></div>
+        <div class="slds-backdrop slds-backdrop_open" style="z-index: 9998;"></div>
     </template>
 </template>
