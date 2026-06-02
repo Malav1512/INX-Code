@@ -17,6 +17,9 @@ export default class KbVideos extends LightningElement {
     @track searchTerm = '';
     @track searchKey = '';
     @track expandedSections = {};
+    
+    @track isVideoModalOpen = false;
+    @track currentVideoUrl = '';
 
     delayTimeout;
 
@@ -121,7 +124,13 @@ export default class KbVideos extends LightningElement {
     handlePlayVideo(event) {
         const url = event.currentTarget.dataset.url;
         if (url && url !== '#') {
-            window.open(url, '_blank');
+            this.currentVideoUrl = url;
+            this.isVideoModalOpen = true;
         }
+    }
+
+    closeVideoModal() {
+        this.isVideoModalOpen = false;
+        this.currentVideoUrl = '';
     }
 }
