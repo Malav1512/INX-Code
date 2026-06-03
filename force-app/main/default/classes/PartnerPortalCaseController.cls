@@ -643,6 +643,10 @@ public without sharing class PartnerPortalCaseController {
                 
                 if (String.isNotBlank(reason)) {
                     c.Reason = reason;
+                    c.Close_Reason__c = reason;
+                }
+                if (String.isNotBlank(comment)) {
+                    c.Close_Comment__c = comment;
                 }
                 
                 if (c.ContactId == null) {
