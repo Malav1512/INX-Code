@@ -786,28 +786,30 @@
             </div>
         </main>
 
-        <!-- Custom Close Case Confirmation Modal -->
+       
+        </template>
+        </template>
+         <!-- Custom Close Case Confirmation Modal -->
         <template if:true={isCloseModalOpen}>
-            <div class="custom-modal-backdrop fade-in">
-                <div class="custom-modal scale-in" style="max-width: 500px;">
-                    <div class="modal-header">
+            <div class="modal-backdrop">
+                <div class="confirm-modal-container">
+                    <div class="confirm-card text-center slds-p-around_large" style="text-align: center;">
                         <button class="close-modal-btn" onclick={handleCloseCloseModal} title="Cancel">✕</button>
-                    </div>
-                    <div class="modal-body slds-text-align_center">
-                        <div class="warning-icon-circle slds-m-bottom_medium">
-                            <svg class="close-icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        
+                        <div class="warning-icon-circle slds-m-bottom_medium" style="display: flex; justify-content: center; margin-bottom: 1rem;">
+                            <svg class="close-icon-svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <line x1="12" y1="8" x2="12" y2="12"></line>
                                 <line x1="12" y1="16" x2="12.01" y2="16"></line>
                             </svg>
                         </div>
-                        <h3 class="confirm-title slds-m-bottom_small">Close Case {caseData.caseNumber}?</h3>
-                        <p class="confirm-subtitle slds-m-bottom_medium">Please provide a reason and comment for closing this case.</p>
+                        <h3 class="confirm-title slds-m-bottom_small" style="font-size: 1.25rem; font-weight: bold;">Close Case {caseData.caseNumber}?</h3>
+                        <p class="confirm-subtitle slds-m-bottom_medium" style="color: #6b7280; margin-bottom: 1.5rem;">Please provide a reason and comment for closing this case.</p>
                         
-                        <div class="slds-text-align_left slds-m-bottom_large slds-p-horizontal_medium">
+                        <div class="slds-text-align_left slds-m-bottom_large" style="text-align: left;">
                             <div class="eu-form-group slds-m-bottom_medium">
-                                <label class="eu-form-label">Reason *</label>
-                                <select class="eu-form-select" onchange={handleCloseReasonChange} value={closeReason}>
+                                <label class="eu-form-label" style="display: block; font-size: 0.875rem; font-weight: 500; color: #374151; margin-bottom: 0.5rem;">Reason *</label>
+                                <select class="eu-form-select" onchange={handleCloseReasonChange} value={closeReason} style="width: 100%; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 0.375rem;">
                                     <option value="">-- Select Reason --</option>
                                     <template for:each={reasonOptions} for:item="opt">
                                         <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -815,20 +817,26 @@
                                 </select>
                             </div>
                             <div class="eu-form-group">
-                                <label class="eu-form-label">Comment</label>
-                                <textarea class="eu-form-textarea" placeholder="Add a closing comment..." oninput={handleCloseCommentChange} value={closeComment}></textarea>
+                                <label class="eu-form-label" style="display: block; font-size: 0.875rem; font-weight: 500; color: #374151; margin-bottom: 0.5rem;">Comment</label>
+                                <textarea class="eu-form-textarea" placeholder="Add a closing comment..." oninput={handleCloseCommentChange} value={closeComment} style="width: 100%; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 0.375rem; min-height: 80px;"></textarea>
                             </div>
                         </div>
 
-                        <div class="modal-actions slds-m-top_large">
-                            <button class="btn-cancel" onclick={handleCloseCloseModal}>Cancel</button>
-                            <button class="btn-confirm-close" onclick={handleConfirmCloseCase} disabled={isLoading}>Yes, Close Case</button>
+                        <div class="modal-actions slds-m-top_large" style="display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem;">
+                            <button class="btn-cancel" onclick={handleCloseCloseModal} style="padding: 0.5rem 1rem; border: 1px solid #d1d5db; background-color: white; color: #374151; border-radius: 0.375rem; font-weight: 500; cursor: pointer;" disabled={isLoading}>Cancel</button>
+                            <button class="btn-confirm-close" onclick={handleConfirmCloseCase} disabled={isLoading} style="padding: 0.5rem 1rem; background-color: #ef4444; color: white; border: none; border-radius: 0.375rem; font-weight: 500; cursor: pointer; position: relative;">
+                                <template if:true={isLoading}>
+                                    <lightning-spinner size="small" variant="inverse" style="position: absolute; display: inline-block; transform: translate(-50%, -50%); top: 50%; left: 1rem;"></lightning-spinner>
+                                    <span style="margin-left: 1.5rem;">Processing...</span>
+                                </template>
+                                <template if:false={isLoading}>
+                                    Yes, Close Case
+                                </template>
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
-        </template>
-        </template>
         </template>
         <template if:false={caseData}>
             <div class="slds-align_absolute-center slds-p-around_large empty-state-container" style="min-height: 300px;">
