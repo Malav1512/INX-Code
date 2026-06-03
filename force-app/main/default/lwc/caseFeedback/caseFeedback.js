@@ -1,6 +1,7 @@
 import { LightningElement, api, track } from 'lwc';
 import saveFeedback from '@salesforce/apex/PartnerPortalCaseController.saveFeedback';
 import getFeedback from '@salesforce/apex/PartnerPortalCaseController.getFeedback';
+import dismissFeedback from '@salesforce/apex/PartnerPortalCaseController.dismissFeedback';
 
 export default class CaseFeedback extends LightningElement {
     @api caseNumber = 'CASE-001';
@@ -187,6 +188,21 @@ export default class CaseFeedback extends LightningElement {
 
     handleClose() {
         this.dispatchEvent(new CustomEvent('close'));
+    }
+
+    handleDismiss() {
+        this.isLoading = true;
+        dismissFeedback({ caseNumber: this.caseNumber })
+            .then(() => {
+                this.dispatchEvent(new CustomEvent('close'));
+            })
+            .catch(error => {
+                console.error('Error dismissing feedback:', error);
+                this.dispatchEvent(new CustomEvent('close'));
+            })
+            .finally(() => {
+                this.isLoading = false;
+            });
     }
 
     handleSubmit() {

@@ -71,6 +71,9 @@
                             <!-- Submit/Close Button -->
                             <template if:false={isAlreadySubmitted}>
                                 <button class="btn-submit" onclick={handleSubmit}>Submit Feedback</button>
+                                <div class="slds-m-top_small slds-text-align_center">
+                                    <a href="javascript:void(0);" class="dismiss-link" onclick={handleDismiss} style="color: #6c757d; font-size: 0.85rem; text-decoration: underline;">Do not show again for this case</a>
+                                </div>
                             </template>
                             <template if:true={isAlreadySubmitted}>
                                 <template if:false={isInline}>

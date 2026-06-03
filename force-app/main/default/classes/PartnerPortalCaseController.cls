@@ -754,6 +754,52 @@ public without sharing class PartnerPortalCaseController {
     }
 
     @AuraEnabled
+    public static String getPendingFeedbackCase() {
+        try {
+            Id accountId = getLoggedInUserAccountId();
+            if (accountId != null) {
+                // Get the most recently closed case for this account where feedback is not dismissed
+                List<Case> cases = [
+                    SELECT Id, CaseNumber 
+                    FROM Case 
+                    WHERE AccountId = :accountId 
+                    AND Status = 'Closed' 
+                    AND Feedback_Dismissed__c = false 
+                    ORDER BY ClosedDate DESC NULLS LAST, LastModifiedDate DESC
+                    LIMIT 1
+                ];
+                if (!cases.isEmpty()) {
+                    // check if feedback already exists
+                    List<Case_Feedback__c> feedbacks = [
+                        SELECT Id FROM Case_Feedback__c WHERE Case__c = :cases[0].Id LIMIT 1
+                    ];
+                    if (feedbacks.isEmpty()) {
+                        return cases[0].CaseNumber;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.debug('Error getting pending feedback case: ' + e.getMessage());
+        }
+        return null;
+    }
+
+    @AuraEnabled
+    public static void dismissFeedback(String caseNumber) {
+        try {
+            if (String.isNotBlank(caseNumber)) {
+                List<Case> cases = [SELECT Id, Feedback_Dismissed__c FROM Case WHERE CaseNumber = :caseNumber LIMIT 1];
+                if (!cases.isEmpty()) {
+                    cases[0].Feedback_Dismissed__c = true;
+                    update cases[0];
+                }
+            }
+        } catch (Exception e) {
+            throw new AuraHandledException('Error dismissing feedback: ' + e.getMessage());
+        }
+    }
+
+    @AuraEnabled
     public static void updatePortalCase(String caseId, String category, String priority, String description) {
         try {
             Case c = [SELECT Id FROM Case WHERE Id = :caseId LIMIT 1];

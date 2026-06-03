@@ -18,6 +18,7 @@ import INV_LOGO_STICKY from '@salesforce/resourceUrl/inv_logo_sticky';
 import isGuest from '@salesforce/user/isGuest';
 import communityBasePath from '@salesforce/community/basePath';
 import getOpenCasesCount from '@salesforce/apex/PartnerPortalCaseController.getOpenCasesCount';
+import getPendingFeedbackCase from '@salesforce/apex/PartnerPortalCaseController.getPendingFeedbackCase';
 import uploadProfilePhoto from '@salesforce/apex/PartnerPortalController.uploadProfilePhoto';
 import getNotifications from '@salesforce/apex/PartnerPortalController.getNotifications';
 import markNotificationAsRead from '@salesforce/apex/PartnerPortalController.markNotificationAsRead';
@@ -85,6 +86,9 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
     @track rawSearchResults = [];
     @track isSearching = false;
     @track showSearchResults = false;
+
+    @track showFeedbackModal = false;
+    @track pendingFeedbackCaseNumber = null;
 
     get showCases() {
         return this.moduleAccessMap && this.moduleAccessMap.cases !== undefined ? this.moduleAccessMap.cases : true;
@@ -537,6 +541,7 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
         
         if (!this.isGuestUser) {
             this.loadNotifications();
+            this.checkPendingFeedback();
 
             // Listen for refresh notifications event from sibling components
             this._refreshNotifsHandler = () => {
@@ -819,5 +824,23 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
             },
             state: statePayload
         });
+    }
+
+    checkPendingFeedback() {
+        getPendingFeedbackCase()
+            .then(caseNumber => {
+                if (caseNumber) {
+                    this.pendingFeedbackCaseNumber = caseNumber;
+                    this.showFeedbackModal = true;
+                }
+            })
+            .catch(error => {
+                console.error('Error checking pending feedback:', error);
+            });
+    }
+
+    handleFeedbackClose() {
+        this.showFeedbackModal = false;
+        this.pendingFeedbackCaseNumber = null;
     }
 }

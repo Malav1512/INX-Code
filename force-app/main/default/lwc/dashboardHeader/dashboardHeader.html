@@ -424,4 +424,11 @@
         </div>
     </header>
     </template>
+    <!-- Automatic Case Feedback Modal on Login -->
+    <template if:true={showFeedbackModal}>
+        <c-case-feedback 
+            case-number={pendingFeedbackCaseNumber}
+            onclose={handleFeedbackClose}>
+        </c-case-feedback>
+    </template>
 </template>
