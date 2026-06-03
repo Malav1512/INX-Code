@@ -1,5 +1,6 @@
 import { LightningElement, api, track } from 'lwc';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
+import USER_ID from '@salesforce/user/Id';
 import saveArticle from '@salesforce/apex/CMSContentController.saveArticle';
 import deleteArticle from '@salesforce/apex/CMSContentController.deleteArticle';
 import cloneArticle from '@salesforce/apex/CMSContentController.cloneArticle';
@@ -7,6 +8,8 @@ import reorderArticles from '@salesforce/apex/CMSContentController.reorderArticl
 import getPartnerUsers from '@salesforce/apex/CMSContentController.getPartnerUsers';
 
 export default class KnowledgeContentManager extends LightningElement {
+    currentUserId = USER_ID;
+    
     @api moduleId;
     @api layoutType;
     @api modules = [];
@@ -517,6 +520,26 @@ export default class KnowledgeContentManager extends LightningElement {
     handleCheckboxChange(event) {
         const field = event.target.dataset.field;
         this.modalData = { ...this.modalData, [field]: event.target.checked };
+    }
+
+    handleThumbnailUploadFinished(event) {
+        const uploadedFiles = event.detail.files;
+        if (uploadedFiles && uploadedFiles.length > 0) {
+            const docId = uploadedFiles[0].documentId;
+            const fileUrl = `/sfc/servlet.shepherd/document/download/${docId}`;
+            this.modalData = { ...this.modalData, Thumbnail_URL__c: fileUrl };
+            this.showToast('Success', 'Thumbnail uploaded successfully', 'success');
+        }
+    }
+
+    handleFileUploadFinished(event) {
+        const uploadedFiles = event.detail.files;
+        if (uploadedFiles && uploadedFiles.length > 0) {
+            const docId = uploadedFiles[0].documentId;
+            const fileUrl = `/sfc/servlet.shepherd/document/download/${docId}`;
+            this.modalData = { ...this.modalData, File_URL__c: fileUrl };
+            this.showToast('Success', 'File uploaded successfully', 'success');
+        }
     }
 
     closeModal() {

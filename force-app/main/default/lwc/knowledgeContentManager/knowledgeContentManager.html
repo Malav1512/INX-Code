@@ -228,12 +228,26 @@
                                     <div class="slds-grid slds-wrap slds-gutters_small">
                                         <template if:true={showThumbnailField}>
                                             <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                                <lightning-input 
-                                                    label="Thumbnail URL" 
-                                                    value={modalData.Thumbnail_URL__c} 
-                                                    onchange={handleInputChange} 
-                                                    data-field="Thumbnail_URL__c">
-                                                </lightning-input>
+                                                <div class="slds-grid slds-grid_vertical-align-end slds-gutters_x-small">
+                                                    <div class="slds-col slds-grow">
+                                                        <lightning-input 
+                                                            label="Thumbnail URL" 
+                                                            value={modalData.Thumbnail_URL__c} 
+                                                            onchange={handleInputChange} 
+                                                            data-field="Thumbnail_URL__c">
+                                                        </lightning-input>
+                                                    </div>
+                                                    <div class="slds-col slds-shrink-none" style="padding-bottom: 2px;">
+                                                        <lightning-file-upload
+                                                            label=""
+                                                            name="thumbnailUpload"
+                                                            accept=".jpg,.jpeg,.png,.gif"
+                                                            record-id={currentUserId}
+                                                            onuploadfinished={handleThumbnailUploadFinished}
+                                                            variant="label-hidden">
+                                                        </lightning-file-upload>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </template>
                                         <template if:true={showVideoFields}>
@@ -248,12 +262,25 @@
                                         </template>
                                         <template if:true={showFileFields}>
                                             <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                                <lightning-input 
-                                                    label="File URL" 
-                                                    value={modalData.File_URL__c} 
-                                                    onchange={handleInputChange} 
-                                                    data-field="File_URL__c">
-                                                </lightning-input>
+                                                <div class="slds-grid slds-grid_vertical-align-end slds-gutters_x-small">
+                                                    <div class="slds-col slds-grow">
+                                                        <lightning-input 
+                                                            label="File URL" 
+                                                            value={modalData.File_URL__c} 
+                                                            onchange={handleInputChange} 
+                                                            data-field="File_URL__c">
+                                                        </lightning-input>
+                                                    </div>
+                                                    <div class="slds-col slds-shrink-none" style="padding-bottom: 2px;">
+                                                        <lightning-file-upload
+                                                            label=""
+                                                            name="fileUpload"
+                                                            record-id={currentUserId}
+                                                            onuploadfinished={handleFileUploadFinished}
+                                                            variant="label-hidden">
+                                                        </lightning-file-upload>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </template>
                                         <template if:true={showExternalLinkField}>
