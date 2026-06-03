@@ -459,6 +459,7 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
                     message: 'Case closed successfully',
                     variant: 'success'
                 }));
+                this.feedActiveTab = 'feedback';
                 return refreshApex(this.wiredCaseResult);
             })
             .catch(error => {

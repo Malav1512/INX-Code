@@ -313,6 +313,7 @@ export default class CaseManagement extends NavigationMixin(LightningElement) {
         closePortalCase({ caseId: caseId, reason: this.closeReason, comment: this.closeComment })
             .then(() => {
                 this.isCloseModalOpen = false;
+                this.isFeedbackModalOpen = true; // Open the feedback modal automatically
                 return refreshApex(this.wiredCasesResponse);
             })
             .then(() => {
