@@ -218,6 +218,8 @@ export default class CaseFeedback extends LightningElement {
         .then(() => {
             this.errorMessage = '';
             this.loadExistingFeedback();
+            // Automatically close the modal upon submission
+            this.dispatchEvent(new CustomEvent('close'));
         })
         .catch(error => {
             console.error('Error submitting feedback:', error);
