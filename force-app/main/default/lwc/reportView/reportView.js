@@ -166,25 +166,21 @@ export default class ReportView extends NavigationMixin(LightningElement) {
             });
             
             const csvContent = csvRows.join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
+            const base64Content = btoa(unescape(encodeURIComponent(csvContent)));
+            const dataUri = `data:text/csv;base64,${base64Content}`;
             
-            if (navigator.msSaveBlob) { 
-                navigator.msSaveBlob(blob, `${this.reportName}.csv`);
+            const link = document.createElement('a');
+            link.setAttribute('href', dataUri);
+            link.setAttribute('download', `${this.reportName}.csv`);
+            link.style.visibility = 'hidden';
+            
+            const container = this.template.querySelector('.report-view-wrapper');
+            if (container) {
+                container.appendChild(link);
+                link.click();
+                container.removeChild(link);
             } else {
-                const url = URL.createObjectURL(blob);
-                link.setAttribute('href', url);
-                link.setAttribute('download', `${this.reportName}.csv`);
-                link.style.visibility = 'hidden';
-                
-                const container = this.template.querySelector('.report-view-wrapper');
-                if (container) {
-                    container.appendChild(link);
-                    link.click();
-                    container.removeChild(link);
-                } else {
-                    link.click();
-                }
+                link.click();
             }
             
             this.dispatchEvent(new ShowToastEvent({
@@ -251,25 +247,21 @@ export default class ReportView extends NavigationMixin(LightningElement) {
                 </html>
             `;
 
-            const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
-            const link = document.createElement('a');
+            const base64Content = btoa(unescape(encodeURIComponent(htmlContent)));
+            const dataUri = `data:application/msword;base64,${base64Content}`;
             
-            if (navigator.msSaveBlob) { 
-                navigator.msSaveBlob(blob, `${this.reportName}.doc`);
+            const link = document.createElement('a');
+            link.setAttribute('href', dataUri);
+            link.setAttribute('download', `${this.reportName}.doc`);
+            link.style.visibility = 'hidden';
+            
+            const container = this.template.querySelector('.report-view-wrapper');
+            if (container) {
+                container.appendChild(link);
+                link.click();
+                container.removeChild(link);
             } else {
-                const url = URL.createObjectURL(blob);
-                link.setAttribute('href', url);
-                link.setAttribute('download', `${this.reportName}.doc`);
-                link.style.visibility = 'hidden';
-                
-                const container = this.template.querySelector('.report-view-wrapper');
-                if (container) {
-                    container.appendChild(link);
-                    link.click();
-                    container.removeChild(link);
-                } else {
-                    link.click();
-                }
+                link.click();
             }
             
             this.dispatchEvent(new ShowToastEvent({
