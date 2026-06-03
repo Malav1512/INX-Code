@@ -149,15 +149,15 @@
         <template if:true={isModalOpen}>
             <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium">
                 <div class="slds-modal__container">
-                    <lightning-button-icon 
-                        icon-name="utility:close" 
-                        class="slds-modal__close" 
-                        variant="bare-inverse" 
-                        onclick={closeModal} 
-                        size="large"
-                        alternative-text="Close">
-                    </lightning-button-icon>
                     <header class="slds-modal__header modal-header">
+                        <lightning-button-icon 
+                            icon-name="utility:close" 
+                            class="slds-modal__close" 
+                            variant="bare" 
+                            onclick={closeModal} 
+                            size="large"
+                            alternative-text="Close">
+                        </lightning-button-icon>
                         <h2 class="slds-modal__title modal-title">{modalTitle}</h2>
                     </header>
                     <div class="slds-modal__content slds-p-around_medium modal-body">

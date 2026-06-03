@@ -196,6 +196,11 @@
     border-bottom: 1px solid #e2e8f0;
 }
 
+.slds-modal__close {
+    --sds-c-icon-color-foreground-default: #475569 !important;
+    color: #475569 !important;
+}
+
 .modal-title {
     font-weight: 700;
     color: #1e293b;
