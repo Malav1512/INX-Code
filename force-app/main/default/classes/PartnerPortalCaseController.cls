@@ -635,11 +635,15 @@ public without sharing class PartnerPortalCaseController {
     }
 
     @AuraEnabled
-    public static void closePortalCase(String caseId) {
+    public static void closePortalCase(String caseId, String reason, String comment) {
         try {
             if (String.isNotBlank(caseId) && !caseId.startsWith('MOCK_')) {
-                Case c = [SELECT Id, ContactId, Cause_Code__c, Defect_Code__c FROM Case WHERE Id = :caseId LIMIT 1];
+                Case c = [SELECT Id, ContactId, Cause_Code__c, Defect_Code__c, Reason FROM Case WHERE Id = :caseId LIMIT 1];
                 c.Status = 'Closed';
+                
+                if (String.isNotBlank(reason)) {
+                    c.Reason = reason;
+                }
                 
                 if (c.ContactId == null) {
                     User u = [SELECT ContactId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
@@ -657,6 +661,14 @@ public without sharing class PartnerPortalCaseController {
                 }
                 
                 update c;
+                
+                if (String.isNotBlank(comment)) {
+                    FeedItem fi = new FeedItem(
+                        ParentId = caseId,
+                        Body = comment
+                    );
+                    insert fi;
+                }
             }
         } catch (Exception e) {
             if (Test.isRunningTest()) {

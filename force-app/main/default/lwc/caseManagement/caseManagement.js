@@ -21,6 +21,25 @@ export default class CaseManagement extends NavigationMixin(LightningElement) {
     @track isCloseModalOpen = false;
     @track selectedCaseId = '';
     @track isEndUser = false;
+    @track closeReason = '';
+    @track closeComment = '';
+
+    get reasonOptions() {
+        return [
+            { label: 'Resolved', value: 'Resolved' },
+            { label: 'No longer an issue', value: 'No longer an issue' },
+            { label: 'Duplicate', value: 'Duplicate' },
+            { label: 'Other', value: 'Other' }
+        ];
+    }
+
+    handleCloseReasonChange(event) {
+        this.closeReason = event.target.value;
+    }
+
+    handleCloseCommentChange(event) {
+        this.closeComment = event.target.value;
+    }
 
     
     @wire(getEndUserDashboardData)
@@ -271,6 +290,8 @@ export default class CaseManagement extends NavigationMixin(LightningElement) {
     handleOpenCloseModal(event) {
         this.selectedCaseId = event.currentTarget.dataset.id;
         this.selectedCaseNumber = event.currentTarget.dataset.caseNumber;
+        this.closeReason = '';
+        this.closeComment = '';
         this.isCloseModalOpen = true;
     }
 
@@ -281,10 +302,15 @@ export default class CaseManagement extends NavigationMixin(LightningElement) {
     }
 
     handleConfirmCloseCase() {
+        if (!this.closeReason) {
+            alert('Please select a reason for closing the case.');
+            return;
+        }
+        
         this.isLoading = true;
         const caseId = this.selectedCaseId;
 
-        closePortalCase({ caseId: caseId })
+        closePortalCase({ caseId: caseId, reason: this.closeReason, comment: this.closeComment })
             .then(() => {
                 this.isCloseModalOpen = false;
                 return refreshApex(this.wiredCasesResponse);

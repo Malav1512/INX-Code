@@ -268,7 +268,7 @@ public class PortalNotificationTest {
             }
 
             // Test closePortalCase
-            PartnerPortalCaseController.closePortalCase(c.Id);
+            PartnerPortalCaseController.closePortalCase(c.Id, 'Resolved', 'Test comment');
             Case closedCase = [SELECT Status FROM Case WHERE Id = :c.Id];
             System.assertEquals('Closed', closedCase.Status);
             Test.stopTest();

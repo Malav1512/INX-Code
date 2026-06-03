@@ -788,25 +788,41 @@
 
         <!-- Custom Close Case Confirmation Modal -->
         <template if:true={isCloseModalOpen}>
-            <div class="modal-backdrop">
-                <div class="confirm-modal-container">
-                    <div class="confirm-card text-center slds-p-around_large">
+            <div class="custom-modal-backdrop fade-in">
+                <div class="custom-modal scale-in" style="max-width: 500px;">
+                    <div class="modal-header">
                         <button class="close-modal-btn" onclick={handleCloseCloseModal} title="Cancel">✕</button>
-                        
-                        <div class="red-circle-icon slds-m-bottom_medium">
+                    </div>
+                    <div class="modal-body slds-text-align_center">
+                        <div class="warning-icon-circle slds-m-bottom_medium">
                             <svg class="close-icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="10"></circle>
-                                <line x1="15" y1="9" x2="9" y2="15"></line>
-                                <line x1="9" y1="9" x2="15" y2="15"></line>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
                             </svg>
                         </div>
-                        
                         <h3 class="confirm-title slds-m-bottom_small">Close Case {caseData.caseNumber}?</h3>
-                        <p class="confirm-subtitle slds-m-bottom_large">Are you sure you want to close this case? This action will mark the case as resolved and cannot be undone.</p>
+                        <p class="confirm-subtitle slds-m-bottom_medium">Please provide a reason and comment for closing this case.</p>
                         
-                        <div class="confirm-actions">
-                            <button class="btn-cancel" onclick={handleCloseCloseModal}>No, Keep Open</button>
-                            <button class="btn-confirm-close" onclick={handleConfirmCloseCase}>Yes, Close Case</button>
+                        <div class="slds-text-align_left slds-m-bottom_large slds-p-horizontal_medium">
+                            <div class="eu-form-group slds-m-bottom_medium">
+                                <label class="eu-form-label">Reason *</label>
+                                <select class="eu-form-select" onchange={handleCloseReasonChange} value={closeReason}>
+                                    <option value="">-- Select Reason --</option>
+                                    <template for:each={reasonOptions} for:item="opt">
+                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                    </template>
+                                </select>
+                            </div>
+                            <div class="eu-form-group">
+                                <label class="eu-form-label">Comment</label>
+                                <textarea class="eu-form-textarea" placeholder="Add a closing comment..." oninput={handleCloseCommentChange} value={closeComment}></textarea>
+                            </div>
+                        </div>
+
+                        <div class="modal-actions slds-m-top_large">
+                            <button class="btn-cancel" onclick={handleCloseCloseModal}>Cancel</button>
+                            <button class="btn-confirm-close" onclick={handleConfirmCloseCase} disabled={isLoading}>Yes, Close Case</button>
                         </div>
                     </div>
                 </div>

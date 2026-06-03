@@ -410,7 +410,29 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
         return this.caseData && this.caseData.attachments ? this.caseData.attachments.length : 0;
     }
 
+    @track closeReason = '';
+    @track closeComment = '';
+
+    get reasonOptions() {
+        return [
+            { label: 'Resolved', value: 'Resolved' },
+            { label: 'No longer an issue', value: 'No longer an issue' },
+            { label: 'Duplicate', value: 'Duplicate' },
+            { label: 'Other', value: 'Other' }
+        ];
+    }
+
+    handleCloseReasonChange(event) {
+        this.closeReason = event.target.value;
+    }
+
+    handleCloseCommentChange(event) {
+        this.closeComment = event.target.value;
+    }
+
     handleCloseCase() {
+        this.closeReason = '';
+        this.closeComment = '';
         this.isCloseModalOpen = true;
     }
 
@@ -419,9 +441,18 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
     }
 
     handleConfirmCloseCase() {
+        if (!this.closeReason) {
+            this.dispatchEvent(new ShowToastEvent({
+                title: 'Validation Error',
+                message: 'Please select a reason for closing the case.',
+                variant: 'error'
+            }));
+            return;
+        }
+        
         this.isCloseModalOpen = false;
         this.isLoading = true;
-        closePortalCase({ caseId: this.caseId })
+        closePortalCase({ caseId: this.caseId, reason: this.closeReason, comment: this.closeComment })
             .then(() => {
                 this.dispatchEvent(new ShowToastEvent({
                     title: 'Success',
