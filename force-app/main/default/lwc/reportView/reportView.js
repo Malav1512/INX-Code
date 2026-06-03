@@ -196,6 +196,85 @@ export default class ReportView extends NavigationMixin(LightningElement) {
         }
     }
 
+    handleExportDoc() {
+        try {
+            const headers = this.columns.map(c => `<th>${c.label}</th>`).join('');
+            
+            let rowsHtml = '';
+            const dataToExport = this.groupedReportData || [];
+            
+            dataToExport.forEach(group => {
+                rowsHtml += `<tr><td colspan="${this.columns.length}" style="font-weight: bold; background-color: #f1f5f9;">${group.displayName}</td></tr>`;
+                const rows = group.rows || [];
+                rows.forEach(row => {
+                    let rowHtml = '<tr>';
+                    row.cells.forEach(cell => {
+                        let val = cell.value !== undefined && cell.value !== null ? String(cell.value) : '';
+                        if (cell.isBoolean) {
+                            val = cell.booleanValue ? 'True' : 'False';
+                        }
+                        rowHtml += `<td>${val}</td>`;
+                    });
+                    rowHtml += '</tr>';
+                    rowsHtml += rowHtml;
+                });
+            });
+
+            const htmlContent = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="utf-8">
+                    <title>${this.reportName}</title>
+                    <style>
+                        table { border-collapse: collapse; width: 100%; }
+                        th, td { border: 1px solid #dddddd; text-align: left; padding: 8px; }
+                        th { background-color: #f2f2f2; }
+                    </style>
+                </head>
+                <body>
+                    <h2>${this.reportName}</h2>
+                    <table>
+                        <thead>
+                            <tr>${headers}</tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+            const link = document.createElement('a');
+            
+            if (navigator.msSaveBlob) { 
+                navigator.msSaveBlob(blob, `${this.reportName}.doc`);
+            } else {
+                const url = URL.createObjectURL(blob);
+                link.setAttribute('href', url);
+                link.setAttribute('download', `${this.reportName}.doc`);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+            
+            this.dispatchEvent(new ShowToastEvent({
+                title: 'Success',
+                message: `Report "${this.reportName}" exported successfully as DOC.`,
+                variant: 'success'
+            }));
+        } catch (e) {
+            console.error('Error exporting DOC:', e);
+            this.dispatchEvent(new ShowToastEvent({
+                title: 'Error',
+                message: 'Failed to export report to DOC.',
+                variant: 'error'
+            }));
+        }
+    }
+
     handleActionSelect(event) {
         const actionValue = event.detail.value;
         if (actionValue === 'export') {
