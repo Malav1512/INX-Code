@@ -176,7 +176,15 @@ export default class ReportView extends NavigationMixin(LightningElement) {
                 link.setAttribute('href', url);
                 link.setAttribute('download', `${this.reportName}.csv`);
                 link.style.visibility = 'hidden';
-                link.click();
+                
+                const container = this.template.querySelector('.report-view-wrapper');
+                if (container) {
+                    container.appendChild(link);
+                    link.click();
+                    container.removeChild(link);
+                } else {
+                    link.click();
+                }
             }
             
             this.dispatchEvent(new ShowToastEvent({
@@ -253,7 +261,15 @@ export default class ReportView extends NavigationMixin(LightningElement) {
                 link.setAttribute('href', url);
                 link.setAttribute('download', `${this.reportName}.doc`);
                 link.style.visibility = 'hidden';
-                link.click();
+                
+                const container = this.template.querySelector('.report-view-wrapper');
+                if (container) {
+                    container.appendChild(link);
+                    link.click();
+                    container.removeChild(link);
+                } else {
+                    link.click();
+                }
             }
             
             this.dispatchEvent(new ShowToastEvent({
