@@ -50,4 +50,33 @@ public without sharing class CMSContentController {
             throw new AuraHandledException('Error fetching partner users: ' + e.getMessage());
         }
     }
+
+    @AuraEnabled
+    public static String getPublicFileUrl(Id contentDocumentId) {
+        try {
+            ContentVersion cv = [SELECT Id, Title FROM ContentVersion WHERE ContentDocumentId = :contentDocumentId AND IsLatest = true LIMIT 1];
+            
+            // Check if distribution already exists
+            List<ContentDistribution> existingCd = [SELECT ContentDownloadUrl FROM ContentDistribution WHERE ContentVersionId = :cv.Id LIMIT 1];
+            if (!existingCd.isEmpty()) {
+                return existingCd[0].ContentDownloadUrl;
+            }
+            
+            ContentDistribution cd = new ContentDistribution(
+                Name = cv.Title,
+                ContentVersionId = cv.Id,
+                PreferencesAllowViewInBrowser = true,
+                PreferencesLinkLatestVersion = true,
+                PreferencesNotifyOnVisit = false,
+                PreferencesPasswordRequired = false,
+                PreferencesAllowOriginalDownload = true
+            );
+            insert cd;
+            
+            cd = [SELECT ContentDownloadUrl FROM ContentDistribution WHERE Id = :cd.Id LIMIT 1];
+            return cd.ContentDownloadUrl;
+        } catch (Exception e) {
+            throw new AuraHandledException('Error creating public link: ' + e.getMessage());
+        }
+    }
 }

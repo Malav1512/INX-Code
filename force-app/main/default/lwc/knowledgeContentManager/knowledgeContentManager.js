@@ -6,6 +6,7 @@ import deleteArticle from '@salesforce/apex/CMSContentController.deleteArticle';
 import cloneArticle from '@salesforce/apex/CMSContentController.cloneArticle';
 import reorderArticles from '@salesforce/apex/CMSContentController.reorderArticles';
 import getPartnerUsers from '@salesforce/apex/CMSContentController.getPartnerUsers';
+import getPublicFileUrl from '@salesforce/apex/CMSContentController.getPublicFileUrl';
 
 export default class KnowledgeContentManager extends LightningElement {
     currentUserId = USER_ID;
@@ -526,9 +527,14 @@ export default class KnowledgeContentManager extends LightningElement {
         const uploadedFiles = event.detail.files;
         if (uploadedFiles && uploadedFiles.length > 0) {
             const docId = uploadedFiles[0].documentId;
-            const fileUrl = `/sfc/servlet.shepherd/document/download/${docId}`;
-            this.modalData = { ...this.modalData, Thumbnail_URL__c: fileUrl };
-            this.showToast('Success', 'Thumbnail uploaded successfully', 'success');
+            getPublicFileUrl({ contentDocumentId: docId })
+                .then(publicUrl => {
+                    this.modalData = { ...this.modalData, Thumbnail_URL__c: publicUrl };
+                    this.showToast('Success', 'Thumbnail uploaded and public link generated', 'success');
+                })
+                .catch(error => {
+                    this.showToast('Error', 'Failed to generate public link: ' + error.body.message, 'error');
+                });
         }
     }
 
@@ -536,9 +542,14 @@ export default class KnowledgeContentManager extends LightningElement {
         const uploadedFiles = event.detail.files;
         if (uploadedFiles && uploadedFiles.length > 0) {
             const docId = uploadedFiles[0].documentId;
-            const fileUrl = `/sfc/servlet.shepherd/document/download/${docId}`;
-            this.modalData = { ...this.modalData, File_URL__c: fileUrl };
-            this.showToast('Success', 'File uploaded successfully', 'success');
+            getPublicFileUrl({ contentDocumentId: docId })
+                .then(publicUrl => {
+                    this.modalData = { ...this.modalData, File_URL__c: publicUrl };
+                    this.showToast('Success', 'File uploaded and public link generated', 'success');
+                })
+                .catch(error => {
+                    this.showToast('Error', 'Failed to generate public link: ' + error.body.message, 'error');
+                });
         }
     }
 
