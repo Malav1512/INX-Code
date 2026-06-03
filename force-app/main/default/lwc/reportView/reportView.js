@@ -176,9 +176,7 @@ export default class ReportView extends NavigationMixin(LightningElement) {
                 link.setAttribute('href', url);
                 link.setAttribute('download', `${this.reportName}.csv`);
                 link.style.visibility = 'hidden';
-                document.body.appendChild(link);
                 link.click();
-                document.body.removeChild(link);
             }
             
             this.dispatchEvent(new ShowToastEvent({
@@ -255,9 +253,7 @@ export default class ReportView extends NavigationMixin(LightningElement) {
                 link.setAttribute('href', url);
                 link.setAttribute('download', `${this.reportName}.doc`);
                 link.style.visibility = 'hidden';
-                document.body.appendChild(link);
                 link.click();
-                document.body.removeChild(link);
             }
             
             this.dispatchEvent(new ShowToastEvent({
