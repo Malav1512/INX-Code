@@ -1,7 +1,7 @@
 .header-container {
     height: 56px;
     background: #ffffff;
-    border-bottom: 1px solid #0000001A;
+    border-bottom: 1px solid #e5e7eb;
     display: flex;
     align-items: center;
     width: 100%;
@@ -134,6 +134,7 @@
 
 .nav-item a {
     color: #6B7280;
+    font-family: "Euclid Circular A", Helvetica, sans-serif;
     font-weight: 500;
     font-size: 14px;
     text-decoration: none;
@@ -141,11 +142,11 @@
 }
 
 .nav-item a:hover {
-    color: #111827;
+    color: #000000;
 }
 
 .nav-item.active a {
-    color: #111827;
+    color: #000000;
 }
 
 .nav-item::after {
@@ -155,7 +156,7 @@
     left: 0;
     width: 0;
     height: 3px;
-    background: #111827;
+    background: #000000;
     transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     border-radius: 3px 3px 0 0;
 }
@@ -165,15 +166,19 @@
 }
 
 .badge-count {
-    background: #000;
-    color: #fff;
+    background-color: #000000;
+    color: #ffffff;
     font-size: 10px;
-    padding: 2px 6px;
-    border-radius: 10px;
+    font-weight: 600;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
     position: absolute;
-    top: 12px;
-    right: -14px;
-    font-weight: 500;
+    top: 8px;
+    right: -24px;
 }
 
 
@@ -588,27 +593,29 @@
 }
 
 .avatar-img {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     object-fit: cover;
     border: 1.5px solid #f1f5f9;
 }
 
 .avatar {
-    width: 32px;
-    height: 32px;
-    background: #111827;
-    color: white;
+    width: 28px;
+    height: 28px;
+    background-color: #000000;
+    color: #ffffff;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 500;
+    font-family: "Euclid Circular A", Helvetica, sans-serif;
+    font-weight: 600;
     font-size: 14px;
 }
 
 .user-name {
+    font-family: "Euclid Circular A", Helvetica, sans-serif;
     font-weight: 500;
     color: #111827;
     font-size: 14px;
