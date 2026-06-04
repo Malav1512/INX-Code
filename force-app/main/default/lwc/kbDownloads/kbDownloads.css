@@ -1,38 +1,42 @@
 .content-header-box {
-    margin-bottom: 20px;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin-bottom: 24px;
 }
 
 .pane-title {
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 20px;
+    font-weight: 600;
     color: #111827;
+    line-height: 28px;
 }
 
 .pane-description {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
-    color: #4b5563;
-    line-height: 1.5;
-    margin-top: 6px;
+    color: #6b7280;
+    line-height: 20px;
+    margin-top: 8px;
 }
 
 /* ======= Capsule Pill Tabs ======= */
 .capsule-pills-row {
     display: flex;
-    gap: 8px;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
+    gap: 4px;
+    background: #ececf0;
+    padding: 4px;
+    border-radius: 12px;
+    width: fit-content;
+    margin-bottom: 32px;
 }
 
 .pill {
-    padding: 7px 20px;
-    border-radius: 9999px;
+    padding: 6px 16px;
+    border-radius: 8px;
     border: none;
-    font-size: 12.5px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
-    background: #f3f4f6;
-    color: #4b5563;
+    background: transparent;
+    color: #111827;
     transition: all 0.2s ease;
 }
 
@@ -41,8 +45,9 @@
 }
 
 .pill.active {
-    background: #111827;
+    background: #000000;
     color: #ffffff;
+    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 /* ======= Section Title / Subtitle ======= */
@@ -50,34 +55,25 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    border-bottom: 1px solid #e5e7eb;
-    padding-bottom: 14px;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
+    margin-bottom: 24px;
 }
 
 .sub-pane-title {
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 600;
     color: #111827;
 }
 
 .sub-pane-subtitle {
-    font-size: 12.5px;
+    font-size: 14px;
     color: #6b7280;
 }
 
 /* ======= RELEASE CARDS GRID (IXM WEB) ======= */
 .release-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-@media (max-width: 768px) {
-    .release-cards-grid {
-        grid-template-columns: 1fr;
-    }
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .release-card {
@@ -87,7 +83,7 @@
     padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
     transition: box-shadow 0.2s ease;
 }
 
@@ -103,63 +99,67 @@
 }
 
 .release-card-icon-box {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    background: #eff6ff;
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    background: #dbeafe;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 }
 
+.release-card-icon-box svg {
+    color: #155dfc;
+}
+
 .release-card-title-row {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
     flex: 1;
 }
 
 .release-card-title {
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 600;
     color: #111827;
 }
 
 .release-card-date {
-    font-size: 11.5px;
-    color: #9ca3af;
-    font-weight: 500;
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 400;
 }
 
 .release-latest-badge {
-    background: #dbeafe;
-    color: #2563eb;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 12px;
-    border-radius: 9999px;
+    background: #dcfce7;
+    color: #008236;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 4px;
     flex-shrink: 0;
     align-self: flex-start;
 }
 
 .release-card-desc {
-    font-size: 13px;
-    color: #4b5563;
-    line-height: 1.55;
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 20px;
     margin: 0;
 }
 
 .release-card-size {
     font-size: 12px;
-    color: #9ca3af;
-    font-weight: 500;
+    color: #6b7280;
+    font-weight: 400;
 }
 
 .release-card-actions {
     display: flex;
-    gap: 10px;
-    margin-top: 4px;
+    gap: 8px;
+    margin-top: 8px;
 }
 
 /* ======= Download Buttons (shared) ======= */
@@ -167,17 +167,16 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    padding: 9px 28px;
-    background: #111827;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #000000;
     color: #ffffff;
     border: none;
-    border-radius: 8px;
-    font-size: 12.5px;
-    font-weight: 700;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
     transition: background 0.2s ease;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .dl-primary-btn:hover {
@@ -188,22 +187,20 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    padding: 9px 20px;
+    gap: 8px;
+    padding: 8px 16px;
     background: #ffffff;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #374151;
+    border: 1px solid #111827;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #111827;
     cursor: pointer;
     transition: all 0.2s ease;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .dl-secondary-btn:hover {
     background: #f9fafb;
-    border-color: #9ca3af;
 }
 
 .dl-svg-icon {
@@ -215,49 +212,48 @@
     display: flex;
     align-items: center;
     position: relative;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
+    margin-bottom: 24px;
 }
 
 .search-input-field {
     width: 100%;
-    height: 42px;
-    padding: 0 16px 0 44px;
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    font-size: 13.5px;
-    color: #111827;
+    height: 36px;
+    padding: 4px 12px 4px 44px;
+    background-color: #f3f3f5;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 16px;
+    color: #6b7280;
     outline: none;
     transition: all 0.2s ease;
 }
 
 .search-input-field:focus {
-    background: #ffffff;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    background-color: #ffffff;
+    border-color: #155dfc;
 }
 
 .search-input-field::placeholder {
-    color: #9ca3af;
+    color: #6b7280;
 }
 
 .search-input-icon {
     position: absolute;
-    left: 14px;
-    color: #9ca3af;
+    left: 16px;
+    color: #6b7280;
     pointer-events: none;
 }
 
 /* ======= ACCORDION (shared Firmware + Resources) ======= */
 .accordion-list {
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    overflow: hidden;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    flex-direction: column;
 }
 
 .accordion-row-item {
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #0000001a;
+    padding-bottom: 16px;
+    margin-bottom: 8px;
 }
 
 .accordion-row-item:last-child {
@@ -268,10 +264,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 20px;
-    background: #ffffff;
+    height: 60px;
+    background: transparent;
     transition: background 0.2s ease;
     cursor: pointer;
+    border-radius: 6px;
+    padding: 0 8px;
 }
 
 .accordion-header:hover {
@@ -281,11 +279,12 @@
 .accordion-left {
     display: flex;
     align-items: center;
+    gap: 8px;
 }
 
 .accordion-title {
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 600;
     color: #111827;
 }
 
@@ -294,12 +293,12 @@
 }
 
 .accordion-right-chevron {
-    --slds-c-icon-color-foreground: #9ca3af;
+    --slds-c-icon-color-foreground: #111827;
 }
 
 .accordion-body {
     background: #ffffff;
-    border-top: 1px solid #e5e7eb;
+    padding: 16px 0;
 }
 
 /* ======= FIRMWARE CARDS GRID (purple theme) ======= */
@@ -307,7 +306,6 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 @media (max-width: 1024px) {
@@ -354,7 +352,7 @@
     padding: 14px 16px 6px;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
 }
 
 .firmware-version-row {
@@ -365,7 +363,7 @@
 
 .firmware-version {
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     color: #111827;
 }
 
@@ -373,28 +371,28 @@
     background: #fee2e2;
     color: #dc2626;
     font-size: 10px;
-    font-weight: 700;
-    padding: 2px 10px;
-    border-radius: 9999px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
 }
 
 .firmware-date {
-    font-size: 11.5px;
+    font-size: 12px;
     color: #7C3AED;
     font-weight: 500;
 }
 
 .firmware-desc {
-    font-size: 12.5px;
-    color: #4b5563;
-    line-height: 1.45;
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 20px;
     margin: 4px 0 2px;
 }
 
 .firmware-size {
-    font-size: 11.5px;
-    color: #9ca3af;
-    font-weight: 500;
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 400;
 }
 
 .firmware-download-btn {
@@ -403,21 +401,19 @@
     justify-content: center;
     gap: 6px;
     margin: 8px 16px 16px;
-    padding: 7px 16px;
+    padding: 8px 16px;
     background: #ffffff;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #374151;
+    border: 1px solid #111827;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #111827;
     cursor: pointer;
     transition: all 0.2s ease;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .firmware-download-btn:hover {
     background: #f9fafb;
-    border-color: #9ca3af;
 }
 
 /* ======= RESOURCE CARDS GRID (blue theme) ======= */
@@ -425,7 +421,6 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 @media (max-width: 1024px) {
@@ -472,20 +467,20 @@
     padding: 14px 16px 6px;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
 }
 
 .resource-card-title {
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
     color: #111827;
-    line-height: 1.35;
+    line-height: 20px;
 }
 
 .resource-card-size {
-    font-size: 11.5px;
-    color: #9ca3af;
-    font-weight: 500;
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 400;
 }
 
 .resource-download-btn {
@@ -494,21 +489,19 @@
     justify-content: center;
     gap: 6px;
     margin: 8px 16px 16px;
-    padding: 7px 16px;
+    padding: 8px 16px;
     background: #ffffff;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #374151;
+    border: 1px solid #111827;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #111827;
     cursor: pointer;
     transition: all 0.2s ease;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .resource-download-btn:hover {
     background: #f9fafb;
-    border-color: #9ca3af;
 }
 
 /* ======= Empty State ======= */
@@ -517,10 +510,11 @@
     border-radius: 8px;
     border: 1px dashed #cbd5e1;
     margin: 12px 0;
+    padding: 24px;
 }
 
 .empty-state-text {
-    font-size: 13px;
+    font-size: 14px;
     color: #6b7280;
     font-weight: 500;
 }
