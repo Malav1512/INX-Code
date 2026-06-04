@@ -130,6 +130,7 @@
 }
 
 /* Custom Checkbox Checkmark in Figma style */
+/* stylelint-disable */
 .check-icon-wrapper {
     display: inline-flex;
     align-items: center;
@@ -139,6 +140,7 @@
     width: 16px;
     height: 16px;
 }
+/* stylelint-enable */
 
 .check-icon { 
     --slds-c-icon-color-foreground: #ffffff !important; 
