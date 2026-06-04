@@ -827,6 +827,10 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
     }
 
     checkPendingFeedback() {
+        if (sessionStorage.getItem('feedbackModalDismissed') === 'true') {
+            return;
+        }
+        
         getPendingFeedbackCase()
             .then(caseNumber => {
                 if (caseNumber) {
@@ -840,6 +844,7 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
     }
 
     handleFeedbackClose() {
+        sessionStorage.setItem('feedbackModalDismissed', 'true');
         this.showFeedbackModal = false;
         this.pendingFeedbackCaseNumber = null;
     }
