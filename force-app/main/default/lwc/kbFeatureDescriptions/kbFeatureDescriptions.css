@@ -1,26 +1,25 @@
 .content-header-box {
-    margin-bottom: 20px;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin-bottom: 24px;
 }
 
 .pane-title {
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 20px;
+    font-weight: 600;
     color: #111827;
+    line-height: 28px;
 }
 
 .pane-description {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
-    color: #4b5563;
-    line-height: 1.5;
-    margin-top: 6px;
+    color: #6b7280;
+    line-height: 20px;
+    margin-top: 8px;
 }
 
 .support-email-link {
-    color: #2563eb;
+    color: #155dfc;
     text-decoration: none;
-    font-weight: 500;
 }
 
 .support-email-link:hover {
@@ -32,50 +31,48 @@
     display: flex;
     align-items: center;
     position: relative;
-    margin-bottom: 20px;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
+    margin-bottom: 24px;
 }
 
 .search-input-field {
     width: 100%;
-    height: 42px;
-    padding: 0 16px 0 44px;
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    font-size: 13.5px;
-    color: #111827;
+    height: 36px;
+    padding: 4px 12px 4px 44px;
+    background-color: #f3f3f5;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 16px;
+    color: #6b7280;
     outline: none;
     transition: all 0.2s ease;
 }
 
 .search-input-field:focus {
-    background: #ffffff;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    background-color: #ffffff;
+    border-color: #155dfc;
 }
 
 .search-input-field::placeholder {
-    color: #9ca3af;
+    color: #6b7280;
 }
 
 .search-input-icon {
     position: absolute;
-    left: 14px;
-    color: #9ca3af;
+    left: 16px;
+    color: #6b7280;
     pointer-events: none;
 }
 
 /* Accordion */
 .accordion-list {
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    overflow: hidden;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    flex-direction: column;
 }
 
 .accordion-row-item {
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #0000001a;
+    padding-bottom: 16px;
+    margin-bottom: 8px;
 }
 
 .accordion-row-item:last-child {
@@ -86,10 +83,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 20px;
-    background: #ffffff;
+    height: 60px;
+    background: transparent;
     transition: background 0.2s ease;
     cursor: pointer;
+    border-radius: 6px;
+    padding: 0 8px;
 }
 
 .accordion-header:hover {
@@ -99,11 +98,12 @@
 .accordion-left {
     display: flex;
     align-items: center;
+    gap: 8px;
 }
 
 .accordion-title {
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 600;
     color: #111827;
 }
 
@@ -112,53 +112,39 @@
 }
 
 .accordion-right-chevron {
-    --slds-c-icon-color-foreground: #9ca3af;
+    --slds-c-icon-color-foreground: #111827;
 }
 
 .accordion-body {
     background: #ffffff;
-    border-top: 1px solid #e5e7eb;
+    padding: 16px 0;
 }
 
 /* FDD Grid & Card Layout styling */
 .fdd-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 16px;
-    padding: 16px 8px;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-@media (max-width: 1024px) {
-    .fdd-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 768px) {
-    .fdd-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 .fdd-card {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    border: 1px solid #0000001a;
     border-radius: 12px;
-    padding: 24px 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    padding-top: 24px;
     text-align: center;
     transition: all 0.2s ease-in-out;
-    height: 120px;
+    height: 130px;
+    cursor: pointer;
 }
 
 .fdd-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(59, 130, 246, 0.3);
-    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.01);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .fdd-card-icon-wrapper {
@@ -166,18 +152,21 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 48px;
+    height: 48px;
 }
 
-/* Blue outline styling matching user screenshot */
 .fdd-card-icon {
-    --slds-c-icon-color-foreground: #2563eb;
+    --slds-c-icon-color-foreground: #111827;
 }
 
 .fdd-card-title {
-    font-size: 13.5px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
     color: #111827;
-    line-height: 1.3;
+    line-height: 20px;
+    margin-top: auto;
+    margin-bottom: 24px;
 }
 
 /* Empty State */
@@ -186,10 +175,11 @@
     border-radius: 8px;
     border: 1px dashed #cbd5e1;
     margin: 12px 0;
+    padding: 24px;
 }
 
 .empty-state-text {
-    font-size: 13px;
+    font-size: 14px;
     color: #6b7280;
     font-weight: 500;
 }
