@@ -71,41 +71,40 @@
 }
 
 .tab-card {
-    background: #ffffff;
+    background-color: #ffffff;
     border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    padding: 20px 16px;
+    border-radius: 8px;
+    height: 150px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
+    justify-content: flex-start;
+    padding-top: 25px;
+    padding-left: 12px;
+    padding-right: 12px;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
-    height: 100%;
+    transition: all 0.2s ease-in-out;
 }
 
 /* Hover state matching other card hovers */
 .tab-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(59, 130, 246, 0.3);
-    box-shadow: 0 12px 20px -5px rgba(59, 130, 246, 0.05), 0 8px 8px -6px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-/* Active card state: bold border and elegant accent glow */
+/* Active card state: from Figma */
 .tab-card.active-card {
-    border: 1.5px solid #3b82f6;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 10px 15px -3px rgba(59, 130, 246, 0.05);
+    background-color: #eff6ff;
+    border: 1px solid #2b7fff;
 }
 
 .icon-circle {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 12px;
     transition: transform 0.2s ease;
 }
 
@@ -123,46 +122,51 @@
     color: #2563eb;
 }
 .icon-orange-peach {
-    background: #fff7ed;
+    background: #ffedd4;
     color: #f97316;
 }
 .icon-purple {
-    background: #f5f3ff;
+    background: #f3e8ff;
     color: #7c3aed;
 }
 .icon-green {
-    background: #ecfdf5;
+    background: #dcfce7;
     color: #10b981;
 }
 .icon-sky-blue {
-    background: #eff6ff;
+    background: #dbeafe;
     color: #3b82f6;
 }
 
 .category-icon-svg {
     stroke: currentColor;
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
 }
 
 .tab-label-box {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    align-items: center;
+    margin-top: 12px;
+    width: 100%;
 }
 
 .tab-main-title {
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
     color: #111827;
-    line-height: 1.3;
+    line-height: 20px;
+    text-align: center;
 }
 
 .tab-sub-title {
-    font-size: 10.5px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 400;
     color: #6b7280;
-    line-height: 1.2;
+    line-height: 16px;
+    margin-top: 4px;
+    text-align: center;
 }
 
 /* ─── 2. Main Content Card Redesign ──────────────────────────────── */
