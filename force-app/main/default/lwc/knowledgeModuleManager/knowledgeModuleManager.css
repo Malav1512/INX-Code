@@ -115,9 +115,11 @@
 .module-desc {
     font-size: 0.85rem;
     color: #4f566b;
-    height: 38px;
-    overflow: hidden;
     margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .card-footer {
