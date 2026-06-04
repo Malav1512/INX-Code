@@ -229,4 +229,8 @@ body.comm-page-login .header-container {
     --slds-c-icon-color-foreground: #0f172a !important;
 }
 
-
+/* ─── Community Section Background Overlay ──────────────────────── */
+div.background-image-overlay.lwc-6j9an5vbrcd,
+community_layout-section > div.background-image-overlay {
+    background-color: #f8fafc !important;
+}
