@@ -6,6 +6,17 @@
     align-items: start;
     margin-top: 8px;
     font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 32px;
+}
+
+@media (max-width: 768px) {
+    .manual-layout-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 24px;
+    }
 }
 
 .manual-left-col {
@@ -14,32 +25,31 @@
 }
 
 .manual-title {
-    font-size: 22px;
-    font-weight: 700;
+    font-size: 24px;
+    font-weight: 600;
     color: #111827;
-    margin: 0 0 10px 0;
+    margin: 0 0 12px 0;
 }
 
 .manual-description {
-    font-size: 13px;
-    color: #4b5563;
-    line-height: 1.6;
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 20px;
     margin: 0;
 }
 
 .manual-included-box {
     background: #eff6ff;
-    border: 1px solid #bfdbfe;
     border-radius: 8px;
-    padding: 20px;
-    margin-top: 20px;
+    padding: 24px;
+    margin-top: 24px;
 }
 
 .manual-included-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #1e3a8a;
-    margin: 0 0 10px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 16px 0;
 }
 
 .manual-included-list {
@@ -49,10 +59,10 @@
 }
 
 .manual-included-list li {
-    font-size: 12.5px;
-    color: #1e40af;
-    line-height: 1.7;
-    margin-bottom: 6px;
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 20px;
+    margin-bottom: 8px;
 }
 
 .manual-included-list li:last-child {
@@ -64,9 +74,9 @@
     color: #ffffff;
     border: none;
     border-radius: 6px;
-    padding: 10px 20px;
-    font-size: 12.5px;
-    font-weight: 700;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -87,9 +97,16 @@
 .manual-metadata-footer {
     display: flex;
     gap: 48px;
-    margin-top: 32px;
+    margin-top: 40px;
     border-top: 1px solid #e5e7eb;
-    padding-top: 20px;
+    padding-top: 24px;
+}
+
+@media (max-width: 768px) {
+    .manual-metadata-footer {
+        flex-direction: column;
+        gap: 16px;
+    }
 }
 
 .meta-info-block {
@@ -99,22 +116,22 @@
 }
 
 .meta-info-label {
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
     color: #111827;
     margin-bottom: 4px;
 }
 
 .meta-info-value {
-    font-size: 11.5px;
+    font-size: 12px;
     color: #6b7280;
-    line-height: 1.4;
+    line-height: 16px;
 }
 
 .support-email-link {
     color: #2563eb;
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .support-email-link:hover {
@@ -127,8 +144,8 @@
 }
 
 .quicklinks-title {
-    font-size: 13.5px;
-    font-weight: 700;
+    font-size: 16px;
+    font-weight: 600;
     color: #111827;
     margin: 0 0 16px 0;
 }
@@ -165,7 +182,7 @@
 }
 
 .quicklink-icon {
-    color: #6b7280;
+    color: #111827;
     transition: color 0.2s ease;
 }
 
@@ -174,23 +191,12 @@
 }
 
 .quicklink-text {
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 500;
     color: #111827;
     transition: color 0.2s ease;
 }
 
 .quicklink-item-row:hover .quicklink-text {
     color: #2563eb;
-}
-
-@media (max-width: 768px) {
-    .manual-layout-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-    .manual-metadata-footer {
-        flex-direction: column;
-        gap: 16px;
-    }
 }
