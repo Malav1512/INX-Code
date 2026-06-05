@@ -55,7 +55,7 @@
     width: 100%;
     border-collapse: collapse;
     font-size: 12px;
-    font-family: 'Euclid Circular A', 'Outfit', 'Inter', sans-serif;
+    font-family: 'Montserrat', 'Outfit', 'Inter', sans-serif;
 }
 
 .report-table th {
@@ -236,7 +236,7 @@ input:checked + .slider:before { transform: translateX(16px); }
     display: inline-flex;
     align-items: center;
     height: 36px;
-    font-family: 'Euclid Circular A', 'Outfit', 'Inter', sans-serif;
+    font-family: 'Montserrat', 'Outfit', 'Inter', sans-serif;
 }
 
 .btn-ghost:hover {

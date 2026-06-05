@@ -2,7 +2,7 @@
 .add-customer-wrapper {
     background: #f8fafc;
     min-height: 100vh;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 /* ─── Header Row ─────────────────────────────────────────────── */
@@ -55,7 +55,7 @@
 /* ─── Custom Label & Input ───────────────────────────────────── */
 .custom-label {
     display: block;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-weight: 500;
     font-size: 14px;
     line-height: 14px;

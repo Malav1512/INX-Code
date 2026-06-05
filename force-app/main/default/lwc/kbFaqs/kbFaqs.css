@@ -1,6 +1,6 @@
 .content-header-box {
     margin-bottom: 20px;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 .pane-title {
@@ -15,7 +15,7 @@
     align-items: center;
     position: relative;
     margin-bottom: 20px;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .search-input-field {
@@ -53,7 +53,7 @@
     border: 1px solid #e5e7eb;
     border-radius: 8px;
     overflow: hidden;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .accordion-row-item {
@@ -106,7 +106,7 @@
 .faq-list-wrapper {
     padding: 24px 32px;
     background: #ffffff;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .faq-list-item {

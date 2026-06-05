@@ -2,7 +2,7 @@
 .device-page-wrapper {
     background: #f7f8fa;
     min-height: 100vh;
-    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: #111827;
 }
 
@@ -86,7 +86,7 @@ line-height: 16px; /* 133.333% */
 }
 
 .stat-value {
-    font-family: 'Euclid Circular A', sans-serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 24px;
     font-weight: 600;
     color: #111827;
@@ -95,7 +95,7 @@ line-height: 16px; /* 133.333% */
 }
 
 .stat-label {
-    font-family: 'Euclid Circular A', sans-serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 12px;
     font-weight: 400;
     color: #6b7280;
