@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>End_User_Account__c</fullName>
-    <deleteConstraint>SetNull</deleteConstraint>
-    <externalId>false</externalId>
+    <deleteConstraint>Cascade</deleteConstraint>
     <label>End User Account</label>
     <referenceTo>Account</referenceTo>
     <relationshipLabel>Partner Enduser Relationships (End User)</relationshipLabel>

@@ -575,4 +575,13 @@
     display: block;
 }
 
+.empty-state {
+    text-align: center;
+    padding: 2rem 0;
+    color: #94a3b8;
+    font-style: italic;
+    font-weight: 500;
+}
+
+
 

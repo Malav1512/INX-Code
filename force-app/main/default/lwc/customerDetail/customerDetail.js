@@ -5,6 +5,7 @@ import createContact from '@salesforce/apex/PartnerPortalController.createContac
 import createServer from '@salesforce/apex/PartnerPortalController.createServer';
 import assignDevices from '@salesforce/apex/PartnerPortalController.assignDevices';
 import getUnassignedDevices from '@salesforce/apex/PartnerPortalController.getUnassignedDevices';
+import validateServerMachineCode from '@salesforce/apex/PartnerPortalDeviceController.validateServerMachineCode';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { refreshApex } from '@salesforce/apex';
 
@@ -27,7 +28,8 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
 
     // Server modal inputs
     @track serverName = '';
-    @track serverId = '';
+    @track serverMachineCode = '';
+    @track serverDescription = '';
     @track isServerActive = true;
     @track serverModalErrors = {};
 
@@ -158,6 +160,12 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
     get devicesTabClass() { return this.activeTab === 'devices' ? 'tab-pill active' : 'tab-pill'; }
     get casesTabClass() { return this.activeTab === 'cases' ? 'tab-pill active' : 'tab-pill'; }
 
+    get hasContacts() { return this.contacts && this.contacts.length > 0; }
+    get hasServers() { return this.servers && this.servers.length > 0; }
+    get hasLicenses() { return this.licenses && this.licenses.length > 0; }
+    get hasDevices() { return this.devices && this.devices.length > 0; }
+    get hasCases() { return this.cases && this.cases.length > 0; }
+
     handleCreateCase() {
         this[NavigationMixin.Navigate]({
             type: 'comm__namedPage',
@@ -256,7 +264,8 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
 
     handleOpenServerModal() {
         this.serverName = '';
-        this.serverId = '';
+        this.serverMachineCode = '';
+        this.serverDescription = '';
         this.isServerActive = true;
         this.serverModalErrors = {};
         this.isServerModalOpen = true;
@@ -268,19 +277,18 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
     }
 
     handleServerNameChange(event) { this.serverName = event.target.value; }
-    handleServerIdChange(event) { this.serverId = event.target.value; }
+    handleServerMachineCodeChange(event) { this.serverMachineCode = event.target.value; }
+    handleServerDescriptionChange(event) { this.serverDescription = event.target.value; }
     handleServerStatusChange(event) { this.isServerActive = event.target.checked; }
 
-    handleCreateServerSubmit() {
+    async handleCreateServerSubmit() {
         this.serverModalErrors = {};
 
         if (!this.serverName) {
             this.serverModalErrors.name = 'Server Name is required';
         }
-        if (!this.serverId) {
-            this.serverModalErrors.serverId = 'Server ID is required';
-        } else if (isNaN(this.serverId)) {
-            this.serverModalErrors.serverId = 'Server ID must be a numeric value';
+        if (!this.serverMachineCode) {
+            this.serverModalErrors.machineCode = 'Machine Code is required';
         }
 
         if (Object.keys(this.serverModalErrors).length > 0) {
@@ -288,24 +296,30 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
         }
 
         this.isLoading = true;
-        createServer({
-            accountId: this.recordId,
-            name: this.serverName,
-            serverId: parseFloat(this.serverId),
-            isActive: this.isServerActive
-        })
-        .then(() => {
-            this.dispatchEvent(
-                new ShowToastEvent({
-                    title: 'Success',
-                    message: 'Server added successfully',
-                    variant: 'success'
-                })
-            );
-            this.isServerModalOpen = false;
-            this.loadCustomerDetail();
-        })
-        .catch(error => {
+        try {
+            const isValid = await validateServerMachineCode({ machineCode: this.serverMachineCode });
+            if (isValid) {
+                await createServer({
+                    accountId: this.recordId,
+                    name: this.serverName,
+                    machineCode: this.serverMachineCode,
+                    description: this.serverDescription,
+                    isActive: this.isServerActive
+                });
+                this.dispatchEvent(
+                    new ShowToastEvent({
+                        title: 'Success',
+                        message: 'Server added successfully',
+                        variant: 'success'
+                    })
+                );
+                this.isServerModalOpen = false;
+                this.loadCustomerDetail();
+            } else {
+                this.serverModalErrors.machineCode = 'Invalid Machine Code in LMS.';
+                this.isLoading = false;
+            }
+        } catch (error) {
             console.error('Error creating server:', error);
             this.dispatchEvent(
                 new ShowToastEvent({
@@ -314,10 +328,8 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
                     variant: 'error'
                 })
             );
-        })
-        .finally(() => {
             this.isLoading = false;
-        });
+        }
     }
 
     handleOpenDeviceModal() {

@@ -2,13 +2,24 @@ import { LightningElement, track, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import getReports from '@salesforce/apex/ReportsController.getReports';
+import getPartnerAccountId from '@salesforce/apex/ReportsController.getPartnerAccountId';
 
 export default class ReportsManagement extends NavigationMixin(LightningElement) {
-    @track selectedCategory = 'recent';
+    @track selectedCategory = 'folder_cases';
     @track searchKey = '';
     @track reportsList = [];
     @track selectedFolder = null;
+    @track partnerAccountId = null;
     error;
+
+    @wire(getPartnerAccountId)
+    wiredPartnerAccountId({ error, data }) {
+        if (data) {
+            this.partnerAccountId = data;
+        } else if (error) {
+            console.error('Error fetching partner account ID:', error);
+        }
+    }
 
     @wire(getReports)
     wiredReports({ error, data }) {
@@ -22,64 +33,38 @@ export default class ReportsManagement extends NavigationMixin(LightningElement)
     }
 
     // Getters for Dynamic Sidebar Selection Classes
-    get recentClass() {
-        return this.selectedCategory === 'recent' ? 'nav-item active' : 'nav-item';
+    get casesFolderClass() {
+        return this.selectedCategory === 'folder_cases' ? 'nav-item active' : 'nav-item';
     }
 
-    get createdByMeClass() {
-        return this.selectedCategory === 'created_by_me' ? 'nav-item active' : 'nav-item';
+    get serverFolderClass() {
+        return this.selectedCategory === 'folder_server' ? 'nav-item active' : 'nav-item';
     }
 
-    get privateReportsClass() {
-        return this.selectedCategory === 'private_reports' ? 'nav-item active' : 'nav-item';
+    get devicesFolderClass() {
+        return this.selectedCategory === 'folder_devices' ? 'nav-item active' : 'nav-item';
     }
 
-    get allReportsClass() {
-        return this.selectedCategory === 'all_reports' ? 'nav-item active' : 'nav-item';
-    }
-
-    get allFoldersClass() {
-        return this.selectedCategory === 'all_folders' ? 'nav-item active' : 'nav-item';
-    }
-
-    get foldersCreatedByMeClass() {
-        return this.selectedCategory === 'folders_created_by_me' ? 'nav-item active' : 'nav-item';
-    }
-
-    get sharedFoldersClass() {
-        return this.selectedCategory === 'shared_folders' ? 'nav-item active' : 'nav-item';
-    }
-
-    get allFavoritesClass() {
-        return this.selectedCategory === 'all_favorites' ? 'nav-item active' : 'nav-item';
+    get licenseFolderClass() {
+        return this.selectedCategory === 'folder_license' ? 'nav-item active' : 'nav-item';
     }
 
     // Getters for Dynamic Titles
     get pageTitle() {
-        if (this.selectedFolder) {
-            return this.selectedFolder;
-        }
         switch (this.selectedCategory) {
-            case 'recent': return 'Recent Reports';
-            case 'created_by_me': return 'Reports Created by Me';
-            case 'private_reports': return 'Private Reports';
-            case 'all_reports': return 'All Reports';
-            case 'all_folders': return 'Folders';
-            case 'folders_created_by_me': return 'Folders Created by Me';
-            case 'shared_folders': return 'Folders Shared with Me';
-            case 'all_favorites': return 'Favorite Reports';
+            case 'folder_cases': return 'Cases Reports';
+            case 'folder_server': return 'Server Reports';
+            case 'folder_devices': return 'Devices Reports';
+            case 'folder_license': return 'License Reports';
             default: return 'Reports';
         }
     }
 
     get nameColumnHeader() {
-        return (this.selectedCategory.includes('folder') && !this.selectedFolder) ? 'Folder Name' : 'Report Name';
+        return 'Report Name';
     }
 
     get searchPlaceholder() {
-        if (this.selectedCategory.includes('folder') && !this.selectedFolder) {
-            return 'Search folders...';
-        }
         return 'Search reports...';
     }
 
@@ -89,56 +74,24 @@ export default class ReportsManagement extends NavigationMixin(LightningElement)
     }
 
     get parentFolderCategoryName() {
-        switch (this.selectedCategory) {
-            case 'folders_created_by_me': return 'Folders Created by Me';
-            case 'shared_folders': return 'Folders Shared with Me';
-            default: return 'Folders';
-        }
+        return 'Folders';
     }
 
     // Compute active items based on active sidebar tab and search query
     get filteredItems() {
         let items = [];
 
-        // 1. Sidebar Tab/Selected Folder filter
-        if (this.selectedFolder) {
-            // Show reports inside the selected folder
-            items = this.reportsList.filter(r => r.folder === this.selectedFolder);
-        } else if (this.selectedCategory.includes('folder')) {
-            // Compute folder names dynamically from the loaded reports data
-            const folderNames = new Set(this.reportsList.map(r => r.folder));
-            items = Array.from(folderNames).map((fName, idx) => {
-                const count = this.reportsList.filter(r => r.folder === fName).length;
-                return {
-                    id: `folder-${idx}`,
-                    name: fName,
-                    description: `Contains ${count} partner portal analytical reports.`,
-                    folder: '-',
-                    createdBy: 'System Administrator',
-                    createdOn: 'N/A',
-                    isFolder: true
-                };
-            });
-
-            // Specific folder filters
-            if (this.selectedCategory === 'folders_created_by_me') {
-                items = items.filter(f => f.name.toLowerCase().includes('private') || f.name.toLowerCase().includes('partner'));
-            } else if (this.selectedCategory === 'shared_folders') {
-                items = items.filter(f => !f.name.toLowerCase().includes('private'));
-            }
+        // 1. Sidebar Tab filter
+        if (this.selectedCategory === 'folder_cases') {
+            items = this.reportsList.filter(r => r.name && r.name.toLowerCase().includes('case'));
+        } else if (this.selectedCategory === 'folder_server') {
+            items = this.reportsList.filter(r => r.name && r.name.toLowerCase().includes('server'));
+        } else if (this.selectedCategory === 'folder_devices') {
+            items = this.reportsList.filter(r => r.name && r.name.toLowerCase().includes('device'));
+        } else if (this.selectedCategory === 'folder_license') {
+            items = this.reportsList.filter(r => r.name && r.name.toLowerCase().includes('license'));
         } else {
-            // Report filters
-            if (this.selectedCategory === 'recent') {
-                items = this.reportsList.filter(r => r.isRecent);
-            } else if (this.selectedCategory === 'created_by_me') {
-                items = this.reportsList.filter(r => r.isCreatedByMe);
-            } else if (this.selectedCategory === 'private_reports') {
-                items = this.reportsList.filter(r => r.isPrivate);
-            } else if (this.selectedCategory === 'all_favorites') {
-                items = this.reportsList.filter(r => r.isFavorite);
-            } else {
-                items = [...this.reportsList];
-            }
+            items = [...this.reportsList];
         }
 
         // 2. Search key filter
@@ -183,15 +136,20 @@ export default class ReportsManagement extends NavigationMixin(LightningElement)
     }
 
     navigateToReport(id, reportName) {
+        let navState = {
+            c__reportId: id,
+            c__reportName: reportName
+        };
+        if (this.partnerAccountId) {
+            navState.fv0 = this.partnerAccountId;
+        }
+
         this[NavigationMixin.Navigate]({
             type: 'comm__namedPage',
             attributes: {
                 name: 'Report_View__c'
             },
-            state: {
-                c__reportId: id,
-                c__reportName: reportName
-            }
+            state: navState
         });
     }
 

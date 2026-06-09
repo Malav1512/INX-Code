@@ -231,18 +231,19 @@ public without sharing class PartnerPortalCaseController {
         }
         try {
             Id accountId = getLoggedInUserAccountId();
+            Id userId = UserInfo.getUserId();
             Integer count = 0;
             Integer totalCases = 0;
             if (accountId != null) {
-                totalCases = [SELECT Count() FROM Case WHERE AccountId = :accountId OR Account.ParentId = :accountId];
+                totalCases = [SELECT Count() FROM Case WHERE (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
                 if (totalCases > 0) {
-                    count = [SELECT Count() FROM Case WHERE Status = 'Open' AND (AccountId = :accountId OR Account.ParentId = :accountId)];
+                    count = [SELECT Count() FROM Case WHERE Status = 'Open' AND (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
                     return count;
                 }
             } else {
-                totalCases = [SELECT Count() FROM Case];
+                totalCases = [SELECT Count() FROM Case WHERE CreatedById = :userId];
                 if (totalCases > 0) {
-                    count = [SELECT Count() FROM Case WHERE Status = 'Open'];
+                    count = [SELECT Count() FROM Case WHERE Status = 'Open' AND CreatedById = :userId];
                     return count;
                 }
             }
@@ -261,12 +262,13 @@ public without sharing class PartnerPortalCaseController {
         }
         try {
             Id accountId = getLoggedInUserAccountId();
+            Id userId = UserInfo.getUserId();
             List<Case> cases;
             if (accountId != null) {
                 cases = [
                     SELECT Id, CaseNumber, Priority, Status, Subject, Account.Name, Asset.Name, Type, Owner.Name, CreatedDate, ClosedDate, Description, IsClosed, LastModifiedDate
                     FROM Case
-                    WHERE AccountId = :accountId OR Account.ParentId = :accountId
+                    WHERE (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId
                     ORDER BY CreatedDate DESC
                     LIMIT 100
                 ];
@@ -274,6 +276,7 @@ public without sharing class PartnerPortalCaseController {
                 cases = [
                     SELECT Id, CaseNumber, Priority, Status, Subject, Account.Name, Asset.Name, Type, Owner.Name, CreatedDate, ClosedDate, Description, IsClosed, LastModifiedDate
                     FROM Case
+                    WHERE CreatedById = :userId
                     ORDER BY CreatedDate DESC
                     LIMIT 100
                 ];
@@ -295,6 +298,7 @@ public without sharing class PartnerPortalCaseController {
         }
         try {
             Id accountId = getLoggedInUserAccountId();
+            Id userId = UserInfo.getUserId();
             
             Integer totalCases = 0;
             Integer openCases = 0;
@@ -302,15 +306,15 @@ public without sharing class PartnerPortalCaseController {
             Integer resolvedCases = 0;
             
             if (accountId != null) {
-                totalCases = [SELECT Count() FROM Case WHERE AccountId = :accountId OR Account.ParentId = :accountId];
-                openCases = [SELECT Count() FROM Case WHERE Status = 'New' AND (AccountId = :accountId OR Account.ParentId = :accountId)];
-                progressCases = [SELECT Count() FROM Case WHERE Status = 'Working' AND (AccountId = :accountId OR Account.ParentId = :accountId)];
-                resolvedCases = [SELECT Count() FROM Case WHERE IsClosed = true AND (AccountId = :accountId OR Account.ParentId = :accountId)];
+                totalCases = [SELECT Count() FROM Case WHERE (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
+                openCases = [SELECT Count() FROM Case WHERE Status = 'New' AND (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
+                progressCases = [SELECT Count() FROM Case WHERE Status = 'Working' AND (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
+                resolvedCases = [SELECT Count() FROM Case WHERE IsClosed = true AND (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
             } else {
-                totalCases = [SELECT Count() FROM Case];
-                openCases = [SELECT Count() FROM Case WHERE Status = 'New'];
-                progressCases = [SELECT Count() FROM Case WHERE Status = 'Working'];
-                resolvedCases = [SELECT Count() FROM Case WHERE IsClosed = true];
+                totalCases = [SELECT Count() FROM Case WHERE CreatedById = :userId];
+                openCases = [SELECT Count() FROM Case WHERE Status = 'New' AND CreatedById = :userId];
+                progressCases = [SELECT Count() FROM Case WHERE Status = 'Working' AND CreatedById = :userId];
+                resolvedCases = [SELECT Count() FROM Case WHERE IsClosed = true AND CreatedById = :userId];
             }
             
             stats.add(new StatWrapper('Total Cases', String.valueOf(totalCases), 'standard:case', 'icon-box icon-box-grey'));

@@ -121,8 +121,12 @@
     --slds-c-icon-color-foreground: #6B7280;
 }
 
+/* .nav-menu {
+    margin-left: 32px;
+} */
+
 .nav-menu ul {
-    gap: 2.5rem;
+    gap: 32px;
 }
 
 .nav-item {
@@ -189,14 +193,16 @@
 .icon-trigger {
     position: relative;
     cursor: pointer;
-    padding: 8px;
-    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
     transition: all 0.2s;
     display: flex;
     align-items: center;
     justify-content: center;
+    color: #111827;
 }
-.icon-trigger:hover { background: #f9fafb; }
+.icon-trigger:hover { background: #f3f4f6; }
 
 .notification-badge {
     position: absolute;
@@ -578,13 +584,15 @@
 
 .profile-container {
     cursor: pointer;
-    padding: 6px 0;
+    padding: 4px 12px;
+    border-radius: 6px;
     transition: all 0.2s;
     background: transparent;
+    height: 36px;
 }
 
 .profile-container:hover {
-    opacity: 0.8;
+    background: #f3f4f6;
 }
 
 .profile-arrow {

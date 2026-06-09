@@ -138,28 +138,33 @@
                                     Add Contact
                                 </button>
                             </div>
-                            <template for:each={contacts} for:item="contact">
-                                <div key={contact.id} class="contact-item-card slds-p-around_large slds-m-bottom_medium">
-                                    <div class="slds-grid slds-grid_vertical-align-center">
-                                        <div class="contact-avatar slds-m-right_large">
-                                            <lightning-icon icon-name="utility:user" size="small"></lightning-icon>
-                                        </div>
-                                        <div class="slds-col">
-                                            <h3 class="contact-name">{contact.name}</h3>
-                                            <p class="contact-role">{contact.role}</p>
-                                            <div class="slds-grid slds-m-top_small contact-info-row">
-                                                <div class="slds-grid slds-grid_vertical-align-center slds-m-right_xx-large">
-                                                    <lightning-icon icon-name="utility:email" size="xx-small" class="slds-m-right_x-small"></lightning-icon>
-                                                    <span>{contact.email}</span>
-                                                </div>
-                                                <div class="slds-grid slds-grid_vertical-align-center">
-                                                    <lightning-icon icon-name="utility:call" size="xx-small" class="slds-m-right_x-small"></lightning-icon>
-                                                    <span>{contact.phone}</span>
+                            <template if:true={hasContacts}>
+                                <template for:each={contacts} for:item="contact">
+                                    <div key={contact.id} class="contact-item-card slds-p-around_large slds-m-bottom_medium">
+                                        <div class="slds-grid slds-grid_vertical-align-center">
+                                            <div class="contact-avatar slds-m-right_large">
+                                                <lightning-icon icon-name="utility:user" size="small"></lightning-icon>
+                                            </div>
+                                            <div class="slds-col">
+                                                <h3 class="contact-name">{contact.name}</h3>
+                                                <p class="contact-role">{contact.role}</p>
+                                                <div class="slds-grid slds-m-top_small contact-info-row">
+                                                    <div class="slds-grid slds-grid_vertical-align-center slds-m-right_xx-large">
+                                                        <lightning-icon icon-name="utility:email" size="xx-small" class="slds-m-right_x-small"></lightning-icon>
+                                                        <span>{contact.email}</span>
+                                                    </div>
+                                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                                        <lightning-icon icon-name="utility:call" size="xx-small" class="slds-m-right_x-small"></lightning-icon>
+                                                        <span>{contact.phone}</span>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                </template>
+                            </template>
+                            <template if:false={hasContacts}>
+                                <div class="empty-state">No contacts found</div>
                             </template>
                         </template>
 
@@ -172,63 +177,73 @@
                                     Add Server
                                 </button>
                             </div>
-                            <div class="slds-grid slds-wrap slds-gutters_medium">
-                                <template for:each={servers} for:item="server">
-                                    <div key={server.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_medium">
-                                        <div class="server-item-card slds-p-around_large">
-                                            <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
-                                                <h3 class="server-name">{server.name}</h3>
-                                                <span class="status-badge-active">{server.status}</span>
-                                            </div>
-                                            <p class="server-code">{server.code}</p>
-                                            <div class="slds-grid slds-grid_vertical-align-center slds-m-top_medium">
-                                                <lightning-icon icon-name="utility:key" size="xx-small" class="slds-m-right_x-small server-icon"></lightning-icon>
-                                                <span class="server-license-text">{server.licenseCount} Licenses</span>
+                            <template if:true={hasServers}>
+                                <div class="slds-grid slds-wrap slds-gutters_medium">
+                                    <template for:each={servers} for:item="server">
+                                        <div key={server.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_medium">
+                                            <div class="server-item-card slds-p-around_large">
+                                                <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                                                    <h3 class="server-name">{server.name}</h3>
+                                                    <span class="status-badge-active">{server.status}</span>
+                                                </div>
+                                                <p class="server-code">{server.code}</p>
+                                                <div class="slds-grid slds-grid_vertical-align-center slds-m-top_medium">
+                                                    <lightning-icon icon-name="utility:key" size="xx-small" class="slds-m-right_x-small server-icon"></lightning-icon>
+                                                    <span class="server-license-text">{server.licenseCount} Licenses</span>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </template>
-                            </div>
+                                    </template>
+                                </div>
+                            </template>
+                            <template if:false={hasServers}>
+                                <div class="empty-state">No servers found</div>
+                            </template>
                         </template>
 
                         <!-- Licenses Tab -->
                         <template if:true={isLicensesActive}>
                             <h2 class="card-section-title slds-m-bottom_large">Licenses</h2>
-                            <template for:each={licenses} for:item="license">
-                                <div key={license.id} class="license-item-card slds-p-around_large slds-m-bottom_medium">
-                                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
-                                        <div class="slds-col slds-size_10-of-12">
-                                            <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_medium">
-                                                <h3 class="license-name slds-m-right_small">{license.name}</h3>
-                                                <span class="status-badge-active">Active</span>
+                            <template if:true={hasLicenses}>
+                                <template for:each={licenses} for:item="license">
+                                    <div key={license.id} class="license-item-card slds-p-around_large slds-m-bottom_medium">
+                                        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                            <div class="slds-col slds-size_10-of-12">
+                                                <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_medium">
+                                                    <h3 class="license-name slds-m-right_small">{license.name}</h3>
+                                                    <span class="status-badge-active">Active</span>
+                                                </div>
+                                                <div class="slds-grid slds-wrap slds-gutters_medium columns-grid">
+                                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 column-item">
+                                                        <p class="license-field-label">Server</p>
+                                                        <p class="license-field-value">{license.server}</p>
+                                                    </div>
+                                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 column-item">
+                                                        <p class="license-field-label">Type</p>
+                                                        <p class="license-field-value">{license.type}</p>
+                                                    </div>
+                                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 column-item">
+                                                        <p class="license-field-label">Activated</p>
+                                                        <p class="license-field-value">{license.activated}</p>
+                                                    </div>
+                                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 column-item">
+                                                        <p class="license-field-label">Expires</p>
+                                                        <p class="license-field-value">{license.expires}</p>
+                                                    </div>
+                                                </div>
                                             </div>
-                                            <div class="slds-grid slds-wrap slds-gutters_medium columns-grid">
-                                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 column-item">
-                                                    <p class="license-field-label">Server</p>
-                                                    <p class="license-field-value">{license.server}</p>
-                                                </div>
-                                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 column-item">
-                                                    <p class="license-field-label">Type</p>
-                                                    <p class="license-field-value">{license.type}</p>
-                                                </div>
-                                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 column-item">
-                                                    <p class="license-field-label">Activated</p>
-                                                    <p class="license-field-value">{license.activated}</p>
-                                                </div>
-                                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 column-item">
-                                                    <p class="license-field-label">Expires</p>
-                                                    <p class="license-field-value">{license.expires}</p>
-                                                </div>
+                                            <div class="slds-col slds-size_2-of-12 slds-grid slds-grid_align-end">
+                                                <button class="btn-download">
+                                                    <lightning-icon icon-name="utility:download" size="xx-small" class="btn-icon-black slds-m-right_x-small"></lightning-icon>
+                                                    Download
+                                                </button>
                                             </div>
-                                        </div>
-                                        <div class="slds-col slds-size_2-of-12 slds-grid slds-grid_align-end">
-                                            <button class="btn-download">
-                                                <lightning-icon icon-name="utility:download" size="xx-small" class="btn-icon-black slds-m-right_x-small"></lightning-icon>
-                                                Download
-                                            </button>
                                         </div>
                                     </div>
-                                </div>
+                                </template>
+                            </template>
+                            <template if:false={hasLicenses}>
+                                <div class="empty-state">No licenses found</div>
                             </template>
                         </template>
 
@@ -241,28 +256,33 @@
                                     Select Devices
                                 </button>
                             </div>
-                            <table class="slds-table slds-table_cell-buffer slds-no-row-hover custom-table">
-                                <thead>
-                                    <tr class="slds-line-height_reset">
-                                        <th>Name</th>
-                                        <th>Serial Number</th>
-                                        <th>Type</th>
-                                        <th>Last Modified</th>
-                                        <th>Firmware Version</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <template for:each={devices} for:item="device">
-                                        <tr key={device.id} class="slds-hint-parent">
-                                            <td class="table-cell-bold">{device.name}</td>
-                                            <td>{device.serial}</td>
-                                            <td><span class="type-pill">{device.type}</span></td>
-                                            <td>{device.lastModified}</td>
-                                            <td>{device.version}</td>
+                            <template if:true={hasDevices}>
+                                <table class="slds-table slds-table_cell-buffer slds-no-row-hover custom-table">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th>Name</th>
+                                            <th>Serial Number</th>
+                                            <th>Type</th>
+                                            <th>Last Modified</th>
+                                            <th>Firmware Version</th>
                                         </tr>
-                                    </template>
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={devices} for:item="device">
+                                            <tr key={device.id} class="slds-hint-parent">
+                                                <td class="table-cell-bold">{device.name}</td>
+                                                <td>{device.serial}</td>
+                                                <td><span class="type-pill">{device.type}</span></td>
+                                                <td>{device.lastModified}</td>
+                                                <td>{device.version}</td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </template>
+                            <template if:false={hasDevices}>
+                                <div class="empty-state">No devices assigned</div>
+                            </template>
                         </template>
 
                         <!-- Cases Tab -->
@@ -274,16 +294,21 @@
                                     Create Ticket
                                 </button>
                             </div>
-                            <template for:each={cases} for:item="caseItem">
-                                <div key={caseItem.id} class="case-item-card slds-p-around_large slds-m-bottom_medium">
-                                    <div class="slds-grid slds-m-bottom_small">
-                                        <h3 class="case-ticket-id slds-m-right_small">{caseItem.ticketId}</h3>
-                                        <span class="status-badge-open slds-m-right_small">{caseItem.status}</span>
-                                        <span class="priority-badge-high">{caseItem.priority}</span>
+                            <template if:true={hasCases}>
+                                <template for:each={cases} for:item="caseItem">
+                                    <div key={caseItem.id} class="case-item-card slds-p-around_large slds-m-bottom_medium">
+                                        <div class="slds-grid slds-m-bottom_small">
+                                            <h3 class="case-ticket-id slds-m-right_small">{caseItem.ticketId}</h3>
+                                            <span class="status-badge-open slds-m-right_small">{caseItem.status}</span>
+                                            <span class="priority-badge-high">{caseItem.priority}</span>
+                                        </div>
+                                        <h4 class="case-title slds-m-bottom_small">{caseItem.title}</h4>
+                                        <p class="case-date">Created: {caseItem.created}</p>
                                     </div>
-                                    <h4 class="case-title slds-m-bottom_small">{caseItem.title}</h4>
-                                    <p class="case-date">Created: {caseItem.created}</p>
-                                </div>
+                                </template>
+                            </template>
+                            <template if:false={hasCases}>
+                                <div class="empty-state">No cases found</div>
                             </template>
                         </template>
 
@@ -351,11 +376,15 @@
                             </template>
                         </div>
                         <div class="slds-m-bottom_medium">
-                            <label class="custom-label">Server ID *</label>
-                            <input type="text" placeholder="e.g. 1001" class="custom-input" value={serverId} onchange={handleServerIdChange}>
-                            <template if:true={serverModalErrors.serverId}>
-                                <p class="error-msg">{serverModalErrors.serverId}</p>
+                            <label class="custom-label">Machine Code (Key) *</label>
+                            <input type="text" placeholder="MAC-001" class="custom-input" value={serverMachineCode} onchange={handleServerMachineCodeChange}>
+                            <template if:true={serverModalErrors.machineCode}>
+                                <p class="error-msg">{serverModalErrors.machineCode}</p>
                             </template>
+                        </div>
+                        <div class="slds-m-bottom_medium">
+                            <label class="custom-label">Description</label>
+                            <input type="text" placeholder="Server Description" class="custom-input" value={serverDescription} onchange={handleServerDescriptionChange}>
                         </div>
                         <div class="slds-m-bottom_medium slds-grid slds-grid_vertical-align-center">
                             <input type="checkbox" id="server-status" checked={isServerActive} onchange={handleServerStatusChange} style="width: 18px; height: 18px; margin-right: 8px; cursor: pointer;">

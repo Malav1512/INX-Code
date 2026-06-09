@@ -215,11 +215,15 @@
                                 </template>
                             </div>
                             <div class="slds-m-bottom_medium">
-                                <label class="custom-label">Server ID *</label>
-                                <input type="text" placeholder="SERVER-001" class="custom-input" value={modalServerId} onchange={handleServerIdChange}>
-                                <template if:true={modalErrors.serverId}>
-                                    <p class="error-msg">{modalErrors.serverId}</p>
+                                <label class="custom-label">Machine Code (Key) *</label>
+                                <input type="text" placeholder="MAC-001" class="custom-input" value={modalServerMachineCode} onchange={handleServerMachineCodeChange}>
+                                <template if:true={modalErrors.machineCode}>
+                                    <p class="error-msg">{modalErrors.machineCode}</p>
                                 </template>
+                            </div>
+                            <div class="slds-m-bottom_medium">
+                                <label class="custom-label">Description</label>
+                                <input type="text" placeholder="Server Description" class="custom-input" value={modalServerDescription} onchange={handleServerDescriptionChange}>
                             </div>
                             <div class="slds-m-bottom_medium">
                                 <label class="custom-label">Status</label>

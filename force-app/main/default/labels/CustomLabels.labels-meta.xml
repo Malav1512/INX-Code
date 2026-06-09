@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>AssignBtn</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AssignBtn</shortDescription>
+        <value>Assign</value>
+    </labels>
+    <labels>
+        <fullName>AssignSuccessSummary</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AssignSuccessSummary</shortDescription>
+        <value>The opportunities you selected and their attached open activities have successfully been reassigned.</value>
+    </labels>
+    <labels>
+        <fullName>AssignSuccessTitle</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AssignSuccessTitle</shortDescription>
+        <value>Reassignment successfully completed!</value>
+    </labels>
+    <labels>
+        <fullName>AssignToBtn</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AssignToBtn</shortDescription>
+        <value>Assign to:</value>
+    </labels>
+    <labels>
+        <fullName>AssigningBtn</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AssigningBtn</shortDescription>
+        <value>In progress ...</value>
+    </labels>
+    <labels>
+        <fullName>BypassProcessBuilder</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BypassProcessBuilder</shortDescription>
+        <value>1</value>
+    </labels>
+    <labels>
+        <fullName>CloseDateCriteriaLabel</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>CloseDateCriteriaLabel</shortDescription>
+        <value>Closed Date</value>
+    </labels>
+    <labels>
+        <fullName>CriteriaSearchSection</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>CriteriaSearchSection</shortDescription>
+        <value>Search with a search criteria</value>
+    </labels>
+    <labels>
+        <fullName>Currency_API_ClientId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Currency_API_ClientId</shortDescription>
+        <value>3MVG91ftikjGaMd8p4xcSQIVES_SNcvVBUZ32runpUwrNjCaUUKz.XOpIh3NXJ174hpK5PxDicINn3tOVoLZh</value>
+    </labels>
+    <labels>
+        <fullName>Currency_API_ClientSecret</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Currency_API_ClientSecret</shortDescription>
+        <value>23F7EEE010FC1FE9EE4FE740CBC59EE9FACB8921B41E3008547CB7CC7D153789</value>
+    </labels>
+    <labels>
+        <fullName>Currency_API_InstanceURL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Currency_API_InstanceURL</shortDescription>
+        <value>https://invixium.my.salesforce.com</value>
+    </labels>
+    <labels>
+        <fullName>DisplayViewLabel</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>DisplayViewLabel</shortDescription>
+        <value>Display:</value>
+    </labels>
+    <labels>
+        <fullName>HeaderText</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>HeaderText</shortDescription>
+        <value>Mass reassign opportunities</value>
+    </labels>
+    <labels>
+        <fullName>Honeywell_Account_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Honeywell Account Name</shortDescription>
+        <value>01sOH000001XYE5YAO</value>
+    </labels>
+    <labels>
+        <fullName>Jayant_Record_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Jayant Record Id</shortDescription>
+        <value>00515000006Yg2mAAC</value>
+    </labels>
+    <labels>
+        <fullName>LMS_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LMS URL</shortDescription>
+        <value>https://uat.invixium.com:8109</value>
+    </labels>
+    <labels>
+        <fullName>Lenore_Record_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lenore Record Id</shortDescription>
+        <value>00515000006Y6gCAAS</value>
+    </labels>
+    <labels>
+        <fullName>Lumpsum_Discount_Product</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lumpsum_Discount_Product</shortDescription>
+        <value>01tOH000007ZAQHYA4</value>
+    </labels>
+    <labels>
+        <fullName>Lumpsum_Discount_Product_INR</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lumpsum_Discount_Product_INR</shortDescription>
+        <value>01tAq000009z6eQIAQ</value>
+    </labels>
+    <labels>
+        <fullName>NewViewLinkLabel</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>NewViewLinkLabel</shortDescription>
+        <value>Create new view</value>
+    </labels>
+    <labels>
+        <fullName>NoResultSummary</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>NoResultSummary</shortDescription>
+        <value>Please modify your search criteria</value>
+    </labels>
+    <labels>
+        <fullName>NoResultTitle</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>NoResultTitle</shortDescription>
+        <value>No results</value>
+    </labels>
+    <labels>
+        <fullName>NoViewSelection</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>NoViewSelection</shortDescription>
+        <value>- None -</value>
+    </labels>
+    <labels>
+        <fullName>OrgBaseURL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OrgBaseURL</shortDescription>
+        <value>https://invixium--amitdev.sandbox.lightning.force.com/</value>
+    </labels>
+    <labels>
+        <fullName>Quote_Approval_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Quote Approval URL</shortDescription>
+        <value>https://invixium.my.salesforce-sites.com/services/apexrest/quoteApproval?quoteId</value>
+    </labels>
+    <labels>
+        <fullName>ResultBlockTitle</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>ResultBlockTitle</shortDescription>
+        <value>Results</value>
+    </labels>
+    <labels>
+        <fullName>SearchBlockTitle</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>SearchBlockTitle</shortDescription>
+        <value>Search opportunities</value>
+    </labels>
+    <labels>
+        <fullName>SearchBtn</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>SearchBtn</shortDescription>
+        <value>Search</value>
+    </labels>
+    <labels>
+        <fullName>SearchingBtn</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>SearchingBtn</shortDescription>
+        <value>Searching ...</value>
+    </labels>
+    <labels>
+        <fullName>Shiraz_Record_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shiraz Record Id</shortDescription>
+        <value>00515000007FjPKAA0</value>
+    </labels>
+    <labels>
+        <fullName>System_Generated_Quote_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>System Generated Quote Name</shortDescription>
+        <value>Do Not Use</value>
+    </labels>
+    <labels>
+        <fullName>TBD</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>TBD</shortDescription>
+        <value>001OH00000fzN9pYAE</value>
+    </labels>
+    <labels>
+        <fullName>TBD_for_RLM</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>TBD for RLM</shortDescription>
+        <value>001OH00000pa2e1YAA</value>
+    </labels>
+    <labels>
+        <fullName>TooManyRowsError</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>TooManyRowsError</shortDescription>
+        <value>The total number of open activities on the opportunities you selected is greater than the system can handle. Please reduce the number of opportunities to reassign</value>
+    </labels>
+    <labels>
+        <fullName>TooManyRowsSummary</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>TooManyRowsSummary</shortDescription>
+        <value>The view you selected returned more than 1000 rows. Only the 1000 first ones will be displayed</value>
+    </labels>
+    <labels>
+        <fullName>TooManyRowsTitle</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>TooManyRowsTitle</shortDescription>
+        <value>Too many rows returned</value>
+    </labels>
+    <labels>
+        <fullName>TotalFooterLabel</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>TotalFooterLabel</shortDescription>
+        <value>Number</value>
+    </labels>
+    <labels>
+        <fullName>TotalQuestions</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>TotalQuestions</shortDescription>
+        <value>26</value>
+    </labels>
+    <labels>
+        <fullName>URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>URL</shortDescription>
+        <value>https://invixium.lightning.force.com/</value>
+    </labels>
+    <labels>
+        <fullName>ViewSearchSection</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>ViewSearchSection</shortDescription>
+        <value>Search with a view</value>
+    </labels>
+    <labels>
+        <fullName>Wisam_Record_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Wisam Record Id</shortDescription>
+        <value>0053m00000AfblBAAR</value>
+    </labels>
+</CustomLabels>

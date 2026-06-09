@@ -33,8 +33,6 @@ public with sharing class ReportsController {
         Id currentUserId = UserInfo.getUserId();
         
         try {
-            // Query reports from the Partner Portal Reports folder
-            // Folder ID: 00lAu0000099IIHIA2 (Partner Portal Reports)
             Id partnerFolderId = '00lAu0000099IIHIA2';
             List<Report> reports = [
                 SELECT Id, Name, Description, CreatedById, CreatedBy.Name, CreatedDate, OwnerId, Owner.Name 
@@ -66,13 +64,29 @@ public with sharing class ReportsController {
     }
     
     @AuraEnabled(cacheable=true)
+    public static String getPartnerAccountId() {
+        try {
+            User u = [SELECT Contact.AccountId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+            return u.Contact?.AccountId;
+        } catch (Exception e) {
+            System.debug('Error getting Partner Account ID: ' + e.getMessage());
+            return null;
+        }
+    }
+    
+    @AuraEnabled(cacheable=true)
     public static List<CaseReportWrapper> getCaseReportData() {
         List<CaseReportWrapper> caseList = new List<CaseReportWrapper>();
         
         try {
+            User u = [SELECT Contact.AccountId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+            Id accountId = u.Contact?.AccountId;
+            
+            Id userId = UserInfo.getUserId();
             List<Case> cases = [
                 SELECT Id, CaseNumber, Subject, Status, Account.Name, CreatedDate, LastModifiedBy.Name, Type, Description, IsClosed 
                 FROM Case 
+                WHERE CreatedById = :userId
                 ORDER BY Status ASC, CreatedDate DESC
                 LIMIT 200
             ];
@@ -112,12 +126,27 @@ public with sharing class ReportsController {
     public static List<PartnerPortalDeviceController.AssetWrapper> getDeviceReportData() {
         List<PartnerPortalDeviceController.AssetWrapper> wrappers = new List<PartnerPortalDeviceController.AssetWrapper>();
         try {
-            List<Asset> assets = [
-                SELECT Id, Name, SerialNumber, Account.Name, InstallDate, PurchaseDate
-                FROM Asset
-                ORDER BY Name ASC
-                LIMIT 100
-            ];
+            User u = [SELECT Contact.AccountId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+            Id accountId = u.Contact?.AccountId;
+            
+            List<Asset> assets;
+            if (accountId != null) {
+                assets = [
+                    SELECT Id, Name, SerialNumber, Account.Name, InstallDate, PurchaseDate
+                    FROM Asset
+                    WHERE AccountId = :accountId
+                    ORDER BY Name ASC
+                    LIMIT 100
+                ];
+            } else {
+                assets = [
+                    SELECT Id, Name, SerialNumber, Account.Name, InstallDate, PurchaseDate
+                    FROM Asset
+                    ORDER BY Name ASC
+                    LIMIT 100
+                ];
+            }
+            
             for (Asset a : assets) {
                 wrappers.add(new PartnerPortalDeviceController.AssetWrapper(a));
             }
@@ -131,14 +160,29 @@ public with sharing class ReportsController {
     public static List<PartnerPortalLicenseController.DetailedRenewalWrapper> getLicenseReportData() {
         List<PartnerPortalLicenseController.DetailedRenewalWrapper> wrappers = new List<PartnerPortalLicenseController.DetailedRenewalWrapper>();
         try {
-            List<License__c> licenses = [
-                SELECT Id, Name, DateExpires__c, Is_Featured__c, Server__r.Name, Server__r.Account__c, Server__r.Account__r.Name,
-                       (SELECT Id, FeatureName__c FROM License_Features__r)
-                FROM License__c
-                WHERE DateExpires__c != null
-                ORDER BY DateExpires__c ASC
-                LIMIT 100
-            ];
+            User u = [SELECT Contact.AccountId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+            Id accountId = u.Contact?.AccountId;
+            
+            List<License__c> licenses;
+            if (accountId != null) {
+                licenses = [
+                    SELECT Id, Name, DateExpires__c, Is_Featured__c, Server__r.Name, Server__r.Account__c, Server__r.Account__r.Name,
+                           (SELECT Id, FeatureName__c FROM License_Features__r)
+                    FROM License__c
+                    WHERE DateExpires__c != null AND Server__r.Account__c = :accountId
+                    ORDER BY DateExpires__c ASC
+                    LIMIT 100
+                ];
+            } else {
+                licenses = [
+                    SELECT Id, Name, DateExpires__c, Is_Featured__c, Server__r.Name, Server__r.Account__c, Server__r.Account__r.Name,
+                           (SELECT Id, FeatureName__c FROM License_Features__r)
+                    FROM License__c
+                    WHERE DateExpires__c != null
+                    ORDER BY DateExpires__c ASC
+                    LIMIT 100
+                ];
+            }
             
             Set<Id> accountIds = new Set<Id>();
             for (License__c lic : licenses) {

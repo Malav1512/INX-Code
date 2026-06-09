@@ -1366,7 +1366,7 @@ public without sharing class PartnerPortalController {
                 }
                 
                 List<Server__c> serversList = [
-                    SELECT Id, Name, ServerId__c, IsActive__c
+                    SELECT Id, Name, ServerId__c, MachineKey__c, Description__c, IsActive__c
                     FROM Server__c
                     WHERE Account__c = :accountId
                     ORDER BY Name ASC
@@ -1405,7 +1405,7 @@ public without sharing class PartnerPortalController {
                     ServerWrapper sw = new ServerWrapper();
                     sw.id = s.Id;
                     sw.name = s.Name;
-                    sw.code = s.ServerId__c != null ? 'SERVER-' + String.valueOf(s.ServerId__c.intValue()) : 'SERVER-000';
+                    sw.code = s.MachineKey__c != null ? s.MachineKey__c : (s.ServerId__c != null ? 'SERVER-' + String.valueOf(s.ServerId__c.intValue()) : 'SERVER-000');
                     sw.licenseCount = serverLicenseCount.containsKey(s.Id) ? serverLicenseCount.get(s.Id) : 0;
                     sw.status = s.IsActive__c ? 'Active' : 'Inactive';
                     wrapper.servers.add(sw);
@@ -1624,12 +1624,13 @@ public without sharing class PartnerPortalController {
     }
 
     @AuraEnabled
-    public static Id createServer(String accountId, String name, Decimal serverId, Boolean isActive) {
+    public static Id createServer(String accountId, String name, String machineCode, String description, Boolean isActive) {
         try {
             Server__c srv = new Server__c(
                 Account__c = accountId,
                 Name = name,
-                ServerId__c = serverId,
+                MachineKey__c = machineCode,
+                Description__c = description,
                 IsActive__c = isActive
             );
             insert srv;

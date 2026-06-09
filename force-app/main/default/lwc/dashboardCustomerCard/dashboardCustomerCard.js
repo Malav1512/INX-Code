@@ -12,6 +12,10 @@ export default class DashboardCustomerCard extends NavigationMixin(LightningElem
         cases: '1'
     };
 
+    get hasCases() {
+        return this.customer.cases && parseInt(this.customer.cases, 10) > 0;
+    }
+
     handleCardClick() {
         this[NavigationMixin.Navigate]({
             type: 'comm__namedPage',

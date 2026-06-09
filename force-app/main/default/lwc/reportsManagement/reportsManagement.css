@@ -87,14 +87,15 @@
 .custom-table {
     width: 100%;
     border-collapse: collapse;
+    font-family: 'Euclid Circular A', sans-serif;
 }
 
 .custom-table th {
-    background: #f8fafc;
+    background: #f9fafb;
     padding: 12px 16px;
     text-align: left;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
     color: #111827;
     border-bottom: 1px solid #0000001A;
 }
@@ -107,14 +108,66 @@
 .custom-table td {
     padding: 16px;
     font-size: 14px;
-    color: #6B7280;
     border-bottom: 1px solid #0000001A;
 }
 
-.report-name-cell { font-weight: 500; color: #111827; cursor: pointer; }
+.report-name-cell { font-weight: 500; color: #000000; cursor: pointer; }
 .report-name-cell:hover { text-decoration: underline; color: #1e40af; }
 .grey-text { color: #6B7280; }
+.black-text { color: #000000; }
+.dark-text { color: #111827; }
 .sub-arrow { --slds-c-icon-color-foreground: #6B7280; }
+
+/* Custom Toggle Switch */
+.custom-toggle {
+    position: relative;
+    display: inline-block;
+    width: 32px;
+    height: 18px;
+}
+
+.custom-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cbd5e1;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.custom-toggle input:checked + .toggle-slider {
+    background-color: #10b981;
+}
+
+.custom-toggle input:focus + .toggle-slider {
+    box-shadow: 0 0 1px #10b981;
+}
+
+.custom-toggle input:checked + .toggle-slider:before {
+    transform: translateX(14px);
+}
 
 .folder-row {
     background: #fafafa;

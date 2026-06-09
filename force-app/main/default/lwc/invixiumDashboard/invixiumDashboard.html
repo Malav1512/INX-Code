@@ -17,9 +17,13 @@
                                 <p class="page-subtitle">Welcome back, {userName}</p>
                             </div>
                             <div class="slds-col">
-                                <lightning-button label="Add New Customer" icon-name="utility:add" variant="inverse"
-                                    class="add-btn" onclick={handleAddCustomer}>
-                                </lightning-button>
+                                <button class="figma-add-customer-btn" onclick={handleAddCustomer}>
+                                    <div class="figma-add-customer-icon">
+                                        <div class="figma-icon-line-h"></div>
+                                        <div class="figma-icon-line-v"></div>
+                                    </div>
+                                    <span class="figma-add-customer-text">Add New Customer</span>
+                                </button>
                             </div>
                         </div>
 

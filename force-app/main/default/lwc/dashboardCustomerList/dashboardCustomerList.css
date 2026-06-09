@@ -1,13 +1,15 @@
 .section-title {
-    font-size: 1rem;
+    font-family: 'Euclid Circular A', sans-serif;
+    font-size: 16px;
     font-weight: 500;
-    color: #111827;
+    color: rgba(17, 24, 39, 1);
     line-height: 24px;
 }
 
 .section-subtitle {
+    font-family: 'Euclid Circular A', sans-serif;
     font-size: 14px;
-    color: #747474;
+    color: rgba(107, 114, 128, 1);
     font-weight: 400;
     margin-top: 4px;
     line-height: 20px;
@@ -18,7 +20,7 @@
     background: #fff;
     padding: 1.5rem;
     border-radius: 12px;
-    border: 1px solid #0000001A;
+    border: 1px solid #e2e8f0;
     height: 100%;
 }
 

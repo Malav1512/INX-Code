@@ -5,6 +5,7 @@ import getAllDevices from '@salesforce/apex/PartnerPortalDeviceController.getAll
 import saveCustomerWithServersAndDevices from '@salesforce/apex/PartnerPortalDeviceController.saveCustomerWithServersAndDevices';
 import getCustomerForEdit from '@salesforce/apex/PartnerPortalDeviceController.getCustomerForEdit';
 import updateCustomerWithServersAndDevices from '@salesforce/apex/PartnerPortalDeviceController.updateCustomerWithServersAndDevices';
+import validateServerMachineCode from '@salesforce/apex/PartnerPortalDeviceController.validateServerMachineCode';
 
 export default class AddCustomer extends NavigationMixin(LightningElement) {
     @track isModalOpen = false;
@@ -38,7 +39,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
 
     // Server Modal Form Inputs
     @track modalServerName = '';
-    @track modalServerId = '';
+    @track modalServerMachineCode = '';
+    @track modalServerDescription = '';
     @track modalServerStatus = 'Active';
 
     // Device Assignment Inputs
@@ -128,7 +130,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
                 this.servers = (result.servers || []).map(s => ({
                     id: s.id,
                     name: s.name || '',
-                    serverId: s.serverId || '',
+                    machineCode: s.machineCode || '',
+                    description: s.description || '',
                     status: s.status || 'Active'
                 }));
 
@@ -169,7 +172,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
     // ─── Server Modal Change Handlers ───────────────────────────────
 
     handleServerNameChange(event) { this.modalServerName = event.target.value; }
-    handleServerIdChange(event) { this.modalServerId = event.target.value; }
+    handleServerMachineCodeChange(event) { this.modalServerMachineCode = event.target.value; }
+    handleServerDescriptionChange(event) { this.modalServerDescription = event.target.value; }
     handleServerStatusChange(event) { this.modalServerStatus = event.target.value; }
 
     // ─── Device Modal Change Handlers ───────────────────────────────
@@ -273,7 +277,7 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
         this.isModalOpen = true;
     }
 
-    handleModalSubmit() {
+    async handleModalSubmit() {
         this.modalErrors = {};
 
         if (this.isContactModal) {
@@ -303,24 +307,40 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
                 role: this.modalContactRole,
                 phone: this.modalContactPhone
             }];
+            this.closeModals();
         } else if (this.isServerModal) {
             if (!this.modalServerName) {
                 this.modalErrors.name = 'Server Name is required';
             }
-            if (!this.modalServerId) {
-                this.modalErrors.serverId = 'Server ID is required';
+            if (!this.modalServerMachineCode) {
+                this.modalErrors.machineCode = 'Machine Code is required';
             }
 
             if (Object.keys(this.modalErrors).length > 0) {
                 return;
             }
 
-            this.servers = [...this.servers, { 
-                id: 'server_' + Date.now(), 
-                name: this.modalServerName, 
-                serverId: this.modalServerId, 
-                status: this.modalServerStatus 
-            }];
+            this.isLoading = true;
+            try {
+                const isValid = await validateServerMachineCode({ machineCode: this.modalServerMachineCode });
+                if (isValid) {
+                    this.servers = [...this.servers, { 
+                        id: 'server_' + Date.now(), 
+                        name: this.modalServerName, 
+                        machineCode: this.modalServerMachineCode, 
+                        description: this.modalServerDescription,
+                        status: this.modalServerStatus 
+                    }];
+                    this.closeModals();
+                } else {
+                    this.modalErrors.machineCode = 'Invalid Machine Code in LMS.';
+                }
+            } catch (error) {
+                this.modalErrors.machineCode = 'Error validating with LMS.';
+                console.error('Validation error: ', error);
+            } finally {
+                this.isLoading = false;
+            }
         } else if (this.isDeviceModal) {
             if (!this.modalSelectedDeviceId) {
                 this.modalErrors.deviceId = 'Please select a device';
@@ -334,8 +354,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
                 };
                 this.devices = [...this.devices, mappedDevice];
             }
+            this.closeModals();
         }
-        this.closeModals();
     }
 
     closeModals() {
@@ -355,7 +375,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
         this.modalContactPhone = '';
         
         this.modalServerName = '';
-        this.modalServerId = '';
+        this.modalServerMachineCode = '';
+        this.modalServerDescription = '';
         this.modalServerStatus = 'Active';
         
         this.modalSelectedDeviceId = '';
@@ -387,7 +408,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
     _createCustomer() {
         const serversList = this.servers.map(s => ({
             name: s.name,
-            serverId: s.serverId,
+            machineCode: s.machineCode,
+            description: s.description,
             status: s.status
         }));
 
@@ -444,7 +466,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
         const serversList = this.servers.map(s => ({
             id: s.id,
             name: s.name,
-            serverId: s.serverId,
+            machineCode: s.machineCode,
+            description: s.description,
             status: s.status
         }));
 

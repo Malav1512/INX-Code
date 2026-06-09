@@ -52,18 +52,19 @@ public without sharing class PartnerPortalDashboardController {
             Integer openTasks = 0;
             Integer expiringSoon = 0;
             
+            Id userId = UserInfo.getUserId();
             if (accountId != null) {
                 totalServers = [SELECT Count() FROM Server__c WHERE Account__c = :accountId OR Account__r.ParentId = :accountId];
-                totalCustomers = [SELECT Count() FROM Account WHERE ParentId = :accountId OR OwnerId = :UserInfo.getUserId()];
+                totalCustomers = [SELECT Count() FROM Account WHERE ParentId = :accountId OR OwnerId = :userId];
                 activeLicenses = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND (Server__r.Account__c = :accountId OR Server__r.Account__r.ParentId = :accountId)];
-                openCases = [SELECT Count() FROM Case WHERE IsClosed = false AND AccountId = :accountId];
+                openCases = [SELECT Count() FROM Case WHERE IsClosed = false AND AccountId = :accountId AND CreatedById = :userId];
                 expiringSoon = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND DateExpires__c <= :DateTime.now().addDays(30) AND (Server__r.Account__c = :accountId OR Server__r.Account__r.ParentId = :accountId)];
                 openTasks = [SELECT Count() FROM Task WHERE IsClosed = false AND (AccountId = :accountId OR Account.ParentId = :accountId)];
             } else {
                 totalServers = [SELECT Count() FROM Server__c];
                 totalCustomers = [SELECT Count() FROM Account WHERE Type != 'Partner'];
                 activeLicenses = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now()];
-                openCases = [SELECT Count() FROM Case WHERE IsClosed = false];
+                openCases = [SELECT Count() FROM Case WHERE IsClosed = false AND CreatedById = :userId];
                 expiringSoon = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND DateExpires__c <= :DateTime.now().addDays(30)];
                 openTasks = [SELECT Count() FROM Task WHERE IsClosed = false];
             }
@@ -107,18 +108,20 @@ public without sharing class PartnerPortalDashboardController {
             Integer resolvedCount = 0;
             Integer closedCount = 0;
             
+            Id userId = UserInfo.getUserId();
             List<AggregateResult> caseStats;
             if (accountId != null) {
                 caseStats = [
                     SELECT Status, Count(Id) cnt 
                     FROM Case 
-                    WHERE AccountId = :accountId OR Account.ParentId = :accountId
+                    WHERE (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId
                     GROUP BY Status
                 ];
             } else {
                 caseStats = [
                     SELECT Status, Count(Id) cnt 
                     FROM Case 
+                    WHERE CreatedById = :userId
                     GROUP BY Status
                 ];
             }
@@ -463,12 +466,13 @@ public without sharing class PartnerPortalDashboardController {
                 // Query counts
                 data.serverCount = [SELECT Count() FROM Server__c WHERE Account__c = :accountId];
                 data.activeLicenseCount = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND Server__r.Account__c = :accountId];
-                data.openTicketCount = [SELECT Count() FROM Case WHERE IsClosed = false AND AccountId = :accountId];
-                data.resolvedTicketCount = [SELECT Count() FROM Case WHERE IsClosed = true AND AccountId = :accountId];
+                data.openTicketCount = [SELECT Count() FROM Case WHERE IsClosed = false AND AccountId = :accountId AND CreatedById = :UserInfo.getUserId()];
+                data.resolvedTicketCount = [SELECT Count() FROM Case WHERE IsClosed = true AND AccountId = :accountId AND CreatedById = :UserInfo.getUserId()];
                 
                 // Query lists
                 // 1. Cases
-                List<Case> casesList = [SELECT Id, CaseNumber, Subject, Priority, Status, CreatedDate, Owner.Name FROM Case WHERE AccountId = :accountId ORDER BY CreatedDate DESC LIMIT 50];
+                Id userId = UserInfo.getUserId();
+                List<Case> casesList = [SELECT Id, CaseNumber, Subject, Priority, Status, CreatedDate, Owner.Name FROM Case WHERE AccountId = :accountId AND CreatedById = :userId ORDER BY CreatedDate DESC LIMIT 50];
                 for (Case c : casesList) {
                     CaseWrapper cw = new CaseWrapper();
                     cw.id = c.Id;

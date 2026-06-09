@@ -213,6 +213,16 @@ public without sharing class PartnerPortalDeviceController {
             );
             insert acc;
             
+            // 1.2 Insert Partner Enduser Relationship
+            if (loggedInAccountId != null) {
+                Partner_Enduser_Relationship__c per = new Partner_Enduser_Relationship__c(
+                    End_User_Account__c = acc.Id,
+                    Partner_Account__c = loggedInAccountId,
+                    LMS_Status__c = 'Pending Review'
+                );
+                insert per;
+            }
+            
             // 1.5 Insert Contacts
             if (contacts != null && !contacts.isEmpty()) {
                 List<Contact> contactsToInsert = new List<Contact>();
@@ -240,20 +250,10 @@ public without sharing class PartnerPortalDeviceController {
             if (servers != null && !servers.isEmpty()) {
                 List<Server__c> serversToInsert = new List<Server__c>();
                 for (Map<String, String> srv : servers) {
-                    Decimal serverIdVal = null;
-                    if (srv.get('serverId') != null) {
-                        try {
-                            serverIdVal = Decimal.valueOf(srv.get('serverId'));
-                        } catch (Exception e) {
-                            String digitsOnly = srv.get('serverId').replaceAll('[^0-9]', '');
-                            if (String.isNotBlank(digitsOnly)) {
-                                serverIdVal = Decimal.valueOf(digitsOnly);
-                            }
-                        }
-                    }
                     serversToInsert.add(new Server__c(
                         Name = srv.get('name'),
-                        ServerId__c = serverIdVal,
+                        MachineKey__c = srv.get('machineCode'),
+                        Description__c = srv.get('description'),
                         IsActive__c = srv.get('status') == 'Active',
                         Account__c = acc.Id
                     ));
@@ -330,11 +330,12 @@ public without sharing class PartnerPortalDeviceController {
             }
 
             // Servers
-            for (Server__c s : [SELECT Id, Name, ServerId__c, IsActive__c FROM Server__c WHERE Account__c = :accountId ORDER BY Name ASC]) {
+            for (Server__c s : [SELECT Id, Name, MachineKey__c, Description__c, IsActive__c FROM Server__c WHERE Account__c = :accountId ORDER BY Name ASC]) {
                 Map<String, String> sm = new Map<String, String>();
                 sm.put('id', s.Id);
                 sm.put('name', s.Name);
-                sm.put('serverId', s.ServerId__c != null ? 'SERVER-' + String.valueOf(s.ServerId__c.intValue()) : '');
+                sm.put('machineCode', s.MachineKey__c != null ? s.MachineKey__c : '');
+                sm.put('description', s.Description__c != null ? s.Description__c : '');
                 sm.put('status', s.IsActive__c ? 'Active' : 'Inactive');
                 wrapper.servers.add(sm);
             }
@@ -451,28 +452,19 @@ public without sharing class PartnerPortalDeviceController {
                 List<Server__c> serversToUpdate = new List<Server__c>();
                 for (Map<String, String> srv : servers) {
                     String srvId = srv.get('id');
-                    Decimal serverIdVal = null;
-                    if (srv.get('serverId') != null) {
-                        try {
-                            serverIdVal = Decimal.valueOf(srv.get('serverId'));
-                        } catch (Exception e) {
-                            String digitsOnly = srv.get('serverId').replaceAll('[^0-9]', '');
-                            if (String.isNotBlank(digitsOnly)) {
-                                serverIdVal = Decimal.valueOf(digitsOnly);
-                            }
-                        }
-                    }
                     if (String.isNotBlank(srvId) && !srvId.startsWith('server_')) {
                         serversToUpdate.add(new Server__c(
                             Id = srvId,
                             Name = srv.get('name'),
-                            ServerId__c = serverIdVal,
+                            MachineKey__c = srv.get('machineCode'),
+                            Description__c = srv.get('description'),
                             IsActive__c = srv.get('status') == 'Active'
                         ));
                     } else {
                         serversToInsert.add(new Server__c(
                             Name = srv.get('name'),
-                            ServerId__c = serverIdVal,
+                            MachineKey__c = srv.get('machineCode'),
+                            Description__c = srv.get('description'),
                             IsActive__c = srv.get('status') == 'Active',
                             Account__c = accountId
                         ));
@@ -511,5 +503,13 @@ public without sharing class PartnerPortalDeviceController {
         } catch (Exception e) {
             throw new AuraHandledException('Error updating customer: ' + e.getMessage());
         }
+    }
+    
+    @AuraEnabled
+    public static Boolean validateServerMachineCode(String machineCode) {
+        if (String.isBlank(machineCode)) {
+            return false;
+        }
+        return LMSServerAPIService.validateMachineKey(machineCode);
     }
 }

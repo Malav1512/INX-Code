@@ -194,11 +194,12 @@ body.comm-page-login .header-container {
 }
 
 .page-subtitle {
-    font-size: 1rem !important;
+    font-size: 12px !important;
     color: #6B7280 !important;
     font-weight: 400 !important;
     margin-top: 4px !important;
     margin-bottom: 0 !important;
+    line-height: 16px !important;
 }
 
 /* ─── Back Button Custom Styling ──────────────────────────────── */
