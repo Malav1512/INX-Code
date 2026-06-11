@@ -2,7 +2,7 @@
  * @description Enterprise Utility for validating Partner Feature Access
  * @author Antigravity
  */
-public inherited sharing class FeatureAccessService {
+public without sharing class FeatureAccessService {
     
     // Static cache to prevent redundant SOQL in the same transaction
     private static Map<String, Boolean> accessCache = new Map<String, Boolean>();

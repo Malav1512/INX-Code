@@ -168,6 +168,11 @@
     <!-- Knowledge kav Fields -->
     <fieldPermissions>
         <editable>true</editable>
+        <field>Knowledge_kav__c.Additional_Files__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Knowledge_kav__c.Module__c</field>
         <readable>true</readable>
     </fieldPermissions>

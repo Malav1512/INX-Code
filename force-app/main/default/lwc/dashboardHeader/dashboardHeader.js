@@ -106,6 +106,10 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
         return this.moduleAccessMap && this.moduleAccessMap.reports !== undefined ? this.moduleAccessMap.reports : true;
     }
 
+    get showOpenCasesCount() {
+        return Number(this.openCasesCount) > 0;
+    }
+
     // Empty space
 
     _wiredUserData;

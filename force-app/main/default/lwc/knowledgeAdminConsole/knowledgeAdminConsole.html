@@ -71,7 +71,12 @@
                                 <div key={mod.Id} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6 slds-m-bottom_small">
                                     <div class={mod.cardClass} data-id={mod.API_Name__c} onclick={handlePreviewTabSelect}>
                                         <div class={mod.iconCircleClass}>
-                                            <lightning-icon icon-name={mod.Icon__c} size="small" class={mod.iconClass}></lightning-icon>
+                                            <template if:true={mod.isCustomIcon}>
+                                                <img src={mod.customIconUrl} class="custom-tab-icon" alt={mod.Name} />
+                                            </template>
+                                            <template if:false={mod.isCustomIcon}>
+                                                <lightning-icon icon-name={mod.Icon__c} size="small" class={mod.iconClass}></lightning-icon>
+                                            </template>
                                         </div>
                                         <div class="tab-label-box">
                                             <span class="tab-main-title">{mod.Name}</span>

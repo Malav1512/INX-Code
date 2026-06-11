@@ -1,22 +1,5 @@
 import { LightningElement, api, track } from 'lwc';
-
-const ICON_MAP = {
-    'user': 'utility:user',
-    'devices': 'utility:phone_portrait',
-    'config': 'utility:settings',
-    'logs': 'utility:note',
-    'tools': 'utility:wrench',
-    'sync': 'utility:sync',
-    'smart card': 'utility:custom_apps',
-    'translate': 'utility:world',
-    'report': 'utility:chart',
-    'general': 'utility:file',
-    'faqs': 'utility:question',
-    'link': 'utility:link',
-    'convert': 'utility:change_record_type',
-    'ixm time': 'utility:clock',
-    'health': 'utility:activity'
-};
+import { resolveFeatureIconUrl } from 'c/featureIcons';
 
 export default class KbFeatureDescriptions extends LightningElement {
     @api categories = [];
@@ -25,6 +8,16 @@ export default class KbFeatureDescriptions extends LightningElement {
     @api paneDescription;
 
     @track searchTerm = '';
+    @track searchKey = '';
+    @track expandedSections = {};
+
+    // Sub-documents view states
+    @track isDetailsView = false;
+    @track selectedArticleTitle = '';
+    @track selectedArticleSubtitle = '';
+    @track detailDocs = [];
+
+    delayTimeout;
 
     get displayTitle() {
         return this.paneTitle || 'Feature Descriptions';
@@ -37,10 +30,6 @@ export default class KbFeatureDescriptions extends LightningElement {
     get isDefaultDescription() {
         return !this.paneDescription;
     }
-    @track searchKey = '';
-    @track expandedSections = {};
-
-    delayTimeout;
 
     get filteredFddList() {
         const query = this.searchKey.toLowerCase();
@@ -75,7 +64,7 @@ export default class KbFeatureDescriptions extends LightningElement {
             }
 
             const titleStr = art.Title__c || '';
-            const matchedIcon = ICON_MAP[titleStr.toLowerCase().trim()] || art.Thumbnail_URL__c || 'utility:file';
+            const iconUrl = resolveFeatureIconUrl(art);
 
             articlesByCategory[catId].push({
                 id: art.Id,
@@ -84,7 +73,7 @@ export default class KbFeatureDescriptions extends LightningElement {
                 size: art.File_Size__c || 'N/A',
                 date: formattedDate,
                 fileUrl: art.File_URL__c || art.External_Link__c || '#',
-                icon: matchedIcon
+                iconUrl: iconUrl
             });
         });
 
@@ -151,10 +140,55 @@ export default class KbFeatureDescriptions extends LightningElement {
         }, 300);
     }
 
-    handleDownload(event) {
-        const url = event.currentTarget.dataset.url;
-        if (url && url !== '#') {
-            window.open(url, '_blank');
+    handleCardClick(event) {
+        const artId = event.currentTarget.dataset.id;
+        const art = this.articles.find(a => a.Id === artId);
+        if (art) {
+            this.selectedArticleTitle = art.Title__c;
+            this.selectedArticleSubtitle = art.Subtitle__c || '';
+            const docs = [];
+            
+            if (art.Additional_Files__c) {
+                try {
+                    const parsed = JSON.parse(art.Additional_Files__c);
+                    parsed.forEach(doc => {
+                        docs.push({
+                            id: doc.id || doc.title,
+                            title: doc.title,
+                            url: doc.url,
+                            date: doc.date
+                        });
+                    });
+                } catch (e) {
+                    console.error('Error parsing Additional_Files__c:', e);
+                }
+            }
+            
+            // Fallback for backwards compatibility if no additional files are added but main file is populated
+            if (docs.length === 0 && art.File_URL__c) {
+                let formattedDate = '';
+                if (art.Release_Date__c) {
+                    formattedDate = art.Release_Date__c;
+                } else if (art.LastModifiedDate) {
+                    formattedDate = art.LastModifiedDate;
+                }
+                docs.push({
+                    id: 'main-file',
+                    title: art.Title__c + ' Documentation',
+                    url: art.File_URL__c,
+                    date: formattedDate
+                });
+            }
+
+            this.detailDocs = docs;
+            this.isDetailsView = true;
         }
+    }
+
+    handleBack() {
+        this.isDetailsView = false;
+        this.selectedArticleTitle = '';
+        this.selectedArticleSubtitle = '';
+        this.detailDocs = [];
     }
 }

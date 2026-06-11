@@ -220,6 +220,26 @@
                                             data-field="Search_Keywords__c">
                                         </lightning-input>
                                     </div>
+                                    <template if:true={showFeatureIconField}>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-combobox
+                                                label="Feature Icon"
+                                                value={selectedIconValue}
+                                                options={iconOptions}
+                                                onchange={handleInputChange}
+                                                data-field="Icon__c">
+                                            </lightning-combobox>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <div class="icon-preview-card">
+                                                <span class="icon-preview-label">Preview</span>
+                                                <div class="icon-preview-content">
+                                                    <img src={selectedIconUrl} alt={selectedIconLabel} class="icon-preview-image">
+                                                    <span class="icon-preview-name">{selectedIconLabel}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
                                 </div>
                             </lightning-tab>
 
@@ -421,6 +441,56 @@
                                     </template>
                                 </div>
                             </lightning-tab>
+
+                            <!-- Tab: Sub Documents -->
+                            <template if:true={showSubDocumentsTab}>
+                                <lightning-tab label="Sub Documents">
+                                    <div class="slds-p-around_small">
+                                        <p class="slds-m-bottom_small">Manage multiple downloadable documents under this Feature Description article.</p>
+                                        
+                                        <!-- Table of files -->
+                                        <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-m-bottom_medium">
+                                            <thead>
+                                                <tr class="slds-line-height_reset">
+                                                    <th scope="col" style="width: 40%;"><div class="slds-truncate" title="Document Title">Document Title</div></th>
+                                                    <th scope="col" style="width: 25%;"><div class="slds-truncate" title="Release Date">Release Date</div></th>
+                                                    <th scope="col" style="width: 30%;"><div class="slds-truncate" title="Download URL / Upload">Download URL / Upload</div></th>
+                                                    <th scope="col" style="width: 5%;"><div class="slds-truncate" title="Action">Action</div></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template for:each={subDocuments} for:item="doc" for:index="index">
+                                                    <tr key={doc.id} class="slds-hint-parent">
+                                                        <td data-label="Document Title">
+                                                            <lightning-input variant="label-hidden" value={doc.title} onchange={handleSubDocChange} data-index={index} data-field="title" placeholder="Document Name..."></lightning-input>
+                                                        </td>
+                                                        <td data-label="Release Date">
+                                                            <lightning-input variant="label-hidden" type="date" value={doc.date} onchange={handleSubDocChange} data-index={index} data-field="date"></lightning-input>
+                                                        </td>
+                                                        <td data-label="Download URL / Upload">
+                                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                                <lightning-input class="slds-grow" variant="label-hidden" value={doc.url} onchange={handleSubDocChange} data-index={index} data-field="url" placeholder="Paste URL..."></lightning-input>
+                                                                <lightning-file-upload
+                                                                    class="slds-m-left_xx-small"
+                                                                    name="subDocUpload"
+                                                                    record-id={currentUserId}
+                                                                    onuploadfinished={handleSubDocUploadFinished}
+                                                                    data-index={index}
+                                                                    variant="label-hidden">
+                                                                </lightning-file-upload>
+                                                            </div>
+                                                        </td>
+                                                        <td data-label="Action">
+                                                            <lightning-button-icon icon-name="utility:delete" variant="border-filled" onclick={handleDeleteSubDoc} data-index={index} alternative-text="Delete"></lightning-button-icon>
+                                                        </td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                        <lightning-button label="Add Document" icon-name="utility:add" onclick={handleAddSubDoc}></lightning-button>
+                                    </div>
+                                </lightning-tab>
+                            </template>
 
                             <!-- Tab 5: Audience Visibility -->
                             <lightning-tab label="Audience Visibility">

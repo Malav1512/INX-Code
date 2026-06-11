@@ -29,6 +29,18 @@ export default class DashboardStats extends LightningElement {
     get stats() {
         return this._stats;
     }
+
+    get columnClass() {
+        const len = this._stats ? this._stats.length : 0;
+        if (len === 4) {
+            return 'slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small';
+        }
+        if (len === 3) {
+            return 'slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_small';
+        }
+        return 'slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-large-size_1-of-6 slds-m-bottom_small';
+    }
+
     set stats(value) {
         if (value) {
             this._stats = value.map(stat => {
@@ -40,9 +52,18 @@ export default class DashboardStats extends LightningElement {
                         customIconUrl: customIcon
                     };
                 }
+                const isTotalCases = stat.label === 'Total Cases';
+                const isOpen = stat.label === 'Open';
+                const isInProgress = stat.label === 'In Progress';
+                const isResolved = stat.label === 'Resolved';
                 return {
                     ...stat,
-                    isCustomIcon: false
+                    isCustomIcon: false,
+                    isTotalCases,
+                    isOpen,
+                    isInProgress,
+                    isResolved,
+                    isStandardIcon: !isTotalCases && !isOpen && !isInProgress && !isResolved
                 };
             });
         } else {

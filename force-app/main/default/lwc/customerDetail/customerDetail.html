@@ -386,10 +386,6 @@
                             <label class="custom-label">Description</label>
                             <input type="text" placeholder="Server Description" class="custom-input" value={serverDescription} onchange={handleServerDescriptionChange}>
                         </div>
-                        <div class="slds-m-bottom_medium slds-grid slds-grid_vertical-align-center">
-                            <input type="checkbox" id="server-status" checked={isServerActive} onchange={handleServerStatusChange} style="width: 18px; height: 18px; margin-right: 8px; cursor: pointer;">
-                            <label class="custom-label" for="server-status" style="margin-bottom: 0; cursor: pointer;">Active</label>
-                        </div>
                         <div class="slds-grid slds-grid_align-end slds-m-top_large">
                             <button class="btn-ghost slds-m-right_medium" onclick={handleCloseServerModal}>Cancel</button>
                             <button class="btn-orange-action" onclick={handleCreateServerSubmit}>Add Server</button>

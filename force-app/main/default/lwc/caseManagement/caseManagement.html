@@ -191,7 +191,7 @@
                         </div>
 
                         <!-- 5. Case Table View -->
-                        <div class="table-container slds-p-horizontal_medium slds-p-bottom_medium slds-p-top_small">
+                        <div class="table-container slds-p-bottom_medium slds-p-top_small">
                             <div class="table-responsive">
                                 <table class="custom-cases-table">
                                     <thead>
@@ -212,7 +212,9 @@
                                         <template for:each={paginatedCases} for:item="caseItem">
                                             <tr key={caseItem.id} class="case-row">
                                                 <td class="cell-case-id">
-                                                    {caseItem.caseNumber}
+                                                    <a href="javascript:void(0);" class="case-link-btn" data-id={caseItem.id} onclick={handleCaseClick}>
+                                                        {caseItem.caseNumber}
+                                                    </a>
                                                 </td>
                                                 <td class="cell-title" title={caseItem.subject}>{caseItem.subject}</td>
                                                 <td class="cell-customer">{caseItem.customer}</td>
@@ -303,21 +305,21 @@
      <template if:true={isCloseModalOpen}>
          <div class="modal-backdrop fade-in">
              <div class="confirm-modal-container scale-in">
-                 <div class="confirm-card slds-p-around_large text-center" style="max-width: 500px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 2rem; position: relative;">
+                 <div class="confirm-card text-center">
                      <div class="modal-header">
-                         <button class="close-modal-btn" onclick={handleCloseCloseModal} title="Cancel" style="position: absolute; right: 1rem; top: 1rem; background: transparent; border: none; font-size: 1.5rem; cursor: pointer;">✕</button>
+                         <button class="close-modal-btn" onclick={handleCloseCloseModal} title="Cancel">✕</button>
                      </div>
-                     <div class="modal-body slds-text-align_center">
-                         <div class="warning-icon-circle slds-m-bottom_medium" style="display: flex; justify-content: center; margin-bottom: 1rem;">
-                             <svg class="close-icon-svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                     <div class="modal-body text-center">
+                         <div class="red-circle-icon">
+                             <svg class="close-icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                  <circle cx="12" cy="12" r="10"></circle>
                                  <line x1="12" y1="8" x2="12" y2="12"></line>
                                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
                              </svg>
                          </div>
                          
-                         <h3 class="confirm-title slds-m-bottom_small" style="font-size: 1.25rem; font-weight: bold;">Close Case {selectedCaseNumber}?</h3>
-                         <p class="confirm-subtitle slds-m-bottom_medium" style="color: #6b7280; margin-bottom: 1.5rem;">Please provide a reason and comment for closing this case.</p>
+                         <h3 class="confirm-title slds-m-bottom_small">Close Case {selectedCaseNumber}?</h3>
+                         <p class="confirm-subtitle slds-m-bottom_medium">Please provide a reason and comment for closing this case.</p>
                          
                          <div class="slds-text-align_left slds-m-bottom_large" style="text-align: left;">
                              <div class="slds-form-element slds-m-bottom_medium">
@@ -339,9 +341,9 @@
                              </div>
                          </div>
                          
-                         <div class="modal-actions slds-m-top_large" style="display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem;">
-                             <button class="slds-button slds-button_neutral" onclick={handleCloseCloseModal} style="padding: 0.5rem 1rem; border: 1px solid #d1d5db; background-color: white; color: #374151; border-radius: 0.375rem; font-weight: 500; cursor: pointer;" disabled={isLoading}>Cancel</button>
-                             <button class="slds-button slds-button_brand" style="background-color: #ef4444; color: white; border: none; border-radius: 0.375rem; font-weight: 500; cursor: pointer; padding: 0.5rem 1rem; position: relative;" onclick={handleConfirmCloseCase} disabled={isLoading}>
+                         <div class="confirm-actions slds-m-top_large">
+                             <button class="btn-cancel" onclick={handleCloseCloseModal} disabled={isLoading}>Cancel</button>
+                             <button class="btn-confirm-close" style="position: relative;" onclick={handleConfirmCloseCase} disabled={isLoading}>
                                  <template if:true={isLoading}>
                                      <lightning-spinner size="small" variant="inverse" style="position: absolute; display: inline-block; transform: translate(-50%, -50%); top: 50%; left: 1rem;"></lightning-spinner>
                                      <span style="margin-left: 1.5rem;">Processing...</span>

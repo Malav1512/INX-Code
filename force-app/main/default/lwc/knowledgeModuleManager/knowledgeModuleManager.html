@@ -45,7 +45,12 @@
                         <div class="card-body">
                             <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_small">
                                 <div class={mod.iconCircleClass}>
-                                    <lightning-icon icon-name={mod.Icon__c} size="small" class="mod-icon"></lightning-icon>
+                                    <template if:true={mod.isCustomIcon}>
+                                        <img src={mod.customIconUrl} class="custom-tab-icon" alt={mod.Name} />
+                                    </template>
+                                    <template if:false={mod.isCustomIcon}>
+                                        <lightning-icon icon-name={mod.Icon__c} size="small" class="mod-icon"></lightning-icon>
+                                    </template>
                                 </div>
                                 <div class="slds-m-left_small">
                                     <h3 class="module-name">{mod.Name}</h3>
@@ -147,6 +152,31 @@
                                     data-field="Icon_Color__c"
                                     required>
                                 </lightning-combobox>
+                            </div>
+                            
+                            <!-- Custom Icon Live Preview Section -->
+                            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                <div class="icon-preview-container slds-p-around_small">
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        <span class="preview-label slds-m-right_medium">Icon Preview:</span>
+                                        <div class="icon-preview-circle">
+                                            <template if:true={modalIsCustomIcon}>
+                                                <img src={modalCustomIconUrl} class="custom-tab-icon" alt="Icon Preview" />
+                                            </template>
+                                            <template if:false={modalIsCustomIcon}>
+                                                <lightning-icon icon-name={modalData.Icon__c} size="small"></lightning-icon>
+                                            </template>
+                                        </div>
+                                        <span class="preview-text slds-m-left_small">
+                                            <template if:true={modalIsCustomIcon}>
+                                                Custom static resource icon is active for layout '{modalData.Layout_Type__c}' (overrides standard icon)
+                                            </template>
+                                            <template if:false={modalIsCustomIcon}>
+                                                Standard Lightning icon will be used
+                                            </template>
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                             <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
                                 <lightning-combobox

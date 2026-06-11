@@ -7,6 +7,7 @@ import cloneArticle from '@salesforce/apex/CMSContentController.cloneArticle';
 import reorderArticles from '@salesforce/apex/CMSContentController.reorderArticles';
 import getPartnerUsers from '@salesforce/apex/CMSContentController.getPartnerUsers';
 import getPublicFileUrl from '@salesforce/apex/CMSContentController.getPublicFileUrl';
+import { FEATURE_ICON_OPTIONS, resolveFeatureIconLabel, resolveFeatureIconUrl } from 'c/featureIcons';
 
 export default class KnowledgeContentManager extends LightningElement {
     currentUserId = USER_ID;
@@ -30,6 +31,7 @@ export default class KnowledgeContentManager extends LightningElement {
     @track selectedSubCategoryId = '';
     @track partnerUsers = [];
     @track isLoadingUsers = false;
+    @track subDocuments = [];
 
     connectedCallback() {
         this.loadPartnerUsers();
@@ -79,6 +81,10 @@ export default class KnowledgeContentManager extends LightningElement {
         return this.currentLayoutType === 'downloads';
     }
 
+    get showFeatureIconField() {
+        return this.currentLayoutType === 'feature-descriptions';
+    }
+
     get showRichTextBody() {
         return this.currentLayoutType !== 'videos' && this.currentLayoutType !== 'downloads';
     }
@@ -91,6 +97,10 @@ export default class KnowledgeContentManager extends LightningElement {
         return this.isFaqLayout 
             ? 'slds-col slds-size_1-of-2 slds-m-bottom_small' 
             : 'slds-col slds-size_1-of-2 slds-m-bottom_small slds-p-top_large';
+    }
+
+    get showSubDocumentsTab() {
+        return this.currentLayoutType === 'feature-descriptions';
     }
 
     get showVideoFields() {
@@ -116,12 +126,31 @@ export default class KnowledgeContentManager extends LightningElement {
         return this.currentLayoutType === 'faqs';
     }
 
+    get iconOptions() {
+        return FEATURE_ICON_OPTIONS;
+    }
+
+    get selectedIconValue() {
+        return this.modalData.Icon__c || 'general';
+    }
+
+    get selectedIconUrl() {
+        return resolveFeatureIconUrl(this.selectedIconValue);
+    }
+
+    get selectedIconLabel() {
+        return resolveFeatureIconLabel(this.selectedIconValue);
+    }
+
     get titleLabel() {
         return this.isFaqLayout ? 'Question' : 'Title';
     }
 
     get contentLabel() {
-        return this.isFaqLayout ? 'Answer' : 'Article Content / Body';
+        if (this.isFaqLayout) {
+            return 'Answer';
+        }
+        return 'Article Content / Body';
     }
 
     loadPartnerUsers() {
@@ -414,6 +443,7 @@ export default class KnowledgeContentManager extends LightningElement {
         }
 
         this.isEditMode = false;
+        this.subDocuments = [];
         this.modalData = {
             Title__c: '',
             Subtitle__c: '',
@@ -421,6 +451,7 @@ export default class KnowledgeContentManager extends LightningElement {
             Category__c: this.selectedParentCategoryId,
             Item_Type__c: defaultItemType,
             Search_Keywords__c: '',
+            Icon__c: layout === 'feature-descriptions' ? 'general' : '',
             Thumbnail_URL__c: '',
             Video_URL__c: '',
             File_URL__c: '',
@@ -439,7 +470,8 @@ export default class KnowledgeContentManager extends LightningElement {
             Published__c: false,
             Featured__c: false,
             Is_Quick_Link__c: false,
-            Sort_Order__c: this.filteredArticles.length + 1
+            Sort_Order__c: this.filteredArticles.length + 1,
+            Additional_Files__c: ''
         };
         this.prepareUserSelection();
         this.isModalOpen = true;
@@ -450,7 +482,10 @@ export default class KnowledgeContentManager extends LightningElement {
         const artId = event.target.dataset.id;
         const originalArticle = this.articles.find(a => a.Id === artId);
         if (originalArticle) {
-            this.modalData = { ...originalArticle };
+            this.modalData = {
+                ...originalArticle,
+                Icon__c: originalArticle.Icon__c || (this.currentLayoutType === 'feature-descriptions' ? 'general' : '')
+            };
             const catId = this.modalData.Category__c;
             const currentCat = this.categories.find(c => c.Id === catId);
             if (currentCat) {
@@ -465,6 +500,17 @@ export default class KnowledgeContentManager extends LightningElement {
                 this.selectedParentCategoryId = '';
                 this.selectedSubCategoryId = '';
             }
+
+            if (originalArticle.Additional_Files__c) {
+                try {
+                    this.subDocuments = JSON.parse(originalArticle.Additional_Files__c);
+                } catch (e) {
+                    this.subDocuments = [];
+                }
+            } else {
+                this.subDocuments = [];
+            }
+
             this.prepareUserSelection();
             this.isModalOpen = true;
         }
@@ -553,6 +599,53 @@ export default class KnowledgeContentManager extends LightningElement {
         }
     }
 
+    handleAddSubDoc() {
+        this.subDocuments = [
+            ...this.subDocuments,
+            {
+                id: Date.now().toString(),
+                title: '',
+                date: new Date().toISOString().substring(0, 10),
+                url: ''
+            }
+        ];
+    }
+
+    handleSubDocChange(event) {
+        const index = parseInt(event.target.dataset.index, 10);
+        const field = event.target.dataset.field;
+        const val = event.target.value;
+        
+        let docs = [...this.subDocuments];
+        docs[index] = { ...docs[index], [field]: val };
+        this.subDocuments = docs;
+    }
+
+    handleDeleteSubDoc(event) {
+        const index = parseInt(event.target.dataset.index, 10);
+        let docs = [...this.subDocuments];
+        docs.splice(index, 1);
+        this.subDocuments = docs;
+    }
+
+    handleSubDocUploadFinished(event) {
+        const index = parseInt(event.target.dataset.index, 10);
+        const uploadedFiles = event.detail.files;
+        if (uploadedFiles && uploadedFiles.length > 0) {
+            const docId = uploadedFiles[0].documentId;
+            getPublicFileUrl({ contentDocumentId: docId })
+                .then(publicUrl => {
+                    let docs = [...this.subDocuments];
+                    docs[index] = { ...docs[index], url: publicUrl };
+                    this.subDocuments = docs;
+                    this.showToast('Success', 'File uploaded and link populated', 'success');
+                })
+                .catch(error => {
+                    this.showToast('Error', 'Failed to generate public link: ' + error.body.message, 'error');
+                });
+        }
+    }
+
     closeModal() {
         this.isModalOpen = false;
     }
@@ -581,6 +674,7 @@ export default class KnowledgeContentManager extends LightningElement {
         if (layout === 'faqs') {
             toSave.Subtitle__c = '';
             toSave.Item_Type__c = 'FAQ';
+            toSave.Icon__c = '';
             toSave.Thumbnail_URL__c = '';
             toSave.Video_URL__c = '';
             toSave.File_URL__c = '';
@@ -596,6 +690,7 @@ export default class KnowledgeContentManager extends LightningElement {
             toSave.Is_Quick_Link__c = false;
         } else if (layout === 'videos') {
             toSave.Content__c = '';
+            toSave.Icon__c = '';
             toSave.File_URL__c = '';
             toSave.External_Link__c = '';
             toSave.Version__c = '';
@@ -606,9 +701,18 @@ export default class KnowledgeContentManager extends LightningElement {
             toSave.Secondary_Action_Label__c = '';
             toSave.Secondary_Action_URL__c = '';
         } else if (layout === 'downloads') {
-            toSave.Content__c = '';
+            toSave.Icon__c = '';
             toSave.Thumbnail_URL__c = '';
             toSave.Video_URL__c = '';
+        } else if (layout === 'feature-descriptions') {
+            toSave.Icon__c = toSave.Icon__c || 'general';
+        }
+
+        if (layout === 'feature-descriptions') {
+            toSave.Additional_Files__c = JSON.stringify(this.subDocuments);
+        } else {
+            toSave.Additional_Files__c = '';
+            toSave.Icon__c = '';
         }
 
         saveArticle({ article: toSave })

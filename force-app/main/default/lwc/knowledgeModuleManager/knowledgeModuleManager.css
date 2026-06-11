@@ -160,3 +160,41 @@
     background: #f8fafc;
     border-top: 1px solid #e2e8f0;
 }
+
+/* Custom LWC Icon & Preview styles */
+.custom-tab-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.icon-preview-container {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+.preview-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.icon-preview-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.preview-text {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 500;
+}

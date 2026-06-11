@@ -11,11 +11,12 @@
 
 .dropdown-trigger {
     display: flex;
+    height: 36px;
     justify-content: space-between;
     align-items: center;
     width: 100%;
     padding: 8px 12px;
-    background: #F9FAFB;
+    background: #F3F3F5;
     border: 1.5px solid #d1d5db;
     border-radius: 6px;
     cursor: pointer;
@@ -52,8 +53,9 @@
 }
 
 .selected-value {
-    font-size: 0.95rem;
-    color: #6B7280;
+    font-size: 14px;
+    height: 36px;
+    color: #F3F3F5;
     font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
@@ -62,7 +64,7 @@
 }
 
 .selected-value.placeholder {
-    color: #6B7280;
+    color: #111827;
     font-weight: 400;
 }
 

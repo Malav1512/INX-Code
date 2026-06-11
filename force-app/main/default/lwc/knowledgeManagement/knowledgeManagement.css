@@ -1,7 +1,7 @@
 .kb-page-wrapper {
     background: #f9fafb;
     min-height: 100vh;
-    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 .content-center-1440 {
@@ -46,7 +46,7 @@
 }
 
 .kb-header-title {
-    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 18px;
     font-weight: 700;
     color: #111827;
@@ -55,7 +55,7 @@
 }
 
 .kb-header-subtitle {
-    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12px;
     color: #6B7280;
     margin: 4px 0 0 0;
@@ -94,8 +94,9 @@
 
 /* Active card state: from Figma */
 .tab-card.active-card {
-    background-color: #eff6ff;
-    border: 1px solid #2b7fff;
+    background-color: rgba(239, 246, 255, 1); /* #eff6ff */
+    border: 1.5px solid rgba(21, 93, 252, 1); /* #155dfc */
+    box-shadow: 0 4px 12px rgba(21, 93, 252, 0.08);
 }
 
 .icon-circle {
@@ -114,34 +115,40 @@
 
 /* Circle color themes matching mockup icons exactly */
 .icon-orange {
-    background: #fff7ed;
-    color: #ea580c;
-}
-.icon-blue {
-    background: #eff6ff;
-    color: #2563eb;
+    background: rgba(255, 237, 212, 1); /* #ffedd4 */
+    color: rgba(245, 73, 0, 1); /* #f54900 */
 }
 .icon-orange-peach {
-    background: #ffedd4;
-    color: #f97316;
+    background: rgba(255, 237, 212, 1); /* #ffedd4 */
+    color: rgba(245, 73, 0, 1); /* #f54900 */
 }
-.icon-purple {
-    background: #f3e8ff;
-    color: #7c3aed;
-}
-.icon-green {
-    background: #dcfce7;
-    color: #10b981;
+.icon-blue {
+    background: rgba(219, 234, 254, 1); /* #dbeafe */
+    color: rgba(21, 93, 252, 1); /* #155dfc */
 }
 .icon-sky-blue {
-    background: #dbeafe;
-    color: #3b82f6;
+    background: rgba(219, 234, 254, 1); /* #dbeafe */
+    color: rgba(21, 93, 252, 1); /* #155dfc */
+}
+.icon-purple {
+    background: rgba(243, 232, 255, 1); /* #f3e8ff */
+    color: rgba(152, 16, 250, 1); /* #9810fa */
+}
+.icon-green {
+    background: rgba(220, 252, 231, 1); /* #dcfce7 */
+    color: rgba(0, 166, 62, 1); /* #00a63e */
 }
 
 .category-icon-svg {
     stroke: currentColor;
     width: 24px;
     height: 24px;
+}
+
+.custom-tab-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
 }
 
 .tab-label-box {
@@ -155,18 +162,20 @@
 .tab-main-title {
     font-size: 14px;
     font-weight: 600;
-    color: #111827;
+    color: rgba(17, 24, 39, 1); /* #111827 */
     line-height: 20px;
     text-align: center;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .tab-sub-title {
     font-size: 12px;
     font-weight: 400;
-    color: #6b7280;
+    color: rgba(107, 114, 128, 1); /* #6b7280 */
     line-height: 16px;
     margin-top: 4px;
     text-align: center;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* ─── 2. Main Content Card Redesign ──────────────────────────────── */

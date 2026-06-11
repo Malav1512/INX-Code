@@ -32,7 +32,9 @@
                                     <template if:true={showCases}>
                                         <li class={casesClass}>
                                             <a href="javascript:void(0);" onclick={handleCasesClick}>Cases</a>
-                                            <span class="badge-count">{openCasesCount}</span>
+                                            <template if:true={showOpenCasesCount}>
+                                                <span class="badge-count">{openCasesCount}</span>
+                                            </template>
                                         </li>
                                     </template>
                                     <template if:true={showDevices}>
@@ -59,7 +61,9 @@
                                     </li>
                                     <li class={casesClass}>
                                         <a href="javascript:void(0);" onclick={handleCasesClick}>My Cases</a>
-                                        <span class="badge-count">{openCasesCount}</span>
+                                        <template if:true={showOpenCasesCount}>
+                                            <span class="badge-count">{openCasesCount}</span>
+                                        </template>
                                     </li>
                                     <li class={licensesClass}>
                                         <a href="javascript:void(0);" onclick={handleLicensesClick}>License History</a>

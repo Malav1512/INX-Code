@@ -19,19 +19,21 @@
 
 /* ─── Filter Section ────────────────────────────────────────────── */
 .filter-section {
-    background: #fff;
+    background: #ffffff;
     border-radius: 12px;
-    border: 1px solid #f0f0f0;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    overflow: hidden;
 }
 
 .filter-header {
-    border-bottom: 1px solid #f0f0f0;
+    height: 77px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .filter-title { font-size: 14px; font-weight: 500; color: #111827; }
 
 .filter-dropdown-wrapper {
-    min-width: 140px;
+    width: 160px;
 }
 
 .search-container-real {
@@ -47,20 +49,22 @@
 }
 
 .search-input-real {
-    background: #f1f5f9;
-    padding: 8px 16px 8px 36px;
-    border-radius: 8px;
-    width: 260px;
-    color: #1e293b;
-    font-weight: 500;
-    font-size: 0.85rem;
-    border: 1px solid transparent;
+    background: #F3F3F5;
+    padding: 8px 16px 8px 40px;
+    border-radius: 6px;
+    width: 320px;
+    height: 36px;
+    color: #111827;
+    font-weight: 400;
+    font-size: 14px;
+    border: 1px solid #D1D5DB;
     outline: none;
     transition: all 0.2s ease;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 .search-input-real::placeholder {
-    color: #94a3b8;
+    color: #6b7280;
 }
 
 .search-input-real:focus {
@@ -103,26 +107,25 @@
 }
 
 .custom-cases-table td {
-    /* font-family: Montserrat; */
-    padding: 7.75px 16px;
+    padding: 14px 16px;
     font-size: 14px;
     font-weight: 400;
     color: #111827;
     text-align: left;
-    border-bottom: 1px solid #0000001A;
-    letter-spacing: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    vertical-align: middle;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .custom-cases-table th {
-    background: #f8fafc;
-    /* font-family: Montserrat; */
-    padding: 4.5px 16px;
-    background-color: #ECECF080;
+    padding: 10px 16px;
+    background-color: rgba(236, 236, 240, 0.5);
     font-size: 14px;
     font-weight: 600;
     color: #111827;
-    border-bottom: 1px solid #0000001A;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
     vertical-align: middle;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 
@@ -161,20 +164,20 @@
 }
 
 .cell-customer {
-    font-weight: 500;
-    color: #475569;
+    font-weight: 400;
+    color: #111827;
 }
 
 .cell-category {
-    color: #475569;
+    color: #111827;
 }
 
 .cell-assigned {
-    color: #475569;
+    color: #111827;
 }
 
 .cell-date {
-    color: #64748b;
+    color: #111827;
 }
 
 /* Action Eye & Feedback buttons */
@@ -254,8 +257,13 @@
 
 /* ─── Pagination Footer ─────────────────────────────────────────── */
 .pagination-footer {
-    border-top: 1px solid #f0f0f0;
-    margin-top: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 16px 24px;
+    height: 65px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .showing-text {
@@ -573,10 +581,10 @@
     color: #991B1B !important;
 }
 
-.priority-high {
+/* .priority-high {
     background: #FFEAD2 !important;
     color: #E28743 !important;
-}
+} */
 
 .priority-medium {
     background: #FEF3C7 !important;

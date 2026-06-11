@@ -4,6 +4,10 @@
     <label>Partner Portal Fields</label>
     
     <classAccesses>
+        <apexClass>FeatureAccessService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>PartnerPortalController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
@@ -419,6 +423,11 @@
     </fieldPermissions>
 
     <!-- Knowledge kav Fields -->
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Knowledge_kav__c.Additional_Files__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
         <field>Knowledge_kav__c.Module__c</field>

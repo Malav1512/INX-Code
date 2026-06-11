@@ -1,0 +1,322 @@
+/* Page Header & Back Button Alignment */
+.details-nav-header {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.back-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    flex-shrink: 0;
+    margin-top: 4px; /* Perfectly centers with 20px title */
+}
+
+.back-icon-svg {
+    --slds-c-icon-color-foreground: #6b7280;
+    transition: all 0.2s ease;
+}
+
+.back-btn:hover .back-icon-svg {
+    --slds-c-icon-color-foreground: #111827;
+    transform: translateX(-2px);
+}
+
+.details-title-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.details-page-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+    text-align: left;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.details-page-subtitle {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 4px;
+    text-align: left;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Search Input Styles */
+.details-search-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.details-search-container {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+}
+
+.details-search-input {
+    width: 100%;
+    height: 32px;
+    border: none;
+    border-bottom: 1.5px solid #d1d5db;
+    background: transparent;
+    padding: 4px 8px 4px 28px;
+    font-size: 14px;
+    color: #334155;
+    outline: none;
+    transition: border-bottom-color 0.2s ease;
+}
+
+.details-search-input:focus {
+    border-bottom-color: #155dfc;
+}
+
+.details-search-input::placeholder {
+    color: #94a3b8;
+}
+
+.details-search-icon {
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b7280;
+    pointer-events: none;
+}
+
+/* Table Card Container - Figma Aligned & Responsive */
+.v99_5882 {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    margin-top: 16px;
+    overflow: hidden;
+    font-family: 'Euclid Circular A', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.v99_5883 {
+    padding: 24px;
+}
+
+.v99_5884 {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Table Header */
+.v99_5885 {
+    display: flex;
+    align-items: center;
+    height: 56px;
+    border-bottom: 1.5px solid #f3f4f6;
+    padding: 0 16px;
+}
+
+.v99_5886 {
+    color: #111827;
+    font-family: 'Euclid Circular A', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    flex: 1;
+    text-align: left;
+}
+
+.v99_5887 {
+    color: #111827;
+    font-family: 'Euclid Circular A', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    width: 200px;
+    text-align: left;
+    margin-right: 64px;
+}
+
+/* Table Rows List */
+.v99_5888 {
+    display: flex;
+    flex-direction: column;
+}
+
+.v99_5889 {
+    display: flex;
+    align-items: center;
+    height: 65px;
+    border-bottom: 1px solid #f3f4f6;
+    padding: 0 16px;
+    transition: background-color 0.2s ease;
+}
+
+.v99_5889:last-child {
+    border-bottom: none;
+}
+
+.v99_5889:hover {
+    background-color: #f9fafb;
+}
+
+.v99_5890 {
+    flex: 1;
+    padding-right: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.v99_5891 {
+    color: #155dfc;
+    font-family: 'Euclid Circular A', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.v99_5891:hover {
+    color: #0b4bcf;
+    text-decoration: underline;
+}
+
+.v99_5892 {
+    width: 200px;
+    text-align: left;
+    margin-right: 64px;
+}
+
+.v99_5893 {
+    color: #6b7280;
+    font-family: 'Euclid Circular A', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+}
+
+/* Download Button styling */
+.v99_5894 {
+    width: 36px;
+    height: 32px;
+    border-radius: 6px;
+    background: #f3f4f6;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.v99_5894:hover {
+    background: #e5e7eb;
+}
+
+.download-icon-svg {
+    --slds-c-icon-color-foreground: #111827;
+    transition: transform 0.2s ease;
+}
+
+.v99_5894:hover .download-icon-svg {
+    transform: translateY(1px);
+}
+
+/* Pagination container and buttons */
+.v99_5989 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #f3f4f6;
+    width: 100%;
+}
+
+.v99_5990, .v99_5992 {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    padding: 0;
+}
+
+.v99_5990:hover {
+    background-color: #f9fafb;
+    border-color: #cbd5e1;
+}
+
+.page-num-text {
+    font-family: 'Euclid Circular A', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.v99_5990 .page-num-text {
+    color: #111827;
+}
+
+.v99_5992.active-page {
+    background-color: #155dfc;
+    border-color: #155dfc;
+}
+
+.v99_5992.active-page .page-num-text {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.page-nav-btn {
+    width: 32px;
+    height: 32px;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    color: #374151;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.page-nav-btn:hover:not(:disabled) {
+    background-color: #f9fafb;
+    border-color: #cbd5e1;
+}
+
+.page-nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Empty State Box */
+.empty-state-box {
+    text-align: center;
+    padding: 48px 24px;
+    background: #f9fafb;
+    border-radius: 8px;
+    border: 1px dashed #cbd5e1;
+    margin: 24px 0;
+}
+
+.empty-state-text {
+    font-size: 14px;
+    color: #6b7280;
+    font-weight: 500;
+}

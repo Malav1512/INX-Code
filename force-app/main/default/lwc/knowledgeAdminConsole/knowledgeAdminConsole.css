@@ -317,12 +317,16 @@
 .icon-blue { background: #eff6ff; --sds-c-icon-color-foreground-default: #2563eb; }
 .icon-purple { background: #f5f3ff; --sds-c-icon-color-foreground-default: #7c3aed; }
 .icon-green { background: #ecfdf5; --sds-c-icon-color-foreground-default: #10b981; }
-
 .category-icon-svg {
     width: 20px;
     height: 20px;
 }
 
+.custom-tab-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
 .tab-label-box {
     display: flex;
     flex-direction: column;

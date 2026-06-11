@@ -41,7 +41,7 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
     @track modalServerName = '';
     @track modalServerMachineCode = '';
     @track modalServerDescription = '';
-    @track modalServerStatus = 'Active';
+    // @track modalServerStatus = 'Active';
 
     // Device Assignment Inputs
     @track modalSelectedDeviceId = '';
@@ -132,7 +132,7 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
                     name: s.name || '',
                     machineCode: s.machineCode || '',
                     description: s.description || '',
-                    status: s.status || 'Active'
+                    // status: s.status || 'Active'
                 }));
 
                 // Map devices
@@ -333,11 +333,16 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
                     }];
                     this.closeModals();
                 } else {
-                    this.modalErrors.machineCode = 'Invalid Machine Code in LMS.';
+                    this.modalErrors = {
+                        machineCode: 'Invalid Machine Code in LMS.'
+                    };
                 }
             } catch (error) {
-                this.modalErrors.machineCode = 'Error validating with LMS.';
                 console.error('Validation error: ', error);
+                const errMsg = error.body ? error.body.message : error.message;
+                this.modalErrors = {
+                    machineCode: errMsg || 'Error validating with LMS.'
+                };
             } finally {
                 this.isLoading = false;
             }
@@ -377,7 +382,7 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
         this.modalServerName = '';
         this.modalServerMachineCode = '';
         this.modalServerDescription = '';
-        this.modalServerStatus = 'Active';
+        // this.modalServerStatus = 'Active';
         
         this.modalSelectedDeviceId = '';
     }

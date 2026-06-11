@@ -4,6 +4,14 @@ import saveModule from '@salesforce/apex/CMSModuleController.saveModule';
 import deleteModule from '@salesforce/apex/CMSModuleController.deleteModule';
 import reorderModules from '@salesforce/apex/CMSModuleController.reorderModules';
 
+// Static resources for custom module icons
+import kbFeatureIcon from '@salesforce/resourceUrl/kb_feature_icon';
+import kbVideoIcon from '@salesforce/resourceUrl/kb_video_icon';
+import kbFaqIcon from '@salesforce/resourceUrl/kb_faq_icon';
+import kbDownloadIcon from '@salesforce/resourceUrl/kb_download_icon';
+import kbPolicyIcon from '@salesforce/resourceUrl/kb_policy_icon';
+import kbManualIcon from '@salesforce/resourceUrl/kb_manual_icon';
+
 export default class KnowledgeModuleManager extends LightningElement {
     @api modules = [];
 
@@ -18,12 +26,53 @@ export default class KnowledgeModuleManager extends LightningElement {
             .sort((a, b) => (a.Sequence__c || 0) - (b.Sequence__c || 0))
             .map(mod => {
                 const isActive = mod.Active__c;
+                
+                let customIconUrl = '';
+                let isCustomIcon = false;
+
+                if (mod.API_Name__c === 'feature-descriptions') {
+                    customIconUrl = kbFeatureIcon;
+                    isCustomIcon = true;
+                } else if (mod.API_Name__c === 'videos') {
+                    customIconUrl = kbVideoIcon;
+                    isCustomIcon = true;
+                } else if (mod.API_Name__c === 'faqs') {
+                    customIconUrl = kbFaqIcon;
+                    isCustomIcon = true;
+                } else if (mod.API_Name__c === 'downloads') {
+                    customIconUrl = kbDownloadIcon;
+                    isCustomIcon = true;
+                } else if (mod.API_Name__c === 'policies') {
+                    customIconUrl = kbPolicyIcon;
+                    isCustomIcon = true;
+                } else if (mod.API_Name__c === 'user-manual') {
+                    customIconUrl = kbManualIcon;
+                    isCustomIcon = true;
+                }
+
                 return {
                     ...mod,
                     cardClass: isActive ? 'module-card active-card' : 'module-card inactive-card',
-                    iconCircleClass: `icon-circle ${mod.Icon_Color__c || 'icon-orange'}`
+                    iconCircleClass: `icon-circle ${mod.Icon_Color__c || 'icon-orange'}`,
+                    isCustomIcon: isCustomIcon,
+                    customIconUrl: customIconUrl
                 };
             });
+    }
+
+    get modalIsCustomIcon() {
+        return ['feature-descriptions', 'videos', 'faqs', 'downloads', 'policies', 'user-manual'].includes(this.modalData.Layout_Type__c);
+    }
+
+    get modalCustomIconUrl() {
+        const layout = this.modalData.Layout_Type__c;
+        if (layout === 'feature-descriptions') return kbFeatureIcon;
+        if (layout === 'videos') return kbVideoIcon;
+        if (layout === 'faqs') return kbFaqIcon;
+        if (layout === 'downloads') return kbDownloadIcon;
+        if (layout === 'policies') return kbPolicyIcon;
+        if (layout === 'user-manual') return kbManualIcon;
+        return '';
     }
 
     get modalTitle() {

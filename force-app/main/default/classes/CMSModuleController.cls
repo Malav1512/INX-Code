@@ -36,8 +36,8 @@ public without sharing class CMSModuleController {
                        File_URL__c, Video_URL__c, Thumbnail_URL__c, External_Link__c, Version__c, 
                        Release_Date__c, File_Size__c, Tags__c, Sort_Order__c, Published__c, Featured__c, 
                        Item_Type__c, File_Type__c, Visibility_Role__c, Download_Label__c, Secondary_Action_Label__c, 
-                       Secondary_Action_URL__c, Search_Keywords__c, LastModifiedDate, Is_Quick_Link__c,
-                       Audience__c, Restricted_Users__c
+                       Secondary_Action_URL__c, Search_Keywords__c, LastModifiedDate, Is_Quick_Link__c, Icon__c,
+                       Audience__c, Restricted_Users__c, Additional_Files__c
                 FROM Knowledge_kav__c
                 ORDER BY Sort_Order__c ASC, Title__c ASC
             ];

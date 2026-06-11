@@ -18,6 +18,10 @@ export default class KbDownloads extends LightningElement {
     @track expandedSections = {};
     @track searchTerm = '';
     @track searchKey = '';
+    @track isWhatsNewModalOpen = false;
+    @track whatsNewTitle = '';
+    @track whatsNewContent = '';
+    @track whatsNewReleasedDate = '';
 
     delayTimeout;
 
@@ -109,7 +113,8 @@ export default class KbDownloads extends LightningElement {
                     downloadLabel: art.Download_Label__c || 'Download',
                     secondaryUrl: art.Secondary_Action_URL__c || '',
                     secondaryLabel: art.Secondary_Action_Label__c || "What's New",
-                    hasSecondaryAction: !!art.Secondary_Action_URL__c,
+                    hasSecondaryAction: !!art.Secondary_Action_URL__c || !!art.Content__c,
+                    whatsNewContent: art.Content__c || '',
                     isLatest: !!art.Featured__c,
                     sortOrder: art.Sort_Order__c || 999
                 });
@@ -306,10 +311,33 @@ export default class KbDownloads extends LightningElement {
     }
 
     handleSecondaryAction(event) {
-        const url = event.currentTarget.dataset.url;
-        if (url) {
-            window.open(url, '_blank');
+        const articleId = event.currentTarget.dataset.id;
+        console.log('handleSecondaryAction triggered. Article ID:', articleId);
+        const card = this.releaseCards.find(c => c.id === articleId);
+        console.log('Found release card:', JSON.stringify(card));
+        if (card) {
+            if (card.whatsNewContent) {
+                console.log('Opening What\'s New modal with content:', card.whatsNewContent);
+                this.whatsNewTitle = (card.secondaryLabel || 'What\'s New') + ' in ' + card.title;
+                this.whatsNewContent = card.whatsNewContent;
+                this.whatsNewReleasedDate = card.released;
+                this.isWhatsNewModalOpen = true;
+            } else if (card.secondaryUrl) {
+                console.log('No whatsNewContent found. Opening secondary URL instead:', card.secondaryUrl);
+                window.open(card.secondaryUrl, '_blank');
+            } else {
+                console.log('No whatsNewContent or secondaryUrl found for this card.');
+            }
+        } else {
+            console.log('Release card not found in releaseCards. Total releaseCards size:', this.releaseCards.length);
         }
+    }
+
+    closeWhatsNewModal() {
+        this.isWhatsNewModalOpen = false;
+        this.whatsNewTitle = '';
+        this.whatsNewContent = '';
+        this.whatsNewReleasedDate = '';
     }
 
     handleSearchKeyChange(event) {

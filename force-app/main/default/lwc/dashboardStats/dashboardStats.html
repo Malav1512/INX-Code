@@ -1,14 +1,41 @@
 <template>
     <div class="slds-grid slds-wrap slds-gutters_small">
         <template for:each={stats} for:item="stat">
-            <div key={stat.label} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-large-size_1-of-6 slds-m-bottom_small">
+            <div key={stat.label} class={columnClass}>
                 <div class="stat-card slds-grid slds-grid_vertical-align-center">
                     <div class={stat.iconClass}>
                         <template if:true={stat.isCustomIcon}>
                             <img src={stat.customIconUrl} alt={stat.label} class="stat-custom-icon" />
                         </template>
                         <template if:false={stat.isCustomIcon}>
-                            <lightning-icon icon-name={stat.icon} size="small" class="stat-icon"></lightning-icon>
+                            <template if:true={stat.isTotalCases}>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon-svg">
+                                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+                                    <line x1="13" y1="5" x2="13" y2="19" stroke-dasharray="2 2"></line>
+                                </svg>
+                            </template>
+                            <template if:true={stat.isOpen}>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="stat-icon-svg">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                            </template>
+                            <template if:true={stat.isInProgress}>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="stat-icon-svg">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 15 14"></polyline>
+                                </svg>
+                            </template>
+                            <template if:true={stat.isResolved}>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="stat-icon-svg">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="8 12 11 15 16 9"></polyline>
+                                </svg>
+                            </template>
+                            <template if:true={stat.isStandardIcon}>
+                                <lightning-icon icon-name={stat.icon} size="small" class="stat-icon"></lightning-icon>
+                            </template>
                         </template>
                     </div>
                     <div class="slds-m-left_medium">

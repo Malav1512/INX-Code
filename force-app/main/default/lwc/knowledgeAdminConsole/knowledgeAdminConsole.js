@@ -1,6 +1,14 @@
 import { LightningElement, track } from 'lwc';
 import getWorkspaceData from '@salesforce/apex/CMSModuleController.getWorkspaceData';
 
+// Static resources for custom module icons in preview
+import kbFeatureIcon from '@salesforce/resourceUrl/kb_feature_icon';
+import kbVideoIcon from '@salesforce/resourceUrl/kb_video_icon';
+import kbFaqIcon from '@salesforce/resourceUrl/kb_faq_icon';
+import kbDownloadIcon from '@salesforce/resourceUrl/kb_download_icon';
+import kbPolicyIcon from '@salesforce/resourceUrl/kb_policy_icon';
+import kbManualIcon from '@salesforce/resourceUrl/kb_manual_icon';
+
 export default class KnowledgeAdminConsole extends LightningElement {
     @track modules = [];
     @track categories = [];
@@ -99,11 +107,37 @@ export default class KnowledgeAdminConsole extends LightningElement {
         return activeModules.map(mod => {
             const isActive = this.previewActiveTab === mod.API_Name__c;
             const themeClass = mod.Theme_Color__c ? `theme-${mod.Theme_Color__c}` : '';
+            
+            let customIconUrl = '';
+            let isCustomIcon = false;
+
+            if (mod.API_Name__c === 'feature-descriptions') {
+                customIconUrl = kbFeatureIcon;
+                isCustomIcon = true;
+            } else if (mod.API_Name__c === 'videos') {
+                customIconUrl = kbVideoIcon;
+                isCustomIcon = true;
+            } else if (mod.API_Name__c === 'faqs') {
+                customIconUrl = kbFaqIcon;
+                isCustomIcon = true;
+            } else if (mod.API_Name__c === 'downloads') {
+                customIconUrl = kbDownloadIcon;
+                isCustomIcon = true;
+            } else if (mod.API_Name__c === 'policies') {
+                customIconUrl = kbPolicyIcon;
+                isCustomIcon = true;
+            } else if (mod.API_Name__c === 'user-manual') {
+                customIconUrl = kbManualIcon;
+                isCustomIcon = true;
+            }
+
             return {
                 ...mod,
                 cardClass: isActive ? `tab-card active-card ${themeClass}` : `tab-card ${themeClass}`,
                 iconCircleClass: `icon-circle ${mod.Icon_Color__c || 'icon-orange'}`,
-                iconClass: `category-icon-svg ${mod.Icon_Color__c || 'icon-orange'}`
+                iconClass: `category-icon-svg ${mod.Icon_Color__c || 'icon-orange'}`,
+                isCustomIcon: isCustomIcon,
+                customIconUrl: customIconUrl
             };
         });
     }

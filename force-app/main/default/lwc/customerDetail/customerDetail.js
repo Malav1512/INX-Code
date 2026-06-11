@@ -266,7 +266,6 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
         this.serverName = '';
         this.serverMachineCode = '';
         this.serverDescription = '';
-        this.isServerActive = true;
         this.serverModalErrors = {};
         this.isServerModalOpen = true;
     }
@@ -292,6 +291,7 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
         }
 
         if (Object.keys(this.serverModalErrors).length > 0) {
+            this.serverModalErrors = { ...this.serverModalErrors };
             return;
         }
 
@@ -316,18 +316,17 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
                 this.isServerModalOpen = false;
                 this.loadCustomerDetail();
             } else {
-                this.serverModalErrors.machineCode = 'Invalid Machine Code in LMS.';
+                this.serverModalErrors = {
+                    machineCode: 'Invalid Machine Code in LMS.'
+                };
                 this.isLoading = false;
             }
         } catch (error) {
-            console.error('Error creating server:', error);
-            this.dispatchEvent(
-                new ShowToastEvent({
-                    title: 'Error creating server',
-                    message: error.body ? error.body.message : error.message,
-                    variant: 'error'
-                })
-            );
+            console.error('Error creating/validating server:', error);
+            const errMsg = error.body ? error.body.message : error.message;
+            this.serverModalErrors = {
+                machineCode: errMsg || 'Error validating machine code in LMS.'
+            };
             this.isLoading = false;
         }
     }

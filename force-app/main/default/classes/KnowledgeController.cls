@@ -67,8 +67,8 @@ public without sharing class KnowledgeController {
                            File_URL__c, Video_URL__c, Thumbnail_URL__c, External_Link__c, Version__c, 
                            Release_Date__c, File_Size__c, Tags__c, Sort_Order__c, Published__c, Featured__c, 
                            Item_Type__c, File_Type__c, Visibility_Role__c, Download_Label__c, Secondary_Action_Label__c, 
-                           Secondary_Action_URL__c, Search_Keywords__c, LastModifiedDate, Is_Quick_Link__c,
-                           Audience__c, Restricted_Users__c
+                           Secondary_Action_URL__c, Search_Keywords__c, LastModifiedDate, Is_Quick_Link__c, Icon__c,
+                           Audience__c, Restricted_Users__c, Additional_Files__c
                     FROM Knowledge_kav__c
                     WHERE Module__c IN :allowedModuleIds
                       AND Published__c = true
@@ -123,8 +123,8 @@ public without sharing class KnowledgeController {
                        File_URL__c, Video_URL__c, Thumbnail_URL__c, External_Link__c, Version__c, 
                        Release_Date__c, File_Size__c, Tags__c, Sort_Order__c, Published__c, Featured__c, 
                        Item_Type__c, File_Type__c, Visibility_Role__c, Download_Label__c, Secondary_Action_Label__c, 
-                       Secondary_Action_URL__c, Search_Keywords__c, LastModifiedDate, Is_Quick_Link__c,
-                       Module__r.Name, Category__r.Name, Audience__c, Restricted_Users__c
+                       Secondary_Action_URL__c, Search_Keywords__c, LastModifiedDate, Is_Quick_Link__c, Icon__c,
+                       Module__r.Name, Category__r.Name, Audience__c, Restricted_Users__c, Additional_Files__c
                 FROM Knowledge_kav__c
                 WHERE Published__c = true
                   AND (Title__c LIKE :key 
