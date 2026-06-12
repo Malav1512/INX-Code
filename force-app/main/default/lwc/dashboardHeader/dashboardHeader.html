@@ -26,9 +26,11 @@
                             <template if:false={isGuestUser}>
                                 <!-- Standard Partner Navigation -->
                                 <template if:false={isEndUser}>
+                                    <template if:true={showHome}>
                                     <li class={homeClass}>
                                         <a href="javascript:void(0);" onclick={handleHomeClick}>Home</a>
                                     </li>
+                                    </template>
                                     <template if:true={showCases}>
                                         <li class={casesClass}>
                                             <a href="javascript:void(0);" onclick={handleCasesClick}>Cases</a>
@@ -56,18 +58,34 @@
 
                                 <!-- End User (Customer) Navigation -->
                                 <template if:true={isEndUser}>
+                                      <template if:true={showHome}>
                                     <li class={homeClass}>
                                         <a href="javascript:void(0);" onclick={handleHomeClick}>Home</a>
                                     </li>
+                                    </template>
+                                     <template if:true={showCases}>
                                     <li class={casesClass}>
                                         <a href="javascript:void(0);" onclick={handleCasesClick}>My Cases</a>
                                         <template if:true={showOpenCasesCount}>
                                             <span class="badge-count">{openCasesCount}</span>
                                         </template>
                                     </li>
+                                    </template>
+                                    <template if:true={showLicenses}>
                                     <li class={licensesClass}>
                                         <a href="javascript:void(0);" onclick={handleLicensesClick}>License History</a>
                                     </li>
+                                    </template>
+                                    <template if:true={showKnowledge}>
+                                        <li class={knowledgeClass}>
+                                            <a href="javascript:void(0);" onclick={handleKnowledgeClick}>Knowledge Base</a>
+                                        </li>
+                                    </template>
+                                    <template if:true={showReports}>
+                                        <li class={reportsClass}>
+                                            <a href="javascript:void(0);" onclick={handleReportsClick}>Reports</a>
+                                        </li>
+                                    </template>
                                 </template>
                             </template>
                         </ul>

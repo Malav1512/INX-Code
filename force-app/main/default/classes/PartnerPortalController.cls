@@ -246,7 +246,7 @@ public without sharing class PartnerPortalController {
             stats.add(new StatWrapper('Total Customers', String.valueOf(totalCustomers), 'standard:groups', 'icon-box icon-box-green'));
             stats.add(new StatWrapper('Active Licenses', String.valueOf(activeLicenses), 'standard:key', 'icon-box icon-box-blue'));
             stats.add(new StatWrapper('Open Cases', String.valueOf(openCases), 'standard:case', 'icon-box icon-box-yellow'));
-            stats.add(new StatWrapper('Open Tasks', String.valueOf(openTasks), 'standard:task2', 'icon-box icon-box-purple'));
+            stats.add(new StatWrapper('Open RMA', String.valueOf(openTasks), 'standard:task2', 'icon-box icon-box-purple'));
             stats.add(new StatWrapper('Expiring Soon', String.valueOf(expiringSoon), 'standard:error', 'icon-box icon-box-red'));
             
         } catch (Exception e) {
@@ -256,7 +256,7 @@ public without sharing class PartnerPortalController {
             stats.add(new StatWrapper('Total Customers', '0', 'standard:groups', 'icon-box icon-box-green'));
             stats.add(new StatWrapper('Active Licenses', '0', 'standard:key', 'icon-box icon-box-blue'));
             stats.add(new StatWrapper('Open Cases', '0', 'standard:case', 'icon-box icon-box-yellow'));
-            stats.add(new StatWrapper('Open Tasks', '0', 'standard:task2', 'icon-box icon-box-purple'));
+            stats.add(new StatWrapper('Open RMA', '0', 'standard:task2', 'icon-box icon-box-purple'));
             stats.add(new StatWrapper('Expiring Soon', '0', 'standard:error', 'icon-box icon-box-red'));
         }
         return stats;
@@ -1292,6 +1292,8 @@ public without sharing class PartnerPortalController {
         @AuraEnabled public String code {get;set;}
         @AuraEnabled public Integer licenseCount {get;set;}
         @AuraEnabled public String status {get;set;}
+        @AuraEnabled public String operatingSystem {get;set;}
+        @AuraEnabled public String serverEnvironment {get;set;}
     }
 
     public class LicenseDetailWrapper {
@@ -1366,7 +1368,7 @@ public without sharing class PartnerPortalController {
                 }
                 
                 List<Server__c> serversList = [
-                    SELECT Id, Name, ServerId__c, MachineKey__c, Description__c, IsActive__c
+                    SELECT Id, Name, ServerId__c, MachineKey__c, Description__c, IsActive__c, OperatingSystem__c, ServerEnvironment__c
                     FROM Server__c
                     WHERE Account__c = :accountId
                     ORDER BY Name ASC
@@ -1408,6 +1410,8 @@ public without sharing class PartnerPortalController {
                     sw.code = s.MachineKey__c != null ? s.MachineKey__c : (s.ServerId__c != null ? 'SERVER-' + String.valueOf(s.ServerId__c.intValue()) : 'SERVER-000');
                     sw.licenseCount = serverLicenseCount.containsKey(s.Id) ? serverLicenseCount.get(s.Id) : 0;
                     sw.status = s.IsActive__c ? 'Active' : 'Inactive';
+                    sw.operatingSystem = s.OperatingSystem__c;
+                    sw.serverEnvironment = s.ServerEnvironment__c;
                     wrapper.servers.add(sw);
                 }
                 
@@ -1624,14 +1628,16 @@ public without sharing class PartnerPortalController {
     }
 
     @AuraEnabled
-    public static Id createServer(String accountId, String name, String machineCode, String description, Boolean isActive) {
+    public static Id createServer(String accountId, String name, String machineCode, String description, Boolean isActive, String operatingSystem, String serverEnvironment) {
         try {
             Server__c srv = new Server__c(
                 Account__c = accountId,
                 Name = name,
                 MachineKey__c = machineCode,
                 Description__c = description,
-                IsActive__c = isActive
+                IsActive__c = isActive,
+                OperatingSystem__c = operatingSystem,
+                ServerEnvironment__c = serverEnvironment
             );
             insert srv;
             return srv.Id;

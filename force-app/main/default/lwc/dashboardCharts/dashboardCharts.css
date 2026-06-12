@@ -15,3 +15,64 @@
     width: 100%;
     margin-top: 1rem;
 }
+
+.chart-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chart-title-icon {
+    --sds-c-icon-color-foreground-default: #4b5563;
+}
+
+.year-dropdown-select {
+    padding: 5px 28px 5px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #4b5563;
+    font-size: 13px;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.year-dropdown-select:hover {
+    border-color: #9ca3af;
+}
+
+.year-dropdown-select:focus {
+    border-color: #f43f5e;
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.1);
+}
+
+.no-data-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #6b7280;
+    text-align: center;
+    padding: 2rem;
+}
+
+.no-data-icon {
+    --sds-c-icon-color-foreground-default: #9ca3af;
+}
+
+.no-data-text {
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 8px;
+    color: #4b5563;
+}

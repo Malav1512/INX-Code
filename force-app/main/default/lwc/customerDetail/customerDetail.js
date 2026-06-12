@@ -8,6 +8,25 @@ import getUnassignedDevices from '@salesforce/apex/PartnerPortalController.getUn
 import validateServerMachineCode from '@salesforce/apex/PartnerPortalDeviceController.validateServerMachineCode';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { refreshApex } from '@salesforce/apex';
+import { getPicklistValues, getObjectInfo } from 'lightning/uiObjectInfoApi';
+import SERVER_OBJECT from '@salesforce/schema/Server__c';
+import OS_FIELD from '@salesforce/schema/Server__c.OperatingSystem__c';
+import ENV_FIELD from '@salesforce/schema/Server__c.ServerEnvironment__c';
+const OS_LABELS = {
+    '1': 'Windows Server 2022',
+    '2': 'Windows Server 2019',
+    '3': 'Windows Server 2016',
+    '9': 'Windows 10',
+    '10': 'Windows 11',
+    '11': 'Windows Server 2025'
+};
+
+const ENV_LABELS = {
+    '0': 'Staging',
+    '1': 'Production',
+    '2': 'Development',
+    '3': 'Testing'
+};
 
 export default class CustomerDetail extends NavigationMixin(LightningElement) {
     @api recordId; // To be used for real backend integration
@@ -30,6 +49,8 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
     @track serverName = '';
     @track serverMachineCode = '';
     @track serverDescription = '';
+    @track serverOS = '';
+    @track serverEnv = '';
     @track isServerActive = true;
     @track serverModalErrors = {};
 
@@ -102,6 +123,38 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
         }));
     }
 
+    @track osOptions = [];
+    @track envOptions = [];
+
+    @wire(getObjectInfo, { objectApiName: SERVER_OBJECT })
+    serverObjectInfo;
+
+    @wire(getPicklistValues, { recordTypeId: '$serverObjectInfo.data.defaultRecordTypeId', fieldApiName: OS_FIELD })
+    wiredOSValues({ error, data }) {
+        if (data) {
+            this.osOptions = data.values.map(opt => ({
+                label: OS_LABELS[opt.value] || opt.label,
+                value: opt.value
+            }));
+            this.computeServerLabels();
+        } else if (error) {
+            console.error('Error fetching OS picklist:', error);
+        }
+    }
+
+    @wire(getPicklistValues, { recordTypeId: '$serverObjectInfo.data.defaultRecordTypeId', fieldApiName: ENV_FIELD })
+    wiredEnvValues({ error, data }) {
+        if (data) {
+            this.envOptions = data.values.map(opt => ({
+                label: ENV_LABELS[opt.value] || opt.label,
+                value: opt.value
+            }));
+            this.computeServerLabels();
+        } else if (error) {
+            console.error('Error fetching Env picklist:', error);
+        }
+    }
+
     @wire(CurrentPageReference)
     getStateParameters(pageRef) {
         if (pageRef && pageRef.state) {
@@ -112,6 +165,28 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
         }
     }
 
+    getOSLabel(val) {
+        if (!val || !this.osOptions || this.osOptions.length === 0) return '';
+        const found = this.osOptions.find(opt => String(opt.value) === String(val));
+        return found ? found.label : '';
+    }
+
+    getEnvLabel(val) {
+        if (!val || !this.envOptions || this.envOptions.length === 0) return '';
+        const found = this.envOptions.find(opt => String(opt.value) === String(val));
+        return found ? found.label : '';
+    }
+
+    computeServerLabels() {
+        if (this.servers && this.servers.length > 0) {
+            this.servers = this.servers.map(s => ({
+                ...s,
+                osLabel: this.getOSLabel(s.operatingSystem),
+                envLabel: this.getEnvLabel(s.serverEnvironment)
+            }));
+        }
+    }
+
     loadCustomerDetail() {
         this.isLoading = true;
         getCustomerDetailData({ accountId: this.recordId })
@@ -119,7 +194,8 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
                 if (data) {
                     this.customer = data.customer;
                     this.contacts = data.contacts;
-                    this.servers = data.servers;
+                    this.servers = data.servers || [];
+                    this.computeServerLabels();
                     this.licenses = data.licenses;
                     this.devices = data.devices;
                     this.cases = data.cases;
@@ -266,6 +342,8 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
         this.serverName = '';
         this.serverMachineCode = '';
         this.serverDescription = '';
+        this.serverOS = '';
+        this.serverEnv = '';
         this.serverModalErrors = {};
         this.isServerModalOpen = true;
     }
@@ -278,6 +356,8 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
     handleServerNameChange(event) { this.serverName = event.target.value; }
     handleServerMachineCodeChange(event) { this.serverMachineCode = event.target.value; }
     handleServerDescriptionChange(event) { this.serverDescription = event.target.value; }
+    handleServerOSChange(event) { this.serverOS = event.target.value; }
+    handleServerEnvChange(event) { this.serverEnv = event.target.value; }
     handleServerStatusChange(event) { this.isServerActive = event.target.checked; }
 
     async handleCreateServerSubmit() {
@@ -304,7 +384,9 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
                     name: this.serverName,
                     machineCode: this.serverMachineCode,
                     description: this.serverDescription,
-                    isActive: this.isServerActive
+                    isActive: this.isServerActive,
+                    operatingSystem: this.serverOS,
+                    serverEnvironment: this.serverEnv
                 });
                 this.dispatchEvent(
                     new ShowToastEvent({

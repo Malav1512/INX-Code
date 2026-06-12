@@ -185,10 +185,10 @@ body.comm-page-login .header-container {
 
 /* ─── Global Page Titles & Subtitles ────────────────────────── */
 .page-title {
-    font-size: 1.5rem !important;
+    font-size: 1.25rem !important;
     font-weight: 500 !important;
     color: #111827 !important;
-    line-height: 1.1 !important;
+    line-height: 28px !important;
     margin-top: 0 !important;
     margin-bottom: 0 !important;
 }

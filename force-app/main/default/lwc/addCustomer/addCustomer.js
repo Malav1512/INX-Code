@@ -6,6 +6,25 @@ import saveCustomerWithServersAndDevices from '@salesforce/apex/PartnerPortalDev
 import getCustomerForEdit from '@salesforce/apex/PartnerPortalDeviceController.getCustomerForEdit';
 import updateCustomerWithServersAndDevices from '@salesforce/apex/PartnerPortalDeviceController.updateCustomerWithServersAndDevices';
 import validateServerMachineCode from '@salesforce/apex/PartnerPortalDeviceController.validateServerMachineCode';
+import { getPicklistValues, getObjectInfo } from 'lightning/uiObjectInfoApi';
+import SERVER_OBJECT from '@salesforce/schema/Server__c';
+import OS_FIELD from '@salesforce/schema/Server__c.OperatingSystem__c';
+import ENV_FIELD from '@salesforce/schema/Server__c.ServerEnvironment__c';
+const OS_LABELS = {
+    '1': 'Windows Server 2022',
+    '2': 'Windows Server 2019',
+    '3': 'Windows Server 2016',
+    '9': 'Windows 10',
+    '10': 'Windows 11',
+    '11': 'Windows Server 2025'
+};
+
+const ENV_LABELS = {
+    '0': 'Staging',
+    '1': 'Production',
+    '2': 'Development',
+    '3': 'Testing'
+};
 
 export default class AddCustomer extends NavigationMixin(LightningElement) {
     @track isModalOpen = false;
@@ -41,6 +60,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
     @track modalServerName = '';
     @track modalServerMachineCode = '';
     @track modalServerDescription = '';
+    @track modalServerOS = '';
+    @track modalServerEnv = '';
     // @track modalServerStatus = 'Active';
 
     // Device Assignment Inputs
@@ -107,6 +128,36 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
             }));
     }
 
+    @track osOptions = [];
+    @track envOptions = [];
+
+    @wire(getObjectInfo, { objectApiName: SERVER_OBJECT })
+    serverObjectInfo;
+
+    @wire(getPicklistValues, { recordTypeId: '$serverObjectInfo.data.defaultRecordTypeId', fieldApiName: OS_FIELD })
+    wiredOSValues({ error, data }) {
+        if (data) {
+            this.osOptions = data.values.map(opt => ({
+                label: OS_LABELS[opt.value] || opt.label,
+                value: opt.value
+            }));
+        } else if (error) {
+            console.error('Error fetching OS picklist:', error);
+        }
+    }
+
+    @wire(getPicklistValues, { recordTypeId: '$serverObjectInfo.data.defaultRecordTypeId', fieldApiName: ENV_FIELD })
+    wiredEnvValues({ error, data }) {
+        if (data) {
+            this.envOptions = data.values.map(opt => ({
+                label: ENV_LABELS[opt.value] || opt.label,
+                value: opt.value
+            }));
+        } else if (error) {
+            console.error('Error fetching Env picklist:', error);
+        }
+    }
+
     // ─── Load Customer Data for Edit ────────────────────────────────
 
     loadCustomerData() {
@@ -132,7 +183,9 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
                     name: s.name || '',
                     machineCode: s.machineCode || '',
                     description: s.description || '',
-                    // status: s.status || 'Active'
+                    operatingSystem: s.operatingSystem || '',
+                    serverEnvironment: s.serverEnvironment || '',
+                    status: s.status || 'Active'
                 }));
 
                 // Map devices
@@ -174,6 +227,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
     handleServerNameChange(event) { this.modalServerName = event.target.value; }
     handleServerMachineCodeChange(event) { this.modalServerMachineCode = event.target.value; }
     handleServerDescriptionChange(event) { this.modalServerDescription = event.target.value; }
+    handleServerOSChange(event) { this.modalServerOS = event.target.value; }
+    handleServerEnvChange(event) { this.modalServerEnv = event.target.value; }
     handleServerStatusChange(event) { this.modalServerStatus = event.target.value; }
 
     // ─── Device Modal Change Handlers ───────────────────────────────
@@ -329,6 +384,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
                         name: this.modalServerName, 
                         machineCode: this.modalServerMachineCode, 
                         description: this.modalServerDescription,
+                        operatingSystem: this.modalServerOS,
+                        serverEnvironment: this.modalServerEnv,
                         status: this.modalServerStatus 
                     }];
                     this.closeModals();
@@ -382,6 +439,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
         this.modalServerName = '';
         this.modalServerMachineCode = '';
         this.modalServerDescription = '';
+        this.modalServerOS = '';
+        this.modalServerEnv = '';
         // this.modalServerStatus = 'Active';
         
         this.modalSelectedDeviceId = '';
@@ -415,6 +474,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
             name: s.name,
             machineCode: s.machineCode,
             description: s.description,
+            operatingSystem: s.operatingSystem,
+            serverEnvironment: s.serverEnvironment,
             status: s.status
         }));
 
@@ -473,6 +534,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
             name: s.name,
             machineCode: s.machineCode,
             description: s.description,
+            operatingSystem: s.operatingSystem,
+            serverEnvironment: s.serverEnvironment,
             status: s.status
         }));
 

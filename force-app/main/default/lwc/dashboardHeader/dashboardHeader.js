@@ -90,6 +90,10 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
     @track showFeedbackModal = false;
     @track pendingFeedbackCaseNumber = null;
 
+    get showHome() {
+        return this.moduleAccessMap && this.moduleAccessMap.home !== undefined ? this.moduleAccessMap.home : true;
+    }
+
     get showCases() {
         return this.moduleAccessMap && this.moduleAccessMap.cases !== undefined ? this.moduleAccessMap.cases : true;
     }

@@ -395,25 +395,19 @@
     font-weight: 400;
 }
 
-.firmware-download-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
+.firmware-card-actions {
+    display: flex;
+    gap: 8px;
     margin: 8px 16px 16px;
-    padding: 8px 16px;
-    background: #ffffff;
-    border: 1px solid #111827;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 500;
-    color: #111827;
-    cursor: pointer;
-    transition: all 0.2s ease;
 }
 
-.firmware-download-btn:hover {
-    background: #f9fafb;
+.firmware-card-actions .dl-primary-btn,
+.firmware-card-actions .dl-secondary-btn {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 13px;
+    gap: 4px;
+    min-width: 0;
 }
 
 /* ======= RESOURCE CARDS GRID (blue theme) ======= */
@@ -654,4 +648,33 @@
     font-weight: 700;
     font-size: 18px;
     line-height: 22px;
+}
+
+.title-with-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.resource-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+}
+
+.release-category-tag,
+.firmware-category-tag,
+.resource-category-tag {
+    background: #f3f4f6;
+    color: #374151;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
 }

@@ -33,7 +33,12 @@
                                 </svg>
                             </div>
                             <div class="release-card-title-row">
-                                <span class="release-card-title">{card.title}</span>
+                                <div class="title-with-badge-row">
+                                    <span class="release-card-title">{card.title}</span>
+                                    <template if:true={card.categoryTag}>
+                                        <span class="release-category-tag">{card.categoryTag}</span>
+                                    </template>
+                                </div>
                                 <span class="release-card-date">Released {card.released}</span>
                             </div>
                             <template if:true={card.isLatest}>
@@ -51,14 +56,12 @@
                                 </svg>
                                 Download
                             </button>
-                            <template if:true={card.hasSecondaryAction}>
-                                <button class="dl-secondary-btn" data-id={card.id} data-url={card.secondaryUrl} onclick={handleSecondaryAction}>
-                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="dl-svg-icon">
-                                        <path d="M12 2L9 7l-5 1 3.5 3.5L7 17l5-2.5L17 17l-.5-5.5L20 8l-5-1z"></path>
-                                    </svg>
-                                    {card.secondaryLabel}
-                                </button>
-                            </template>
+                            <button class="dl-secondary-btn" data-id={card.id} onclick={handleWhatsNewOpen}>
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="dl-svg-icon">
+                                    <path d="M12 2L9 7l-5 1 3.5 3.5L7 17l5-2.5L17 17l-.5-5.5L20 8l-5-1z"></path>
+                                </svg>
+                                What's New
+                            </button>
                         </div>
                     </div>
                 </template>
@@ -110,20 +113,26 @@
                                                     <template if:true={fw.isLatest}>
                                                         <span class="firmware-latest-badge">Latest</span>
                                                     </template>
+                                                    <template if:true={fw.categoryTag}>
+                                                        <span class="firmware-category-tag">{fw.categoryTag}</span>
+                                                    </template>
                                                 </div>
                                                 <span class="firmware-date">{fw.date}</span>
                                                 <p class="firmware-desc">{fw.description}</p>
                                                 <span class="firmware-size">({fw.size})</span>
                                             </div>
-                                            <!-- Download button -->
-                                            <button class="firmware-download-btn" data-url={fw.downloadUrl} onclick={handleDownload}>
-                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="dl-svg-icon">
-                                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                                </svg>
-                                                Download
-                                            </button>
+                                            <!-- Actions -->
+                                            <div class="firmware-card-actions">
+                                                <button class="dl-primary-btn" data-url={fw.downloadUrl} onclick={handleDownload}>
+                                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="dl-svg-icon">
+                                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                                    </svg>
+                                                    Download
+                                                </button>
+    
+                                            </div>
                                         </div>
                                     </template>
                                 </div>
@@ -174,7 +183,12 @@
                                                 </svg>
                                             </div>
                                             <div class="resource-card-info">
-                                                <span class="resource-card-title">{file.title}</span>
+                                                <div class="resource-title-row">
+                                                    <span class="resource-card-title">{file.title}</span>
+                                                    <template if:true={file.categoryTag}>
+                                                        <span class="resource-category-tag">{file.categoryTag}</span>
+                                                    </template>
+                                                </div>
                                                 <span class="resource-card-size">({file.size})</span>
                                             </div>
                                             <button class="resource-download-btn" data-url={file.downloadUrl} onclick={handleDownload}>

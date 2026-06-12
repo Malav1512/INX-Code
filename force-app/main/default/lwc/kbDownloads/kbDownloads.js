@@ -102,6 +102,17 @@ export default class KbDownloads extends LightningElement {
                     });
                 }
 
+                const cat = this.categories.find(c => c.Id === art.Category__c);
+                let categoryTag = '';
+                if (cat) {
+                    if (cat.Parent_Category__c) {
+                        const parent = this.categories.find(p => p.Id === cat.Parent_Category__c);
+                        categoryTag = parent ? parent.Name : cat.Name;
+                    } else {
+                        categoryTag = cat.Name;
+                    }
+                }
+
                 cards.push({
                     id: art.Id,
                     title: art.Title__c || 'Untitled',
@@ -116,7 +127,8 @@ export default class KbDownloads extends LightningElement {
                     hasSecondaryAction: !!art.Secondary_Action_URL__c || !!art.Content__c,
                     whatsNewContent: art.Content__c || '',
                     isLatest: !!art.Featured__c,
-                    sortOrder: art.Sort_Order__c || 999
+                    sortOrder: art.Sort_Order__c || 999,
+                    categoryTag: categoryTag
                 });
             });
 
@@ -133,7 +145,23 @@ export default class KbDownloads extends LightningElement {
         this.articles
             .filter(art => art.File_Type__c === 'Firmware')
             .forEach(art => {
-                const catId = art.Category__c || 'unassigned';
+                const cat = this.categories.find(c => c.Id === art.Category__c);
+                let catId = 'unassigned';
+                let categoryTag = '';
+                
+                if (cat) {
+                    if (cat.Parent_Category__c) {
+                        catId = cat.Id;
+                        const parent = this.categories.find(p => p.Id === cat.Parent_Category__c);
+                        if (parent) {
+                            categoryTag = parent.Name;
+                        }
+                    } else {
+                        catId = cat.Id;
+                        categoryTag = cat.Name;
+                    }
+                }
+
                 if (!filesByCategory[catId]) {
                     filesByCategory[catId] = [];
                 }
@@ -156,7 +184,8 @@ export default class KbDownloads extends LightningElement {
                     size: art.File_Size__c || '',
                     downloadUrl: art.File_URL__c || art.External_Link__c || '#',
                     isLatest: !!art.Featured__c,
-                    sortOrder: art.Sort_Order__c || 999
+                    sortOrder: art.Sort_Order__c || 999,
+                    categoryTag: categoryTag
                 });
             });
 
@@ -165,24 +194,25 @@ export default class KbDownloads extends LightningElement {
             filesByCategory[catId].sort((a, b) => a.sortOrder - b.sortOrder);
         });
 
-        // Map Category list
-        const sections = this.categories.map(cat => {
-            const files = filesByCategory[cat.Id] || [];
-
-            if (this.expandedSections[cat.Id] === undefined) {
-                this.expandedSections[cat.Id] = true;
+        // Map Category list for accordions
+        const sections = [];
+        this.categories.forEach(cat => {
+            if (filesByCategory[cat.Id]) {
+                const files = filesByCategory[cat.Id];
+                if (this.expandedSections[cat.Id] === undefined) {
+                    this.expandedSections[cat.Id] = true;
+                }
+                const isOpen = this.expandedSections[cat.Id];
+                sections.push({
+                    id: cat.Id,
+                    category: cat.Name,
+                    files: files,
+                    hasFiles: files.length > 0,
+                    isOpen: isOpen,
+                    chevronIcon: isOpen ? 'utility:chevrondown' : 'utility:chevronright',
+                    rightChevronIcon: isOpen ? 'utility:chevronup' : 'utility:chevrondown'
+                });
             }
-            const isOpen = this.expandedSections[cat.Id];
-
-            return {
-                id: cat.Id,
-                category: cat.Name,
-                files: files,
-                hasFiles: files.length > 0,
-                isOpen: isOpen,
-                chevronIcon: isOpen ? 'utility:chevrondown' : 'utility:chevronright',
-                rightChevronIcon: isOpen ? 'utility:chevronup' : 'utility:chevrondown'
-            };
         });
 
         // Unassigned
@@ -203,7 +233,7 @@ export default class KbDownloads extends LightningElement {
             });
         }
 
-        return sections.filter(sec => sec.hasFiles);
+        return sections;
     }
 
     get hasFirmware() {
@@ -225,7 +255,23 @@ export default class KbDownloads extends LightningElement {
 
                 if (!matchesQuery) return;
 
-                const catId = art.Category__c || 'unassigned';
+                const cat = this.categories.find(c => c.Id === art.Category__c);
+                let catId = 'unassigned';
+                let categoryTag = '';
+                
+                if (cat) {
+                    if (cat.Parent_Category__c) {
+                        catId = cat.Id;
+                        const parent = this.categories.find(p => p.Id === cat.Parent_Category__c);
+                        if (parent) {
+                            categoryTag = parent.Name;
+                        }
+                    } else {
+                        catId = cat.Id;
+                        categoryTag = cat.Name;
+                    }
+                }
+
                 if (!filesByCategory[catId]) {
                     filesByCategory[catId] = [];
                 }
@@ -234,27 +280,29 @@ export default class KbDownloads extends LightningElement {
                     id: art.Id,
                     title: art.Title__c || 'Untitled File',
                     size: art.File_Size__c || '',
-                    downloadUrl: art.File_URL__c || art.External_Link__c || '#'
+                    downloadUrl: art.File_URL__c || art.External_Link__c || '#',
+                    categoryTag: categoryTag
                 });
             });
 
-        const sections = this.categories.map(cat => {
-            const files = filesByCategory[cat.Id] || [];
-
-            if (this.expandedSections[cat.Id] === undefined) {
-                this.expandedSections[cat.Id] = true;
+        const sections = [];
+        this.categories.forEach(cat => {
+            if (filesByCategory[cat.Id]) {
+                const files = filesByCategory[cat.Id];
+                if (this.expandedSections[cat.Id] === undefined) {
+                    this.expandedSections[cat.Id] = true;
+                }
+                const isOpen = this.expandedSections[cat.Id];
+                sections.push({
+                    id: cat.Id,
+                    category: cat.Name,
+                    files: files,
+                    hasFiles: files.length > 0,
+                    isOpen: isOpen,
+                    chevronIcon: isOpen ? 'utility:chevrondown' : 'utility:chevronright',
+                    rightChevronIcon: isOpen ? 'utility:chevronup' : 'utility:chevrondown'
+                });
             }
-            const isOpen = this.expandedSections[cat.Id];
-
-            return {
-                id: cat.Id,
-                category: cat.Name,
-                files: files,
-                hasFiles: files.length > 0,
-                isOpen: isOpen,
-                chevronIcon: isOpen ? 'utility:chevrondown' : 'utility:chevronright',
-                rightChevronIcon: isOpen ? 'utility:chevronup' : 'utility:chevrondown'
-            };
         });
 
         if (filesByCategory['unassigned']) {
@@ -274,7 +322,7 @@ export default class KbDownloads extends LightningElement {
             });
         }
 
-        return sections.filter(sec => sec.hasFiles);
+        return sections;
     }
 
     get hasResources() {
@@ -310,26 +358,26 @@ export default class KbDownloads extends LightningElement {
         }
     }
 
-    handleSecondaryAction(event) {
+    handleWhatsNewOpen(event) {
         const articleId = event.currentTarget.dataset.id;
-        console.log('handleSecondaryAction triggered. Article ID:', articleId);
-        const card = this.releaseCards.find(c => c.id === articleId);
-        console.log('Found release card:', JSON.stringify(card));
-        if (card) {
-            if (card.whatsNewContent) {
-                console.log('Opening What\'s New modal with content:', card.whatsNewContent);
-                this.whatsNewTitle = (card.secondaryLabel || 'What\'s New') + ' in ' + card.title;
-                this.whatsNewContent = card.whatsNewContent;
-                this.whatsNewReleasedDate = card.released;
-                this.isWhatsNewModalOpen = true;
-            } else if (card.secondaryUrl) {
-                console.log('No whatsNewContent found. Opening secondary URL instead:', card.secondaryUrl);
-                window.open(card.secondaryUrl, '_blank');
-            } else {
-                console.log('No whatsNewContent or secondaryUrl found for this card.');
+        console.log('handleWhatsNewOpen triggered. Article ID:', articleId);
+        const article = this.articles.find(art => art.Id === articleId);
+        if (article) {
+            let formattedDate = '';
+            if (article.Release_Date__c) {
+                const d = new Date(article.Release_Date__c);
+                formattedDate = d.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
             }
+            this.whatsNewTitle = "What's New in " + (article.Title__c || 'this release');
+            this.whatsNewContent = article.Content__c || '<p>No release notes available.</p>';
+            this.whatsNewReleasedDate = formattedDate;
+            this.isWhatsNewModalOpen = true;
         } else {
-            console.log('Release card not found in releaseCards. Total releaseCards size:', this.releaseCards.length);
+            console.log('Article not found for id:', articleId);
         }
     }
 

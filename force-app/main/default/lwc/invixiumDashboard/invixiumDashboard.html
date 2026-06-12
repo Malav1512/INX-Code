@@ -128,10 +128,6 @@
                                         <lightning-icon icon-name="utility:case" size="xx-small" class="tab-icon slds-m-right_xx-small"></lightning-icon>
                                         My Tickets
                                     </button>
-                                    <button class={licensesClass} onclick={handleTabClick} data-tab="licenses">
-                                        <lightning-icon icon-name="utility:contract" size="xx-small" class="tab-icon slds-m-right_xx-small"></lightning-icon>
-                                        License History
-                                    </button>
                                     <button class={serversClass} onclick={handleTabClick} data-tab="servers">
                                         <lightning-icon icon-name="utility:server" size="xx-small" class="tab-icon slds-m-right_xx-small"></lightning-icon>
                                         My Servers
@@ -179,37 +175,7 @@
                                     </template>
                                 </template>
 
-                                <!-- 3b. License History Tab -->
-                                <template if:true={showLicensesTab}>
-                                    <template if:true={endUserData.licenses.length}>
-                                        <template for:each={endUserData.licenses} for:item="lic">
-                                            <div key={lic.id} class="list-item-card slds-p-around_medium slds-m-bottom_small">
-                                                <div class="slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
-                                                    <div>
-                                                        <div class="slds-grid slds-grid_vertical-align-center">
-                                                            <span class="item-title">{lic.name}</span>
-                                                            <span class={lic.statusBadgeClass} style="margin-left: 8px;">{lic.status}</span>
-                                                        </div>
-                                                        <p class="item-subject slds-m-top_small">Server Name: {lic.serverName}</p>
-                                                        <div class="item-footer slds-m-top_x-small">
-                                                            <span>Expiration Date: {lic.expiryDate}</span>
-                                                            <span style="margin-left: 16px;">Days Remaining: {lic.daysLeft} days</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </template>
-                                    </template>
-                                    <template if:false={endUserData.licenses.length}>
-                                        <div class="slds-align_absolute-center slds-p-around_x-large empty-state-panel">
-                                            <div class="slds-text-align_center">
-                                                <lightning-icon icon-name="utility:contract" size="large" class="empty-icon"></lightning-icon>
-                                                <p class="empty-title">No Licenses Found</p>
-                                                <p class="empty-subtitle">There are no licenses registered under your account.</p>
-                                            </div>
-                                        </div>
-                                    </template>
-                                </template>
+
 
                                 <!-- 3c. My Servers Tab -->
                                 <template if:true={showServersTab}>

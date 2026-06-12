@@ -10,9 +10,9 @@ const labelToIconMap = {
     'Total Servers': totalServersIcon,
     'Total Customers': totalCustomersIcon,
     'Active Licenses': activeLicensesIcon,
+    'Expiring Soon': expiringSoonIcon,
     'Open Cases': openCasesIcon,
-    'Open Tasks': activeAscIcon,
-    'Expiring Soon': expiringSoonIcon
+    'Open RMA': activeAscIcon
 };
 
 export default class DashboardStats extends LightningElement {
@@ -20,9 +20,10 @@ export default class DashboardStats extends LightningElement {
         { label: 'Total Servers', value: '0', icon: 'standard:server', iconClass: 'icon-box icon-box-orange', isCustomIcon: true, customIconUrl: totalServersIcon },
         { label: 'Total Customers', value: '0', icon: 'standard:groups', iconClass: 'icon-box icon-box-green', isCustomIcon: true, customIconUrl: totalCustomersIcon },
         { label: 'Active Licenses', value: '0', icon: 'standard:key', iconClass: 'icon-box icon-box-blue', isCustomIcon: true, customIconUrl: activeLicensesIcon },
+        { label: 'Expiring Soon', value: '0', icon: 'standard:error', iconClass: 'icon-box icon-box-red', isCustomIcon: true, customIconUrl: expiringSoonIcon },
         { label: 'Open Cases', value: '0', icon: 'standard:case', iconClass: 'icon-box icon-box-yellow', isCustomIcon: true, customIconUrl: openCasesIcon },
-        { label: 'Open Tasks', value: '0', icon: 'standard:task2', iconClass: 'icon-box icon-box-purple', isCustomIcon: true, customIconUrl: activeAscIcon },
-        { label: 'Expiring Soon', value: '0', icon: 'standard:error', iconClass: 'icon-box icon-box-red', isCustomIcon: true, customIconUrl: expiringSoonIcon }
+        { label: 'Open RMA', value: '0', icon: 'standard:task2', iconClass: 'icon-box icon-box-purple', isCustomIcon: true, customIconUrl: activeAscIcon }
+        
     ];
 
     @api

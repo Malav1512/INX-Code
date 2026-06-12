@@ -25,9 +25,11 @@ public without sharing class PartnerPortalDashboardController {
 
     public class ChartDataWrapper {
         @AuraEnabled public List<Integer> caseStatusCounts {get;set;}
+        @AuraEnabled public List<String> caseStatusLabels {get;set;}
         @AuraEnabled public List<String> barLabels {get;set;}
         @AuraEnabled public List<Integer> totalServers {get;set;}
         @AuraEnabled public List<Integer> activeServers {get;set;}
+        @AuraEnabled public List<Integer> licenseExpiryCounts {get;set;}
     }
 
     @AuraEnabled(cacheable=true)
@@ -37,9 +39,9 @@ public without sharing class PartnerPortalDashboardController {
             stats.add(new StatWrapper('Total Servers', '0', 'standard:server', 'icon-box icon-box-orange'));
             stats.add(new StatWrapper('Total Customers', '0', 'standard:groups', 'icon-box icon-box-green'));
             stats.add(new StatWrapper('Active Licenses', '0', 'standard:key', 'icon-box icon-box-blue'));
-            stats.add(new StatWrapper('Open Cases', '0', 'standard:case', 'icon-box icon-box-yellow'));
-            stats.add(new StatWrapper('Open Tasks', '0', 'standard:task2', 'icon-box icon-box-purple'));
             stats.add(new StatWrapper('Expiring Soon', '0', 'standard:error', 'icon-box icon-box-red'));
+            stats.add(new StatWrapper('Open Cases', '0', 'standard:case', 'icon-box icon-box-yellow'));
+            stats.add(new StatWrapper('Open RMA', '0', 'standard:task2', 'icon-box icon-box-purple'));
             return stats;
         }
         try {
@@ -72,9 +74,9 @@ public without sharing class PartnerPortalDashboardController {
             stats.add(new StatWrapper('Total Servers', String.valueOf(totalServers), 'standard:server', 'icon-box icon-box-orange'));
             stats.add(new StatWrapper('Total Customers', String.valueOf(totalCustomers), 'standard:groups', 'icon-box icon-box-green'));
             stats.add(new StatWrapper('Active Licenses', String.valueOf(activeLicenses), 'standard:key', 'icon-box icon-box-blue'));
-            stats.add(new StatWrapper('Open Cases', String.valueOf(openCases), 'standard:case', 'icon-box icon-box-yellow'));
-            stats.add(new StatWrapper('Open Tasks', String.valueOf(openTasks), 'standard:task2', 'icon-box icon-box-purple'));
             stats.add(new StatWrapper('Expiring Soon', String.valueOf(expiringSoon), 'standard:error', 'icon-box icon-box-red'));
+            stats.add(new StatWrapper('Open Cases', String.valueOf(openCases), 'standard:case', 'icon-box icon-box-yellow'));
+            stats.add(new StatWrapper('Open RMA', String.valueOf(openTasks), 'standard:task2', 'icon-box icon-box-purple'));
             
         } catch (Exception e) {
             System.debug('Error: ' + e.getMessage());
@@ -82,31 +84,45 @@ public without sharing class PartnerPortalDashboardController {
             stats.add(new StatWrapper('Total Servers', '0', 'standard:server', 'icon-box icon-box-orange'));
             stats.add(new StatWrapper('Total Customers', '0', 'standard:groups', 'icon-box icon-box-green'));
             stats.add(new StatWrapper('Active Licenses', '0', 'standard:key', 'icon-box icon-box-blue'));
-            stats.add(new StatWrapper('Open Cases', '0', 'standard:case', 'icon-box icon-box-yellow'));
-            stats.add(new StatWrapper('Open Tasks', '0', 'standard:task2', 'icon-box icon-box-purple'));
             stats.add(new StatWrapper('Expiring Soon', '0', 'standard:error', 'icon-box icon-box-red'));
+            stats.add(new StatWrapper('Open Cases', '0', 'standard:case', 'icon-box icon-box-yellow'));
+            stats.add(new StatWrapper('Open RMA', '0', 'standard:task2', 'icon-box icon-box-purple'));
         }
         return stats;
     }
 
     @AuraEnabled(cacheable=true)
-    public static ChartDataWrapper getDashboardChartData() {
+    public static ChartDataWrapper getDashboardChartData(Integer year) {
         ChartDataWrapper wrapper = new ChartDataWrapper();
+        if (year == null) {
+            year = Date.today().year();
+        }
         if (UserInfo.getUserType() == 'Guest') {
+            wrapper.caseStatusLabels = new List<String>{ 'Open', 'Closed', 'Pending', 'Resolved' };
             wrapper.caseStatusCounts = new List<Integer>{ 0, 0, 0, 0 };
-            wrapper.barLabels = new List<String>();
-            wrapper.totalServers = new List<Integer>();
-            wrapper.activeServers = new List<Integer>();
+            wrapper.barLabels = new List<String>{ 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' };
+            wrapper.licenseExpiryCounts = new List<Integer>{ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
             return wrapper;
         }
         try {
             Id accountId = getLoggedInUserAccountId();
             
-            // Doughnut Chart Data: Resolved, In Progress, Open, Closed/Escalated
-            Integer openCount = 0;
-            Integer progressCount = 0;
-            Integer resolvedCount = 0;
-            Integer closedCount = 0;
+            // Get all active case status values & labels from Case Status Picklist
+            List<String> statusLabels = new List<String>();
+            List<String> statusValues = new List<String>();
+            Map<String, String> valueToLabelMap = new Map<String, String>();
+            Map<String, Integer> statusCountsMap = new Map<String, Integer>();
+            
+            for (Schema.PicklistEntry ple : Schema.SObjectType.Case.fields.Status.getPicklistValues()) {
+                if (ple.isActive()) {
+                    String val = ple.getValue();
+                    String label = ple.getLabel();
+                    statusLabels.add(label);
+                    statusValues.add(val);
+                    valueToLabelMap.put(val, label);
+                    statusCountsMap.put(val, 0);
+                }
+            }
             
             Id userId = UserInfo.getUserId();
             List<AggregateResult> caseStats;
@@ -127,86 +143,67 @@ public without sharing class PartnerPortalDashboardController {
             }
             
             for (AggregateResult ar : caseStats) {
-                String status = (String)ar.get('Status');
+                String statusVal = (String)ar.get('Status');
                 Integer cnt = (Integer)ar.get('cnt');
-                if (status == 'New' || status == 'Open') {
-                    openCount += cnt;
-                } else if (status == 'Working' || status == 'Pending' || status == 'On Hold') {
-                    progressCount += cnt;
-                } else if (status == 'Resolved') {
-                    resolvedCount += cnt;
-                } else if (status == 'Closed' || status == 'Escalated') {
-                    closedCount += cnt;
+                if (statusVal != null) {
+                    if (!statusCountsMap.containsKey(statusVal)) {
+                        statusCountsMap.put(statusVal, 0);
+                        if (!valueToLabelMap.containsKey(statusVal)) {
+                            valueToLabelMap.put(statusVal, statusVal);
+                            statusLabels.add(statusVal);
+                            statusValues.add(statusVal);
+                        }
+                    }
+                    statusCountsMap.put(statusVal, statusCountsMap.get(statusVal) + cnt);
                 }
             }
             
-            wrapper.caseStatusCounts = new List<Integer>{ resolvedCount, progressCount, openCount, closedCount };
+            // Build the parallel lists of labels and counts
+            List<String> finalLabels = new List<String>();
+            List<Integer> finalCounts = new List<Integer>();
+            for (String val : statusValues) {
+                finalLabels.add(valueToLabelMap.get(val));
+                finalCounts.add(statusCountsMap.get(val));
+            }
             
-            // Bar Chart Data: Servers/Devices per Customer Account
-            wrapper.barLabels = new List<String>();
-            wrapper.totalServers = new List<Integer>();
-            wrapper.activeServers = new List<Integer>();
+            wrapper.caseStatusLabels = finalLabels;
+            wrapper.caseStatusCounts = finalCounts;
             
-            List<Account> accounts;
+            // Bar Chart Data: License Expiry Trends
+            wrapper.barLabels = new List<String>{ 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' };
+            wrapper.licenseExpiryCounts = new List<Integer>{ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+            
+            List<AggregateResult> licenseExpirations;
             if (accountId != null) {
-                accounts = [
-                    SELECT Id, Name 
-                    FROM Account 
-                    WHERE Id = :accountId OR ParentId = :accountId 
-                    LIMIT 5
+                licenseExpirations = [
+                    SELECT CALENDAR_MONTH(DateExpires__c) mth, Count(Id) cnt 
+                    FROM License__c 
+                    WHERE CALENDAR_YEAR(DateExpires__c) = :year 
+                    AND (Server__r.Account__c = :accountId OR Server__r.Account__r.ParentId = :accountId)
+                    GROUP BY CALENDAR_MONTH(DateExpires__c)
                 ];
             } else {
-                accounts = [
-                    SELECT Id, Name 
-                    FROM Account 
-                    ORDER BY Name ASC 
-                    LIMIT 5
+                licenseExpirations = [
+                    SELECT CALENDAR_MONTH(DateExpires__c) mth, Count(Id) cnt 
+                    FROM License__c 
+                    WHERE CALENDAR_YEAR(DateExpires__c) = :year 
+                    GROUP BY CALENDAR_MONTH(DateExpires__c)
                 ];
             }
             
-            Set<Id> accIds = new Set<Id>();
-            for (Account acc : accounts) {
-                accIds.add(acc.Id);
+            for (AggregateResult ar : licenseExpirations) {
+                Integer mth = (Integer)ar.get('mth');
+                Integer cnt = (Integer)ar.get('cnt');
+                if (mth != null && mth >= 1 && mth <= 12) {
+                    wrapper.licenseExpiryCounts[mth - 1] = cnt;
+                }
             }
-            
-            Map<Id, Integer> serverCounts = new Map<Id, Integer>();
-            List<AggregateResult> serverArs = [
-                SELECT Account__c, Count(Id) cnt 
-                FROM Server__c 
-                WHERE Account__c IN :accIds 
-                GROUP BY Account__c
-            ];
-            for (AggregateResult ar : serverArs) {
-                serverCounts.put((Id)ar.get('Account__c'), (Integer)ar.get('cnt'));
-            }
-            
-            Map<Id, Integer> assetCounts = new Map<Id, Integer>();
-            List<AggregateResult> assetArs = [
-                SELECT AccountId, Count(Id) cnt 
-                FROM Asset 
-                WHERE AccountId IN :accIds 
-                GROUP BY AccountId
-            ];
-            for (AggregateResult ar : assetArs) {
-                assetCounts.put((Id)ar.get('AccountId'), (Integer)ar.get('cnt'));
-            }
-            
-            for (Account acc : accounts) {
-                wrapper.barLabels.add(acc.Name);
-                Integer srvCnt = serverCounts.containsKey(acc.Id) ? serverCounts.get(acc.Id) : 0;
-                Integer astCnt = assetCounts.containsKey(acc.Id) ? assetCounts.get(acc.Id) : 0;
-                wrapper.totalServers.add(srvCnt);
-                wrapper.activeServers.add(astCnt);
-            }
-            
-            // No fallback mock chart data
-            
         } catch (Exception e) {
             System.debug('Error in getDashboardChartData: ' + e.getMessage());
+            wrapper.caseStatusLabels = new List<String>{ 'Open', 'Closed', 'Pending', 'Resolved' };
             wrapper.caseStatusCounts = new List<Integer>{ 0, 0, 0, 0 };
-            wrapper.barLabels = new List<String>();
-            wrapper.totalServers = new List<Integer>();
-            wrapper.activeServers = new List<Integer>();
+            wrapper.barLabels = new List<String>{ 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' };
+            wrapper.licenseExpiryCounts = new List<Integer>{ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
         }
         return wrapper;
     }
@@ -544,12 +541,16 @@ public without sharing class PartnerPortalDashboardController {
                     sw.name = srv.Name;
                     sw.serverId = srv.ServerId__c != null ? String.valueOf(srv.ServerId__c.intValue()) : srv.Name;
                     
-                    if (srv.ServerEnvironment__c == 1) {
+                    if (srv.ServerEnvironment__c == '0') {
+                        sw.environment = 'Staging';
+                    } else if (srv.ServerEnvironment__c == '1') {
                         sw.environment = 'Production';
-                    } else if (srv.ServerEnvironment__c == 2) {
-                        sw.environment = 'UAT';
+                    } else if (srv.ServerEnvironment__c == '2') {
+                        sw.environment = 'Development';
+                    } else if (srv.ServerEnvironment__c == '3') {
+                        sw.environment = 'Testing';
                     } else if (srv.ServerEnvironment__c != null) {
-                        sw.environment = 'Environment ' + srv.ServerEnvironment__c.intValue();
+                        sw.environment = srv.ServerEnvironment__c;
                     } else {
                         sw.environment = 'Production';
                     }

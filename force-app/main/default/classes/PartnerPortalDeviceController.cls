@@ -250,12 +250,16 @@ public without sharing class PartnerPortalDeviceController {
             if (servers != null && !servers.isEmpty()) {
                 List<Server__c> serversToInsert = new List<Server__c>();
                 for (Map<String, String> srv : servers) {
+                    String osVal = srv.get('operatingSystem');
+                    String envVal = srv.get('serverEnvironment');
                     serversToInsert.add(new Server__c(
                         Name = srv.get('name'),
                         MachineKey__c = srv.get('machineCode'),
                         Description__c = srv.get('description'),
                         IsActive__c = srv.get('status') == 'Active',
-                        Account__c = acc.Id
+                        Account__c = acc.Id,
+                        OperatingSystem__c = osVal,
+                        ServerEnvironment__c = envVal
                     ));
                 }
                 insert serversToInsert;
@@ -330,13 +334,15 @@ public without sharing class PartnerPortalDeviceController {
             }
 
             // Servers
-            for (Server__c s : [SELECT Id, Name, MachineKey__c, Description__c, IsActive__c FROM Server__c WHERE Account__c = :accountId ORDER BY Name ASC]) {
+            for (Server__c s : [SELECT Id, Name, MachineKey__c, Description__c, IsActive__c, OperatingSystem__c, ServerEnvironment__c FROM Server__c WHERE Account__c = :accountId ORDER BY Name ASC]) {
                 Map<String, String> sm = new Map<String, String>();
                 sm.put('id', s.Id);
                 sm.put('name', s.Name);
                 sm.put('machineCode', s.MachineKey__c != null ? s.MachineKey__c : '');
                 sm.put('description', s.Description__c != null ? s.Description__c : '');
                 sm.put('status', s.IsActive__c ? 'Active' : 'Inactive');
+                sm.put('operatingSystem', s.OperatingSystem__c != null ? s.OperatingSystem__c : '');
+                sm.put('serverEnvironment', s.ServerEnvironment__c != null ? s.ServerEnvironment__c : '');
                 wrapper.servers.add(sm);
             }
 
@@ -452,13 +458,17 @@ public without sharing class PartnerPortalDeviceController {
                 List<Server__c> serversToUpdate = new List<Server__c>();
                 for (Map<String, String> srv : servers) {
                     String srvId = srv.get('id');
+                    String osVal = srv.get('operatingSystem');
+                    String envVal = srv.get('serverEnvironment');
                     if (String.isNotBlank(srvId) && !srvId.startsWith('server_')) {
                         serversToUpdate.add(new Server__c(
                             Id = srvId,
                             Name = srv.get('name'),
                             MachineKey__c = srv.get('machineCode'),
                             Description__c = srv.get('description'),
-                            IsActive__c = srv.get('status') == 'Active'
+                            IsActive__c = srv.get('status') == 'Active',
+                            OperatingSystem__c = osVal,
+                            ServerEnvironment__c = envVal
                         ));
                     } else {
                         serversToInsert.add(new Server__c(
@@ -466,7 +476,9 @@ public without sharing class PartnerPortalDeviceController {
                             MachineKey__c = srv.get('machineCode'),
                             Description__c = srv.get('description'),
                             IsActive__c = srv.get('status') == 'Active',
-                            Account__c = accountId
+                            Account__c = accountId,
+                            OperatingSystem__c = osVal,
+                            ServerEnvironment__c = envVal
                         ));
                     }
                 }

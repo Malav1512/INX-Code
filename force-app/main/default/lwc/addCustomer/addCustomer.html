@@ -225,6 +225,24 @@
                                 <label class="custom-label">Description</label>
                                 <input type="text" placeholder="Server Description" class="custom-input" value={modalServerDescription} onchange={handleServerDescriptionChange}>
                             </div>
+                            <div class="slds-m-bottom_medium">
+                                <label class="custom-label">Operating System</label>
+                                <select class="custom-input" value={modalServerOS} onchange={handleServerOSChange}>
+                                    <option value="">-- Select Operating System --</option>
+                                    <template for:each={osOptions} for:item="opt">
+                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                    </template>
+                                </select>
+                            </div>
+                            <div class="slds-m-bottom_medium">
+                                <label class="custom-label">Server Environment</label>
+                                <select class="custom-input" value={modalServerEnv} onchange={handleServerEnvChange}>
+                                    <option value="">-- Select Server Environment --</option>
+                                    <template for:each={envOptions} for:item="opt">
+                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                    </template>
+                                </select>
+                            </div>
                             <!-- <div class="slds-m-bottom_medium">
                                 <label class="custom-label">Status</label>
                                 <input type="text" placeholder="Active" class="custom-input" value={modalServerStatus} onchange={handleServerStatusChange}>

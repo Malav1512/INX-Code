@@ -73,8 +73,33 @@ export default class KnowledgeContentManager extends LightningElement {
         return 'feature-descriptions';
     }
 
+    get isPoliciesLayout() {
+        return this.currentLayoutType === 'policies';
+    }
+
+    get isVideoLayout() {
+        return this.currentLayoutType === 'videos';
+    }
+
+    get isDownloadsLayout() {
+        return this.currentLayoutType === 'downloads';
+    }
+
+    get isFeatureDescriptionsLayout() {
+        return this.currentLayoutType === 'feature-descriptions';
+    }
+
+    get isUserManualLayout() {
+        return this.currentLayoutType === 'user-manual';
+    }
+
+    get showReleaseDateField() {
+        return this.isVideoLayout;
+    }
+
     get showMediaTab() {
-        return this.currentLayoutType !== 'faqs';
+        const type = this.currentLayoutType;
+        return type !== 'faqs' && type !== 'policies' && type !== 'feature-descriptions';
     }
 
     get showVersioningTab() {
@@ -86,7 +111,48 @@ export default class KnowledgeContentManager extends LightningElement {
     }
 
     get showRichTextBody() {
-        return this.currentLayoutType !== 'videos' && this.currentLayoutType !== 'downloads';
+        const type = this.currentLayoutType;
+        return type !== 'videos' && type !== 'feature-descriptions';
+    }
+
+    get showSubtitleField() {
+        return !this.isFaqLayout && !this.isPoliciesLayout && !this.isVideoLayout && !this.isDownloadsLayout;
+    }
+
+    get showItemTypeField() {
+        return !this.isFaqLayout && !this.isPoliciesLayout && !this.isVideoLayout && !this.isDownloadsLayout && !this.isFeatureDescriptionsLayout && !this.isUserManualLayout;
+    }
+
+    get showVisibilityRolesField() {
+        return !this.isFaqLayout && !this.isPoliciesLayout && !this.isVideoLayout && !this.isDownloadsLayout && !this.isFeatureDescriptionsLayout && !this.isUserManualLayout;
+    }
+
+    get showIsQuickLinkField() {
+        return !this.isFaqLayout && !this.isPoliciesLayout && !this.isVideoLayout && !this.isDownloadsLayout && !this.isFeatureDescriptionsLayout;
+    }
+
+    get showFeaturedToggle() {
+        return !this.isPoliciesLayout && !this.isFaqLayout && !this.isVideoLayout && !this.isDownloadsLayout && !this.isFeatureDescriptionsLayout && !this.isUserManualLayout;
+    }
+
+    get showSubCategoryField() {
+        return !this.isFaqLayout && !this.isPoliciesLayout && !this.isVideoLayout && !this.isUserManualLayout;
+    }
+
+    get showSearchKeywordsField() {
+        return !this.isPoliciesLayout && !this.isFaqLayout && !this.isVideoLayout && !this.isDownloadsLayout && !this.isFeatureDescriptionsLayout && !this.isUserManualLayout;
+    }
+
+    get showVersionField() {
+        return !this.isDownloadsLayout;
+    }
+
+    get showDownloadButtonLabelField() {
+        return !this.isDownloadsLayout;
+    }
+
+    get showSecondaryActionFields() {
+        return !this.isDownloadsLayout;
     }
 
     get publishTabLabel() {
@@ -105,21 +171,21 @@ export default class KnowledgeContentManager extends LightningElement {
 
     get showVideoFields() {
         const type = this.currentLayoutType;
-        return type === 'videos' || type === 'feature-descriptions' || type === 'user-manual' || type === 'policies';
+        return type === 'videos' || type === 'feature-descriptions' || type === 'policies';
     }
 
     get showFileFields() {
         const type = this.currentLayoutType;
-        return type === 'downloads' || type === 'feature-descriptions' || type === 'user-manual' || type === 'policies';
+        return type === 'downloads' || type === 'feature-descriptions' || type === 'policies';
     }
 
     get showExternalLinkField() {
-        return this.currentLayoutType !== 'videos' && this.currentLayoutType !== 'faqs';
+        return this.currentLayoutType !== 'videos' && this.currentLayoutType !== 'faqs' && this.currentLayoutType !== 'downloads';
     }
 
     get showThumbnailField() {
         const type = this.currentLayoutType;
-        return type === 'videos' || type === 'feature-descriptions' || type === 'user-manual' || type === 'policies';
+        return type === 'videos' || type === 'feature-descriptions' || type === 'policies' || type === 'downloads';
     }
 
     get isFaqLayout() {
@@ -149,6 +215,9 @@ export default class KnowledgeContentManager extends LightningElement {
     get contentLabel() {
         if (this.isFaqLayout) {
             return 'Answer';
+        }
+        if (this.currentLayoutType === 'downloads') {
+            return "What's New / Release Notes";
         }
         return 'Article Content / Body';
     }
@@ -599,6 +668,21 @@ export default class KnowledgeContentManager extends LightningElement {
         }
     }
 
+    handleVideoUploadFinished(event) {
+        const uploadedFiles = event.detail.files;
+        if (uploadedFiles && uploadedFiles.length > 0) {
+            const docId = uploadedFiles[0].documentId;
+            getPublicFileUrl({ contentDocumentId: docId })
+                .then(publicUrl => {
+                    this.modalData = { ...this.modalData, Video_URL__c: publicUrl };
+                    this.showToast('Success', 'Video uploaded and public link generated', 'success');
+                })
+                .catch(error => {
+                    this.showToast('Error', 'Failed to generate public link: ' + error.body.message, 'error');
+                });
+        }
+    }
+
     handleAddSubDoc() {
         this.subDocuments = [
             ...this.subDocuments,
@@ -694,7 +778,6 @@ export default class KnowledgeContentManager extends LightningElement {
             toSave.File_URL__c = '';
             toSave.External_Link__c = '';
             toSave.Version__c = '';
-            toSave.Release_Date__c = null;
             toSave.File_Size__c = '';
             toSave.File_Type__c = '';
             toSave.Download_Label__c = '';
@@ -702,13 +785,39 @@ export default class KnowledgeContentManager extends LightningElement {
             toSave.Secondary_Action_URL__c = '';
         } else if (layout === 'downloads') {
             toSave.Icon__c = '';
+            toSave.Video_URL__c = '';
+        } else if (layout === 'user-manual') {
+            toSave.Icon__c = '';
             toSave.Thumbnail_URL__c = '';
             toSave.Video_URL__c = '';
+            toSave.File_URL__c = '';
+            toSave.Version__c = '';
+            toSave.Release_Date__c = null;
+            toSave.File_Size__c = '';
+            toSave.File_Type__c = '';
+            toSave.Download_Label__c = '';
+            toSave.Secondary_Action_Label__c = '';
+            toSave.Secondary_Action_URL__c = '';
+            toSave.Visibility_Role__c = 'All';
+            toSave.Featured__c = false;
+            toSave.Additional_Files__c = '';
         } else if (layout === 'feature-descriptions') {
             toSave.Icon__c = toSave.Icon__c || 'general';
-        }
-
-        if (layout === 'feature-descriptions') {
+            toSave.Content__c = '';
+            toSave.Thumbnail_URL__c = '';
+            toSave.Video_URL__c = '';
+            toSave.File_URL__c = '';
+            toSave.External_Link__c = '';
+            toSave.Version__c = '';
+            toSave.Release_Date__c = null;
+            toSave.File_Size__c = '';
+            toSave.File_Type__c = '';
+            toSave.Download_Label__c = '';
+            toSave.Secondary_Action_Label__c = '';
+            toSave.Secondary_Action_URL__c = '';
+            toSave.Visibility_Role__c = 'All';
+            toSave.Is_Quick_Link__c = false;
+            toSave.Featured__c = false;
             toSave.Additional_Files__c = JSON.stringify(this.subDocuments);
         } else {
             toSave.Additional_Files__c = '';

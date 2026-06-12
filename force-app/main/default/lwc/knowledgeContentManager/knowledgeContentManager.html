@@ -174,7 +174,7 @@
                                             required>
                                         </lightning-input>
                                     </div>
-                                    <template if:false={isFaqLayout}>
+                                    <template if:true={showSubtitleField}>
                                         <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
                                             <lightning-input 
                                                 label="Subtitle / Short Description" 
@@ -193,16 +193,29 @@
                                             required>
                                         </lightning-combobox>
                                     </div>
-                                    <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                        <lightning-combobox
-                                            label="Sub Category (Optional)"
-                                            value={selectedSubCategoryId}
-                                            options={subCategorySelectOptions}
-                                            onchange={handleSubCategoryChange}
-                                            disabled={isSubCategoryDisabled}>
-                                        </lightning-combobox>
-                                    </div>
-                                    <template if:false={isFaqLayout}>
+                                    <template if:true={showSubCategoryField}>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-combobox
+                                                label="Sub Category (Optional)"
+                                                value={selectedSubCategoryId}
+                                                options={subCategorySelectOptions}
+                                                onchange={handleSubCategoryChange}
+                                                disabled={isSubCategoryDisabled}>
+                                            </lightning-combobox>
+                                        </div>
+                                    </template>
+                                    <template if:true={showReleaseDateField}>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-input 
+                                                label="Release Date" 
+                                                type="date"
+                                                value={modalData.Release_Date__c} 
+                                                onchange={handleInputChange} 
+                                                data-field="Release_Date__c">
+                                            </lightning-input>
+                                        </div>
+                                    </template>
+                                    <template if:true={showItemTypeField}>
                                         <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
                                             <lightning-input 
                                                 label="Item Type (e.g. Firmware, Video, FAQ)" 
@@ -212,14 +225,16 @@
                                             </lightning-input>
                                         </div>
                                     </template>
-                                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
-                                        <lightning-input 
-                                            label="Search Keywords (comma separated)" 
-                                            value={modalData.Search_Keywords__c} 
-                                            onchange={handleInputChange} 
-                                            data-field="Search_Keywords__c">
-                                        </lightning-input>
-                                    </div>
+                                    <template if:true={showSearchKeywordsField}>
+                                        <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                                            <lightning-input 
+                                                label="Search Keywords (comma separated)" 
+                                                value={modalData.Search_Keywords__c} 
+                                                onchange={handleInputChange} 
+                                                data-field="Search_Keywords__c">
+                                            </lightning-input>
+                                        </div>
+                                    </template>
                                     <template if:true={showFeatureIconField}>
                                         <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
                                             <lightning-combobox
@@ -273,12 +288,26 @@
                                         </template>
                                         <template if:true={showVideoFields}>
                                             <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                                <lightning-input 
-                                                    label="Video URL" 
-                                                    value={modalData.Video_URL__c} 
-                                                    onchange={handleInputChange} 
-                                                    data-field="Video_URL__c">
-                                                </lightning-input>
+                                                <div class="slds-grid slds-grid_vertical-align-end slds-gutters_x-small">
+                                                    <div class="slds-col slds-grow">
+                                                        <lightning-input 
+                                                            label="Video URL" 
+                                                            value={modalData.Video_URL__c} 
+                                                            onchange={handleInputChange} 
+                                                            data-field="Video_URL__c">
+                                                        </lightning-input>
+                                                    </div>
+                                                    <div class="slds-col slds-shrink-none" style="padding-bottom: 2px;">
+                                                        <lightning-file-upload
+                                                            label=""
+                                                            name="videoUpload"
+                                                            accept=".mp4,.avi,.mov,.mkv,.webm"
+                                                            record-id={currentUserId}
+                                                            onuploadfinished={handleVideoUploadFinished}
+                                                            variant="label-hidden">
+                                                        </lightning-file-upload>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </template>
                                         <template if:true={showFileFields}>
@@ -322,14 +351,16 @@
                             <template if:true={showVersioningTab}>
                                 <lightning-tab label="Versioning & Downloads">
                                     <div class="slds-grid slds-wrap slds-gutters_small">
-                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                            <lightning-input 
-                                                label="Version" 
-                                                value={modalData.Version__c} 
-                                                onchange={handleInputChange} 
-                                                data-field="Version__c">
-                                            </lightning-input>
-                                        </div>
+                                        <template if:true={showVersionField}>
+                                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                                <lightning-input 
+                                                    label="Version" 
+                                                    value={modalData.Version__c} 
+                                                    onchange={handleInputChange} 
+                                                    data-field="Version__c">
+                                                </lightning-input>
+                                            </div>
+                                        </template>
                                         <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
                                             <lightning-input 
                                                 label="Release Date" 
@@ -355,33 +386,37 @@
                                                 data-field="File_Type__c">
                                             </lightning-input>
                                         </div>
-                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                            <lightning-input 
-                                                label="Download Button Label" 
-                                                value={modalData.Download_Label__c} 
-                                                onchange={handleInputChange} 
-                                                data-field="Download_Label__c">
-                                            </lightning-input>
-                                        </div>
-                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                            <!-- Blank space -->
-                                        </div>
-                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                            <lightning-input 
-                                                label="Secondary Action Button Label" 
-                                                value={modalData.Secondary_Action_Label__c} 
-                                                onchange={handleInputChange} 
-                                                data-field="Secondary_Action_Label__c">
-                                            </lightning-input>
-                                        </div>
-                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                            <lightning-input 
-                                                label="Secondary Action Button URL" 
-                                                value={modalData.Secondary_Action_URL__c} 
-                                                onchange={handleInputChange} 
-                                                data-field="Secondary_Action_URL__c">
-                                            </lightning-input>
-                                        </div>
+                                        <template if:true={showDownloadButtonLabelField}>
+                                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                                <lightning-input 
+                                                    label="Download Button Label" 
+                                                    value={modalData.Download_Label__c} 
+                                                    onchange={handleInputChange} 
+                                                    data-field="Download_Label__c">
+                                                </lightning-input>
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                                <!-- Blank space -->
+                                            </div>
+                                        </template>
+                                        <template if:true={showSecondaryActionFields}>
+                                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                                <lightning-input 
+                                                    label="Secondary Action Button Label" 
+                                                    value={modalData.Secondary_Action_Label__c} 
+                                                    onchange={handleInputChange} 
+                                                    data-field="Secondary_Action_Label__c">
+                                                </lightning-input>
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                                <lightning-input 
+                                                    label="Secondary Action Button URL" 
+                                                    value={modalData.Secondary_Action_URL__c} 
+                                                    onchange={handleInputChange} 
+                                                    data-field="Secondary_Action_URL__c">
+                                                </lightning-input>
+                                            </div>
+                                        </template>
                                     </div>
                                 </lightning-tab>
                             </template>
@@ -398,7 +433,7 @@
                                             </lightning-input-rich-text>
                                         </div>
                                     </template>
-                                    <template if:false={isFaqLayout}>
+                                    <template if:true={showVisibilityRolesField}>
                                         <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
                                             <lightning-input 
                                                 label="Visibility Roles" 
@@ -419,16 +454,18 @@
                                             message-toggle-inactive="Draft">
                                         </lightning-input>
                                     </div>
-                                    <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                        <lightning-input 
-                                            type="toggle" 
-                                            label="Featured" 
-                                            checked={modalData.Featured__c} 
-                                            onchange={handleCheckboxChange} 
-                                            data-field="Featured__c">
-                                        </lightning-input>
-                                    </div>
-                                    <template if:false={isFaqLayout}>
+                                    <template if:true={showFeaturedToggle}>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-input 
+                                                type="toggle" 
+                                                label="Featured" 
+                                                checked={modalData.Featured__c} 
+                                                onchange={handleCheckboxChange} 
+                                                data-field="Featured__c">
+                                            </lightning-input>
+                                        </div>
+                                    </template>
+                                    <template if:true={showIsQuickLinkField}>
                                         <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
                                             <lightning-input 
                                                 type="toggle" 

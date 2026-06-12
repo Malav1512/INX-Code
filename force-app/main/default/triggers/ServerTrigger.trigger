@@ -1,5 +1,7 @@
-trigger ServerTrigger on Server__c (after insert) {
+trigger ServerTrigger on Server__c (after insert,after update) {
+   
     List<Portal_Notification__c> newNotifs = new List<Portal_Notification__c>();
+     List<Partner_Enduser_Relationship__c> partnerRelationships = New List<Partner_Enduser_Relationship__c>();
     Set<Id> accountIds = new Set<Id>();
     Set<Id> userIdsToNotify = new Set<Id>();
     
@@ -11,6 +13,11 @@ trigger ServerTrigger on Server__c (after insert) {
     }
     
     if (!accountIds.isEmpty()) {
+        partnerRelationships =[SELECT Id,
+                        LMS_End_User_Id__c
+                    FROM Partner_Enduser_Relationship__c
+                    WHERE End_User_Account__c IN : accountIds AND LMS_End_User_Id__c!=null
+                    LIMIT 1];
         Map<Id, Account> accMap = new Map<Id, Account>([
             SELECT Id, ParentId FROM Account WHERE Id IN :accountIds
         ]);
@@ -46,4 +53,13 @@ trigger ServerTrigger on Server__c (after insert) {
     if (!newNotifs.isEmpty()) {
         insert newNotifs;
     }
+    if(!partnerRelationships.isEmpty()){
+    if (Trigger.isAfter && Trigger.isUpdate) {
+        LMSCreateServerHandler.processApprovedServers(
+            Trigger.new,
+            Trigger.oldMap
+        );
+    }
+    }
+   
 }

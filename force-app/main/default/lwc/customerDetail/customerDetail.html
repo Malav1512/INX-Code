@@ -191,6 +191,18 @@
                                                     <lightning-icon icon-name="utility:key" size="xx-small" class="slds-m-right_x-small server-icon"></lightning-icon>
                                                     <span class="server-license-text">{server.licenseCount} Licenses</span>
                                                 </div>
+                                                <template if:true={server.osLabel}>
+                                                    <div class="slds-grid slds-grid_vertical-align-center slds-m-top_x-small">
+                                                        <lightning-icon icon-name="utility:desktop" size="xx-small" class="slds-m-right_x-small server-icon"></lightning-icon>
+                                                        <span class="server-license-text">{server.osLabel}</span>
+                                                    </div>
+                                                </template>
+                                                <template if:true={server.envLabel}>
+                                                    <div class="slds-grid slds-grid_vertical-align-center slds-m-top_x-small">
+                                                        <lightning-icon icon-name="utility:world" size="xx-small" class="slds-m-right_x-small server-icon"></lightning-icon>
+                                                        <span class="server-license-text">{server.envLabel}</span>
+                                                    </div>
+                                                </template>
                                             </div>
                                         </div>
                                     </template>
@@ -385,6 +397,24 @@
                         <div class="slds-m-bottom_medium">
                             <label class="custom-label">Description</label>
                             <input type="text" placeholder="Server Description" class="custom-input" value={serverDescription} onchange={handleServerDescriptionChange}>
+                        </div>
+                        <div class="slds-m-bottom_medium">
+                            <label class="custom-label">Operating System</label>
+                            <select class="custom-input" value={serverOS} onchange={handleServerOSChange}>
+                                <option value="">-- Select Operating System --</option>
+                                <template for:each={osOptions} for:item="opt">
+                                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                </template>
+                            </select>
+                        </div>
+                        <div class="slds-m-bottom_medium">
+                            <label class="custom-label">Server Environment</label>
+                            <select class="custom-input" value={serverEnv} onchange={handleServerEnvChange}>
+                                <option value="">-- Select Server Environment --</option>
+                                <template for:each={envOptions} for:item="opt">
+                                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                </template>
+                            </select>
                         </div>
                         <div class="slds-grid slds-grid_align-end slds-m-top_large">
                             <button class="btn-ghost slds-m-right_medium" onclick={handleCloseServerModal}>Cancel</button>
