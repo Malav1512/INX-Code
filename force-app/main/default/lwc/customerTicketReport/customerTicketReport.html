@@ -1,0 +1,67 @@
+<template>
+    <lightning-card title="Tickets by customer">
+        <div class="slds-p-around_medium">
+            <template if:true={isLoading}>
+                <div class="slds-is-relative" style="min-height: 100px;">
+                    <lightning-spinner alternative-text="Loading..." size="medium" variant="brand"></lightning-spinner>
+                </div>
+            </template>
+            <template if:false={isLoading}>
+                <template if:true={error}>
+                    <p class="slds-text-color_error">{error.body.message}</p>
+                </template>
+                <template if:false={error}>
+                    <template if:true={hasChartData}>
+                        <lightning-layout horizontal-align="center">
+                            <lightning-layout-item size="12" padding="around-large">
+                                <div class="chart-container">
+                                    <canvas class="bar-chart-canvas" lwc:dom="manual"></canvas>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </template>
+                    <template if:false={hasChartData}>
+                        <p class="slds-text-color_weak">No ticket data available.</p>
+                    </template>
+                    <div if:true={hasChartData} class="table-card">
+                        <div class="slds-scrollable_x">
+                            <table class="report-table">
+                                <thead>
+                                    <tr>
+                                        <template for:each={columnsWithSort} for:item="col">
+                                            <th key={col.fieldName} onclick={handleSort} data-field={col.fieldName} class="sortable-header">
+                                                <span class="slds-m-right_xx-small">{col.label}</span>
+                                                <lightning-icon icon-name={col.sortIcon} size="xx-small" class={col.sortIconClass}></lightning-icon>
+                                            </th>
+                                        </template>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={data} for:item="row">
+                                        <tr key={row.customer}>
+                                            <td>{row.customer}</td>
+                                            <td>{row.total}</td>
+                                            <td>{row.open}</td>
+                                            <td>{row.newcase}</td>
+                                            <td>{row.pending}</td>
+                                            <td>{row.resolved}</td>
+                                            <td>{row.closed}</td>
+                                            <td>
+                                                <lightning-layout>
+                                                    <lightning-layout-item size="6"><lightning-formatted-number value={row.resolution} format-style="percent"  maximum-fraction-digits="1"></lightning-formatted-number></lightning-layout-item>
+                                                    <lightning-layout-item size="6"> <lightning-progress-bar variant="circular" value={row.resolutionbar}> </lightning-progress-bar></lightning-layout-item>
+                                                </lightning-layout>
+                                            </td>
+                                                
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

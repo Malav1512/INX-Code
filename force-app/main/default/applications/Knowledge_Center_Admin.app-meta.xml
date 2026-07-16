@@ -1,11 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Portal_Module_Record_Page1</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Portal_Module__c</pageOrSobjectType>
+    </actionOverrides>
     <brand>
-        <headerColor>#2563eb</headerColor>
+        <headerColor>#2563EB</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
     </brand>
     <formFactors>Large</formFactors>
-    <label>Knowledge Center Admin</label>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Partner Portal Site</label>
     <navType>Standard</navType>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Server_Record_Page1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Server__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>AMC Partner Community User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Server_Record_Page1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Server__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Server_Record_Page1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Server__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>RLM System Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Server_Record_Page1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Server__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>RLM Technical Sales Team</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Server_Record_Page1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Server__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>RLM Sales User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Server_Record_Page1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Server__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>RLM Engineering Team</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Portal_Module_Record_Page1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Portal_Module__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Technical Service Agent</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Portal_Module_Record_Page1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Portal_Module__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Portal_Module_Record_Page1</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Portal_Module__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Service Cloud Administrator</profile>
+    </profileActionOverrides>
     <tabs>Knowledge_Center_CMS</tabs>
+    <tabs>partnerModuleAccess</tabs>
+    <tabs>Case_Feedback__c</tabs>
+    <tabs>License_Feature__c</tabs>
+    <tabs>Portal_Module__c</tabs>
+    <tabs>Payload_Object__c</tabs>
     <uiType>Lightning</uiType>
 </CustomApplication>

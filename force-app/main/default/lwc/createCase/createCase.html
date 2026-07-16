@@ -1,23 +1,51 @@
 <template>
-    <div class="create-case-wrapper">
+    <div class="create-case-wrapper slds-is-relative">
+        <template if:true={isSaving}>
+            <lightning-spinner alternative-text="Submitting..." size="medium" variant="brand"></lightning-spinner>
+        </template>
+        <!-- Custom Toast Notification Banner -->
+        <template if:true={showCustomToast}>
+            <div class="custom-toast-container">
+                <div class={customToastClass}>
+                    <lightning-icon icon-name={customToastIcon} size="small" class="custom-toast-icon"></lightning-icon>
+                    <div class="custom-toast-content">
+                        <span class="custom-toast-title">{customToastTitle}</span>
+                        <span class="custom-toast-message">{customToastMessage}</span>
+                    </div>
+                    <button class="custom-toast-close" onclick={closeCustomToast}>✕</button>
+                </div>
+            </div>
+        </template>
+
         <!-- 1. Reusable Header -->
         <!-- <c-dashboard-header></c-dashboard-header> -->
 
         <main class="slds-p-around_large main-content">
             <div class="slds-container_x-large slds-container_center content-center-1440">
-
-                <!-- 2. Header Section -->
-                <div class="slds-m-bottom_large">
-                    <h1 class="page-title">Create Support Ticket</h1>
-                    <p class="page-subtitle">Fill in the details below to submit your support request</p>
-                </div>
-
+                    <!-- 2. Header Section --> 
+                    <div class="slds-m-bottom_large">
+                        <lightning-layout>
+                            <lightning-layout-item>
+                                <button class="btn-back slds-m-right_medium" onclick={handleCancel}
+                                    title="Back to My Support Tickets">
+                                    <svg class="icon-arrow" viewBox="0 0 24 24">
+                                        <path fill="currentColor"
+                                            d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+                                    </svg>
+                                </button>
+                            </lightning-layout-item>
+                            <lightning-layout-item>
+                                <h1 class="page-title">Create Support Ticket</h1>
+                                <p class="page-subtitle">Fill in the details below to submit your support request</p>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
                 <!-- 3. Layout Grid -->
                 <template if:true={isEndUser}>
                     <div class="slds-grid slds-wrap slds-gutters_large eu-layout-grid">
                         <!-- Left: Form Section -->
                         <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3">
-                            <div class="eu-form-card slds-p-around_large">
+                            <div class="form-card slds-p-around_large">
                                 <!-- Form Header -->
                                 <div class="eu-form-header slds-m-bottom_large">
                                     <h2 class="eu-form-title">Ticket Details</h2>
@@ -25,64 +53,96 @@
                                 </div>
 
                                 <div class="slds-grid slds-wrap slds-gutters_medium">
+                                    <!-- Server -->
+                                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
+                                        <label class="eu-form-label">Server *</label>
+                                        <c-custom-dropdown options={serverOptions} value={serverId}
+                                            placeholder="Select a server" name="server" has-error={serverError}
+                                            onchange={handleServerChange}></c-custom-dropdown>
+                                        <template if:true={serverError}>
+                                            <p class="error-text">Server is required.</p>
+                                        </template>
+                                    </div>
+
                                     <!-- Title -->
                                     <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
                                         <label class="eu-form-label">Title *</label>
-                                        <input type="text" placeholder="Brief summary of your issue" class="eu-form-input" value={title} oninput={handleTitleChange}>
+                                        <input type="text" placeholder="Brief summary of your issue"
+                                            class={titleInputClass} value={title} oninput={handleTitleChange}>
+                                        <template if:true={titleError}>
+                                            <p class="error-text">Title is required.</p>
+                                        </template>
                                     </div>
 
                                     <!-- Category -->
                                     <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
                                         <label class="eu-form-label">Category *</label>
-                                        <c-custom-dropdown
-                                            options={categoryOptions}
-                                            value={category}
-                                            placeholder="Select a category"
-                                            name="category"
-                                            onchange={handleCategoryChange}
-                                        ></c-custom-dropdown>
+                                        <c-custom-dropdown options={categoryOptions} value={category}
+                                            placeholder="Select a category" name="category" has-error={categoryError}
+                                            onchange={handleCategoryChange}></c-custom-dropdown>
+                                        <template if:true={categoryError}>
+                                            <p class="error-text">Category is required.</p>
+                                        </template>
                                     </div>
 
                                     <!-- Priority -->
                                     <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
                                         <label class="eu-form-label">Priority *</label>
-                                        <c-custom-dropdown
-                                            options={priorityOptions}
-                                            value={priority}
-                                            placeholder="Select priority level"
-                                            name="priority"
-                                            onchange={handlePriorityChange}
-                                        ></c-custom-dropdown>
+                                        <c-custom-dropdown options={priorityOptions} value={priority}
+                                            placeholder="Select priority level" name="priority"
+                                            has-error={priorityError}
+                                            onchange={handlePriorityChange}></c-custom-dropdown>
+                                        <template if:true={priorityError}>
+                                            <p class="error-text">Priority is required.</p>
+                                        </template>
                                     </div>
 
                                     <!-- Description -->
                                     <div class="slds-col slds-size_1-of-1 slds-m-bottom_x-small">
                                         <label class="eu-form-label">Description *</label>
-                                        <textarea placeholder="Provide a detailed description of your issue. Include steps to reproduce, error messages, and any relevant information..."
-                                            class="eu-form-textarea" value={description} oninput={handleDescriptionChange}></textarea>
+                                        <textarea
+                                            placeholder="Provide a detailed description of your issue. Include steps to reproduce, error messages, and any relevant information..."
+                                            class={descriptionInputClass} value={description}
+                                            oninput={handleDescriptionChange}></textarea>
+                                        <template if:true={descriptionError}>
+                                            <p class="error-text">Description is required.</p>
+                                        </template>
                                     </div>
                                     <div class="slds-col slds-size_1-of-1 slds-m-bottom_large">
-                                        <p class="eu-field-hint">Be as specific as possible to help us resolve your issue quickly</p>
+                                        <p class="eu-field-hint">Be as specific as possible to help us resolve your
+                                            issue quickly</p>
                                     </div>
 
                                     <!-- Attachments drop-zone -->
                                     <div class="slds-col slds-size_1-of-1 slds-m-bottom_large">
                                         <span class="eu-form-label slds-m-bottom_small">Attachments</span>
-                                        <div class="eu-dropzone" onclick={triggerFileSelect} ondragover={handleDragOver} ondragenter={handleDragEnter} ondragleave={handleDragLeave} ondrop={handleDrop} style="cursor: pointer;">
-                                            <lightning-icon icon-name="utility:upload" size="medium" class="eu-upload-icon slds-m-bottom_small"></lightning-icon>
-                                            <p class="eu-dropzone-title">Drag and drop files here, or click to browse</p>
-                                            <p class="eu-dropzone-subtitle">Supported formats: Images, PDFs, Documents (Max 10MB per file)</p>
-                                            <input type="file" class="slds-hide" multiple onchange={handleFileChange} accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.xls,.xlsx,.txt"></input>
+                                        <div class="eu-dropzone" onclick={triggerFileSelect} ondragover={handleDragOver}
+                                            ondragenter={handleDragEnter} ondragleave={handleDragLeave}
+                                            ondrop={handleDrop} style="cursor: pointer;">
+                                            <lightning-icon icon-name="utility:upload" size="medium"
+                                                class="eu-upload-icon slds-m-bottom_small"></lightning-icon>
+                                            <p class="eu-dropzone-title">Drag and drop files here, or click to browse
+                                            </p>
+                                            <p class="eu-dropzone-subtitle">Supported formats: Images, PDFs, Documents
+                                                (Max 10MB per file)</p>
+                                            <input type="file" class="slds-hide" multiple onchange={handleFileChange}
+                                                accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.xls,.xlsx,.txt"></input>
                                         </div>
-                                        
+
                                         <!-- Selected Files List -->
                                         <template if:true={selectedFiles.length}>
                                             <div class="selected-files-list slds-m-top_small">
                                                 <template for:each={selectedFiles} for:item="file">
-                                                    <div key={file.name} class="selected-file-item slds-grid slds-grid_vertical-align-center slds-p-around_xx-small slds-m-bottom_xx-small">
-                                                        <lightning-icon icon-name="utility:attach" size="xx-small" class="slds-m-right_x-small" style="--slds-c-icon-color-foreground: #6b7280;"></lightning-icon>
-                                                        <span class="file-name slds-truncate">{file.name} ({file.friendlySize})</span>
-                                                        <button class="btn-remove-file slds-m-left_auto" onclick={handleRemoveFile} data-name={file.name} title="Remove file">✕</button>
+                                                    <div key={file.name}
+                                                        class="selected-file-item slds-grid slds-grid_vertical-align-center slds-p-around_xx-small slds-m-bottom_xx-small">
+                                                        <lightning-icon icon-name="utility:attach" size="xx-small"
+                                                            class="slds-m-right_x-small"
+                                                            style="--slds-c-icon-color-foreground: #6b7280;"></lightning-icon>
+                                                        <span class="file-name slds-truncate">{file.name}
+                                                            ({file.friendlySize})</span>
+                                                        <button class="btn-remove-file slds-m-left_auto"
+                                                            onclick={handleRemoveFile} data-name={file.name}
+                                                            title="Remove file">✕</button>
                                                     </div>
                                                 </template>
                                             </div>
@@ -91,9 +151,23 @@
                                 </div>
 
                                 <!-- Actions -->
-                                <div class="eu-form-actions slds-grid slds-grid_align-end slds-m-top_medium">
-                                    <button class="eu-btn-cancel slds-m-right_small" onclick={handleCancel} disabled={isSaving}>Cancel</button>
-                                    <button class="eu-btn-submit" onclick={handleSubmit} disabled={isSaving}>Submit Ticket</button>
+                                <div class="eu-form-actions slds-grid slds-grid_align-end slds-float_right slds-m-right_small">
+                                    <button class="eu-btn-cancel slds-m-right_small" onclick={handleCancel}
+                                        disabled={isSaving}>Cancel</button>
+                                    <button class="eu-btn-submit" onclick={handleSubmit} disabled={isSaving}>
+                                        <template if:true={isSaving}>
+                                            <lightning-spinner
+                                                alternative-text="Submitting..."
+                                                size="x-small"
+                                                variant="brand"
+                                                class="button-spinner">
+                                            </lightning-spinner>
+                                            <span>Submitting...</span>
+                                        </template>
+                                        <template if:false={isSaving}>
+                                            Submit Ticket
+                                        </template>
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -103,7 +177,8 @@
                             <!-- Tips Card -->
                             <div class="eu-info-card eu-tips-card slds-p-around_large slds-m-bottom_large">
                                 <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_medium">
-                                    <lightning-icon icon-name="utility:info" size="small" class="eu-tip-icon slds-m-right_small"></lightning-icon>
+                                    <lightning-icon icon-name="utility:info" size="small"
+                                        class="eu-tip-icon slds-m-right_small"></lightning-icon>
                                     <h3 class="eu-info-title">Tips for Better Support</h3>
                                 </div>
                                 <ul class="eu-tip-list">
@@ -116,7 +191,7 @@
                             </div>
 
                             <!-- Expected Response Times Card -->
-                            <div class="eu-info-card slds-p-around_large">
+                            <!-- <div class="eu-info-card slds-p-around_large">
                                 <h3 class="eu-info-title slds-m-bottom_medium">Expected Response Times</h3>
                                 <div class="eu-sla-item slds-grid slds-grid_align-spread slds-m-bottom_small">
                                     <span class="eu-sla-label"><span class="eu-dot high"></span> High Priority</span>
@@ -130,7 +205,7 @@
                                     <span class="eu-sla-label"><span class="eu-dot low"></span> Low Priority</span>
                                     <span class="eu-sla-value">24 hours</span>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
                 </template>
@@ -144,86 +219,101 @@
                                     <!-- Customer & Server -->
                                     <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_medium">
                                         <label class="custom-label">Customer *</label>
-                                        <c-custom-dropdown
-                                            options={customerOptions}
-                                            value={customerId}
-                                            placeholder="Select customer"
-                                            name="customer"
-                                            onchange={handleCustomerChange}
-                                        ></c-custom-dropdown>
+                                        <c-custom-dropdown options={customerOptions} value={customerId} allow-search="true"
+                                            placeholder="Select customer" name="customer" has-error={customerError}
+                                            onchange={handleCustomerChange}></c-custom-dropdown>
+                                        <template if:true={customerError}>
+                                            <p class="error-text">Customer is required.</p>
+                                        </template>
                                     </div>
                                     <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_medium">
                                         <label class="custom-label">Server *</label>
-                                        <c-custom-dropdown
-                                            options={serverOptions}
-                                            value={serverId}
-                                            placeholder="Select server"
-                                            name="server"
-                                            onchange={handleServerChange}
-                                        ></c-custom-dropdown>
+                                        <c-custom-dropdown options={serverOptions} value={serverId} allow-search="true"
+                                            placeholder="Select server" name="server" has-error={serverError}
+                                            onchange={handleServerChange}></c-custom-dropdown>
+                                        <template if:true={serverError}>
+                                            <p class="error-text">Server is required.</p>
+                                        </template>
                                     </div>
 
                                     <!-- Title -->
                                     <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
                                         <label class="custom-label">Title *</label>
-                                        <input type="text" placeholder="Brief summary of your issue" class="custom-input" value={title} oninput={handleTitleChange}>
+                                        <input type="text" placeholder="Brief summary of your issue"
+                                            class={titleInputClass} value={title} oninput={handleTitleChange}>
+                                        <template if:true={titleError}>
+                                            <p class="error-text">Title is required.</p>
+                                        </template>
                                     </div>
 
                                     <!-- Category -->
                                     <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
                                         <label class="custom-label">Category *</label>
-                                        <c-custom-dropdown
-                                            options={categoryOptions}
-                                            value={category}
-                                            placeholder="Select a category"
-                                            name="category"
-                                            onchange={handleCategoryChange}
-                                        ></c-custom-dropdown>
+                                        <c-custom-dropdown options={categoryOptions} value={category}
+                                            placeholder="Select a category" name="category" has-error={categoryError}
+                                            onchange={handleCategoryChange}></c-custom-dropdown>
+                                        <template if:true={categoryError}>
+                                            <p class="error-text">Category is required.</p>
+                                        </template>
                                     </div>
 
                                     <!-- Priority -->
                                     <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
                                         <label class="custom-label">Priority *</label>
-                                        <c-custom-dropdown
-                                            options={priorityOptions}
-                                            value={priority}
-                                            placeholder="Select priority level"
-                                            name="priority"
-                                            onchange={handlePriorityChange}
-                                        ></c-custom-dropdown>
+                                        <c-custom-dropdown options={priorityOptions} value={priority}
+                                            placeholder="Select priority level" name="priority"
+                                            has-error={priorityError}
+                                            onchange={handlePriorityChange}></c-custom-dropdown>
+                                        <template if:true={priorityError}>
+                                            <p class="error-text">Priority is required.</p>
+                                        </template>
                                     </div>
 
                                     <!-- Device / Serial -->
                                     <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
                                         <label class="custom-label">Device / Serial Number (Optional)</label>
-                                        <input type="text" placeholder="Enter device serial number" class="custom-input" value={deviceSerial} oninput={handleSerialChange}>
+                                        <input type="text" placeholder="Enter device serial number" class="custom-input"
+                                            value={deviceSerial} oninput={handleSerialChange}>
                                     </div>
 
                                     <!-- Description (Optional, added for completeness) -->
-                                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_large">
+                                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
                                         <label class="custom-label">Description</label>
                                         <textarea placeholder="Provide detailed information about the issue"
-                                            class="custom-textarea" value={description} oninput={handleDescriptionChange}></textarea>
+                                            class={descriptionInputClass} value={description}
+                                            oninput={handleDescriptionChange}></textarea>
                                     </div>
 
                                     <!-- Attachments drop-zone (Partner View) -->
-                                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_large">
+                                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
                                         <span class="custom-label slds-m-bottom_small">Attachments</span>
-                                        <div class="eu-dropzone" onclick={triggerFileSelect} ondragover={handleDragOver} ondragenter={handleDragEnter} ondragleave={handleDragLeave} ondrop={handleDrop} style="cursor: pointer;">
-                                            <lightning-icon icon-name="utility:upload" size="medium" class="eu-upload-icon slds-m-bottom_small"></lightning-icon>
-                                            <p class="eu-dropzone-title">Drag and drop files here, or click to browse</p>
-                                            <p class="eu-dropzone-subtitle">Supported formats: Images, PDFs, Documents (Max 10MB per file)</p>
-                                            <input type="file" class="slds-hide" multiple onchange={handleFileChange} accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.xls,.xlsx,.txt"></input>
+                                        <div class="eu-dropzone" onclick={triggerFileSelect} ondragover={handleDragOver}
+                                            ondragenter={handleDragEnter} ondragleave={handleDragLeave}
+                                            ondrop={handleDrop} style="cursor: pointer;">
+                                            <lightning-icon icon-name="utility:upload" size="medium"
+                                                class="eu-upload-icon slds-m-bottom_small"></lightning-icon>
+                                            <p class="eu-dropzone-title">Drag and drop files here, or click to browse
+                                            </p>
+                                            <p class="eu-dropzone-subtitle">Supported formats: Images, PDFs, Documents
+                                                (Max 10MB per file)</p>
+                                            <input type="file" class="slds-hide" multiple onchange={handleFileChange}
+                                                accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.xls,.xlsx,.txt"></input>
                                         </div>
-                                        
+
                                         <!-- Selected Files List -->
                                         <template if:true={selectedFiles.length}>
                                             <div class="selected-files-list slds-m-top_small">
                                                 <template for:each={selectedFiles} for:item="file">
-                                                    <div key={file.name} class="selected-file-item slds-grid slds-grid_vertical-align-center slds-p-around_xx-small slds-m-bottom_xx-small">
-                                                        <lightning-icon icon-name="utility:attach" size="xx-small" class="slds-m-right_x-small" style="--slds-c-icon-color-foreground: #6b7280;"></lightning-icon>
-                                                        <span class="file-name slds-truncate">{file.name} ({file.friendlySize})</span>
-                                                        <button class="btn-remove-file slds-m-left_auto" onclick={handleRemoveFile} data-name={file.name} title="Remove file">✕</button>
+                                                    <div key={file.name}
+                                                        class="selected-file-item slds-grid slds-grid_vertical-align-center slds-p-around_xx-small slds-m-bottom_xx-small">
+                                                        <lightning-icon icon-name="utility:attach" size="xx-small"
+                                                            class="slds-m-right_x-small"
+                                                            style="--slds-c-icon-color-foreground: #6b7280;"></lightning-icon>
+                                                        <span class="file-name slds-truncate">{file.name}
+                                                            ({file.friendlySize})</span>
+                                                        <button class="btn-remove-file slds-m-left_auto"
+                                                            onclick={handleRemoveFile} data-name={file.name}
+                                                            title="Remove file">✕</button>
                                                     </div>
                                                 </template>
                                             </div>
@@ -232,9 +322,17 @@
                                 </div>
 
                                 <!-- Actions -->
-                                <div class="slds-grid slds-grid_vertical-align-center">
-                                    <button class="btn-cancel slds-m-right_medium" onclick={handleCancel} disabled={isSaving}>Cancel</button>
-                                    <button class="btn-submit" onclick={handleSubmit} disabled={isSaving}>Submit Ticket</button>
+                                <div class="slds-grid slds-grid_vertical-align-center slds-float_right slds-m-right_small">
+                                    <button class="btn-cancel slds-m-right_medium" onclick={handleCancel}
+                                        disabled={isSaving}>Cancel</button>
+                                     <button class="btn-submit" onclick={handleSubmit} disabled={isSaving}>
+                                         <template if:true={isSaving}>
+                                             <span>Submitting...</span>
+                                         </template>
+                                         <template if:false={isSaving}>
+                                             Submit Ticket
+                                         </template>
+                                     </button>
                                 </div>
                             </div>
                         </div>
@@ -258,7 +356,7 @@
                             </div>
 
                             <!-- SLA Card -->
-                            <div class="info-card slds-p-around_large">
+                            <!-- <div class="info-card slds-p-around_large">
                                 <h3 class="info-title slds-m-bottom_medium">Expected Response Times</h3>
                                 <div class="sla-item slds-grid slds-grid_align-spread slds-m-bottom_small">
                                     <span class="sla-label"><span class="dot high"></span> High Priority</span>
@@ -272,7 +370,7 @@
                                     <span class="sla-label"><span class="dot low"></span> Low Priority</span>
                                     <span class="sla-value">8 hours</span>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
                 </template>

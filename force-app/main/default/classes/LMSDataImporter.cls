@@ -389,8 +389,8 @@ public without sharing class LMSDataImporter {
         srv.Name = sd.name;
         srv.ServerId__c = sd.LMS_ServerId;
         srv.SF_ServerId__c = sd.SF_ServerId;
-        srv.ServerEnvironment__c = sd.serverEnvironment;
-        srv.OperatingSystem__c = sd.operatingSystem;
+        srv.ServerEnvironment__c = sd.serverEnvironment != null ? String.valueOf(sd.serverEnvironment) : null;
+        srv.OperatingSystem__c = sd.operatingSystem != null ? String.valueOf(sd.operatingSystem) : null;
         srv.MachineKey__c = sd.machineKey;
         srv.IsActive__c = sd.isActive;
         return srv;

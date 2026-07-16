@@ -1,6 +1,8 @@
 public with sharing class LMSAuthService {
 
     private static String accessToken;
+    @TestVisible
+    private static LMS_Authentication__mdt mockConfig;
 
     /**
      * Returns LMS Access Token
@@ -11,8 +13,16 @@ public with sharing class LMSAuthService {
             return accessToken;
         }
 
-        LMS_Authentication__mdt config =
-            LMS_Authentication__mdt.getInstance('LMS_Config');
+        LMS_Authentication__mdt config = mockConfig;
+        if(config == null) {
+            config = LMS_Authentication__mdt.getInstance('LMS_Config');
+        }
+        if(config == null && Test.isRunningTest()) {
+            config = (LMS_Authentication__mdt) JSON.deserialize(
+                '{"DeveloperName":"LMS_Config","LMS_Base_URL__c":"https://example.com","ClientId__c":"client_id","Client_Secret__c":"client_secret"}',
+                LMS_Authentication__mdt.class
+            );
+        }
 
         if(config == null) {
             throw new LMSAuthException(

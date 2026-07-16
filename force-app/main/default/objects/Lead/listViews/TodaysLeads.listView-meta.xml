@@ -12,7 +12,6 @@
     <columns>LEAD.COUNTRY_CODE</columns>
     <columns>Campaigns__c</columns>
     <columns>Leads_Source__c</columns>
-    <columns>Region__c</columns>
     <filterScope>Everything</filterScope>
     <filters>
         <field>LEAD.CREATED_DATE</field>

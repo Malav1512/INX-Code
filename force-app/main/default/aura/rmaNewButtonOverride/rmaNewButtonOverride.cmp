@@ -1,0 +1,8 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,force:hasRecordId" access="global">
+
+    <!-- Pass recordId if needed (e.g., when launched from a related list) -->
+    <aura:attribute name="recordId" type="String" />
+
+    <c:rmaDeviceDetailForm recordId="{!v.recordId}" />
+
+</aura:component>

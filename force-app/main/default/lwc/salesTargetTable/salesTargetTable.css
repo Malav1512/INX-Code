@@ -1,0 +1,42 @@
+.excel-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid #000;
+    background-color: white;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+    font-size: 14px;
+}
+
+.excel-table th {
+    border: 1px solid #000;
+    padding: 10px 12px;
+    text-align: left;
+    background-color: white;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+.excel-table td {
+    border: 1px solid #000;
+    padding: 8px 12px;
+    vertical-align: middle;
+}
+
+.sales-user-cell {
+    font-weight: 600;
+    vertical-align: middle;
+    text-align: left;
+}
+
+.currency-cell {
+    text-align: left;
+}
+
+.annual-row {
+    font-weight: 600;
+}
+
+/* Remove SLDS box styling when inside card */
+.slds-card__body {
+    overflow-x: auto;
+}

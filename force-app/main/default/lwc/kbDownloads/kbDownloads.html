@@ -21,9 +21,10 @@
         </div>
 
         <template if:true={hasReleaseCards}>
-            <div class="release-cards-grid">
+            <div class="release-cards-grid slds-grid slds-wrap slds-gutters_small">
                 <template for:each={releaseCards} for:item="card">
-                    <div key={card.id} class="release-card">
+                    <div key={card.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-m-bottom_small">
+                    <div class="release-card">
                         <div class="release-card-header">
                             <div class="release-card-icon-box">
                                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2563eb" stroke-width="1.5">
@@ -46,7 +47,9 @@
                             </template>
                         </div>
                         <p class="release-card-desc">{card.description}</p>
-                        <span class="release-card-size">Size: {card.size}</span>
+                        <template if:true={card.size}>
+                            <span class="release-card-size">Size: {card.size}</span>
+                        </template>
                         <div class="release-card-actions">
                             <button class="dl-primary-btn" data-url={card.downloadUrl} onclick={handleDownload}>
                                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="dl-svg-icon">
@@ -64,6 +67,7 @@
                             </button>
                         </div>
                     </div>
+                </div>
                 </template>
             </div>
         </template>
@@ -97,43 +101,74 @@
                             <div class="accordion-body slds-p-around_large">
                                 <div class="firmware-cards-grid">
                                     <template for:each={sec.files} for:item="fw">
-                                        <div key={fw.id} class="firmware-card">
-                                            <!-- Purple icon area -->
-                                            <div class="firmware-card-icon-area">
-                                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#7C3AED" stroke-width="2">
-                                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                                </svg>
-                                            </div>
-                                            <!-- Card info -->
-                                            <div class="firmware-card-info">
-                                                <div class="firmware-version-row">
-                                                    <span class="firmware-version">{fw.version}</span>
-                                                    <template if:true={fw.isLatest}>
-                                                        <span class="firmware-latest-badge">Latest</span>
-                                                    </template>
-                                                    <template if:true={fw.categoryTag}>
-                                                        <span class="firmware-category-tag">{fw.categoryTag}</span>
-                                                    </template>
+                                        <!-- Sub-subcategory accordion rendering -->
+                                        <template if:true={fw.isSubSubcategory}>
+                                            <div key={fw.id} class="sub-subcategory-wrapper slds-m-bottom_medium">
+                                                <div class="sub-subcategory-header cursor-pointer" data-id={fw.id} onclick={toggleSubSection}>
+                                                    <span class="sub-subcategory-title">{fw.title}</span>
+                                                    <lightning-icon icon-name={fw.subChevronIcon} size="xx-small" class="sub-chevron"></lightning-icon>
                                                 </div>
-                                                <span class="firmware-date">{fw.date}</span>
-                                                <p class="firmware-desc">{fw.description}</p>
-                                                <span class="firmware-size">({fw.size})</span>
+                                                <template if:true={fw.subIsOpen}>
+                                                    <div class="sub-subcategory-body">
+                                                        <template for:each={fw.subFiles} for:item="sub">
+                                                            <div key={sub.id} class="sub-document-row">
+                                                                <span class="sub-document-name">
+                                                                    {sub.title}
+                                                                    <template if:true={sub.size}>
+                                                                        <span class="sub-document-size">({sub.size})</span>
+                                                                    </template>
+                                                                </span>
+                                                                <button class="sub-document-dl-btn" data-url={sub.url} onclick={handleDownload} title="Download">
+                                                                    <lightning-icon icon-name="utility:download" size="x-small" class="dl-icon-svg"></lightning-icon>
+                                                                </button>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </template>
                                             </div>
-                                            <!-- Actions -->
-                                            <div class="firmware-card-actions">
-                                                <button class="dl-primary-btn" data-url={fw.downloadUrl} onclick={handleDownload}>
-                                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="dl-svg-icon">
+                                        </template>
+
+                                        <!-- Standard Firmware Card -->
+                                        <template if:false={fw.isSubSubcategory}>
+                                            <div key={fw.id} class="firmware-card">
+                                                <!-- Purple icon area -->
+                                                <div class="firmware-card-icon-area">
+                                                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#7C3AED" stroke-width="2">
                                                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                                         <polyline points="7 10 12 15 17 10"></polyline>
                                                         <line x1="12" y1="15" x2="12" y2="3"></line>
                                                     </svg>
-                                                    Download
-                                                </button>
-    
+                                                </div>
+                                                <!-- Card info -->
+                                                <div class="firmware-card-info">
+                                                    <div class="firmware-version-row">
+                                                        <span class="firmware-version">{fw.version}</span>
+                                                        <template if:true={fw.isLatest}>
+                                                            <span class="firmware-latest-badge">Latest</span>
+                                                        </template>
+                                                        <template if:true={fw.categoryTag}>
+                                                            <span class="firmware-category-tag">{fw.categoryTag}</span>
+                                                        </template>
+                                                    </div>
+                                                    <span class="firmware-date">{fw.date}</span>
+                                                    <p class="firmware-desc">{fw.description}</p>
+                                                    <template if:true={fw.size}>
+                                                        <span class="firmware-size">({fw.size})</span>
+                                                    </template>
+                                                </div>
+                                                <!-- Actions -->
+                                                <div class="firmware-card-actions">
+                                                    <button class="dl-primary-btn" data-url={fw.downloadUrl} onclick={handleDownload}>
+                                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="dl-svg-icon">
+                                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                                            <polyline points="7 10 12 15 17 10"></polyline>
+                                                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                                                        </svg>
+                                                        Download
+                                                    </button>
+                                                </div>
                                             </div>
-                                        </div>
+                                        </template>
                                     </template>
                                 </div>
                             </div>
@@ -174,32 +209,64 @@
                             <div class="accordion-body slds-p-around_large">
                                 <div class="resource-cards-grid">
                                     <template for:each={sec.files} for:item="file">
-                                        <div key={file.id} class="resource-card">
-                                            <div class="resource-card-icon-area">
-                                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#2563eb" stroke-width="2">
-                                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                                </svg>
+                                        <!-- Sub-subcategory accordion rendering -->
+                                        <template if:true={file.isSubSubcategory}>
+                                            <div key={file.id} class="sub-subcategory-wrapper slds-m-bottom_medium">
+                                                <div class="sub-subcategory-header cursor-pointer" data-id={file.id} onclick={toggleSubSection}>
+                                                    <span class="sub-subcategory-title">{file.title}</span>
+                                                    <lightning-icon icon-name={file.subChevronIcon} size="xx-small" class="sub-chevron"></lightning-icon>
+                                                </div>
+                                                <template if:true={file.subIsOpen}>
+                                                    <div class="sub-subcategory-body">
+                                                        <template for:each={file.subFiles} for:item="sub">
+                                                            <div key={sub.id} class="sub-document-row">
+                                                                <span class="sub-document-name">
+                                                                    {sub.title}
+                                                                    <template if:true={sub.size}>
+                                                                        <span class="sub-document-size">({sub.size})</span>
+                                                                    </template>
+                                                                </span>
+                                                                <button class="sub-document-dl-btn" data-url={sub.url} onclick={handleDownload} title="Download">
+                                                                    <lightning-icon icon-name="utility:download" size="x-small" class="dl-icon-svg"></lightning-icon>
+                                                                </button>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </template>
                                             </div>
-                                            <div class="resource-card-info">
-                                                <div class="resource-title-row">
-                                                    <span class="resource-card-title">{file.title}</span>
-                                                    <template if:true={file.categoryTag}>
-                                                        <span class="resource-category-tag">{file.categoryTag}</span>
+                                        </template>
+
+                                        <!-- Standard Resource Card -->
+                                        <template if:false={file.isSubSubcategory}>
+                                            <div key={file.id} class="resource-card">
+                                                <div class="resource-card-icon-area">
+                                                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#2563eb" stroke-width="2">
+                                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                                    </svg>
+                                                </div>
+                                                <div class="resource-card-info">
+                                                    <div class="resource-title-row">
+                                                        <span class="resource-card-title">{file.title}</span>
+                                                        <template if:true={file.categoryTag}>
+                                                            <span class="resource-category-tag">{file.categoryTag}</span>
+                                                        </template>
+                                                    </div>
+                                                    <template if:true={file.size}>
+                                                        <span class="resource-card-size">({file.size})</span>
                                                     </template>
                                                 </div>
-                                                <span class="resource-card-size">({file.size})</span>
+                                                <button class="resource-download-btn" data-url={file.downloadUrl} onclick={handleDownload}>
+                                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="dl-svg-icon">
+                                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                                    </svg>
+                                                    Download
+                                                </button>
                                             </div>
-                                            <button class="resource-download-btn" data-url={file.downloadUrl} onclick={handleDownload}>
-                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="dl-svg-icon">
-                                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                                </svg>
-                                                Download
-                                            </button>
-                                        </div>
+                                        </template>
                                     </template>
                                 </div>
                             </div>

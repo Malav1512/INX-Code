@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Application --></label>
+    <name>Application__c</name>
+    <picklistValues>
+        <masterLabel>Access Control</masterLabel>
+        <translation><!-- Access Control --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Biometric Registration and Verification</masterLabel>
+        <translation><!-- Biometric Registration and Verification --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Integration with Panel</masterLabel>
+        <translation><!-- Integration with Panel --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Smart Home Automation</masterLabel>
+        <translation><!-- Smart Home Automation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Time Attendance</masterLabel>
+        <translation><!-- Time Attendance --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Time Attendance + Access Control</masterLabel>
+        <translation><!-- Time Attendance + Access Control --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Visitor Management</masterLabel>
+        <translation><!-- Visitor Management --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

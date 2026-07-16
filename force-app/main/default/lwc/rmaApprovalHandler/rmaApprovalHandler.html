@@ -1,0 +1,96 @@
+<template>
+    <!-- We render a card that displays the Approval Status picklist field -->
+    <lightning-card title="RMA Approval Process" icon-name="standard:approval">
+        <div class="slds-p-around_medium">
+            <template lwc:if={renderApprovalField}>
+                <lightning-record-edit-form object-api-name="RMA_Device_Detail__c" record-id={recordId}
+                    onsuccess={handleRmaSuccess} lwc:ref="rmaEditForm">
+
+                    <lightning-input-field field-name="Approval_Status__c" value={approvalStatusValue}
+                        disabled={isApprovalDisabled} onchange={handleStatusChange}>
+                    </lightning-input-field>
+                </lightning-record-edit-form>
+            </template>
+        </div>
+    </lightning-card>
+
+    <!-- Modal Dialog Overlay -->
+    <template lwc:if={showModal}>
+        <div class="case-modal-backdrop">
+            <div class="case-modal-content">
+                <div class="case-modal-header">
+                    <h2>RMA Case Approval Details</h2>
+                </div>
+                <div class="case-modal-body slds-is-relative">
+                    <template lwc:if={isSaving}>
+                        <div class="slds-align_absolute-center slds-flex-column"
+                            style="height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <lightning-spinner alternative-text="Syncing with ERP..." size="medium"
+                                variant="brand"></lightning-spinner>
+                            <span class="slds-m-top_medium slds-text-title_bold"
+                                style="color: #0070d2; font-size: 14px;">Syncing with ERP...</span>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <p class="section-hint slds-m-bottom_medium">
+                            Please review and fill the validation fields for the associated parent Case record. All
+                            fields are required.
+                        </p>
+                        <lightning-record-edit-form object-api-name="Case" record-id={caseId} onload={handleCaseLoad}
+                            lwc:ref="caseEditForm">
+
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-p-around_x-small">
+                                    <lightning-input-field field-name="custom_rma_category__c" required
+                                        class="case-modal-field">
+                                    </lightning-input-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-p-around_x-small">
+                                    <lightning-input-field field-name="custom_rma_devices_sent_to__c" required
+                                        class="case-modal-field">
+                                    </lightning-input-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-p-around_x-small">
+                                    <lightning-input-field field-name="RMA_by_Business_Category__c" required
+                                        class="case-modal-field">
+                                    </lightning-input-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-p-around_x-small">
+                                    <lightning-input-field field-name="custom_rma_initiate_date__c"
+                                        value={defaultInitiateDate} required class="case-modal-field">
+                                    </lightning-input-field>
+                                </div>
+                            </div>
+                        </lightning-record-edit-form>
+
+                        <lightning-record-edit-form
+                            object-api-name="RMA_Device_Detail__c"
+                            record-id={recordId}
+                            lwc:ref="rmaModalForm">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-p-around_x-small">
+                                    <lightning-input-field
+                                        field-name="Reason__c"
+                                        required
+                                        class="rma-modal-field">
+                                    </lightning-input-field>
+                                </div>
+                            </div>
+                        </lightning-record-edit-form>
+                    </template>
+                </div>
+                <template lwc:if={isSaving}>
+                    <!-- Hide footer buttons during loading -->
+                </template>
+                <template lwc:else>
+                    <div class="case-modal-footer">
+                        <lightning-button label="Cancel" onclick={handleCancel} class="slds-m-right_x-small">
+                        </lightning-button>
+                        <lightning-button label="Confirm" variant="brand" onclick={handleConfirm}>
+                        </lightning-button>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </template>
+</template>

@@ -4,91 +4,101 @@
             <div class="slds-container_x-large slds-container_center content-center-1440">
                 
                 <!-- 1. Page Header -->
-                <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_large">
+                <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread subtitle-bottom">
+                   
                     <div class="slds-col">
-                        <template if:true={selectedFolder}>
-                            <nav role="navigation" aria-label="Breadcrumbs">
-                                <ol class="slds-breadcrumb slds-list_horizontal slds-wrap slds-m-bottom_xx-small">
-                                    <li class="slds-breadcrumb__item">
-                                        <a href="#" class="breadcrumb-link" onclick={handleBackToFolders}>{parentFolderCategoryName}</a>
-                                    </li>
-                                    <li class="slds-breadcrumb__item breadcrumb-active">
-                                        <span>{selectedFolder}</span>
-                                    </li>
-                                </ol>
-                            </nav>
-                        </template>
-                        <h1 class="page-title">{pageTitle}</h1>
-                        <p class="page-subtitle">{pageSubtitle}</p>
+                        <lightning-layout>
+                            <lightning-layout-item>
+                                <template if:true={selectedFolder}>
+                                    <nav role="navigation" aria-label="Breadcrumbs">
+                                        <ol class="slds-breadcrumb slds-list_horizontal slds-wrap slds-m-bottom_xx-small">
+                                            <li class="slds-breadcrumb__item">
+                                                <a href="#" class="breadcrumb-link" onclick={handleBackToFolders}>{parentFolderCategoryName}</a>
+                                            </li>
+                                            <li class="slds-breadcrumb__item breadcrumb-active">
+                                                <span>{selectedFolder}</span>
+                                            </li>
+                                        </ol>
+                                    </nav>
+                                </template>
+                                <h1 class="page-title">{pageTitle}</h1>
+                                <p class="page-subtitle">{pageSubtitle}</p>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <!-- Breadcrumb: Reports > Folder (when inside a folder in list view) -->
+                        
                     </div>
                     <div class="slds-col slds-grid slds-grid_vertical-align-center">
-                        <div class="search-container">
-                            <lightning-icon icon-name="utility:search" size="xx-small" class="search-icon"></lightning-icon>
-                            <input type="text" placeholder={searchPlaceholder} class="search-input" value={searchKey} oninput={handleSearchChange}>
-                        </div>
+                            <div class="search-container">
+                                <lightning-icon icon-name="utility:search" size="xx-small" class="search-icon"></lightning-icon>
+                                <input type="text" placeholder={searchPlaceholder} class="search-input" value={searchKey} oninput={handleSearchChange}>
+                            </div>
                     </div>
                 </div>
-
+                <!-- Sidebar + Content Layout (always shown) -->
                 <div class="slds-grid slds-wrap main-layout-box">
                     <!-- 2. Left Sidebar -->
                     <aside class="sidebar slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_medium">
                         <div class="sidebar-section">
                             <h2 class="sidebar-category">FOLDERS</h2>
                             <ul class="nav-list">
-                                <li class={casesFolderClass} data-category="folder_cases" onclick={handleCategorySelect}>Cases</li>
-                                <li class={serverFolderClass} data-category="folder_server" onclick={handleCategorySelect}>Server</li>
-                                <li class={devicesFolderClass} data-category="folder_devices" onclick={handleCategorySelect}>Devices</li>
-                                <li class={licenseFolderClass} data-category="folder_license" onclick={handleCategorySelect}>License</li>
+                                <template for:each={sidebarFolders} for:item="f">
+                                    <li key={f.name} class={f.className} data-category={f.name} onclick={handleCategorySelect}>
+                                        {f.name}
+                                    </li>
+                                </template>
                             </ul>
                         </div>
                     </aside>
 
-                    <!-- 3. Main Content Table -->
+                    <!-- 3. Right: Detail View OR Table -->
                     <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-4 table-container slds-p-left_medium">
-                        <div class="report-table-card">
-                            <template if:true={hasItems}>
-                                <table class="custom-table">
-                                    <thead>
-                                        <tr>
-                                            <th>{nameColumnHeader}</th>
-                                            <th>Description <lightning-icon icon-name="utility:chevrondown" size="xx-small"></lightning-icon></th>
-                                            <th>Folder</th>
-                                            <th>Created By</th>
-                                            <th>Created On <lightning-icon icon-name="utility:chevrondown" size="xx-small"></lightning-icon></th>
-                                            <th>Subscribed</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <template for:each={filteredItems} for:item="item">
-                                            <tr key={item.id} class={item.rowClass}>
-                                                <td class="report-name-cell" onclick={handleRowClick} data-id={item.id} data-name={item.name} data-type={item.itemType}>
-                                                    <div class="slds-grid slds-grid_vertical-align-center">
-                                                        <span>{item.name}</span>
-                                                    </div>
-                                                </td>
-                                                <td class="grey-text">{item.description}</td>
-                                                <td class="black-text">{item.folder}</td>
-                                                <td class="black-text">{item.createdBy}</td>
-                                                <td class="dark-text">{item.createdOn}</td>
-                                                <td>
-                                                    <label class="custom-toggle">
-                                                        <input type="checkbox" checked={item.isSubscribed} data-id={item.id} onchange={handleToggleSubscription}>
-                                                        <span class="toggle-slider"></span>
-                                                    </label>
-                                                </td>
+
+                        <!-- List View: Reports Table -->
+                            <div class="report-table-card">
+                                <template if:true={hasItems}>
+                                    <table class="custom-table">
+                                        <thead>
+                                            <tr>
+                                                <th>{nameColumnHeader}</th>
+                                                <th>Description <lightning-icon icon-name="utility:chevrondown" size="xx-small"></lightning-icon></th>
+                                                <th>Folder</th>
+                                                <!-- <th>Created By</th> -->
+                                                <th>Created On <lightning-icon icon-name="utility:chevrondown" size="xx-small"></lightning-icon></th>
+                                                <!-- <th>Subscribed</th> -->
                                             </tr>
-                                        </template>
-                                    </tbody>
-                                </table>
-                            </template>
-                            <template if:false={hasItems}>
-                                <div class="empty-state-container slds-p-around_xx-large slds-text-align_center">
-                                    <lightning-icon icon-name="utility:analytics" size="large" class="empty-icon-reports"></lightning-icon>
-                                    <h3 class="empty-title slds-m-top_medium">No items found</h3>
-                                    <p class="empty-desc slds-m-top_x-small">We couldn't find any reports or folders matching the selected category and search filters.</p>
-                                </div>
-                            </template>
-                        </div>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={filteredItems} for:item="item">
+                                                <tr key={item.id} class={item.rowClass}>
+                                                    <td class="report-name-cell" onclick={handleRowClick} data-id={item.id} data-name={item.name} data-type={item.itemType}>
+                                                        <div class="slds-grid slds-grid_vertical-align-center">
+                                                            <span>{item.name}</span>
+                                                        </div>
+                                                    </td>
+                                                    <td class="grey-text">{item.description}</td>
+                                                    <td class="black-text">{item.folder}</td>
+                                                    <!-- <td class="black-text">{item.createdBy}</td> -->
+                                                    <td class="dark-text">{item.createdOn}</td>
+                                                    <!-- <td>
+                                                        <label class="custom-toggle">
+                                                            <input type="checkbox" checked={item.isSubscribed} data-id={item.id} onchange={handleToggleSubscription}>
+                                                            <span class="toggle-slider"></span>
+                                                        </label>
+                                                    </td> -->
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </template>
+                                <template if:false={hasItems}>
+                                    <div class="empty-state-container slds-p-around_xx-large slds-text-align_center">
+                                        <h3 class="empty-title slds-m-top_medium">No items found</h3>
+                                        <p class="empty-desc slds-m-top_x-small">We couldn't find any reports or folders matching the selected category and search filters.</p>
+                                    </div>
+                                </template>
+                            </div>
+
                     </div>
                 </div>
 
@@ -96,4 +106,3 @@
         </main>
     </div>
 </template>
-

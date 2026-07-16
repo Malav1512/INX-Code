@@ -3,14 +3,9 @@ import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import saveModule from '@salesforce/apex/CMSModuleController.saveModule';
 import deleteModule from '@salesforce/apex/CMSModuleController.deleteModule';
 import reorderModules from '@salesforce/apex/CMSModuleController.reorderModules';
+import getPartnerUsers from '@salesforce/apex/CMSContentController.getPartnerUsers';
 
-// Static resources for custom module icons
-import kbFeatureIcon from '@salesforce/resourceUrl/kb_feature_icon';
-import kbVideoIcon from '@salesforce/resourceUrl/kb_video_icon';
-import kbFaqIcon from '@salesforce/resourceUrl/kb_faq_icon';
-import kbDownloadIcon from '@salesforce/resourceUrl/kb_download_icon';
-import kbPolicyIcon from '@salesforce/resourceUrl/kb_policy_icon';
-import kbManualIcon from '@salesforce/resourceUrl/kb_manual_icon';
+import { FEATURE_ICON_OPTIONS, resolveFeatureIconUrl } from 'c/featureIcons';
 
 export default class KnowledgeModuleManager extends LightningElement {
     @api modules = [];
@@ -20,6 +15,25 @@ export default class KnowledgeModuleManager extends LightningElement {
     @track modalData = {};
     @track isEditMode = false;
     @track dragStartIndex = null;
+    @track partnerUsers = [];
+    @track isLoadingUsers = false;
+
+    connectedCallback() {
+        this.loadPartnerUsers();
+    }
+
+    loadPartnerUsers() {
+        this.isLoadingUsers = true;
+        getPartnerUsers()
+            .then(result => {
+                this.partnerUsers = result.map(u => ({ label: u.Name, value: u.Id }));
+                this.isLoadingUsers = false;
+            })
+            .catch(error => {
+                console.error('Error loading partner users:', error);
+                this.isLoadingUsers = false;
+            });
+    }
 
     get orderedModules() {
         return [...this.modules]
@@ -27,28 +41,8 @@ export default class KnowledgeModuleManager extends LightningElement {
             .map(mod => {
                 const isActive = mod.Active__c;
                 
-                let customIconUrl = '';
-                let isCustomIcon = false;
-
-                if (mod.API_Name__c === 'feature-descriptions') {
-                    customIconUrl = kbFeatureIcon;
-                    isCustomIcon = true;
-                } else if (mod.API_Name__c === 'videos') {
-                    customIconUrl = kbVideoIcon;
-                    isCustomIcon = true;
-                } else if (mod.API_Name__c === 'faqs') {
-                    customIconUrl = kbFaqIcon;
-                    isCustomIcon = true;
-                } else if (mod.API_Name__c === 'downloads') {
-                    customIconUrl = kbDownloadIcon;
-                    isCustomIcon = true;
-                } else if (mod.API_Name__c === 'policies') {
-                    customIconUrl = kbPolicyIcon;
-                    isCustomIcon = true;
-                } else if (mod.API_Name__c === 'user-manual') {
-                    customIconUrl = kbManualIcon;
-                    isCustomIcon = true;
-                }
+                let customIconUrl = resolveFeatureIconUrl(mod.Icon__c);
+                let isCustomIcon = true;
 
                 return {
                     ...mod,
@@ -60,34 +54,18 @@ export default class KnowledgeModuleManager extends LightningElement {
             });
     }
 
-    get modalIsCustomIcon() {
-        return ['feature-descriptions', 'videos', 'faqs', 'downloads', 'policies', 'user-manual'].includes(this.modalData.Layout_Type__c);
-    }
 
-    get modalCustomIconUrl() {
-        const layout = this.modalData.Layout_Type__c;
-        if (layout === 'feature-descriptions') return kbFeatureIcon;
-        if (layout === 'videos') return kbVideoIcon;
-        if (layout === 'faqs') return kbFaqIcon;
-        if (layout === 'downloads') return kbDownloadIcon;
-        if (layout === 'policies') return kbPolicyIcon;
-        if (layout === 'user-manual') return kbManualIcon;
-        return '';
-    }
 
     get modalTitle() {
         return this.isEditMode ? 'Edit Module' : 'Create Module';
     }
 
     get iconOptions() {
-        return [
-            { label: 'Description (utility:description)', value: 'utility:description' },
-            { label: 'Video (utility:video)', value: 'utility:video' },
-            { label: 'Question (utility:question)', value: 'utility:question' },
-            { label: 'Download (utility:download)', value: 'utility:download' },
-            { label: 'Shield (utility:shield)', value: 'utility:shield' },
-            { label: 'Notebook (utility:notebook)', value: 'utility:notebook' }
-        ];
+        return FEATURE_ICON_OPTIONS;
+    }
+
+    get selectedIconUrl() {
+        return resolveFeatureIconUrl(this.modalData.Icon__c);
     }
 
     get iconColorOptions() {
@@ -124,12 +102,18 @@ export default class KnowledgeModuleManager extends LightningElement {
     }
 
     get visibilityRoleOptions() {
-        return [
+        const baseOptions = [
             { label: 'All', value: 'All' },
-            { label: 'Admin', value: 'Admin' },
-            { label: 'Partner', value: 'Partner' },
-            { label: 'ACM Partner', value: 'ACM partner' }
+            { label: 'Admin', value: 'Admin' }
         ];
+        return [...baseOptions, ...this.partnerUsers];
+    }
+
+    get selectedVisibilityRoles() {
+        if (!this.modalData.Visibility_Role__c) {
+            return [];
+        }
+        return this.modalData.Visibility_Role__c.split(',').map(val => val.trim());
     }
 
     // Drag and Drop Handlers
@@ -208,7 +192,7 @@ export default class KnowledgeModuleManager extends LightningElement {
             API_Name: '',
             Subtitle__c: '',
             Description__c: '',
-            Icon__c: 'utility:description',
+            Icon__c: 'kb_feature',
             Icon_Color__c: 'icon-orange',
             Theme_Color__c: 'orange',
             Layout_Type__c: 'feature-descriptions',
@@ -247,7 +231,13 @@ export default class KnowledgeModuleManager extends LightningElement {
 
     handleInputChange(event) {
         const field = event.target.dataset.field;
-        this.modalData = { ...this.modalData, [field]: event.target.value };
+        const val = event.detail !== undefined && event.detail.value !== undefined ? event.detail.value : event.target.value;
+        this.modalData = { ...this.modalData, [field]: val };
+    }
+
+    handleVisibilityRoleChange(event) {
+        const selectedValues = event.detail.value;
+        this.modalData = { ...this.modalData, Visibility_Role__c: selectedValues.join(',') };
     }
 
     closeModal() {
@@ -258,7 +248,8 @@ export default class KnowledgeModuleManager extends LightningElement {
         const allValid = [
             ...this.template.querySelectorAll('lightning-input'),
             ...this.template.querySelectorAll('lightning-textarea'),
-            ...this.template.querySelectorAll('lightning-combobox')
+            ...this.template.querySelectorAll('lightning-combobox'),
+            ...this.template.querySelectorAll('lightning-dual-listbox')
         ].reduce((validSoFar, inputCmp) => {
             inputCmp.reportValidity();
             return validSoFar && inputCmp.checkValidity();

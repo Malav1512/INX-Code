@@ -1,0 +1,51 @@
+<template>
+    <lightning-card title="Sales Targets 2026" icon-name="custom:custom18">
+        <div slot="actions">
+            <lightning-button label="Add Sales Target" icon-name="utility:add"
+                onclick={handleAddTarget}></lightning-button>
+        </div>
+
+        <div class="slds-p-around_medium">
+            <!-- Child Form Component -->
+            <template if:true={showForm}>
+                <c-sales-target-form onsave={handleSave} onclose={handleClose}></c-sales-target-form>
+            </template>
+
+            <template if:true={salesTargets.data}>
+                <!-- Excel-like Table -->
+                <table class="excel-table">
+                    <thead>
+                        <tr>
+                            <th>Sales User</th>
+                            <th>Quarter</th>
+                            <th>Target</th>
+                            <th>Achievement</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={processedTargets} for:item="targetRow">
+                            <tr key={targetRow.key} class={targetRow.rowClass}>
+                                <td if:true={targetRow.showUserCell} rowspan="5" class="sales-user-cell">
+                                    {targetRow.userName}</td>
+                                <td>{targetRow.quarter}</td>
+                                <td class="currency-cell">
+                                    <lightning-formatted-number value={targetRow.target} format-style="currency"
+                                        currency-code="USD"></lightning-formatted-number>
+                                </td>
+                                <td class="currency-cell">
+                                    <lightning-formatted-number value={targetRow.achievement} format-style="currency"
+                                        currency-code="USD"></lightning-formatted-number>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+            <template if:true={salesTargets.error}>
+                <div class="slds-text-color_error">
+                    An error occurred while loading sales targets.
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

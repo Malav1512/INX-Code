@@ -65,16 +65,21 @@ public without sharing class FeatureAccessService {
     @AuraEnabled(cacheable=true)
     public static Map<String, Boolean> getEnabledModules() {
         Map<String, Boolean> moduleMap = new Map<String, Boolean>{
+            'home' => true,
             'cases' => true,
             'devices' => true,
             'knowledge' => true,
-            'reports' => true
+            'reports' => true,
+            'licenses' => true
         };
 
         if (UserInfo.getUserType() == 'Guest') {
+            moduleMap.put('home', true);
             moduleMap.put('cases', false);
             moduleMap.put('devices', false);
+            moduleMap.put('knowledge', true);
             moduleMap.put('reports', false);
+            moduleMap.put('licenses', false);
             return moduleMap;
         }
 
@@ -92,10 +97,12 @@ public without sharing class FeatureAccessService {
         ];
 
         if (!accessList.isEmpty()) {
+            moduleMap.put('home', false);
             moduleMap.put('cases', false);
             moduleMap.put('devices', false);
             moduleMap.put('knowledge', false);
             moduleMap.put('reports', false);
+            moduleMap.put('licenses', false);
 
             for (Partner_Module_Access__c access : accessList) {
                 String apiName = access.Portal_Module__r.API_Name__c;
@@ -104,14 +111,18 @@ public without sharing class FeatureAccessService {
                 String cleanApiName = apiName.toLowerCase();
                 Boolean isEnabled = access.Enabled__c;
 
-                if (cleanApiName == 'cases') {
+                if (cleanApiName == 'home') {
+                    moduleMap.put('home', isEnabled);
+                } else if (cleanApiName == 'cases') {
                     moduleMap.put('cases', isEnabled);
                 } else if (cleanApiName == 'devices') {
                     moduleMap.put('devices', isEnabled);
-                } else if (cleanApiName == 'knowledgebase') {
+                } else if (cleanApiName == 'knowledgebase' || cleanApiName == 'knowledge') {
                     moduleMap.put('knowledge', isEnabled);
                 } else if (cleanApiName == 'reports') {
                     moduleMap.put('reports', isEnabled);
+                } else if (cleanApiName == 'licenses') {
+                    moduleMap.put('licenses', isEnabled);
                 }
             }
         }

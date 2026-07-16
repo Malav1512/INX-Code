@@ -2,13 +2,24 @@ import { LightningElement, api, track } from 'lwc';
 
 export default class CustomDropdown extends LightningElement {
     @api options = []; // Array of { label: '...', value: '...' } OR simple strings
-    @api value = '';
     @api placeholder = 'Select...';
     @api name = '';
     @api disabled = false;
     @api hasError = false;
+    @api allowSearch = false;
+
+    _value = '';
+
+    @api
+    get value() {
+        return this._value;
+    }
+    set value(val) {
+        this._value = val || '';
+    }
 
     @track isOpen = false;
+    @track searchQuery = '';
 
     // We add a global click listener when the dropdown is open to close it when clicking outside
     connectedCallback() {
@@ -29,6 +40,7 @@ export default class CustomDropdown extends LightningElement {
         );
         if (!isClickInside) {
             this.isOpen = false;
+            this.searchQuery = '';
         }
     }
 
@@ -36,6 +48,13 @@ export default class CustomDropdown extends LightningElement {
         event.stopPropagation();
         if (this.disabled) return;
         this.isOpen = !this.isOpen;
+        if (!this.isOpen) {
+            this.searchQuery = '';
+        }
+    }
+
+    stopPropagation(event) {
+        event.stopPropagation();
     }
 
     handleKeyDown(event) {
@@ -54,7 +73,9 @@ export default class CustomDropdown extends LightningElement {
     selectOption(event) {
         event.stopPropagation();
         const selectedValue = event.currentTarget.dataset.value;
+        this._value = selectedValue;
         this.isOpen = false;
+        this.searchQuery = '';
 
         // Fire custom change event matching standard LWC/DOM structures
         this.dispatchEvent(new CustomEvent('change', {
@@ -63,6 +84,11 @@ export default class CustomDropdown extends LightningElement {
                 name: this.name
             }
         }));
+    }
+
+    handleSearchInput(event) {
+        event.stopPropagation();
+        this.searchQuery = event.target.value;
     }
 
     get formattedOptions() {
@@ -77,6 +103,15 @@ export default class CustomDropdown extends LightningElement {
                 class: isSelected ? 'dropdown-option selected-option' : 'dropdown-option'
             };
         });
+    }
+
+    get filteredOptions() {
+        const options = this.formattedOptions;
+        if (!this.allowSearch || !this.searchQuery) {
+            return options;
+        }
+        const query = this.searchQuery.toLowerCase();
+        return options.filter(opt => String(opt.label).toLowerCase().includes(query));
     }
 
     get selectedLabel() {

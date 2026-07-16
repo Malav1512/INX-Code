@@ -18,11 +18,21 @@
                         <div class="category-card slds-p-around_medium">
                             <h2 class="category-title">CATEGORIES</h2>
                             <ul class="category-list">
-                                <li class="category-item active">All Results <span class="count">12</span></li>
-                                <li class="category-item">Customers <span class="count">3</span></li>
-                                <li class="category-item">Servers <span class="count">2</span></li>
-                                <li class="category-item">Tickets <span class="count">4</span></li>
-                                <li class="category-item">Knowledge Base <span class="count">3</span></li>
+                                <li class={allClass} data-category="all" onclick={handleCategoryClick}>
+                                    All Results <span class="count">{totalResults}</span>
+                                </li>
+                                <li class={customersClass} data-category="customers" onclick={handleCategoryClick}>
+                                    Customers <span class="count">{customerResults.length}</span>
+                                </li>
+                                <li class={serversClass} data-category="servers" onclick={handleCategoryClick}>
+                                    Servers <span class="count">{serverResults.length}</span>
+                                </li>
+                                <li class={ticketsClass} data-category="tickets" onclick={handleCategoryClick}>
+                                    Tickets <span class="count">{ticketResults.length}</span>
+                                </li>
+                                <li class={kbClass} data-category="kb" onclick={handleCategoryClick}>
+                                    Knowledge Base <span class="count">{kbResults.length}</span>
+                                </li>
                             </ul>
                         </div>
                     </aside>
@@ -30,53 +40,107 @@
                     <!-- 3. Right Column: Result Items -->
                     <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-4">
                         
-                        <!-- Customer Results -->
-                        <div class="result-section slds-m-bottom_large">
-                            <h3 class="section-title">Customers</h3>
-                            <template for:each={customerResults} for:item="res">
-                                <div key={res.id} class="result-card slds-m-bottom_small">
-                                    <div class="slds-grid slds-grid_vertical-align-center">
-                                        <lightning-icon icon-name="standard:account" size="small" class="slds-m-right_medium icon-brand"></lightning-icon>
-                                        <div>
-                                            <p class="result-name text-link">{res.name}</p>
-                                            <p class="result-sub">Location: {res.location} | Active Servers: {res.servers}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </template>
-                        </div>
+                        <!-- Loading State -->
+                        <template if:true={isLoading}>
+                            <div class="loading-container slds-p-around_xx-large slds-text-align_center">
+                                <lightning-spinner alternative-text="Searching..." size="medium" variant="brand"></lightning-spinner>
+                                <p class="slds-m-top_medium">Searching for "{searchKey}"...</p>
+                            </div>
+                        </template>
 
-                        <!-- Ticket Results -->
-                        <div class="result-section slds-m-bottom_large">
-                            <h3 class="section-title">Support Tickets</h3>
-                            <template for:each={ticketResults} for:item="res">
-                                <div key={res.id} class="result-card slds-m-bottom_small">
-                                    <div class="slds-grid slds-grid_vertical-align-center">
-                                        <lightning-icon icon-name="standard:case" size="small" class="slds-m-right_medium icon-orange"></lightning-icon>
-                                        <div>
-                                            <p class="result-name text-link">{res.subject}</p>
-                                            <p class="result-sub">Case #{res.caseNo} | Status: {res.status} | Priority: {res.priority}</p>
-                                        </div>
+                        <!-- Results List -->
+                        <template if:false={isLoading}>
+                            <template if:true={hasResults}>
+                                
+                                <!-- Customer Results -->
+                                <template if:true={showCustomerSection}>
+                                    <div class="result-section slds-m-bottom_large">
+                                        <h3 class="section-title">Customers</h3>
+                                        <template for:each={customerResults} for:item="res">
+                                            <div key={res.id} class="result-card slds-m-bottom_small">
+                                                <div class="slds-grid slds-grid_vertical-align-center">
+                                                    <lightning-icon icon-name="standard:account" size="small" class="slds-m-right_medium icon-brand"></lightning-icon>
+                                                    <div>
+                                                        <p class="result-name text-link" data-id={res.id} data-type="Customer" onclick={handleResultClick}>{res.name}</p>
+                                                        <p class="result-sub">
+                                                            {res.location}
+                                                            <template if:true={res.servers}> | {res.servers}</template>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
                                     </div>
-                                </div>
-                            </template>
-                        </div>
+                                </template>
 
-                        <!-- Knowledge Base -->
-                        <div class="result-section slds-m-bottom_large">
-                            <h3 class="section-title">Knowledge Base</h3>
-                            <template for:each={kbResults} for:item="res">
-                                <div key={res.id} class="result-card slds-m-bottom_small">
-                                    <div class="slds-grid slds-grid_vertical-align-center">
-                                        <lightning-icon icon-name="standard:knowledge" size="small" class="slds-m-right_medium icon-blue"></lightning-icon>
-                                        <div>
-                                            <p class="result-name text-link">{res.title}</p>
-                                            <p class="result-sub">{res.snippet}</p>
-                                        </div>
+                                <!-- Server Results -->
+                                <template if:true={showServerSection}>
+                                    <div class="result-section slds-m-bottom_large">
+                                        <h3 class="section-title">Servers</h3>
+                                        <template for:each={serverResults} for:item="res">
+                                            <div key={res.id} class="result-card slds-m-bottom_small">
+                                                <div class="slds-grid slds-grid_vertical-align-center">
+                                                    <lightning-icon icon-name="standard:asset_relationship" size="small" class="slds-m-right_medium icon-brand"></lightning-icon>
+                                                    <div>
+                                                        <p class="result-name text-link" data-id={res.id} data-type={res.resultType} data-account-id={res.customerId} onclick={handleResultClick}>{res.name}</p>
+                                                        <p class="result-sub">
+                                                            {res.serial}
+                                                            <template if:true={res.customer}> | {res.customer}</template>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
                                     </div>
+                                </template>
+
+                                <!-- Ticket Results -->
+                                <template if:true={showTicketSection}>
+                                    <div class="result-section slds-m-bottom_large">
+                                        <h3 class="section-title">Support Tickets</h3>
+                                        <template for:each={ticketResults} for:item="res">
+                                            <div key={res.id} class="result-card slds-m-bottom_small">
+                                                <div class="slds-grid slds-grid_vertical-align-center">
+                                                    <lightning-icon icon-name="standard:case" size="small" class="slds-m-right_medium icon-orange"></lightning-icon>
+                                                    <div>
+                                                        <p class="result-name text-link" data-id={res.id} data-type="Case" onclick={handleResultClick}>{res.subject}</p>
+                                                        <p class="result-sub">Case #{res.caseNo} | Status: {res.status}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+
+                                <!-- Knowledge Base -->
+                                <template if:true={showKbSection}>
+                                    <div class="result-section slds-m-bottom_large">
+                                        <h3 class="section-title">Knowledge Base</h3>
+                                        <template for:each={kbResults} for:item="res">
+                                            <div key={res.id} class="result-card slds-m-bottom_small">
+                                                <div class="slds-grid slds-grid_vertical-align-center">
+                                                    <lightning-icon icon-name="standard:knowledge" size="small" class="slds-m-right_medium icon-blue"></lightning-icon>
+                                                    <div>
+                                                        <p class="result-name text-link" data-id={res.id} data-type="Knowledge" onclick={handleResultClick}>{res.title}</p>
+                                                        <p class="result-sub">{res.snippet}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+
+                            </template>
+
+                            <!-- Empty State -->
+                            <template if:false={hasResults}>
+                                <div class="empty-state-card slds-p-around_xx-large slds-text-align_center">
+                                    <lightning-icon icon-name="utility:search" size="large" class="empty-icon"></lightning-icon>
+                                    <h2 class="empty-title slds-m-top_medium">No Results Found</h2>
+                                    <p class="empty-description">We couldn't find any results matching "{searchKey}". Please try searching for another term.</p>
                                 </div>
                             </template>
-                        </div>
+                        </template>
 
                     </div>
                 </div>

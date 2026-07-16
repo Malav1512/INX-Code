@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Layout_Type__c</fullName>
+    <externalId>false</externalId>
     <label>Layout Type</label>
+    <length>100</length>
     <required>false</required>
     <trackTrending>false</trackTrending>
     <type>Text</type>
-    <length>100</length>
+    <unique>false</unique>
 </CustomField>

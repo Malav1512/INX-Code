@@ -18,6 +18,7 @@ IF(AND(ISPICKVAL(Region__c , &quot;NA&quot;), Owner.Id = &quot;00515000006YKAV&q
     <required>false</required>
     <scale>0</scale>
     <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
     <type>Number</type>
     <unique>false</unique>
 </CustomField>

@@ -62,8 +62,8 @@
 
 .accordion-row-item {
     border-bottom: 1px solid #0000001a;
-    padding-bottom: 16px;
-    margin-bottom: 8px;
+    /*padding-bottom: 16px;
+    margin-bottom: 8px;*/
 }
 
 .accordion-row-item:last-child {

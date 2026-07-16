@@ -6,33 +6,68 @@
                 <!-- 1. Header Section -->
 
                     <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_large slds-grid_align-spread">
+                        <lightning-layout>
+                            <lightning-layout-item>
+                        <button class="btn-back slds-m-right_medium" onclick={handleBackToReports}
+                            title="Back to Reports">
+                            <svg class="icon-arrow" viewBox="0 0 24 24">
+                                <path fill="currentColor"
+                                    d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+                            </svg>
+                        </button>
+                            </lightning-layout-item>
+                            <lightning-layout-item>
                         <div>
                             <p class="report-breadcrumb">Report: {reportType}</p>
                             <h1 class="report-title">{reportName}</h1>
                         </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
                         <div class="slds-grid slds-grid_vertical-align-center header-action-bar">
                             <!-- Figma Header Buttons -->
-                            <button class="btn-ghost slds-m-right_x-small" onclick={handleEdit}>
-                                <lightning-icon icon-name="utility:edit" size="xx-small" class="slds-m-right_xx-small btn-icon"></lightning-icon>
-                                Enable Field Editing
-                            </button>
-                            <button class="icon-btn slds-m-right_x-small" onclick={handleSearchToggle} title="Search">
-                                <lightning-icon icon-name="utility:search" size="xx-small"></lightning-icon>
-                            </button>
-                            <button class="icon-btn slds-m-right_x-small" onclick={handleFilterToggle} title="Filters">
-                                <lightning-icon icon-name="utility:filterList" size="xx-small"></lightning-icon>
-                            </button>
+                            <div class="filter-button-wrapper slds-m-right_x-small">
+                                <button class="icon-btn" onclick={handleFilterToggle} title="Filters">
+                                    <lightning-icon icon-name="utility:filterList" size="xx-small"></lightning-icon>
+                                </button>
+                                <template if:true={showFilters}>
+                                    <div class="filter-popover slds-popover slds-nubbin_top-right" role="dialog" onclick={handlePopoverClick}>
+                                        <div class="slds-popover__body">
+                                            <div class="filter-header slds-grid slds-grid_align-spread slds-m-bottom_small">
+                                                <h4>Filters</h4>
+                                                <a href="javascript:void(0);" class="clear-filters-link" onclick={clearFilters}>Clear All</a>
+                                            </div>
+                                            <div if:true={showStatusFilter} class="slds-m-bottom_small">
+                                                <c-custom-dropdown options={statusOptions} value={statusValue} 
+                                                    onchange={handleStatusChange} placeholder="All Status"></c-custom-dropdown>
+                                            </div>
+
+                                            <div if:true={showPriorityFilter} class="slds-m-bottom_small">
+                                                <c-custom-dropdown options={priorityOptions} value={priorityValue} name="priority"
+                                                    onchange={handlePriorityChange} placeholder="All Priority"></c-custom-dropdown>
+                                            </div>
+                                            <div class="slds-m-bottom_small">
+                                                 <div class="search-container-real">
+                                                    <lightning-icon icon-name="utility:search" size="xx-small"
+                                                        class="slds-m-right_small search-icon-inside"></lightning-icon>
+                                                    <input type="text" placeholder="Search..." class="search-input-real" value={searchValue}
+                                                        oninput={handleSearchChange}>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
                             <button class="icon-btn" onclick={handleRefresh} title="Refresh">
                                 <lightning-icon icon-name="utility:refresh" size="xx-small"></lightning-icon>
                             </button>
-                            <button type="button" class="btn-ghost slds-m-left_x-small" onclick={handleExportDoc} title="Export to Doc">
+                            <button if:false={showTicketReport} type="button" class="btn-ghost slds-m-left_x-small" onclick={handleExportDoc} title="Export to Doc">
                                 <lightning-icon icon-name="utility:download" size="xx-small" class="slds-m-right_xx-small btn-icon"></lightning-icon>
                                 Export Doc
                             </button>
                         </div>
                     </div>
               
-
+                <template if:false={showTicketReport}>
                 <!-- 2. Chart Section -->
                 <template if:true={isChartAvailable}>
                     <div class="chart-card slds-p-around_large slds-m-bottom_medium">
@@ -55,83 +90,91 @@
 
                 <!-- 3. Grouped Table Section -->
                 <div class="table-card">
-                    <div class="slds-scrollable_x">
-                        <table class="report-table">
-                            <thead>
-                                <tr>
-                                    <th class="w-40"><input type="checkbox" onchange={handleSelectAll} checked={isAllSelected}></th>
-                                    <template for:each={columnsWithSort} for:item="col">
-                                        <th key={col.fieldName} onclick={handleSort} data-field={col.fieldName} class="sortable-header">
-                                            <span class="slds-m-right_xx-small">{col.label}</span>
-                                            <lightning-icon icon-name={col.sortIcon} size="xx-small" class={col.sortIconClass}></lightning-icon>
-                                        </th>
-                                    </template>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <template for:each={groupedReportData} for:item="group">
-                                    <!-- Group Header -->
-                                    <tr class="group-header" key={group.id} onclick={toggleGroupCollapse} data-status={group.status} style="cursor: pointer;">
-                                        <td colspan={colspanCount}>
-                                            <lightning-icon icon-name={group.chevronIcon} size="xx-small" class="slds-m-right_xx-small group-chevron"></lightning-icon>
-                                            <span class="group-name">{group.displayName}</span>
-                                        </td>
+                    <template if:true={totalRowCount}>
+                        <div class="slds-scrollable_x">
+                            <table class="report-table">
+                                <thead>
+                                    <tr>
+                                        <th class="w-40"><input type="checkbox" onchange={handleSelectAll} checked={isAllSelected}></th>
+                                        <template for:each={columnsWithSort} for:item="col">
+                                            <th key={col.fieldName} onclick={handleSort} data-field={col.fieldName} class="sortable-header">
+                                                <span class="slds-m-right_xx-small">{col.label}</span>
+                                                <lightning-icon icon-name={col.sortIcon} size="xx-small" class={col.sortIconClass}></lightning-icon>
+                                            </th>
+                                        </template>
                                     </tr>
- 
-                                    <!-- Group Rows (Detail Rows Toggle) -->
-                                    <template if:true={group.isRowsVisible}>
-                                        <template for:each={group.rows} for:item="row">
-                                            <tr key={row.id}>
-                                                <td><input type="checkbox" checked={row.isSelected} onchange={handleRowSelect} data-id={row.id}></td>
-                                                <template for:each={row.cells} for:item="cell">
-                                                    <td key={cell.key} class={cell.class}>
-                                                        <template if:true={cell.isBoolean}>
-                                                            <template if:true={cell.booleanValue}>
-                                                                <div class="check-icon-wrapper">
-                                                                    <lightning-icon icon-name="utility:check" size="xx-small" class="check-icon"></lightning-icon>
-                                                                </div>
+                                </thead>
+                                <tbody>
+                                    <template for:each={groupedReportData} for:item="group">
+                                        <!-- Group Header -->
+                                        <tr class="group-header" key={group.id} onclick={toggleGroupCollapse} data-status={group.status} style="cursor: pointer;">
+                                            <td colspan={colspanCount}>
+                                                <lightning-icon icon-name={group.chevronIcon} size="xx-small" class="slds-m-right_xx-small group-chevron"></lightning-icon>
+                                                <span class="group-name">{group.displayName}</span>
+                                            </td>
+                                        </tr>
+                                        
+                                        <!-- Group Rows (Detail Rows Toggle) -->
+                                        <template if:true={group.isRowsVisible}>
+                                            <template for:each={group.rows} for:item="row">
+                                                <tr key={row.id}>
+                                                    <td><input type="checkbox" checked={row.isSelected} onchange={handleRowSelect} data-id={row.id}></td>
+                                                    <template for:each={row.cells} for:item="cell">
+                                                        <td key={cell.key} class={cell.class}>
+                                                            <template if:true={cell.isBoolean}>
+                                                                <template if:true={cell.booleanValue}>
+                                                                    <div class="check-icon-wrapper">
+    <span class="check-mark">✓</span>
+</div>
+                                                                </template>
+                                                                <template if:false={cell.booleanValue}>
+                                                                    <span class="muted-text">-</span>
+                                                                </template>
                                                             </template>
-                                                            <template if:false={cell.booleanValue}>
-                                                                <span class="muted-text">-</span>
+                                                            <template if:false={cell.isBoolean}>
+                                                                <template if:true={cell.isDash}>
+                                                                    <span class="muted-text">-</span>
+                                                                </template>
+                                                                <template if:false={cell.isDash}>
+                                                                    <span onclick={handleCellClick} data-value={cell.value} data-class={cell.class}>{cell.value}</span>
+                                                                </template>
                                                             </template>
-                                                        </template>
-                                                        <template if:false={cell.isBoolean}>
-                                                            <template if:true={cell.isDash}>
-                                                                <span class="muted-text">-</span>
-                                                            </template>
-                                                            <template if:false={cell.isDash}>
-                                                                <span onclick={handleCellClick} data-value={cell.value} data-class={cell.class}>{cell.value}</span>
-                                                            </template>
-                                                        </template>
-                                                    </td>
-                                                </template>
+                                                        </td>
+                                                    </template>
+                                                </tr>
+                                            </template>
+                                        </template>
+                                        
+                                        <!-- Subtotal Row -->
+                                        <template if:true={group.isSubtotalVisible}>
+                                            <tr class="subtotal-row" key={group.id}>
+                                                <td colspan="1"></td>
+                                                <td colspan={subtotalColspan} class="subtotal-cell">
+                                                    <span class="subtotal-label">Subtotal</span>
+                                                    <span class="subtotal-val">{group.count} records</span>
+                                                </td>
                                             </tr>
                                         </template>
                                     </template>
- 
-                                    <!-- Subtotal Row -->
-                                    <template if:true={group.isSubtotalVisible}>
-                                        <tr class="subtotal-row" key={group.id}>
-                                            <td colspan="1"></td>
-                                            <td colspan={subtotalColspan} class="subtotal-cell">
-                                                <span class="subtotal-label">Subtotal</span>
-                                                <span class="subtotal-val">{group.count} records</span>
+                                    
+                                    <!-- Grand Total Row -->
+                                    <template if:true={showGrandTotal}>
+                                        <tr class="grand-total-row">
+                                            <td colspan={colspanCount} class="grand-total-cell">
+                                                <span class="grand-label">Grand Total ({totalRowCount} records)</span>
                                             </td>
                                         </tr>
                                     </template>
-                                </template>
- 
-                                <!-- Grand Total Row -->
-                                <template if:true={showGrandTotal}>
-                                    <tr class="grand-total-row">
-                                        <td colspan={colspanCount} class="grand-total-cell">
-                                            <span class="grand-label">Grand Total ({totalRowCount} records)</span>
-                                        </td>
-                                    </tr>
-                                </template>
-                            </tbody>
-                        </table>
-                    </div>
+                                </tbody>
+                            </table>
+                        </div>
+                    </template>
+                    <template if:false={totalRowCount}>
+                        <div class="empty-state-container slds-p-around_xx-large slds-text-align_center">
+                            <h3 class="empty-title slds-m-top_medium">No data in report</h3>
+                            <p class="empty-desc slds-m-top_x-small">There are no records to display for this report.</p>
+                        </div>
+                    </template>
 
                     <!-- 4. Footer Toggles (Nested in Card) -->
                     <div class="report-card-footer slds-p-around_medium">
@@ -167,6 +210,10 @@
                         </div>
                     </div>
                 </div>
+                </template>
+                <template if:true={showTicketReport}>
+                    <c-customer-ticket-report report-id={reportId} report-name={reportName} status-filter={caseStatusFilter} priority-filter={casePriorityFilter}></c-customer-ticket-report>
+                </template>
             </div>
         </main>
     </div>

@@ -7,7 +7,8 @@ import cloneArticle from '@salesforce/apex/CMSContentController.cloneArticle';
 import reorderArticles from '@salesforce/apex/CMSContentController.reorderArticles';
 import getPartnerUsers from '@salesforce/apex/CMSContentController.getPartnerUsers';
 import getPublicFileUrl from '@salesforce/apex/CMSContentController.getPublicFileUrl';
-import { FEATURE_ICON_OPTIONS, resolveFeatureIconLabel, resolveFeatureIconUrl } from 'c/featureIcons';
+import getPublicFileDetails from '@salesforce/apex/CMSContentController.getPublicFileDetails';
+import { FEATURE_ICON_OPTIONS, resolveFeatureIconLabel, resolveFeatureIconUrl, resolveFeatureIconKey } from 'c/featureIcons';
 
 export default class KnowledgeContentManager extends LightningElement {
     currentUserId = USER_ID;
@@ -94,20 +95,35 @@ export default class KnowledgeContentManager extends LightningElement {
     }
 
     get showReleaseDateField() {
-        return this.isVideoLayout;
+        return this.isVideoLayout && !this.selectedSubCategoryId;
     }
 
     get showMediaTab() {
         const type = this.currentLayoutType;
+        if (type === 'videos') {
+            return !this.selectedSubCategoryId;
+        }
+        if (type === 'downloads') {
+            return !this.modalData.Is_Quick_Link__c;
+        }
         return type !== 'faqs' && type !== 'policies' && type !== 'feature-descriptions';
     }
 
     get showVersioningTab() {
+        return this.currentLayoutType === 'downloads' && !this.modalData.Is_Quick_Link__c;
+    }
+
+    get showAddSubSubcategoryToggle() {
         return this.currentLayoutType === 'downloads';
     }
 
+    get isAddSubSubcategoryDisabled() {
+        return !this.selectedSubCategoryId;
+    }
+
+    // CHANGE 2: Videos now shows the Feature Icon / Custom Icon URL / Preview block
     get showFeatureIconField() {
-        return this.currentLayoutType === 'feature-descriptions';
+        return this.currentLayoutType === 'feature-descriptions' || this.isVideoLayout;
     }
 
     get showRichTextBody() {
@@ -135,8 +151,9 @@ export default class KnowledgeContentManager extends LightningElement {
         return !this.isPoliciesLayout && !this.isFaqLayout && !this.isVideoLayout && !this.isDownloadsLayout && !this.isFeatureDescriptionsLayout && !this.isUserManualLayout;
     }
 
+    // CHANGE 1: Videos now shows the Sub Category dropdown
     get showSubCategoryField() {
-        return !this.isFaqLayout && !this.isPoliciesLayout && !this.isVideoLayout && !this.isUserManualLayout;
+        return !this.isFaqLayout && !this.isPoliciesLayout && !this.isUserManualLayout;
     }
 
     get showSearchKeywordsField() {
@@ -145,6 +162,10 @@ export default class KnowledgeContentManager extends LightningElement {
 
     get showVersionField() {
         return !this.isDownloadsLayout;
+    }
+
+    get showFileSizeField() {
+        return !!this.modalData.File_Size__c;
     }
 
     get showDownloadButtonLabelField() {
@@ -160,13 +181,18 @@ export default class KnowledgeContentManager extends LightningElement {
     }
 
     get publishToggleClass() {
-        return this.isFaqLayout 
-            ? 'slds-col slds-size_1-of-2 slds-m-bottom_small' 
-            : 'slds-col slds-size_1-of-2 slds-m-bottom_small slds-p-top_large';
+        return this.showVisibilityRolesField 
+            ? 'slds-col slds-size_1-of-2 slds-m-bottom_small slds-p-top_large' 
+            : 'slds-col slds-size_1-of-2 slds-m-bottom_small';
     }
 
     get showSubDocumentsTab() {
-        return this.currentLayoutType === 'feature-descriptions';
+        return this.currentLayoutType === 'feature-descriptions' || 
+            (this.currentLayoutType === 'downloads' && !!this.modalData.Is_Quick_Link__c);
+    }
+
+    get showSubVideosTab() {
+        return this.currentLayoutType === 'videos' && !!this.selectedSubCategoryId;
     }
 
     get showVideoFields() {
@@ -520,7 +546,8 @@ export default class KnowledgeContentManager extends LightningElement {
             Category__c: this.selectedParentCategoryId,
             Item_Type__c: defaultItemType,
             Search_Keywords__c: '',
-            Icon__c: layout === 'feature-descriptions' ? 'general' : '',
+            // CHANGE 3: default Icon__c to 'general' for Videos too
+            Icon__c: (layout === 'feature-descriptions' || layout === 'videos') ? 'general' : '',
             Thumbnail_URL__c: '',
             Video_URL__c: '',
             File_URL__c: '',
@@ -553,7 +580,8 @@ export default class KnowledgeContentManager extends LightningElement {
         if (originalArticle) {
             this.modalData = {
                 ...originalArticle,
-                Icon__c: originalArticle.Icon__c || (this.currentLayoutType === 'feature-descriptions' ? 'general' : '')
+                // CHANGE 4: fallback Icon__c to 'general' for Videos too
+                Icon__c: originalArticle.Icon__c || ((this.currentLayoutType === 'feature-descriptions' || this.isVideoLayout) ? 'general' : '')
             };
             const catId = this.modalData.Category__c;
             const currentCat = this.categories.find(c => c.Id === catId);
@@ -615,18 +643,41 @@ export default class KnowledgeContentManager extends LightningElement {
 
     handleInputChange(event) {
         const field = event.target.dataset.field;
-        this.modalData = { ...this.modalData, [field]: event.target.value };
+        const val = event.detail !== undefined && event.detail.value !== undefined ? event.detail.value : event.target.value;
+        this.modalData = { ...this.modalData, [field]: val };
     }
 
     handleParentCategoryChange(event) {
         this.selectedParentCategoryId = event.target.value;
         this.selectedSubCategoryId = '';
-        this.modalData.Category__c = this.selectedParentCategoryId;
+        this.modalData = { ...this.modalData, Category__c: this.selectedParentCategoryId, Is_Quick_Link__c: false };
+        if (this.isVideoLayout) {
+            const categoryRec = this.categories.find(c => c.Id === this.selectedParentCategoryId);
+            if (categoryRec) {
+                const iconKey = resolveFeatureIconKey(categoryRec.Name);
+                if (iconKey) {
+                    this.modalData.Icon__c = iconKey;
+                }
+            }
+        }
     }
 
     handleSubCategoryChange(event) {
         this.selectedSubCategoryId = event.target.value;
         this.modalData.Category__c = this.selectedSubCategoryId || this.selectedParentCategoryId;
+        if (!this.selectedSubCategoryId) {
+            this.modalData = { ...this.modalData, Is_Quick_Link__c: false };
+        }
+        if (this.isVideoLayout) {
+            const selectedCatId = this.selectedSubCategoryId || this.selectedParentCategoryId;
+            const categoryRec = this.categories.find(c => c.Id === selectedCatId);
+            if (categoryRec) {
+                const iconKey = resolveFeatureIconKey(categoryRec.Name);
+                if (iconKey) {
+                    this.modalData.Icon__c = iconKey;
+                }
+            }
+        }
     }
 
     handleContentChange(event) {
@@ -653,13 +704,44 @@ export default class KnowledgeContentManager extends LightningElement {
         }
     }
 
-    handleFileUploadFinished(event) {
+    handleIconUploadFinished(event) {
         const uploadedFiles = event.detail.files;
         if (uploadedFiles && uploadedFiles.length > 0) {
             const docId = uploadedFiles[0].documentId;
             getPublicFileUrl({ contentDocumentId: docId })
                 .then(publicUrl => {
-                    this.modalData = { ...this.modalData, File_URL__c: publicUrl };
+                    this.modalData = { ...this.modalData, Icon__c: publicUrl };
+                    this.showToast('Success', 'Custom icon uploaded and public link generated', 'success');
+                })
+                .catch(error => {
+                    this.showToast('Error', 'Failed to generate public link: ' + error.body.message, 'error');
+                });
+        }
+    }
+
+    handleFileUploadFinished(event) {
+        const uploadedFiles = event.detail.files;
+        if (uploadedFiles && uploadedFiles.length > 0) {
+            const docId = uploadedFiles[0].documentId;
+            getPublicFileDetails({ contentDocumentId: docId })
+                .then(result => {
+                    const publicUrl = result.url;
+                    const sizeInBytes = result.size;
+                    let sizeStr = '';
+                    if (sizeInBytes) {
+                        const mb = sizeInBytes / (1024 * 1024);
+                        if (mb >= 1) {
+                            sizeStr = mb.toFixed(1) + ' MB';
+                        } else {
+                            const kb = sizeInBytes / 1024;
+                            sizeStr = kb.toFixed(1) + ' KB';
+                        }
+                    }
+                    this.modalData = { 
+                        ...this.modalData, 
+                        File_URL__c: publicUrl,
+                        File_Size__c: sizeStr
+                    };
                     this.showToast('Success', 'File uploaded and public link generated', 'success');
                 })
                 .catch(error => {
@@ -684,15 +766,17 @@ export default class KnowledgeContentManager extends LightningElement {
     }
 
     handleAddSubDoc() {
-        this.subDocuments = [
-            ...this.subDocuments,
-            {
-                id: Date.now().toString(),
-                title: '',
-                date: new Date().toISOString().substring(0, 10),
-                url: ''
-            }
-        ];
+        const newDoc = {
+            id: Date.now().toString(),
+            title: '',
+            url: ''
+        };
+        if (this.currentLayoutType === 'videos') {
+            newDoc.thumbnail = '';
+        } else {
+            newDoc.date = new Date().toISOString().substring(0, 10);
+        }
+        this.subDocuments = [...this.subDocuments, newDoc];
     }
 
     handleSubDocChange(event) {
@@ -730,6 +814,24 @@ export default class KnowledgeContentManager extends LightningElement {
         }
     }
 
+    handleSubDocThumbnailUploadFinished(event) {
+        const index = parseInt(event.target.dataset.index, 10);
+        const uploadedFiles = event.detail.files;
+        if (uploadedFiles && uploadedFiles.length > 0) {
+            const docId = uploadedFiles[0].documentId;
+            getPublicFileUrl({ contentDocumentId: docId })
+                .then(publicUrl => {
+                    let docs = [...this.subDocuments];
+                    docs[index] = { ...docs[index], thumbnail: publicUrl };
+                    this.subDocuments = docs;
+                    this.showToast('Success', 'Thumbnail uploaded and link populated', 'success');
+                })
+                .catch(error => {
+                    this.showToast('Error', 'Failed to generate public link: ' + error.body.message, 'error');
+                });
+        }
+    }
+
     closeModal() {
         this.isModalOpen = false;
     }
@@ -742,6 +844,22 @@ export default class KnowledgeContentManager extends LightningElement {
         if (!this.modalData.Category__c) {
             this.showToast('Warning', 'Category is required.', 'warning');
             return;
+        }
+
+        if (this.modalData.Title__c && this.modalData.Title__c.length > 255) {
+            this.showToast('Warning', 'Title cannot exceed 255 characters.', 'warning');
+            return;
+        }
+
+        if (this.currentLayoutType === 'policies') {
+            const existingArticle = this.articles.find(a => 
+                a.Category__c === this.modalData.Category__c && 
+                a.Id !== this.modalData.Id
+            );
+            if (existingArticle) {
+                this.showToast('Warning', 'Only one article is permitted per category for Policies.', 'warning');
+                return;
+            }
         }
 
         this.isSaving = true;
@@ -773,8 +891,8 @@ export default class KnowledgeContentManager extends LightningElement {
             toSave.Visibility_Role__c = 'All';
             toSave.Is_Quick_Link__c = false;
         } else if (layout === 'videos') {
+            // CHANGE 5: no longer clearing Icon__c, so the selected/uploaded icon actually persists
             toSave.Content__c = '';
-            toSave.Icon__c = '';
             toSave.File_URL__c = '';
             toSave.External_Link__c = '';
             toSave.Version__c = '';
@@ -783,9 +901,28 @@ export default class KnowledgeContentManager extends LightningElement {
             toSave.Download_Label__c = '';
             toSave.Secondary_Action_Label__c = '';
             toSave.Secondary_Action_URL__c = '';
+            if (this.selectedSubCategoryId) {
+                toSave.Additional_Files__c = JSON.stringify(this.subDocuments);
+                toSave.Video_URL__c = '';
+                toSave.Thumbnail_URL__c = '';
+            } else {
+                toSave.Additional_Files__c = '';
+            }
         } else if (layout === 'downloads') {
             toSave.Icon__c = '';
             toSave.Video_URL__c = '';
+            if (toSave.Is_Quick_Link__c) {
+                toSave.Additional_Files__c = JSON.stringify(this.subDocuments);
+                toSave.File_URL__c = '';
+                toSave.File_Size__c = '';
+                toSave.File_Type__c = '';
+                toSave.Version__c = '';
+                toSave.Download_Label__c = '';
+                toSave.Secondary_Action_Label__c = '';
+                toSave.Secondary_Action_URL__c = '';
+            } else {
+                toSave.Additional_Files__c = '';
+            }
         } else if (layout === 'user-manual') {
             toSave.Icon__c = '';
             toSave.Thumbnail_URL__c = '';

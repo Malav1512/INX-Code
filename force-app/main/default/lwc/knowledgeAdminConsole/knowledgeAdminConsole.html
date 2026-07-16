@@ -2,7 +2,8 @@
     <!-- Root Container -->
     <div class="admin-console-root">
         <!-- GLOBAL CMS HEADER -->
-        <header class="cms-header slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-p-horizontal_large">
+        <header
+            class="cms-header slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-p-horizontal_large">
             <!-- Left Side: Title & Branding -->
             <div class="slds-grid slds-grid_vertical-align-center branding-group">
                 <div class="logo-circle slds-m-right_small">
@@ -19,22 +20,15 @@
                 <!-- Global Search (CMS edit mode only) -->
                 <template if:false={isPreviewMode}>
                     <div class="search-input-box slds-m-right_medium">
-                        <lightning-input 
-                            type="search" 
-                            variant="label-hidden" 
-                            placeholder="Global search articles..." 
-                            value={globalSearchQuery} 
-                            onchange={handleGlobalSearch}>
+                        <lightning-input type="search" variant="label-hidden" placeholder="Global search articles..."
+                            value={globalSearchQuery} onchange={handleGlobalSearch}>
                         </lightning-input>
                     </div>
                 </template>
 
                 <!-- Preview Mode Switch -->
                 <button class={previewButtonClass} onclick={togglePreviewMode}>
-                    <lightning-icon 
-                        icon-name={previewIcon} 
-                        size="xx-small" 
-                        class="slds-m-right_xx-small inline-icon">
+                    <lightning-icon icon-name={previewIcon} size="xx-small" class="slds-m-right_xx-small inline-icon">
                     </lightning-icon>
                     {previewButtonLabel}
                 </button>
@@ -43,9 +37,7 @@
 
         <!-- Spinner for loading state -->
         <template if:true={isLoading}>
-            <div class="loading-state slds-align_absolute-center">
-                <lightning-spinner alternative-text="Loading CMS Workspace..." size="large"></lightning-spinner>
-            </div>
+            <c-page-loader alternative-text="Loading CMS Workspace..."></c-page-loader>
         </template>
 
         <template if:false={isLoading}>
@@ -53,7 +45,7 @@
             <template if:true={isPreviewMode}>
                 <div class="kb-page-wrapper slds-p-around_large">
                     <div class="slds-container_x-large slds-container_center content-center-1440">
-                        
+
                         <!-- Portal Logo & Header Box -->
                         <div class="kb-header-container slds-m-bottom_large">
                             <div class="kb-logo-box">
@@ -61,21 +53,25 @@
                             </div>
                             <div class="kb-header-text">
                                 <h1 class="kb-header-title">Knowledge Center Portal</h1>
-                                <p class="kb-header-subtitle">Access comprehensive resources, documentation, and support materials (LIVE PREVIEW)</p>
+                                <p class="kb-header-subtitle">Access comprehensive resources, documentation, and support
+                                    materials (LIVE PREVIEW)</p>
                             </div>
                         </div>
 
                         <!-- Emulated Horizontal Module Tab Cards -->
                         <div class="tabs-grid slds-grid slds-wrap slds-gutters_small slds-m-bottom_large">
                             <template for:each={previewModulesList} for:item="mod">
-                                <div key={mod.Id} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6 slds-m-bottom_small">
-                                    <div class={mod.cardClass} data-id={mod.API_Name__c} onclick={handlePreviewTabSelect}>
+                                <div key={mod.Id}
+                                    class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6 slds-m-bottom_small">
+                                    <div class={mod.cardClass} data-id={mod.API_Name__c}
+                                        onclick={handlePreviewTabSelect}>
                                         <div class={mod.iconCircleClass}>
                                             <template if:true={mod.isCustomIcon}>
                                                 <img src={mod.customIconUrl} class="custom-tab-icon" alt={mod.Name} />
                                             </template>
                                             <template if:false={mod.isCustomIcon}>
-                                                <lightning-icon icon-name={mod.Icon__c} size="small" class={mod.iconClass}></lightning-icon>
+                                                <lightning-icon icon-name={mod.Icon__c} size="small"
+                                                    class={mod.iconClass}></lightning-icon>
                                             </template>
                                         </div>
                                         <div class="tab-label-box">
@@ -91,19 +87,15 @@
                         <div class="kb-content-card slds-m-bottom_large">
                             <!-- Feature Descriptions Pane -->
                             <template if:true={isPreviewFeatureDescriptionsTab}>
-                                <c-kb-feature-descriptions 
-                                    categories={previewActiveCategories} 
-                                    articles={previewActiveArticles}
-                                    pane-title={previewActiveModule.Name}
+                                <c-kb-feature-descriptions categories={previewActiveCategories}
+                                    articles={previewActiveArticles} pane-title={previewActiveModule.Name}
                                     pane-description={previewActiveModule.Description__c}>
                                 </c-kb-feature-descriptions>
                             </template>
 
                             <!-- Videos Pane -->
                             <template if:true={isPreviewVideosTab}>
-                                <c-kb-videos 
-                                    categories={previewActiveCategories} 
-                                    articles={previewActiveArticles}
+                                <c-kb-videos categories={previewActiveCategories} articles={previewActiveArticles}
                                     pane-title={previewActiveModule.Name}
                                     pane-description={previewActiveModule.Description__c}>
                                 </c-kb-videos>
@@ -111,9 +103,7 @@
 
                             <!-- FAQs Pane -->
                             <template if:true={isPreviewFAQsTab}>
-                                <c-kb-faqs 
-                                    categories={previewActiveCategories} 
-                                    articles={previewActiveArticles}
+                                <c-kb-faqs categories={previewActiveCategories} articles={previewActiveArticles}
                                     pane-title={previewActiveModule.Name}
                                     pane-description={previewActiveModule.Description__c}>
                                 </c-kb-faqs>
@@ -121,9 +111,7 @@
 
                             <!-- Downloads Pane -->
                             <template if:true={isPreviewDownloadsTab}>
-                                <c-kb-downloads 
-                                    categories={previewActiveCategories} 
-                                    articles={previewActiveArticles}
+                                <c-kb-downloads categories={previewActiveCategories} articles={previewActiveArticles}
                                     pane-title={previewActiveModule.Name}
                                     pane-description={previewActiveModule.Description__c}>
                                 </c-kb-downloads>
@@ -131,9 +119,7 @@
 
                             <!-- Policies Pane -->
                             <template if:true={isPreviewPoliciesTab}>
-                                <c-kb-policies 
-                                    categories={previewActiveCategories} 
-                                    articles={previewActiveArticles}
+                                <c-kb-policies categories={previewActiveCategories} articles={previewActiveArticles}
                                     pane-title={previewActiveModule.Name}
                                     pane-description={previewActiveModule.Description__c}>
                                 </c-kb-policies>
@@ -141,9 +127,7 @@
 
                             <!-- User Manual Pane -->
                             <template if:true={isPreviewUserManualTab}>
-                                <c-kb-user-manual 
-                                    categories={previewActiveCategories} 
-                                    articles={previewActiveArticles}
+                                <c-kb-user-manual categories={previewActiveCategories} articles={previewActiveArticles}
                                     pane-title={previewActiveModule.Name}
                                     pane-description={previewActiveModule.Description__c}>
                                 </c-kb-user-manual>
@@ -152,10 +136,8 @@
                             <!-- Custom Module Pane -->
                             <template if:true={isPreviewCustomTab}>
                                 <div class="slds-p-around_large">
-                                    <c-kb-feature-descriptions 
-                                        categories={previewActiveCategories} 
-                                        articles={previewActiveArticles}
-                                        pane-title={previewActiveModule.Name}
+                                    <c-kb-feature-descriptions categories={previewActiveCategories}
+                                        articles={previewActiveArticles} pane-title={previewActiveModule.Name}
                                         pane-description={previewActiveModule.Description__c}>
                                     </c-kb-feature-descriptions>
                                 </div>
@@ -176,13 +158,15 @@
                         <ul class="sidebar-nav">
                             <!-- Section: Configuration -->
                             <li class="nav-section-title">Workspace Configuration</li>
-                            
+
                             <li class={modulesSidebarClass} data-nav="modules" onclick={handleSidebarSelect}>
-                                <lightning-icon icon-name="utility:custom_apps" size="xx-small" class="sidebar-nav-icon"></lightning-icon>
+                                <lightning-icon icon-name="utility:custom_apps" size="xx-small"
+                                    class="sidebar-nav-icon"></lightning-icon>
                                 <span>Modules Setup</span>
                             </li>
                             <li class={updatesSidebarClass} data-nav="updates" onclick={handleSidebarSelect}>
-                                <lightning-icon icon-name="utility:announcement" size="xx-small" class="sidebar-nav-icon"></lightning-icon>
+                                <lightning-icon icon-name="utility:announcement" size="xx-small"
+                                    class="sidebar-nav-icon"></lightning-icon>
                                 <span>Announcements banner</span>
                             </li>
 
@@ -192,7 +176,13 @@
                             <li class="nav-section-title">Modules Content</li>
                             <template for:each={sidebarModules} for:item="mod">
                                 <li key={mod.Id} class={mod.navClass} data-nav={mod.Id} onclick={handleSidebarSelect}>
-                                    <lightning-icon icon-name={mod.Icon__c} size="xx-small" class="sidebar-nav-icon"></lightning-icon>
+                                    <template if:true={mod.isCustomIcon}>
+                                        <img src={mod.customIconUrl} class="sidebar-nav-icon" style="width: 16px; height: 16px; margin-right: 0.5rem;" alt={mod.Name} />
+                                    </template>
+                                    <template if:false={mod.isCustomIcon}>
+                                        <lightning-icon icon-name={mod.Icon__c} size="xx-small"
+                                            class="sidebar-nav-icon"></lightning-icon>
+                                    </template>
                                     <span>{mod.Name}</span>
                                     <template if:false={mod.Active__c}>
                                         <span class="inactive-nav-badge">hidden</span>
@@ -207,17 +197,16 @@
                         <!-- Search Results Intercept -->
                         <template if:true={isShowingSearchResults}>
                             <div class="search-results-panel slds-p-around_medium">
-                                <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
-                                    <h2 class="search-results-title">Global Search Results for "{globalSearchQuery}"</h2>
-                                    <lightning-button label="Clear Search" variant="neutral" onclick={clearGlobalSearch}></lightning-button>
+                                <div
+                                    class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
+                                    <h2 class="search-results-title">Global Search Results for "{globalSearchQuery}"
+                                    </h2>
+                                    <lightning-button label="Clear Search" variant="neutral"
+                                        onclick={clearGlobalSearch}></lightning-button>
                                 </div>
-                                <c-knowledge-content-manager 
-                                    module-id={selectedModuleIdForSearch}
-                                    layout-type={searchModuleLayoutType}
-                                    modules={modules}
-                                    categories={categories}
-                                    articles={searchResultsArticles}
-                                    onrefresh={refreshWorkspaceData}>
+                                <c-knowledge-content-manager module-id={selectedModuleIdForSearch}
+                                    layout-type={searchModuleLayoutType} modules={modules} categories={categories}
+                                    articles={searchResultsArticles} onrefresh={refreshWorkspaceData}>
                                 </c-knowledge-content-manager>
                             </div>
                         </template>
@@ -226,17 +215,13 @@
                         <template if:false={isShowingSearchResults}>
                             <!-- 1. Modules List setup -->
                             <template if:true={isNavModules}>
-                                <c-knowledge-module-manager 
-                                    modules={modules} 
-                                    onrefresh={refreshWorkspaceData}>
+                                <c-knowledge-module-manager modules={modules} onrefresh={refreshWorkspaceData}>
                                 </c-knowledge-module-manager>
                             </template>
 
                             <!-- 2. Updates setup -->
                             <template if:true={isNavUpdates}>
-                                <c-knowledge-update-manager 
-                                    updates={updates} 
-                                    onrefresh={refreshWorkspaceData}>
+                                <c-knowledge-update-manager updates={updates} onrefresh={refreshWorkspaceData}>
                                 </c-knowledge-update-manager>
                             </template>
 
@@ -246,14 +231,21 @@
                                     <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-start">
                                         <div class="slds-grid slds-grid_vertical-align-center">
                                             <div class="workspace-icon-box slds-m-right_medium">
-                                                <lightning-icon icon-name={activeModule.Icon__c} size="medium"></lightning-icon>
+                                                <template if:true={activeModule.isCustomIcon}>
+                                                    <img src={activeModule.customIconUrl} alt="Module Icon" style="width: 32px; height: 32px;" />
+                                                </template>
+                                                <template if:false={activeModule.isCustomIcon}>
+                                                    <lightning-icon icon-name={activeModule.Icon__c}
+                                                        size="medium"></lightning-icon>
+                                                </template>
                                             </div>
                                             <div>
                                                 <h2 class="workspace-module-name">{activeModule.Name} Workspace</h2>
                                                 <p class="workspace-module-desc">{activeModule.Description__c}</p>
                                                 <div class="slds-m-top_xx-small">
                                                     <span class="meta-tag">Layout: {activeModule.Layout_Type__c}</span>
-                                                    <span class="meta-tag slds-m-left_xx-small">Active: {activeModule.Active__c}</span>
+                                                    <span class="meta-tag slds-m-left_xx-small">Active:
+                                                        {activeModule.Active__c}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -261,20 +253,14 @@
                                 </div>
 
                                 <!-- Categories Management Subcomponent -->
-                                <c-knowledge-category-manager 
-                                    module-id={activeModule.Id}
-                                    categories={categories}
+                                <c-knowledge-category-manager module-id={activeModule.Id} categories={categories}
                                     onrefresh={refreshWorkspaceData}>
                                 </c-knowledge-category-manager>
 
                                 <!-- Content Management Subcomponent -->
-                                <c-knowledge-content-manager 
-                                    module-id={activeModule.Id}
-                                    layout-type={activeModule.Layout_Type__c}
-                                    modules={modules}
-                                    categories={categories}
-                                    articles={articles}
-                                    onrefresh={refreshWorkspaceData}>
+                                <c-knowledge-content-manager module-id={activeModule.Id}
+                                    layout-type={activeModule.Layout_Type__c} modules={modules} categories={categories}
+                                    articles={articles} onrefresh={refreshWorkspaceData}>
                                 </c-knowledge-content-manager>
                             </template>
                         </template>

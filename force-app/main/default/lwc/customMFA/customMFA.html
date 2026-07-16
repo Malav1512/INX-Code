@@ -1,0 +1,81 @@
+<template>
+    <!-- Builder Placeholder -->
+    <template if:true={checkIsBuilder}>
+        <div style="padding: 3rem 2rem; border: 2px dashed #e5e7eb; border-radius: 12px; text-align: center; background: #ffffff; color: #374151; font-family: sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,0.05); max-width: 420px; margin: 2rem auto;">
+            <div style="margin-bottom: 1.5rem; display: flex; justify-content: center;">
+                <img src={logoUrl} alt="Invixium" style="width: 55px; height: 55px; object-fit: contain;">
+            </div>
+            <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; color: #111827;">Two-Factor Authentication (MFA)</h2>
+            <p style="font-size: 0.9rem; color: #6b7280; line-height: 1.5; margin: 0 0 1.5rem 0;">This component is active. In Experience Builder design mode, it displays as a placeholder to prevent automated code dispatching.</p>
+            <div style="display: inline-block; font-size: 1.1rem; font-weight: 700; letter-spacing: 4px; color: #9ca3af; padding: 10px 20px; background-color: #f3f4f6; border-radius: 8px; border: 1px dashed #d1d5db;">000000</div>
+        </div>
+    </template>
+
+    <!-- Normal Live View -->
+    <template if:false={checkIsBuilder}>
+        <div class="particles-container" lwc:dom="manual"></div>
+        
+        <div class="login-wrapper slds-grid slds-grid_vertical slds-grid_vertical-align-center slds-grid_align-center">
+            <div class="login-card">
+                <!-- Brand Header -->
+                <div class="login-header slds-grid slds-grid_vertical slds-grid_vertical-align-center">
+                    <img src={logoUrl} alt="Invixium" class="brand-logo">
+                    <h1 class="portal-title">Two-Factor Authentication</h1>
+                    <p class="portal-subtitle">We have sent a verification code to your registered email address.</p>
+                </div>
+
+                <!-- Form -->
+                <div class="login-form">
+                    <template if:true={errorMessage}>
+                        <div class="error-msg slds-m-bottom_medium">{errorMessage}</div>
+                    </template>
+
+                    <template if:true={successMessage}>
+                        <div class="success-msg slds-m-bottom_medium">{successMessage}</div>
+                    </template>
+
+                    <div class="slds-form-element slds-m-bottom_large">
+                        <label class="input-label" for="otp-code">Verification Code</label>
+                        <div class="input-container">
+                            <input type="text" 
+                                   id="otp-code" 
+                                   placeholder="000000" 
+                                   class="custom-input-mfa"
+                                   maxlength="6"
+                                   value={otpCode} 
+                                   oninput={handleOtpChange}
+                                   pattern="[0-9]*"
+                                   inputmode="numeric">
+                        </div>
+                    </div>
+
+                    <button class="sign-in-btn slds-m-bottom_medium" onclick={handleVerify} disabled={isVerifying}>
+                        <template if:true={isVerifying}>Verifying...</template>
+                        <template if:false={isVerifying}>Verify Code</template>
+                    </button>
+
+                    <!-- Resend Email Section -->
+                    <div class="resend-container slds-m-bottom_medium">
+                        <template if:true={cooldownSeconds}>
+                            <span class="cooldown-text">Resend code in {cooldownSeconds}s</span>
+                        </template>
+                        <template if:false={cooldownSeconds}>
+                            <button class="resend-btn" onclick={handleResend} disabled={isSendingOtp}>
+                                <template if:true={isSendingOtp}>Sending...</template>
+                                <template if:false={isSendingOtp}>Resend Verification Code</template>
+                            </button>
+                        </template>
+                    </div>
+
+                    <!-- Back to Login Link -->
+                    <div class="slds-grid slds-grid_vertical slds-grid_vertical-align-center">
+                        <a href="javascript:void(0);" class="footer-link" onclick={handleBackToLogin}>
+                            <lightning-icon icon-name="utility:back" size="xx-small" class="link-icon"></lightning-icon>
+                            Back to Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

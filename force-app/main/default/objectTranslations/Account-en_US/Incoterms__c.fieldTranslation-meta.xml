@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Incoterms --></label>
+    <name>Incoterms__c</name>
+    <picklistValues>
+        <masterLabel>CIF DEST</masterLabel>
+        <translation><!-- CIF DEST --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DAP ORIGIN</masterLabel>
+        <translation><!-- DAP ORIGIN --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DDP</masterLabel>
+        <translation><!-- DDP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DESTINATION</masterLabel>
+        <translation><!-- DESTINATION --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>EXWORKS</masterLabel>
+        <translation><!-- EXWORKS --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

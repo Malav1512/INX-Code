@@ -1,4 +1,27 @@
 trigger CaseTrigger on Case (after insert, after update) {
+    // 1. Contact Activation Logic
+    Set<Id> contactIds = new Set<Id>();
+
+    if (Trigger.isInsert) {
+        for (Case c : Trigger.new) {
+            if (c.ContactId != null) {
+                contactIds.add(c.ContactId);
+            }
+        }
+    } else if (Trigger.isUpdate) {
+        for (Case c : Trigger.new) {
+            Case oldC = Trigger.oldMap.get(c.Id);
+            if (c.ContactId != null && c.ContactId != oldC.ContactId) {
+                contactIds.add(c.ContactId);
+            }
+        }
+    }
+
+    if (!contactIds.isEmpty()) {
+        ContactReferenceHelper.activateContacts(contactIds);
+    }
+
+    // 2. Portal Notification Logic
     List<Portal_Notification__c> newNotifs = new List<Portal_Notification__c>();
     
     List<Case> casesToNotifyInsert = new List<Case>();

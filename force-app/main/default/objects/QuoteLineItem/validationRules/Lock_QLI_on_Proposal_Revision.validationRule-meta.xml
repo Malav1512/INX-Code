@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lock_QLI_on_Proposal_Revision</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL(Quote.IPQ_Sub_Stage__c, &quot;Proposal Revision&quot;)</errorConditionFormula>
+    <errorMessage>This Quote is in Proposal Revision stage so No modification Is Allowed on Quote and Quote line Item</errorMessage>
+</ValidationRule>

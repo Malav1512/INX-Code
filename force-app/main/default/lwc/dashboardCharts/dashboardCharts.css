@@ -20,39 +20,15 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 19px;
 }
 
 .chart-title-icon {
     --sds-c-icon-color-foreground-default: #4b5563;
 }
 
-.year-dropdown-select {
-    padding: 5px 28px 5px 12px;
-    border: 1px solid #e5e7eb;
-    border-radius: 6px;
-    background-color: #fff;
-    color: #4b5563;
-    font-size: 13px;
-    font-weight: 500;
-    outline: none;
-    cursor: pointer;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 8px center;
-    background-size: 14px;
-    transition: all 0.2s ease;
-}
-
-.year-dropdown-select:hover {
-    border-color: #9ca3af;
-}
-
-.year-dropdown-select:focus {
-    border-color: #f43f5e;
-    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.1);
+.year-select-container {
+    width: 110px;
 }
 
 .no-data-container {
@@ -75,4 +51,20 @@
     font-weight: 500;
     margin-top: 8px;
     color: #4b5563;
+}
+
+/* --- Charts Grid and Column Spacing --- */
+.charts-grid {
+    gap: 16px;
+}
+
+.charts-grid .chart-col {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+@media (min-width: 64rem) {
+    .charts-grid .chart-col {
+        width: calc(50% - 8px);
+    }
 }

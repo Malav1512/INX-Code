@@ -407,6 +407,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>End Customer via Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Multi-SI %28RFP%29</fullName>
             <default>false</default>
         </values>
@@ -863,6 +867,10 @@
     </picklistValues>
     <picklistValues>
         <picklist>Payment_Terms__c</picklist>
+        <values>
+            <fullName>100%25 ADVANCE</fullName>
+            <default>false</default>
+        </values>
         <values>
             <fullName>50%2F50</fullName>
             <default>false</default>

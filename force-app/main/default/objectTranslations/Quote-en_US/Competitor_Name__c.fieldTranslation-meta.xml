@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Competitor Name --></label>
+    <name>Competitor_Name__c</name>
+    <picklistValues>
+        <masterLabel>HID</masterLabel>
+        <translation><!-- HID --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Idemian/Morpho</masterLabel>
+        <translation><!-- Idemian/Morpho --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Matrix</masterLabel>
+        <translation><!-- Matrix --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Nitgen</masterLabel>
+        <translation><!-- Nitgen --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Suprema</masterLabel>
+        <translation><!-- Suprema --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Virdi</masterLabel>
+        <translation><!-- Virdi --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ZK Techo</masterLabel>
+        <translation><!-- ZK Techo --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

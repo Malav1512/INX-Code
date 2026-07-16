@@ -2,6 +2,7 @@ import { LightningElement, track } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import { loadScript } from 'lightning/platformResourceLoader';
 import particlesjs from '@salesforce/resourceUrl/particlesjs';
+import INV_LOGO_LOGIN from '@salesforce/resourceUrl/invLogoLogin';
 import login from '@salesforce/apex/CustomLoginController.login';
 import forgotPassword from '@salesforce/apex/CustomLoginController.forgotPassword';
 
@@ -154,6 +155,10 @@ export default class CustomLogin extends NavigationMixin(LightningElement) {
         return this.isPasswordVisible ? 'utility:hide' : 'utility:preview';
     }
 
+    get logoUrl() {
+        return INV_LOGO_LOGIN;
+    }
+
     togglePasswordVisibility() {
         this.isPasswordVisible = !this.isPasswordVisible;
     }
@@ -171,17 +176,17 @@ export default class CustomLogin extends NavigationMixin(LightningElement) {
     handleLogin() {
         if (this.username && this.password) {
             // Including the site prefix '/partner' ensures the redirect lands on the correct community home
-            login({ username: this.username, password: this.password, startUrl: '/partner' })
+            login({ username: this.username, password: this.password, startUrl: ' ' })
                 .then((result) => {
                     if (result) {
                         window.location.href = result;
                     } else {
-                        this.errorMessage = 'Invalid username or password.';
+                        this.errorMessage = 'Invalid email or password.';
                     }
                 })
                 .catch((error) => {
-                    this.errorMessage = error.body ? error.body.message : 'An error occurred during login.';
                     console.error('Login error:', error);
+                    this.errorMessage = 'Invalid email or password.';
                 });
         } else {
             this.errorMessage = 'Please enter both username and password.';

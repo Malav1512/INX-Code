@@ -10,6 +10,7 @@
     background: #fff;
     border-radius: 12px;
     border: 1px solid #f0f0f0;
+    padding-bottom: 3.5rem;
 }
 
 .tips-card { background: #fff7ed; border: 1px solid #fed7aa; }
@@ -83,22 +84,58 @@
 .btn-cancel {
     background: #fff;
     border: 1px solid #e2e8f0;
-    color: #0f172a;
-    padding: 12px 24px;
+    padding: 8px 16px 8px 16px;
     border-radius: 8px;
-    font-weight: 800;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
+}
+
+.btn-cancel:hover {
+    background:#F6F6F6
 }
 
 .btn-submit {
     background: #ff6b35;
     border: none;
     color: #fff;
-    padding: 12px 32px;
+    padding: 8px 16px 8px 16px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 19.6px;
+    letter-spacing: 0px;
+    text-align: center;
     border-radius: 8px;
-    font-weight: 800;
     cursor: pointer;
     box-shadow: 0 4px 6px -1px rgba(255, 107, 53, 0.2);
+}
+
+.btn-submit:hover {
+    background: #D55A03;
+}
+
+/* Back Arrow Button */
+.btn-back {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #4B5563;
+    font-size: 14px;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s, color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-back:hover {
+    background-color: #F3F4F6;
+}
+.icon-arrow {
+    width: 20px;
+    height: 20px;
 }
 
 /* ─── End User Case Creation Custom Styles ─── */
@@ -223,44 +260,53 @@
 /* Actions */
 .eu-form-actions {
     border-top: 1px solid #F3F4F6;
-    padding-top: 20px;
 }
 
 .eu-btn-cancel {
     background-color: #FFFFFF;
     border: 1px solid #D1D5DB;
-    color: #374151;
+    color: #111827;
     font-size: 14px;
-    font-weight: 600;
-    padding: 10px 24px;
+    font-weight: 500;
+    padding: 8px 16px 8px 16px;
     border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.2s;
 }
 
 .eu-btn-cancel:hover {
-    background-color: #F9FAFB;
+    background-color: #F6F6F6;
 }
 
 .eu-btn-submit {
-    background-color: #FF5C00;
+    background-color: #ff6b35;
     color: #FFFFFF;
     border: none;
     font-size: 14px;
-    font-weight: 700;
-    padding: 10px 32px;
+    font-weight: 500;
+    padding: 8px 16px 8px 16px;
     border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
-    box-shadow: 0 4px 6px -1px rgba(255, 92, 0, 0.2);
 }
 
 .eu-btn-submit:hover {
-    background-color: #E05200;
+    background-color: #D55A03;
 }
 
 .eu-btn-submit:active {
     transform: translateY(1px);
+}
+
+.eu-btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.button-spinner {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
 }
 
 /* Sidebar Info Cards */
@@ -401,3 +447,117 @@
     color: #EF4444;
 }
 
+/* Validation Error Styles */
+.has-error {
+    border: 1px solid #EF4444 !important;
+    background-color: #FEF2F2 !important;
+}
+
+.error-text {
+    color: #EF4444;
+    font-size: 12px;
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+/* Custom Toast Notification styling */
+.custom-toast-container {
+    position: fixed;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    animation: slideDown 0.3s ease forwards;
+    width: 90%;
+    max-width: 450px;
+}
+
+.custom-toast {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.toast-success {
+    background-color: rgba(240, 253, 250, 0.95);
+    border-left: 6px solid #0f766e;
+    color: #0f766e;
+}
+
+.toast-success .custom-toast-title {
+    color: #0f766e;
+}
+
+.toast-error {
+    background-color: rgba(254, 242, 242, 0.95);
+    border-left: 6px solid #dc2626;
+    color: #991b1b;
+}
+
+.toast-error .custom-toast-title {
+    color: #991b1b;
+}
+
+.custom-toast-icon {
+    margin-right: 12px;
+}
+
+.custom-toast-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.custom-toast-title {
+    font-weight: 700;
+    font-size: 14.5px;
+}
+
+.custom-toast-message {
+    font-size: 13px;
+    color: #4b5563;
+    margin-top: 2px;
+}
+
+.custom-toast-close {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+    margin-left: 12px;
+    transition: color 0.2s;
+}
+
+.custom-toast-close:hover {
+    color: #374151;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translate(-50%, -40px);
+        opacity: 0;
+    }
+    to {
+        transform: translate(-50%, 0);
+        opacity: 1;
+    }
+}
+.spinner-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.6); /* Semi-transparent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}

@@ -1,5 +1,14 @@
 import { LightningElement, api, track } from 'lwc';
 
+const stripHtml = (html) => {
+    if (!html) return '';
+    return html.replace(/<[^>]+>/g, '')
+               .replace(/&nbsp;/g, ' ')
+               .replace(/&amp;/g, '&')
+               .replace(/&lt;/g, '<')
+               .replace(/&gt;/g, '>');
+};
+
 export default class KbDownloads extends LightningElement {
     @api categories = [];
     @api articles = [];
@@ -16,6 +25,7 @@ export default class KbDownloads extends LightningElement {
 
     @track downloadsSubTab = ''; // Active pill sub-tab
     @track expandedSections = {};
+    @track expandedSubSections = {};
     @track searchTerm = '';
     @track searchKey = '';
     @track isWhatsNewModalOpen = false;
@@ -27,33 +37,27 @@ export default class KbDownloads extends LightningElement {
 
     // ----- Pill Tabs -----
     get downloadsPills() {
-        const uniqueTypes = new Set();
-        this.articles.forEach(art => {
-            if (art.File_Type__c) {
-                uniqueTypes.add(art.File_Type__c);
-            }
-        });
-
-        // Convert set to sorted array with preferred order
+        const parentCategories = this.categories.filter(c => !c.Parent_Category__c);
+        
         const preferredOrder = ['IXM WEB', 'Firmware', 'Resources'];
-        const typesList = Array.from(uniqueTypes).sort((a, b) => {
-            const idxA = preferredOrder.indexOf(a);
-            const idxB = preferredOrder.indexOf(b);
+        parentCategories.sort((a, b) => {
+            const idxA = preferredOrder.indexOf(a.Name);
+            const idxB = preferredOrder.indexOf(b.Name);
             if (idxA !== -1 && idxB !== -1) return idxA - idxB;
             if (idxA !== -1) return -1;
             if (idxB !== -1) return 1;
-            return a.localeCompare(b);
+            return a.Name.localeCompare(b.Name);
         });
 
-        // Default to first type if not set
-        if (typesList.length > 0 && !this.downloadsSubTab) {
-            this.downloadsSubTab = typesList[0];
+        if (parentCategories.length > 0 && !this.downloadsSubTab) {
+            this.downloadsSubTab = parentCategories[0].Name;
         }
 
-        return typesList.map(type => {
-            const isActive = this.downloadsSubTab === type;
+        return parentCategories.map(cat => {
+            const isActive = this.downloadsSubTab === cat.Name;
             return {
-                name: type,
+                name: cat.Name,
+                id: cat.Id,
                 active: isActive,
                 className: isActive ? 'pill active' : 'pill'
             };
@@ -70,7 +74,17 @@ export default class KbDownloads extends LightningElement {
     }
 
     get isResourcesView() {
-        return this.downloadsSubTab === 'Resources';
+        return this.downloadsSubTab !== 'IXM WEB' && this.downloadsSubTab !== 'Firmware';
+    }
+
+    getTopLevelCategoryName(categoryId) {
+        const cat = this.categories.find(c => c.Id === categoryId);
+        if (!cat) return null;
+        if (cat.Parent_Category__c) {
+            const parent = this.categories.find(p => p.Id === cat.Parent_Category__c);
+            return parent ? parent.Name : cat.Name;
+        }
+        return cat.Name;
     }
 
     // ----- Section title / subtitle -----
@@ -90,7 +104,7 @@ export default class KbDownloads extends LightningElement {
     get releaseCards() {
         const cards = [];
         this.articles
-            .filter(art => art.File_Type__c === this.downloadsSubTab)
+            .filter(art => this.getTopLevelCategoryName(art.Category__c) === this.downloadsSubTab)
             .forEach(art => {
                 let formattedDate = '';
                 if (art.Release_Date__c) {
@@ -105,18 +119,13 @@ export default class KbDownloads extends LightningElement {
                 const cat = this.categories.find(c => c.Id === art.Category__c);
                 let categoryTag = '';
                 if (cat) {
-                    if (cat.Parent_Category__c) {
-                        const parent = this.categories.find(p => p.Id === cat.Parent_Category__c);
-                        categoryTag = parent ? parent.Name : cat.Name;
-                    } else {
-                        categoryTag = cat.Name;
-                    }
+                    categoryTag = cat.Name;
                 }
 
                 cards.push({
                     id: art.Id,
                     title: art.Title__c || 'Untitled',
-                    description: art.Subtitle__c || art.Content__c || '',
+                    description: art.Subtitle__c || stripHtml(art.Content__c) || '',
                     version: art.Version__c || '',
                     released: formattedDate,
                     size: art.File_Size__c || 'N/A',
@@ -143,23 +152,15 @@ export default class KbDownloads extends LightningElement {
     get filteredFirmwareList() {
         const filesByCategory = {};
         this.articles
-            .filter(art => art.File_Type__c === 'Firmware')
+            .filter(art => this.getTopLevelCategoryName(art.Category__c) === this.downloadsSubTab)
             .forEach(art => {
                 const cat = this.categories.find(c => c.Id === art.Category__c);
                 let catId = 'unassigned';
                 let categoryTag = '';
                 
                 if (cat) {
-                    if (cat.Parent_Category__c) {
-                        catId = cat.Id;
-                        const parent = this.categories.find(p => p.Id === cat.Parent_Category__c);
-                        if (parent) {
-                            categoryTag = parent.Name;
-                        }
-                    } else {
-                        catId = cat.Id;
-                        categoryTag = cat.Name;
-                    }
+                    catId = cat.Id;
+                    categoryTag = cat.Name;
                 }
 
                 if (!filesByCategory[catId]) {
@@ -176,16 +177,47 @@ export default class KbDownloads extends LightningElement {
                     });
                 }
 
+                // Check for Sub-subcategory
+                const isSubSubcategory = !!art.Is_Quick_Link__c;
+                const subFiles = [];
+                if (isSubSubcategory && art.Additional_Files__c) {
+                    try {
+                        const parsed = JSON.parse(art.Additional_Files__c);
+                        parsed.forEach((sub, idx) => {
+                            subFiles.push({
+                                id: sub.id || `${art.Id}-sub-${idx}`,
+                                title: sub.title || 'Untitled Document',
+                                url: sub.url || '#',
+                                size: sub.size || ''
+                            });
+                        });
+                    } catch (e) {
+                        console.error('Error parsing sub-subcategory firmware:', e);
+                    }
+                }
+
+                if (isSubSubcategory && this.expandedSubSections[art.Id] === undefined) {
+                    this.expandedSubSections[art.Id] = false; // default collapsed
+                }
+                const subIsOpen = isSubSubcategory ? !!this.expandedSubSections[art.Id] : false;
+                const subChevron = subIsOpen ? 'utility:chevronup' : 'utility:chevrondown';
+
                 filesByCategory[catId].push({
                     id: art.Id,
+                    isSubSubcategory: isSubSubcategory,
+                    title: art.Title__c || 'Untitled File',
                     version: art.Version__c ? 'v' + art.Version__c : art.Title__c || 'Untitled',
-                    description: art.Subtitle__c || art.Content__c || '',
+                    description: art.Subtitle__c || stripHtml(art.Content__c) || '',
                     date: formattedDate,
                     size: art.File_Size__c || '',
                     downloadUrl: art.File_URL__c || art.External_Link__c || '#',
                     isLatest: !!art.Featured__c,
                     sortOrder: art.Sort_Order__c || 999,
-                    categoryTag: categoryTag
+                    categoryTag: categoryTag,
+                    // Sub-subcategory fields
+                    subFiles: subFiles,
+                    subIsOpen: subIsOpen,
+                    subChevronIcon: subChevron
                 });
             });
 
@@ -203,6 +235,7 @@ export default class KbDownloads extends LightningElement {
                     this.expandedSections[cat.Id] = true;
                 }
                 const isOpen = this.expandedSections[cat.Id];
+
                 sections.push({
                     id: cat.Id,
                     category: cat.Name,
@@ -246,7 +279,7 @@ export default class KbDownloads extends LightningElement {
 
         const filesByCategory = {};
         this.articles
-            .filter(art => art.File_Type__c === this.downloadsSubTab)
+            .filter(art => this.getTopLevelCategoryName(art.Category__c) === this.downloadsSubTab)
             .forEach(art => {
                 const matchesQuery = !query ||
                     (art.Title__c && art.Title__c.toLowerCase().includes(query)) ||
@@ -260,28 +293,50 @@ export default class KbDownloads extends LightningElement {
                 let categoryTag = '';
                 
                 if (cat) {
-                    if (cat.Parent_Category__c) {
-                        catId = cat.Id;
-                        const parent = this.categories.find(p => p.Id === cat.Parent_Category__c);
-                        if (parent) {
-                            categoryTag = parent.Name;
-                        }
-                    } else {
-                        catId = cat.Id;
-                        categoryTag = cat.Name;
-                    }
+                    catId = cat.Id;
+                    categoryTag = cat.Name;
                 }
 
                 if (!filesByCategory[catId]) {
                     filesByCategory[catId] = [];
                 }
 
+                // Check for Sub-subcategory
+                const isSubSubcategory = !!art.Is_Quick_Link__c;
+                const subFiles = [];
+                if (isSubSubcategory && art.Additional_Files__c) {
+                    try {
+                        const parsed = JSON.parse(art.Additional_Files__c);
+                        parsed.forEach((sub, idx) => {
+                            subFiles.push({
+                                id: sub.id || `${art.Id}-sub-${idx}`,
+                                title: sub.title || 'Untitled Document',
+                                url: sub.url || '#',
+                                size: sub.size || ''
+                            });
+                        });
+                    } catch (e) {
+                        console.error('Error parsing sub-subcategory resource:', e);
+                    }
+                }
+
+                if (isSubSubcategory && this.expandedSubSections[art.Id] === undefined) {
+                    this.expandedSubSections[art.Id] = false; // default collapsed
+                }
+                const subIsOpen = isSubSubcategory ? !!this.expandedSubSections[art.Id] : false;
+                const subChevron = subIsOpen ? 'utility:chevronup' : 'utility:chevrondown';
+
                 filesByCategory[catId].push({
                     id: art.Id,
+                    isSubSubcategory: isSubSubcategory,
                     title: art.Title__c || 'Untitled File',
                     size: art.File_Size__c || '',
                     downloadUrl: art.File_URL__c || art.External_Link__c || '#',
-                    categoryTag: categoryTag
+                    categoryTag: categoryTag,
+                    // Sub-subcategory fields
+                    subFiles: subFiles,
+                    subIsOpen: subIsOpen,
+                    subChevronIcon: subChevron
                 });
             });
 
@@ -293,6 +348,7 @@ export default class KbDownloads extends LightningElement {
                     this.expandedSections[cat.Id] = true;
                 }
                 const isOpen = this.expandedSections[cat.Id];
+
                 sections.push({
                     id: cat.Id,
                     category: cat.Name,
@@ -348,6 +404,14 @@ export default class KbDownloads extends LightningElement {
         this.expandedSections = {
             ...this.expandedSections,
             [sectionId]: !this.expandedSections[sectionId]
+        };
+    }
+
+    toggleSubSection(event) {
+        const subId = event.currentTarget.dataset.id;
+        this.expandedSubSections = {
+            ...this.expandedSubSections,
+            [subId]: !this.expandedSubSections[subId]
         };
     }
 

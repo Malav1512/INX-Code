@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- IPQ Sub Stage --></label>
+    <name>IPQ_Sub_Stage__c</name>
+    <picklistValues>
+        <masterLabel>Closed-Lost</masterLabel>
+        <translation><!-- Closed-Lost --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Closed-Won</masterLabel>
+        <translation><!-- Closed-Won --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Engineering Estimation</masterLabel>
+        <translation><!-- Engineering Estimation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Executive Review</masterLabel>
+        <translation><!-- Executive Review --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>IPQ Draft</masterLabel>
+        <translation><!-- IPQ Draft --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>IPQ Rejected</masterLabel>
+        <translation><!-- IPQ Rejected --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>IPQ Submitted</masterLabel>
+        <translation><!-- IPQ Submitted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Proposal Finalization</masterLabel>
+        <translation><!-- Proposal Finalization --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Proposal Revision</masterLabel>
+        <translation><!-- Proposal Revision --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Proposal Sent</masterLabel>
+        <translation><!-- Proposal Sent --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Scoping &amp; Discovery</masterLabel>
+        <translation><!-- Scoping &amp; Discovery --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

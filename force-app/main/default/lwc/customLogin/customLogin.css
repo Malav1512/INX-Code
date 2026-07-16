@@ -1,4 +1,10 @@
 :host {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100vw;
+    min-height: 100svh;
+    overflow: hidden;
     --login-bg: transparent;
     --card-bg: #ffffff;
     --text-primary: #111827;
@@ -8,72 +14,92 @@
 
 .particles-container {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background-color: #0c0a09;
     z-index: 0;
     pointer-events: none;
 }
 
 .login-wrapper {
-    height: 100vh;
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: clamp(0.75rem, 2vw, 2rem);
+    box-sizing: border-box;
+    overflow: hidden;
     background-color: var(--login-bg);
-    position: relative;
-    z-index: 1;
 }
 
 .login-card {
+    width: min(100%, 420px);
+    max-width: 420px;
+    max-height: calc(100svh - 2rem);
+    overflow: hidden;
     background: var(--card-bg);
-    border-radius: 16px;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    max-width: 440px;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
     text-align: center;
+    box-sizing: border-box;
 }
 
-.user-icon-circle {
-    width: 64px;
-    height: 64px;
-    background: #000;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.login-header {
+    gap: 0.5rem;
+    margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
 }
 
-.icon-white {
-    --slds-c-icon-color-foreground: #fff;
+.brand-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
 }
 
 .portal-title {
-    font-size: 1.75rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+    line-height: 1.15;
     font-weight: 700;
     color: var(--text-primary);
     margin: 0;
 }
 
 .portal-subtitle {
-    font-size: 1rem;
+    font-size: clamp(0.88rem, 1.6vw, 0.98rem);
+    line-height: 1.45;
     color: var(--text-secondary);
-    margin-top: 0.5rem;
+    margin: 0;
 }
 
 .login-form {
     text-align: left;
 }
 
+.login-form .slds-m-bottom_x-small {
+    margin-bottom: 0.35rem !important;
+}
+
+.login-form .slds-m-bottom_medium {
+    margin-bottom: 0.75rem !important;
+}
+
+.login-form .slds-m-bottom_large {
+    margin-bottom: 1rem !important;
+}
+
+.slds-form-element {
+    margin-bottom: 0;
+}
+
 .input-label {
     font-weight: 700;
-    font-size: 0.875rem;
+    font-size: 0.82rem;
     color: var(--text-primary);
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
 }
 
 .input-container {
@@ -97,12 +123,15 @@
 
 .custom-input-login {
     width: 100%;
-    padding: 12px 12px 12px 40px;
+    min-height: 46px;
+    padding: 11px 42px 11px 40px;
     border: 1px solid #e5e7eb;
-    border-radius: 8px;
+    border-radius: 10px;
     background-color: #f9fafb;
-    font-size: 0.95rem;
-    transition: all 0.2s;
+    font-size: 0.94rem;
+    line-height: 1.2;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
 }
 
 .custom-input-login:focus {
@@ -114,15 +143,16 @@
 
 .sign-in-btn {
     width: 100%;
-    padding: 14px;
+    min-height: 46px;
+    padding: 12px 16px;
     background: #000;
     color: #fff;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 0.95rem;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
 }
 
 .sign-in-btn:hover {
@@ -133,11 +163,13 @@
 .footer-link {
     color: #000;
     font-weight: 600;
-    font-size: 0.875rem;
+    font-size: 0.84rem;
     text-decoration: none;
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 4px;
+    line-height: 1.2;
 }
 
 .footer-link:hover {
@@ -166,9 +198,9 @@
 .error-msg {
     background-color: #fef2f2;
     color: #dc2626;
-    padding: 10px;
-    border-radius: 6px;
-    font-size: 0.85rem;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.84rem;
     font-weight: 600;
     border: 1px solid #fee2e2;
     text-align: center;
@@ -179,8 +211,56 @@
     color: #059669;
     padding: 12px;
     border-radius: 8px;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 600;
     border: 1px solid #d1fae5;
     text-align: center;
+}
+
+@media (max-height: 760px) {
+    .login-wrapper {
+        padding: 0.5rem;
+    }
+
+    .login-card {
+        max-height: calc(100svh - 1rem);
+        padding: 1rem 1.1rem;
+    }
+
+    .login-header {
+        margin-bottom: 1rem;
+    }
+
+    .brand-logo {
+        width: 65px;
+        height: 65px;
+    }
+
+    .portal-title {
+        font-size: 1.25rem;
+    }
+
+    .portal-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .custom-input-login,
+    .sign-in-btn {
+        min-height: 42px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        width: 100%;
+        border-radius: 16px;
+    }
+
+    .portal-title {
+        font-size: 1.2rem;
+    }
+
+    .portal-subtitle {
+        font-size: 0.84rem;
+    }
 }

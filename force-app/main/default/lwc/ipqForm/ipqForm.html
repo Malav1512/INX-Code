@@ -1,0 +1,577 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-11-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <!-- Modal-style quick action content -->
+    <div class="outer-modal">
+        <lightning-quick-action-panel>
+            <div class="sticky-container">
+                <div
+                    class="header-row slds-grid slds-grid_vertical-align-center slds-p-horizontal_small slds-p-vertical_medium">
+                    <div class="slds-col slds-text-align_left">
+                        <strong class="title">IPQ Initiation Questionnaire</strong>
+                    </div>
+
+                </div>
+
+                <!-- Lightning Progress Indicator (Path) as requested with custom labels -->
+                <div class="path-container">
+                    <lightning-progress-indicator current-step={currentStepValue} type="path" variant="base">
+                        <lightning-progress-step label="Customer Project Details" value="step1">
+                        </lightning-progress-step>
+                        <lightning-progress-step label="Solution Requirements" value="step2">
+                        </lightning-progress-step>
+                        <lightning-progress-step label="Opportunity Assessment" value="step3">
+                        </lightning-progress-step>
+                    </lightning-progress-indicator>
+                </div>
+                <!-- Fixed Table Header -->
+                <div class="slds-p-horizontal_medium">
+                    <table class="slds-table custom-table"
+                        style="table-layout: fixed; margin-bottom: 0; border-bottom: none;">
+                    <thead>
+                        <tr>
+                                <th scope="col" style="border-right: 1px solid #d8dde6;" class="field">Field</th>
+                                <th scope="col" class="col-value-input">Value</th>
+                        </tr>
+                    </thead>
+                    </table>
+                </div>
+            </div>
+
+            <div class="main-container slds-p-horizontal_medium">
+                <div class="table-container">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered custom-table"
+                        style="table-layout: fixed; border-top: none;">
+                        <!-- Table Body (Scrollable) -->
+                        <!-- ==== STEP 1 (Customer Project Details) ==== -->
+                        <template if:true={isStep1}>
+                    <tbody>
+                                <template for:each={step1Fields} for:item="field">
+                            <template if:true={field.visible}>
+                                <tr key={field.apiName} class={field.errorClass}>
+                                            <td>
+                                        <label class="slds-form-element__label">
+                                            {field.label}
+                                            <template if:true={field.required}>
+                                                <abbr class="slds-required" title="required">*</abbr>
+                                            </template>
+                                        </label>
+                                    </td>
+                                            <td class="col-value-input">
+                                                <!-- Field Input Logic Start -->
+                                        <template if:true={field.hasOptions}>
+                                            <!-- Multi-select -->
+                                            <template if:true={field.isMultiSelect}>
+                                                        <div class={field.formElementClass}>
+                                                    <div class="multi-select-wrapper">
+                                                        <div class="slds-combobox_container">
+                                                            <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click"
+                                                                data-field={field.apiName}
+                                                                onclick={toggleMultiSelectDropdown}>
+                                                                <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                                                    role="combobox" style="position: relative;">
+                                                                            <input type="text" class={field.inputClass}
+                                                                                readonly value={field.selectedDisplay}
+                                                                        placeholder="Select options"
+                                                                        style="padding-right: 2rem;" />
+                                                                    <span
+                                                                        style="position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); pointer-events: none; display: flex; align-items: center;">
+                                                                        <lightning-icon icon-name="utility:down"
+                                                                            alternative-text="Expand/Collapse"
+                                                                            size="x-small">
+                                                                        </lightning-icon>
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+
+                                                                    <div class="slds-dropdown slds-dropdown_length-with-icon-5"
+                                                                        hidden={field.dropdownHidden}
+                                                                        onclick={handleDropdownClick}>
+                                                                        <ul class="slds-listbox slds-listbox_vertical"
+                                                                            role="listbox">
+                                                                            <li class="slds-listbox-item">
+                                                                                <lightning-input type="checkbox"
+                                                                                    label="Select All" value="all"
+                                                                                    checked={field.allSelected}
+                                                                                    data-field={field.apiName}
+                                                                                    onchange={handleSelectAll}>
+                                                                                </lightning-input>
+                                                                            </li>
+                                                                            <template for:each={field.options}
+                                                                                for:item="opt">
+                                                                                <li key={opt.value}
+                                                                                    class="slds-listbox-item">
+                                                                                    <lightning-input type="checkbox"
+                                                                                        label={opt.label}
+                                                                                        value={opt.value}
+                                                                                        data-field={field.apiName}
+                                                                                        checked={opt.checked}
+                                                                                        onchange={handleMultiCheckboxChange}>
+                                                                                    </lightning-input>
+                                                                                </li>
+                                                                            </template>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </template>
+
+                                                    <!-- Normal single picklist (including Reporting To) -->
+                                                    <template if:true={field.isSinglePicklist}>
+                                                        <lightning-combobox name={field.apiName}
+                                                            data-field={field.apiName} options={field.options}
+                                                            onchange={handleChange} value={field.value}
+                                                            placeholder="Select an option" required={field.required}>
+                                                        </lightning-combobox>
+                                                    </template>
+
+                                                    <!-- Standard lookup (not Reporting To) -->
+                                                    <template if:true={field.isRecordPicker}>
+                                                        <lightning-record-picker label={field.label}
+                                                            placeholder="Search records..."
+                                                            object-api-name={field.referenceTo}
+                                                            onchange={handleRecordPickerChange} value={field.value}
+                                                            variant="label-hidden" required={field.required}
+                                                            data-field={field.apiName}>
+                                                        </lightning-record-picker>
+                                                    </template>
+                                                </template>
+
+                                                <!-- Non-picklist fields -->
+                                                <template if:false={field.hasOptions}>
+                                                    <!-- Date field -->
+                                                    <template if:true={field.isDate}>
+                                                        <lightning-input type="date" name={field.apiName}
+                                                            data-field={field.apiName} value={field.value}
+                                                            onchange={handleChange} variant="label-hidden"
+                                                            required={field.required}>
+                                                        </lightning-input>
+                                                        <template if:true={field.displayValue}>
+                                                            <div
+                                                                class="slds-m-top_xx-small slds-text-body_x-small slds-text-color_weak">
+                                                                ({field.displayValue})
+                                                            </div>
+                                                        </template>
+                                                    </template>
+
+                                                    <!-- Textarea -->
+                                                    <template if:true={field.isTextArea}>
+                                                        <lightning-textarea name={field.apiName}
+                                                            data-field={field.apiName} value={field.value}
+                                                            onchange={handleChange} rows={field.textareaRows}
+                                                            placeholder={field.placeholder} variant="label-hidden"
+                                                            required={field.required} maxlength={field.maxLength}
+                                                            message-when-too-long="Maximum 255 characters allowed.">
+                                                        </lightning-textarea>
+                                                    </template>
+
+                                                    <!-- Other inputs (text, number, etc.) -->
+                                                    <template if:false={field.isTextArea}>
+                                                        <template if:false={field.isDate}>
+                                                            <lightning-input type={field.inputType} name={field.apiName}
+                                                                data-field={field.apiName} value={field.value}
+                                                                min={field.min} max={field.max}
+                                                                message-when-range-underflow={field.minMessage}
+                                                                message-when-range-overflow={field.maxMessage}
+                                                                message-when-bad-input="Please enter a numeric value"
+                                                                onchange={handleChange} required={field.required}>
+                                                            </lightning-input>
+                                                        </template>
+                                                    </template>
+                                                </template>
+                                                <!-- Field Input Logic End -->
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </template>
+                            </tbody>
+                        </template>
+
+                        <!-- ==== STEP 2 (Solution Requirements) ==== -->
+                        <template if:true={isStep2}>
+                            <tbody>
+                                <template for:each={step2Fields} for:item="field">
+                                    <template if:true={field.visible}>
+                                        <tr key={field.apiName} class={field.errorClass}>
+                                            <td>
+                                                <label class="slds-form-element__label">
+                                                    {field.label}
+                                                    <template if:true={field.required}>
+                                                        <abbr class="slds-required" title="required">*</abbr>
+                                                    </template>
+                                                </label>
+                                            </td>
+                                            <td class="col-value-input">
+                                                <!-- Duplicate Input Logic for Step 2 -->
+                                                <template if:true={field.hasOptions}>
+                                                    <!-- Multi-select -->
+                                                    <!-- Step 2 - FIXED multi-select (matches Step 1 structure exactly) -->
+                                                    <template if:true={field.isMultiSelect}>
+                                                        <div class={field.formElementClass}>
+                                                            <div class="multi-select-wrapper">
+                                                                <div class="slds-combobox_container">
+                                                                    <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click"
+                                                                        data-field={field.apiName}
+                                                                        onclick={toggleMultiSelectDropdown}>
+                                                                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                                                            role="combobox" style="position: relative;">
+                                                                            <input type="text" class={field.inputClass}
+                                                                                readonly value={field.selectedDisplay}
+                                                                                placeholder="Select options"
+                                                                                style="padding-right: 2rem;" />
+                                                                            <span style="position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); pointer-events: none; display: flex; align-items: center;">
+                                                                                <lightning-icon icon-name="utility:down"
+                                                                                    alternative-text="Expand/Collapse"
+                                                                                    size="x-small">
+                                                                                </lightning-icon>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <!-- ✅ dropdown is INSIDE slds-combobox_container, same as Step 1 -->
+                                                                    <div class="slds-dropdown slds-dropdown_length-with-icon-5"
+                                                                        hidden={field.dropdownHidden}
+                                                                        onclick={handleDropdownClick}>
+                                                                        <ul class="slds-listbox slds-listbox_vertical" role="listbox">
+                                                                            <li class="slds-listbox-item">
+                                                                                <lightning-input type="checkbox"
+                                                                                    label="Select All" value="all"
+                                                                                    checked={field.allSelected}
+                                                                                    data-field={field.apiName}
+                                                                                    onchange={handleSelectAll}>
+                                                                                </lightning-input>
+                                                                            </li>
+                                                                            <template for:each={field.options} for:item="opt">
+                                                                                <li key={opt.value} class="slds-listbox-item">
+                                                                                    <lightning-input type="checkbox"
+                                                                                        label={opt.label}
+                                                                                        value={opt.value}
+                                                                                        data-field={field.apiName}
+                                                                                        checked={opt.checked}
+                                                                                        onchange={handleMultiCheckboxChange}>
+                                                                                    </lightning-input>
+                                                                                </li>
+                                                                            </template>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>  <!-- closes slds-combobox_container -->
+                                                            </div>  <!-- closes multi-select-wrapper -->
+                                                        </div>  <!-- closes formElementClass div -->
+                                                    </template>
+
+                                                    <!-- Normal single picklist (including Reporting To) -->
+                                                    <template if:true={field.isSinglePicklist}>
+                                                        <lightning-combobox name={field.apiName}
+                                                            data-field={field.apiName} options={field.options}
+                                                            onchange={handleChange} value={field.value}
+                                                            placeholder="Select an option" required={field.required}>
+                                                        </lightning-combobox>
+                                                    </template>
+
+                                                    <!-- Standard lookup (not Reporting To) -->
+                                                    <template if:true={field.isRecordPicker}>
+                                                        <lightning-record-picker label={field.label}
+                                                            placeholder="Search records..."
+                                                            object-api-name={field.referenceTo}
+                                                            onchange={handleRecordPickerChange} value={field.value}
+                                                            variant="label-hidden" required={field.required}
+                                                            data-field={field.apiName}>
+                                                        </lightning-record-picker>
+                                                    </template>
+                                                </template>
+
+                                                <!-- Non-picklist fields -->
+                                                <template if:false={field.hasOptions}>
+                                                    <!-- Date field -->
+                                                    <template if:true={field.isDate}>
+                                                        <lightning-input type="date" name={field.apiName}
+                                                            data-field={field.apiName} value={field.value}
+                                                            onchange={handleChange} variant="label-hidden"
+                                                            required={field.required}>
+                                                        </lightning-input>
+                                                        <template if:true={field.displayValue}>
+                                                            <div
+                                                                class="slds-m-top_xx-small slds-text-body_x-small slds-text-color_weak">
+                                                                ({field.displayValue})
+                                                            </div>
+                                                        </template>
+                                                    </template>
+
+                                                    <!-- Textarea -->
+                                                    <template if:true={field.isTextArea}>
+                                                        <lightning-textarea name={field.apiName}
+                                                            data-field={field.apiName} value={field.value}
+                                                            onchange={handleChange} rows={field.textareaRows}
+                                                            placeholder={field.placeholder} variant="label-hidden"
+                                                            required={field.required} maxlength={field.maxLength}
+                                                            message-when-too-long="Maximum 255 characters allowed.">
+                                                        </lightning-textarea>
+                                                    </template>
+
+                                                    <!-- Other inputs (text, number, etc.) -->
+                                                    <template if:false={field.isTextArea}>
+                                                        <template if:false={field.isDate}>
+                                                            <lightning-input type={field.inputType} name={field.apiName}
+                                                                data-field={field.apiName} value={field.value}
+                                                                min={field.min} max={field.max}
+                                                                message-when-range-underflow={field.minMessage}
+                                                                message-when-range-overflow={field.maxMessage}
+                                                                onchange={handleChange} required={field.required}>
+                                                            </lightning-input>
+                                                        </template>
+                                                    </template>
+                                                </template>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </template>
+                            </tbody>
+                        </template>
+
+                        <!-- ==== STEP 3 (Opportunity Assessment) ==== -->
+                        <template if:true={isStep3}>
+                            <tbody>
+                                <template for:each={step3Fields} for:item="field">
+                                    <template if:true={field.visible}>
+                                        <tr key={field.apiName} class={field.errorClass}>
+                                            <td>
+                                                <label class="slds-form-element__label">
+                                                    {field.label}
+                                                    <template if:true={field.required}>
+                                                        <abbr class="slds-required" title="required">*</abbr>
+                                                    </template>
+                                                </label>
+                                            </td>
+                                            <td class="col-value-input">
+                                                <!-- Duplicate Input Logic for Step 3 -->
+                                                <template if:true={field.hasOptions}>
+                                                    <!-- Multi-select -->
+                                                    <template if:true={field.isMultiSelect}>
+                                                        <div class={field.formElementClass}>
+                                                            <div class="multi-select-wrapper">
+                                                                <div class="slds-combobox_container">
+                                                                    <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click"
+                                                                        data-field={field.apiName}
+                                                                        onclick={toggleMultiSelectDropdown}>
+                                                                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                                                            role="combobox" style="position: relative;">
+                                                                            <input type="text" class={field.inputClass}
+                                                                                readonly value={field.selectedDisplay}
+                                                                                placeholder="Select options"
+                                                                                style="padding-right: 2rem;" />
+                                                                            <span
+                                                                                style="position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); pointer-events: none; display: flex; align-items: center;">
+                                                                                <lightning-icon icon-name="utility:down"
+                                                                                    alternative-text="Expand/Collapse"
+                                                                                    size="x-small">
+                                                                                </lightning-icon>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="slds-dropdown slds-dropdown_length-with-icon-5"
+                                                                        hidden={field.dropdownHidden}
+                                                                        onclick={handleDropdownClick}>
+                                                                        <ul class="slds-listbox slds-listbox_vertical"
+                                                                            role="listbox">
+                                                                            <li class="slds-listbox-item">
+                                                                                <lightning-input type="checkbox"
+                                                                                    label="Select All" value="all"
+                                                                                    checked={field.allSelected}
+                                                                        data-field={field.apiName}
+                                                                        onchange={handleSelectAll}>
+                                                                    </lightning-input>
+                                                                </li>
+                                                                            <template for:each={field.options}
+                                                                                for:item="opt">
+                                                                                <li key={opt.value}
+                                                                                    class="slds-listbox-item">
+                                                                        <lightning-input type="checkbox"
+                                                                                        label={opt.label}
+                                                                                        value={opt.value}
+                                                                            data-field={field.apiName}
+                                                                            checked={opt.checked}
+                                                                            onchange={handleMultiCheckboxChange}>
+                                                                        </lightning-input>
+                                                                    </li>
+                                                                </template>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                        </div>
+                                            </template>
+
+                                            <!-- Normal single picklist (including Reporting To) -->
+                                            <template if:true={field.isSinglePicklist}>
+                                                        <lightning-combobox name={field.apiName}
+                                                            data-field={field.apiName} options={field.options}
+                                                            onchange={handleChange} value={field.value}
+                                                    placeholder="Select an option" required={field.required}>
+                                                </lightning-combobox>
+                                            </template>
+
+                                            <!-- Standard lookup (not Reporting To) -->
+                                            <template if:true={field.isRecordPicker}>
+                                                <lightning-record-picker label={field.label}
+                                                            placeholder="Search records..."
+                                                            object-api-name={field.referenceTo}
+                                                    onchange={handleRecordPickerChange} value={field.value}
+                                                    variant="label-hidden" required={field.required}
+                                                    data-field={field.apiName}>
+                                                </lightning-record-picker>
+                                            </template>
+                                        </template>
+
+                                        <!-- Non-picklist fields -->
+                                        <template if:false={field.hasOptions}>
+                                            <!-- Date field -->
+                                            <template if:true={field.isDate}>
+                                                <lightning-input type="date" name={field.apiName}
+                                                    data-field={field.apiName} value={field.value}
+                                                    onchange={handleChange} variant="label-hidden"
+                                                    required={field.required}>
+                                                </lightning-input>
+                                                <template if:true={field.displayValue}>
+                                                    <div
+                                                        class="slds-m-top_xx-small slds-text-body_x-small slds-text-color_weak">
+                                                        ({field.displayValue})
+                                                    </div>
+                                                </template>
+                                            </template>
+
+                                            <!-- Textarea -->
+                                            <template if:true={field.isTextArea}>
+                                                        <lightning-textarea name={field.apiName}
+                                                            data-field={field.apiName} value={field.value}
+                                                            onchange={handleChange} rows={field.textareaRows}
+                                                            placeholder={field.placeholder} variant="label-hidden"
+                                                            required={field.required} maxlength={field.maxLength}
+                                                    message-when-too-long="Maximum 255 characters allowed.">
+                                                </lightning-textarea>
+                                            </template>
+
+                                            <!-- Other inputs (text, number, etc.) -->
+                                            <template if:false={field.isTextArea}>
+                                                <template if:false={field.isDate}>
+                                                    <lightning-input type={field.inputType} name={field.apiName}
+                                                                data-field={field.apiName} value={field.value}
+                                                                min={field.min} max={field.max}
+                                                                message-when-range-underflow={field.minMessage}
+                                                        message-when-range-overflow={field.maxMessage}
+                                                        onchange={handleChange} required={field.required}>
+                                                    </lightning-input>
+                                                </template>
+                                            </template>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>
+                        </template>
+
+                                <!-- Attachments (moved to final Step 3 as requested grouping) -->
+                                <tr class="attachment-row">
+                                    <td class="col-field-label">
+                                <label class="slds-form-element__label">Upload Attachments</label>
+                            </td>
+                                    <td class="col-value-input file-upload-cell">
+                                        <div class="file-uploader-wrapper "
+                                            style="position:relative; pointer-events:auto !important; min-height:50px;">
+                                            <lightning-file-upload label="" name="fileUploader" 
+                                    onuploadfinished={handleUploadFinished} multiple>
+                                </lightning-file-upload>
+                                </div>
+
+                                <!-- UPDATED: Show BOTH existing IPQ_ files + newly uploaded files -->
+                                <template if:true={hasUploadedFiles}>
+                                    <div class="uploaded-files slds-m-top_small">
+                                        <template for:each={allUploadedFiles} for:item="file">
+                                            <div key={file.documentId} 
+                                            class="file-item slds-box slds-box_xx-small slds-m-bottom_xx-small slds-grid slds-grid_vertical-align-center">
+                                                        <span class="slds-truncate slds-col">{file.displayName}</span>
+                                                <lightning-button-icon icon-name="utility:close" size="small"
+                                                            variant="bare" onclick={handleRemoveFile}
+                                                            data-id={file.documentId} alternative-text="Remove file"
+                                                            class="slds-m-left_x-small">
+                                                </lightning-button-icon>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </td>
+                        </tr>
+                    </tbody>
+                        </template>
+                </table>
+            </div>
+        </div>
+
+            <!-- Footer with Navigation buttons based on current screen -->
+        <div slot="footer">
+            <lightning-button label="Reset" variant="neutral" onclick={handleReset}
+                class="slds-m-right_small"></lightning-button>
+
+                <lightning-button label="Save as Draft" variant="neutral" onclick={handleSaveAsDraft}
+                    class="slds-m-right_small">
+                </lightning-button>
+
+                <template if:true={isStep1}>
+                    <lightning-button label="Next" variant="brand" onclick={handleNext}></lightning-button>
+                </template>
+
+                <template if:true={isStep2}>
+                    <lightning-button label="Back" variant="neutral" onclick={handlePrev}
+                    class="slds-m-right_small"></lightning-button>
+                    <lightning-button label="Next" variant="brand" onclick={handleNext}></lightning-button>
+            </template>
+
+                <template if:true={isStep3}>
+                    <lightning-button label="Back" variant="neutral" onclick={handlePrev}
+                        class="slds-m-right_small"></lightning-button>
+                    <lightning-button label={submitButtonLabel} variant="brand"
+                        onclick={handleSubmitClick}></lightning-button>
+                </template>
+        </div>
+    </lightning-quick-action-panel>
+    <!-- NEW: Confirmation Popup for Submit button (exact requirement) -->
+    <template if:true={showSubmitConfirmation}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open ipq-confirmation-modal">
+                <div class="slds-modal__container">
+                <!-- Header -->
+                <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={handleCancelSubmit}>
+                        <lightning-icon icon-name="utility:close" alternative-text="Close"
+                            size="small"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                    </button>
+                        <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Confirm Submission</h2>
+                </header>
+
+                <!-- Body -->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p class="slds-text-align_center slds-p-around_medium">Are you sure you want to submit this to
+                            IPQ form?</p>
+                </div>
+
+                    <!-- Footer -->
+                <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" variant="neutral" onclick={handleCancelSubmit}>
+                        </lightning-button>
+                        <lightning-button label="Save" variant="brand" class="slds-m-left_x-small"
+                            onclick={handleConfirmSubmit}>
+                        </lightning-button>
+                </footer>
+            </div>
+            </section>
+
+        <!-- Backdrop -->
+            <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    </div>
+</template>

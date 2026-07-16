@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Raw_Payload_Excerpt__c</fullName>
+    <description>Optional: stores truncated incoming JSON payload for debugging. Only populated on ERROR records. Do not enable for SUCCESS to avoid storage bloat.</description>
+    <label>Raw Payload Excerpt</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>

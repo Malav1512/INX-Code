@@ -19,10 +19,69 @@ export default class ReportView extends NavigationMixin(LightningElement) {
     @track showSubtotals = true;
     @track showGrandTotal = true;
     @track showChart = true;
+    @track showFilters = false;
     @track collapsedGroups = {};
     @track sortField = '';
     @track sortDirection = 'asc';
-    error;
+    @track showTicketReport = false;
+    @track caseFilter;
+    @track licenseFilter;
+    @track deviceFilter;
+
+    _documentClickListenerAdded = false;
+    _documentClickHandler = event => {
+        const popover = this.template.querySelector('.filter-popover');
+        const buttonWrapper = this.template.querySelector('.filter-button-wrapper');
+        if (!popover || !buttonWrapper) {
+            return;
+        }
+
+        const path = event.composedPath ? event.composedPath() : null;
+        const clickedInside = path
+            ? path.includes(popover) || path.includes(buttonWrapper)
+            : (event.target && (event.target.closest('.filter-popover') || event.target.closest('.filter-button-wrapper')));
+
+        if (clickedInside) {
+            return;
+        }
+
+        this.showFilters = false;
+        this._removeDocumentClickListener();
+    };
+
+    // Filter state
+    @track statusOptions = ['All Status', 'New', 'Working', 'Escalated', 'Closed', 'Resolved', 'In Progress', 'Open'];
+    @track statusValue;
+    @track priorityValue;
+    @track searchValue = '';
+    @track error;
+
+    get priorityOptions() {
+        if (this.reportType === 'Licenses') {
+            return ['All Priority', 'Critical', 'Medium', 'Standard'];
+        }
+        return ['All Priority', 'High', 'Medium', 'Low'];
+    }
+
+    get showPriorityFilter() {
+        return this.caseFilter || this.licenseFilter || this.showTicketReport;
+    }
+
+    get showStatusFilter() {
+        return this.caseFilter || this.showTicketReport;
+    }
+
+    get caseStatusFilter() {
+        return this.statusValue && this.statusValue !== 'All Status' ? this.statusValue : null;
+    }
+
+    get casePriorityFilter() {
+        return this.priorityValue && this.priorityValue !== 'All Priority' ? this.priorityValue : null;
+    }
+
+    get caseSearchFilter() {
+        return this.searchValue && this.searchValue.trim() !== '' ? this.searchValue.trim() : null;
+    }
 
     reportId;
     groupByField = 'status';
@@ -39,33 +98,44 @@ export default class ReportView extends NavigationMixin(LightningElement) {
             this.reportId = pageRef.state.c__reportId || 'mock-2';
             const stateName = pageRef.state.c__reportName;
             
-            if (this.reportId === 'mock-3' || (stateName && stateName.toLowerCase().includes('renewal'))) {
+            if (this.reportId === 'mock-3' || (stateName && (stateName.toLowerCase().includes('renewal') || stateName.toLowerCase().includes('license') || stateName.toLowerCase().includes('licence')))) {
                 this.reportType = 'Licenses';
                 this.reportName = stateName || 'Device License Renewal Forecast';
-            } else if (this.reportId === 'mock-5' || (stateName && stateName.toLowerCase().includes('device')) || (stateName && stateName.toLowerCase().includes('shipment'))) {
+                this.licenseFilter = true;
+            } else if (this.reportId === 'mock-5' || (stateName && (stateName.toLowerCase().includes('device') || stateName.toLowerCase().includes('shipment')))) {
                 this.reportType = 'Devices';
                 this.reportName = stateName || 'Partner Device Inventory and Shipments';
+                this.deviceFilter = true;
+            } else if (this.reportId === 'mock-4' || (stateName && stateName.toLowerCase().includes('tickets'))) {
+                this.reportType = 'Tickets by Customer';
+                this.reportName = stateName || 'Tickets by Customer';
+                this.showTicketReport = true;
             } else {
                 this.reportType = 'Cases';
                 this.reportName = stateName || 'Critical Technical Cases Log';
+                this.caseFilter = true;
             }
-            this.processReportData();
+            if(!this.showTicketReport) {
+                this.processReportData();
+            }
         }
     }
 
-    @wire(getCaseReportData)
+
+    @wire(getCaseReportData, { statusFilter: '$caseStatusFilter', priorityFilter: '$casePriorityFilter', searchFilter: '$caseSearchFilter' })
     wiredCases(result) {
         this.caseData = result;
+        console.log('Wired cases result:', this.caseSearchFilter, result);
         this.processReportData();
     }
 
-    @wire(getDeviceReportData)
+    @wire(getDeviceReportData,{searchFilter: '$caseSearchFilter'})
     wiredDevices(result) {
         this.deviceData = result;
         this.processReportData();
     }
 
-    @wire(getLicenseReportData)
+    @wire(getLicenseReportData,{searchFilter: '$caseSearchFilter'})
     wiredLicenses(result) {
         this.licenseData = result;
         this.processReportData();
@@ -94,11 +164,64 @@ export default class ReportView extends NavigationMixin(LightningElement) {
     }
 
     handleFilterToggle() {
-        this.dispatchEvent(new ShowToastEvent({
-            title: 'Filters Toggle',
-            message: 'Report filters are locked for this portal dashboard report.',
-            variant: 'info'
-        }));
+        this.showFilters = !this.showFilters;
+        if (this.showFilters) {
+            setTimeout(() => this._addDocumentClickListener(), 0);
+        } else {
+            this._removeDocumentClickListener();
+        }
+    }
+
+    handlePopoverClick(event) {
+        event.stopPropagation();
+    }
+
+    _addDocumentClickListener() {
+        if (!this._documentClickListenerAdded) {
+            document.addEventListener('click', this._documentClickHandler);
+            this._documentClickListenerAdded = true;
+        }
+    }
+
+    _removeDocumentClickListener() {
+        if (this._documentClickListenerAdded) {
+            document.removeEventListener('click', this._documentClickHandler);
+            this._documentClickListenerAdded = false;
+        }
+    }
+
+    disconnectedCallback() {
+        this._removeDocumentClickListener();
+    }
+
+    handleStatusChange(event) {
+        this.statusValue = event.detail.value;
+    }
+
+    handlePriorityChange(event) {
+        this.priorityValue = event.detail.value;
+        if (this.reportType === 'Licenses') {
+            this.processReportData();
+        }
+    }
+
+    handleSearchChange(event) {
+        this.searchValue = event.target.value;
+        if(this.reportType === 'Tickets by Customer') {
+            const ticketReportCmp = this.template.querySelector('c-customer-ticket-report');
+            if (ticketReportCmp) {
+                ticketReportCmp.loadReportData(this.searchValue);
+            }
+        }
+    }
+
+    clearFilters() {
+        this.statusValue = '';
+        this.priorityValue = '';
+        this.searchValue = '';
+        if (this.reportType === 'Licenses' || this.reportType === 'Devices') {
+            this.processReportData();
+        }
     }
 
     handleSearchToggle() {
@@ -110,34 +233,38 @@ export default class ReportView extends NavigationMixin(LightningElement) {
     }
 
     handleRefresh() {
-        this.dispatchEvent(new ShowToastEvent({
-            title: 'Refreshing',
-            message: 'Refreshing report data...',
-            variant: 'info'
-        }));
-        
-        const promises = [];
-        if (this.caseData) promises.push(refreshApex(this.caseData));
-        if (this.deviceData) promises.push(refreshApex(this.deviceData));
-        if (this.licenseData) promises.push(refreshApex(this.licenseData));
-        
-        Promise.all(promises)
-            .then(() => {
-                this.processReportData();
-                this.dispatchEvent(new ShowToastEvent({
-                    title: 'Refreshed',
-                    message: 'Report data has been refreshed successfully.',
-                    variant: 'success'
-                }));
-            })
-            .catch(error => {
-                console.error('Error refreshing data:', error);
-                this.dispatchEvent(new ShowToastEvent({
-                    title: 'Refresh Error',
-                    message: 'Failed to refresh report data.',
-                    variant: 'error'
-                }));
-            });
+        if (this.showTicketReport) {
+            const ticketReportCmp = this.template.querySelector('c-customer-ticket-report');
+            if (ticketReportCmp) {
+                ticketReportCmp.refreshReport()
+                    .catch(error => {
+                        console.error('Error refreshing ticket report:', error);
+                    });
+            }
+            return;
+        }
+
+        let refreshPromise;
+        if (this.reportType === 'Licenses' && this.licenseData) {
+            refreshPromise = refreshApex(this.licenseData);
+        } else if (this.reportType === 'Devices' && this.deviceData) {
+            refreshPromise = refreshApex(this.deviceData);
+        } else if (this.reportType === 'Cases' && this.caseData) {
+            refreshPromise = refreshApex(this.caseData);
+        }
+
+        if (refreshPromise) {
+            this.isLoading = true;
+            refreshPromise
+                .then(() => {
+                    this.processReportData();
+                    this.isLoading = false;
+                })
+                .catch(error => {
+                    console.error('Error refreshing data:', error);
+                    this.isLoading = false;
+                });
+        }
     }
 
     handleExport() {
@@ -198,15 +325,15 @@ export default class ReportView extends NavigationMixin(LightningElement) {
         }
     }
 
-    handleExportDoc() {
+    handleExportExcel() {
         try {
-            const headers = this.columns.map(c => `<th>${c.label}</th>`).join('');
+            const headers = this.columns.map(c => `<th style="background-color: #0f172a; color: #ffffff; font-weight: bold; border: 1px solid #cbd5e1; padding: 8px; font-family: sans-serif; font-size: 11pt; text-align: left;">${c.label}</th>`).join('');
             
             let rowsHtml = '';
             const dataToExport = this.groupedReportData || [];
             
             dataToExport.forEach(group => {
-                rowsHtml += `<tr><td colspan="${this.columns.length}" style="font-weight: bold; background-color: #f1f5f9;">${group.displayName}</td></tr>`;
+                rowsHtml += `<tr><td colspan="${this.columns.length}" style="font-weight: bold; background-color: #f1f5f9; border: 1px solid #cbd5e1; padding: 8px; font-family: sans-serif; font-size: 11pt; text-align: left;">${group.displayName}</td></tr>`;
                 const rows = group.rows || [];
                 rows.forEach(row => {
                     let rowHtml = '<tr>';
@@ -215,12 +342,252 @@ export default class ReportView extends NavigationMixin(LightningElement) {
                         if (cell.isBoolean) {
                             val = cell.booleanValue ? 'True' : 'False';
                         }
-                        rowHtml += `<td>${val}</td>`;
+                        rowHtml += `<td style="border: 1px solid #cbd5e1; padding: 8px; font-family: sans-serif; font-size: 10pt; text-align: left;">${val}</td>`;
                     });
                     rowHtml += '</tr>';
                     rowsHtml += rowHtml;
                 });
+                
+                if (group.isSubtotalVisible) {
+                    rowsHtml += `<tr><td colspan="${this.columns.length}" style="font-weight: bold; background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 8px; font-family: sans-serif; font-size: 10pt; text-align: left;">Subtotal: ${group.count} records</td></tr>`;
+                }
             });
+
+            if (this.showGrandTotal) {
+                rowsHtml += `<tr><td colspan="${this.columns.length}" style="font-weight: bold; background-color: #e2e8f0; border: 1px solid #cbd5e1; padding: 8px; font-family: sans-serif; font-size: 11pt; text-align: left;">Grand Total: ${this.totalRowCount} records</td></tr>`;
+            }
+
+            const htmlContent = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <!--[if gte mso 9]>
+                    <xml>
+                        <x:ExcelWorkbook>
+                            <x:ExcelWorksheets>
+                                <x:ExcelWorksheet>
+                                    <x:Name>${this.reportName.substring(0, 31)}</x:Name>
+                                    <x:WorksheetOptions>
+                                        <x:DisplayGridlines/>
+                                    </x:WorksheetOptions>
+                                </x:ExcelWorksheet>
+                            </x:ExcelWorksheets>
+                        </x:ExcelWorkbook>
+                    </xml>
+                    <![endif]-->
+                    <meta charset="utf-8">
+                    <title>${this.reportName}</title>
+                </head>
+                <body>
+                    <h2 style="font-family: sans-serif; color: #0f172a; margin-bottom: 15px;">${this.reportName}</h2>
+                    <table style="border-collapse: collapse; width: 100%;">
+                        <thead>
+                            <tr>${headers}</tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
+                </body>
+                </html>
+            `;
+
+            const base64Content = btoa(unescape(encodeURIComponent(htmlContent)));
+            const dataUri = `data:application/vnd.ms-excel;base64,${base64Content}`;
+            
+            const link = document.createElement('a');
+            link.setAttribute('href', dataUri);
+            link.setAttribute('download', `${this.reportName}.xls`);
+            link.style.visibility = 'hidden';
+            
+            const container = this.template.querySelector('.report-view-wrapper');
+            if (container) {
+                container.appendChild(link);
+                link.click();
+                container.removeChild(link);
+            } else {
+                link.click();
+            }
+            
+            this.dispatchEvent(new ShowToastEvent({
+                title: 'Success',
+                message: `Report "${this.reportName}" exported successfully as Excel.`,
+                variant: 'success'
+            }));
+        } catch (e) {
+            console.error('Error exporting Excel:', e);
+            this.dispatchEvent(new ShowToastEvent({
+                title: 'Error',
+                message: 'Failed to export report to Excel.',
+                variant: 'error'
+            }));
+        }
+    }
+
+    handleExportPdf() {
+        try {
+            const headers = this.columns.map(c => `<th style="background-color: #0f172a; color: #ffffff; font-weight: bold; border: 1px solid #cbd5e1; padding: 8px; text-align: left;">${c.label}</th>`).join('');
+            
+            let rowsHtml = '';
+            const dataToExport = this.groupedReportData || [];
+            
+            dataToExport.forEach(group => {
+                rowsHtml += `<tr style="background-color: #f1f5f9; font-weight: bold;"><td colspan="${this.columns.length}" style="border: 1px solid #cbd5e1; padding: 8px;">${group.displayName}</td></tr>`;
+                const rows = group.rows || [];
+                rows.forEach(row => {
+                    let rowHtml = '<tr>';
+                    row.cells.forEach(cell => {
+                        let val = cell.value !== undefined && cell.value !== null ? String(cell.value) : '';
+                        if (cell.isBoolean) {
+                            val = cell.booleanValue ? 'True' : 'False';
+                        }
+                        rowHtml += `<td style="border: 1px solid #cbd5e1; padding: 8px;">${val}</td>`;
+                    });
+                    rowHtml += '</tr>';
+                    rowsHtml += rowHtml;
+                });
+                
+                if (group.isSubtotalVisible) {
+                    rowsHtml += `<tr style="background-color: #f8fafc; font-weight: bold;"><td colspan="${this.columns.length}" style="border: 1px solid #cbd5e1; padding: 8px;">Subtotal: ${group.count} records</td></tr>`;
+                }
+            });
+
+            if (this.showGrandTotal) {
+                rowsHtml += `<tr style="background-color: #e2e8f0; font-weight: bold;"><td colspan="${this.columns.length}" style="border: 1px solid #cbd5e1; padding: 8px;">Grand Total: ${this.totalRowCount} records</td></tr>`;
+            }
+
+            const htmlContent = `
+                <html>
+                <head>
+                    <title>${this.reportName}</title>
+                    <style>
+                        @page {
+                            size: landscape;
+                            margin: 15mm;
+                        }
+                        body {
+                            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                            color: #0f172a;
+                            padding: 10px;
+                        }
+                        .header {
+                            margin-bottom: 25px;
+                            border-bottom: 2px solid #cbd5e1;
+                            padding-bottom: 12px;
+                        }
+                        .title {
+                            font-size: 24px;
+                            font-weight: bold;
+                            color: #0f172a;
+                            margin: 0;
+                        }
+                        .subtitle {
+                            font-size: 13px;
+                            color: #64748b;
+                            margin-top: 6px;
+                        }
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 15px;
+                        }
+                        tr {
+                            page-break-inside: avoid;
+                        }
+                        th, td {
+                            border: 1px solid #cbd5e1;
+                            text-align: left;
+                            padding: 8px 10px;
+                            font-size: 11px;
+                        }
+                        th {
+                            background-color: #0f172a;
+                            color: white;
+                            font-weight: bold;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <div class="title">${this.reportName}</div>
+                        <div class="subtitle">Report Type: ${this.reportType} | Export Date: ${new Date().toLocaleDateString()}</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>${headers}</tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
+                    <script>
+                        window.onload = function() {
+                            window.print();
+                            setTimeout(function() { window.close(); }, 1000);
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `;
+
+            const printWindow = window.open('', '_blank');
+            if (printWindow) {
+                printWindow.document.open();
+                printWindow.document.write(htmlContent);
+                printWindow.document.close();
+                
+                this.dispatchEvent(new ShowToastEvent({
+                    title: 'Success',
+                    message: `Report "${this.reportName}" prepared for PDF download.`,
+                    variant: 'success'
+                }));
+            } else {
+                this.dispatchEvent(new ShowToastEvent({
+                    title: 'Popup Blocked',
+                    message: 'Please allow popups to export the PDF.',
+                    variant: 'warning'
+                }));
+            }
+        } catch (e) {
+            console.error('Error exporting PDF:', e);
+            this.dispatchEvent(new ShowToastEvent({
+                title: 'Error',
+                message: 'Failed to export report to PDF.',
+                variant: 'error'
+            }));
+        }
+    }
+
+    handleExportDoc() {
+        try {
+            const headers = this.columns.map(c => `<th style="background-color: #f2f2f2; border: 1px solid #cbd5e1; padding: 8px; font-family: sans-serif; font-size: 11pt; text-align: left;">${c.label}</th>`).join('');
+            
+            let rowsHtml = '';
+            const dataToExport = this.groupedReportData || [];
+            
+            dataToExport.forEach(group => {
+                rowsHtml += `<tr><td colspan="${this.columns.length}" style="font-weight: bold; background-color: #f1f5f9; border: 1px solid #cbd5e1; padding: 8px; font-family: sans-serif; font-size: 11pt; text-align: left;">${group.displayName}</td></tr>`;
+                const rows = group.rows || [];
+                rows.forEach(row => {
+                    let rowHtml = '<tr>';
+                    row.cells.forEach(cell => {
+                        let val = cell.value !== undefined && cell.value !== null ? String(cell.value) : '';
+                        if (cell.isBoolean) {
+                            val = cell.booleanValue ? 'True' : 'False';
+                        }
+                        rowHtml += `<td style="border: 1px solid #cbd5e1; padding: 8px; font-family: sans-serif; font-size: 10pt; text-align: left;">${val}</td>`;
+                    });
+                    rowHtml += '</tr>';
+                    rowsHtml += rowHtml;
+                });
+                
+                if (group.isSubtotalVisible) {
+                    rowsHtml += `<tr><td colspan="${this.columns.length}" style="font-weight: bold; background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 8px; font-family: sans-serif; font-size: 10pt; text-align: left;">Subtotal: ${group.count} records</td></tr>`;
+                }
+            });
+
+            if (this.showGrandTotal) {
+                rowsHtml += `<tr><td colspan="${this.columns.length}" style="font-weight: bold; background-color: #e2e8f0; border: 1px solid #cbd5e1; padding: 8px; font-family: sans-serif; font-size: 11pt; text-align: left;">Grand Total: ${this.totalRowCount} records</td></tr>`;
+            }
 
             const htmlContent = `
                 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
@@ -228,12 +595,23 @@ export default class ReportView extends NavigationMixin(LightningElement) {
                     <meta charset="utf-8">
                     <title>${this.reportName}</title>
                     <style>
+                        @page Section1 {
+                            size: 11.0in 8.5in; /* Landscape */
+                            margin: 1.0in 1.0in 1.0in 1.0in;
+                            mso-header-margin: .5in;
+                            mso-footer-margin: .5in;
+                            mso-paper-source: 0;
+                        }
+                        div.Section1 {
+                            page: Section1;
+                        }
                         table { border-collapse: collapse; width: 100%; }
-                        th, td { border: 1px solid #dddddd; text-align: left; padding: 8px; }
-                        th { background-color: #f2f2f2; }
+                        th, td { border: 1px solid #cbd5e1; text-align: left; padding: 8px; font-family: Arial, sans-serif; }
+                        th { background-color: #f2f2f2; font-weight: bold; }
                     </style>
                 </head>
                 <body>
+                    <div class="Section1">
                     <h2>${this.reportName}</h2>
                     <table>
                         <thead>
@@ -243,6 +621,7 @@ export default class ReportView extends NavigationMixin(LightningElement) {
                             ${rowsHtml}
                         </tbody>
                     </table>
+                    </div>
                 </body>
                 </html>
             `;
@@ -303,15 +682,31 @@ export default class ReportView extends NavigationMixin(LightningElement) {
         if (this.reportType === 'Licenses') {
             rawData = (this.licenseData && this.licenseData.data && this.licenseData.data.length > 0) 
                 ? this.licenseData.data 
-                : this.getMockLicensesFallback();
+                : (this.reportId === 'mock-3' ? this.getMockLicensesFallback() : []);
+
+            if (this.priorityValue && this.priorityValue !== 'All Priority') {
+                rawData = rawData.filter(r => r.priorityLevel === this.priorityValue);
+            }
         } else if (this.reportType === 'Devices') {
             rawData = (this.deviceData && this.deviceData.data && this.deviceData.data.length > 0)
-                ? this.deviceData.data
-                : this.getMockDevicesFallback();
-        } else {
+                ? this.deviceData.data.slice() // clone
+                : (this.reportId === 'mock-5' ? this.getMockDevicesFallback() : []);
+
+            // Apply device filter if selected (All / Active / Unassigned)
+            if (this.selectedFilter && this.selectedFilter !== 'All') {
+                if (this.selectedFilter === 'Unassigned') {
+                    rawData = rawData.filter(r => (r.assignedTo && String(r.assignedTo).toLowerCase() === 'unassigned'));
+                } else if (this.selectedFilter === 'Active') {
+                    rawData = rawData.filter(r => !(r.assignedTo && String(r.assignedTo).toLowerCase() === 'unassigned'));
+                }
+            }
+        } else if (this.reportType === 'Tickets by Customer') {
+            this.showTicketReport = true;
+        } 
+        else {
             rawData = (this.caseData && this.caseData.data && this.caseData.data.length > 0)
                 ? this.caseData.data
-                : this.getMockCasesFallback();
+                : (this.reportId === 'mock-2' ? this.getMockCasesFallback() : []);
         }
 
         this.buildColumnsAndRows(rawData);

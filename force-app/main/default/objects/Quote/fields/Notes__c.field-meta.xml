@@ -4,7 +4,7 @@
     <label>Notes</label>
     <length>32768</length>
     <trackFeedHistory>false</trackFeedHistory>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <type>Html</type>
     <visibleLines>25</visibleLines>
 </CustomField>

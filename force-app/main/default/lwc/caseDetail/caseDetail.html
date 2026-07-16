@@ -3,14 +3,17 @@
     <template if:true={isPrintMode}>
         <div class="print-container">
             <!-- Top Actions -->
-            <div class="print-header slds-grid slds-grid_align-spread slds-p-around_medium slds-m-bottom_large no-print">
+            <div
+                class="print-header slds-grid slds-grid_align-spread slds-p-around_medium slds-m-bottom_large no-print">
                 <div class="print-logo slds-grid slds-grid_vertical-align-center">
                     <img src={partnerLogoUrl} alt="Invixium Logo" class="print-brand-logo">
                 </div>
                 <div class="print-actions">
                     <ul class="print-bullets">
-                        <li><a href="javascript:void(0);" onclick={handleCloseWindow} class="print-link">Close Window</a></li>
-                        <li><a href="javascript:void(0);" onclick={handlePrintPage} class="print-link">Print This Page</a></li>
+                        <li><a href="javascript:void(0);" onclick={handleCloseWindow} class="print-link">Close
+                                Window</a></li>
+                        <li><a href="javascript:void(0);" onclick={handlePrintPage} class="print-link">Print This
+                                Page</a></li>
                     </ul>
                 </div>
             </div>
@@ -203,8 +206,10 @@
                 <div></div>
                 <div class="print-actions">
                     <ul class="print-bullets">
-                        <li><a href="javascript:void(0);" onclick={handleCloseWindow} class="print-link">Close Window</a></li>
-                        <li><a href="javascript:void(0);" onclick={handlePrintPage} class="print-link">Print This Page</a></li>
+                        <li><a href="javascript:void(0);" onclick={handleCloseWindow} class="print-link">Close
+                                Window</a></li>
+                        <li><a href="javascript:void(0);" onclick={handlePrintPage} class="print-link">Print This
+                                Page</a></li>
                     </ul>
                 </div>
             </div>
@@ -215,640 +220,441 @@
     <template if:false={isPrintMode}>
         <!-- View Case Portal Wrapper -->
         <div class="view-case-wrapper" style="position: relative; min-height: 450px;">
-        <template if:true={isLoading}>
-            <lightning-spinner alternative-text="Loading Case Details..." size="large" variant="brand"></lightning-spinner>
-        </template>
-        
-        <template if:false={isLoading}>
-            <template if:true={caseData}>
-                <!-- ==================== END USER VIEW ==================== -->
-                <template if:true={isEndUser}>
-                <div class="eu-detail-container fade-in">
-                    <!-- If NOT in edit mode -->
-                    <template if:false={isEditMode}>
-                        <!-- End User Header -->
-                        <div class="eu-header slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_large content-center-1440">
-                            <div class="slds-grid slds-grid_vertical-align-center">
-                                <button class="eu-btn-back slds-m-right_medium" onclick={handleBack} title="Back to My Support Tickets">
-                                    <svg class="eu-icon-arrow" viewBox="0 0 24 24">
-                                        <path fill="currentColor" d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
-                                    </svg>
-                                </button>
-                                <div>
-                                    <h1 class="eu-case-title">{caseData.subject}</h1>
-                                    <p class="eu-case-subtitle">Ticket ID: {displayCaseNumber}</p>
-                                </div>
-                            </div>
-                            <div class="slds-grid slds-grid_vertical-align-center">
-                                <span class={endUserStatusClass}>{endUserStatus}</span>
-                                <button class="eu-btn-edit slds-m-left_medium" onclick={handleEditTicket}>Edit Ticket</button>
-                            </div>
-                        </div>
-
-                        <!-- End User Tab Navigation -->
-                        <div class="eu-tabs-container slds-m-bottom_large">
-                            <div class="eu-tabs-header">
-                                <button class={endUserDetailsTabClass} data-tab="details" onclick={handleEndUserTabClick}>Details</button>
-                                <button class={endUserCommentsTabClass} data-tab="comments" onclick={handleEndUserTabClick}>Comments</button>
-                                <button class={endUserHistoryTabClass} data-tab="history" onclick={handleEndUserTabClick}>History</button>
-                            </div>
-                        </div>
-
-                        <!-- End User Tab Contents -->
-                        <!-- DETAILS TAB -->
-                        <template if:true={isEndUserDetailsTab}>
-                            <div class="eu-tab-content fade-in">
-                                <div class="eu-details-card">
-                                    <div class="eu-details-grid">
-                                        <div class="eu-detail-item">
-                                            <span class="eu-detail-label">Category</span>
-                                            <span class="eu-detail-value">{endUserCategory}</span>
-                                        </div>
-                                        <div class="eu-detail-item">
-                                            <span class="eu-detail-label">Priority</span>
-                                            <span class="eu-detail-value">{casePriority}</span>
-                                        </div>
-                                        <div class="eu-detail-item">
-                                            <span class="eu-detail-label">Status</span>
-                                            <span class="eu-detail-value">{endUserStatus}</span>
-                                        </div>
-                                        <div class="eu-detail-item">
-                                            <span class="eu-detail-label">Created Date</span>
-                                            <span class="eu-detail-value">{endUserCreatedDate}</span>
-                                        </div>
-                                        <div class="eu-detail-item eu-col-span-2">
-                                            <span class="eu-detail-label">Last Updated</span>
-                                            <span class="eu-detail-value">{endUserLastUpdated}</span>
-                                        </div>
-                                    </div>
-                                    <div class="eu-details-description slds-m-top_large">
-                                        <span class="eu-detail-label">Description</span>
-                                        <div class="eu-description-box">{caseData.description}</div>
-                                    </div>
-
-                                    <!-- End User Attachments Section -->
-                                    <div class="eu-attachments-section slds-m-top_large">
-                                        <span class="eu-detail-label">Attachments ({attachmentsCount})</span>
-                                        <template if:true={hasAttachments}>
-                                            <div class="eu-attachments-list slds-m-top_small">
-                                                <template for:each={caseData.attachments} for:item="att">
-                                                    <div key={att.id} class="eu-attachment-item slds-grid slds-grid_vertical-align-center slds-p-around_small slds-m-bottom_small">
-                                                        <lightning-icon icon-name="utility:attach" size="small" class="slds-m-right_small eu-attach-icon"></lightning-icon>
-                                                        <div class="slds-col slds-truncate">
-                                                            <span class="eu-attachment-name slds-truncate" title={att.title}>{att.title}.{att.extension}</span>
-                                                            <p class="eu-attachment-meta">Size: {att.size} | Uploaded: {att.createdDate}</p>
-                                                        </div>
-                                                        <a href={att.downloadUrl} target="_blank" class="eu-btn-download slds-m-left_auto">Download</a>
-                                                    </div>
-                                                </template>
-                                            </div>
-                                        </template>
-                                        <template if:false={hasAttachments}>
-                                            <div class="eu-attachments-empty slds-m-top_small">
-                                                No files attached to this support ticket.
-                                            </div>
-                                        </template>
-                                    </div>
-                                </div>
-                            </div>
-                        </template>
-
-                        <!-- COMMENTS TAB -->
-                        <template if:true={isEndUserCommentsTab}>
-                            <div class="eu-tab-content fade-in">
-                                <div class="eu-comments-card">
-                                    <!-- Comment Posting area -->
-                                    <div class="eu-comment-post-box slds-m-bottom_large">
-                                        <textarea class="eu-comment-textarea" placeholder="Add a comment..." value={euNewComment} oninput={handleEuCommentChange}></textarea>
-                                        <div class="slds-grid slds-grid_align-spread slds-m-top_small">
-                                            <div></div>
-                                            <button class="eu-btn-post-comment" onclick={handleEuPostComment} disabled={isSavingPost}>Post Comment</button>
-                                        </div>
-                                    </div>
-
-                                    <!-- Comments List -->
-                                    <div class="eu-comments-list">
-                                        <template for:each={filteredFeeds} for:item="f">
-                                            <div key={f.id} class="eu-comment-item">
-                                                <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_small">
-                                                    <div class="eu-comment-avatar">
-                                                        <span>{f.authorInitial}</span>
-                                                    </div>
-                                                    <div>
-                                                        <span class="eu-comment-author">{f.author}</span>
-                                                        <span class="eu-comment-date">{f.createdDate}</span>
-                                                    </div>
-                                                </div>
-                                                <p class="eu-comment-text">{f.text}</p>
-                                            </div>
-                                        </template>
-                                        <template if:false={filteredFeeds.length}>
-                                            <div class="eu-comments-empty">
-                                                No comments yet. Be the first to add a comment!
-                                            </div>
-                                        </template>
-                                    </div>
-                                </div>
-                            </div>
-                        </template>
-
-                        <!-- HISTORY TAB -->
-                        <template if:true={isEndUserHistoryTab}>
-                            <div class="eu-tab-content fade-in">
-                                <div class="eu-history-card">
-                                    <ul class="eu-timeline">
-                                        <template for:each={historyItems} for:item="h">
-                                            <li key={h.id} class="eu-timeline-item">
-                                                <div class="eu-timeline-marker">
-                                                    <lightning-icon icon-name={h.icon} size="xx-small" class="eu-timeline-icon"></lightning-icon>
-                                                </div>
-                                                <div class="eu-timeline-content">
-                                                    <div class="slds-grid slds-grid_align-spread">
-                                                        <h3 class="eu-timeline-title">{h.action}</h3>
-                                                        <span class="eu-timeline-date">{h.date}</span>
-                                                    </div>
-                                                    <p class="eu-timeline-detail">{h.detail}</p>
-                                                </div>
-                                            </li>
-                                        </template>
-                                    </ul>
-                                </div>
-                            </div>
-                        </template>
-                    </template>
-
-                    <!-- If IN edit mode -->
-                    <template if:true={isEditMode}>
-                        <!-- End User Edit Header -->
-                        <div class="eu-header slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_large">
-                            <div class="slds-grid slds-grid_vertical-align-center">
-                                <button class="eu-btn-back slds-m-right_medium" onclick={handleCancelEdit} title="Cancel Editing">
-                                    <svg class="eu-icon-arrow" viewBox="0 0 24 24">
-                                        <path fill="currentColor" d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
-                                    </svg>
-                                </button>
-                                <div>
-                                    <h1 class="eu-case-title">Edit Ticket: {caseData.subject}</h1>
-                                    <p class="eu-case-subtitle">Modify ticket details and attachments</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Edit Form Card -->
-                        <div class="eu-edit-card">
-                            <div class="eu-edit-grid slds-m-bottom_large">
-                                <div class="eu-form-group">
-                                    <label class="eu-form-label">Category *</label>
-                                    <select class="eu-form-select" onchange={handleEditCategoryChange} value={editCategory}>
-                                        <template for:each={categoryOptions} for:item="opt">
-                                            <option key={opt.value} value={opt.value}>{opt.label}</option>
-                                        </template>
-                                    </select>
-                                </div>
-                                <div class="eu-form-group">
-                                    <label class="eu-form-label">Priority *</label>
-                                    <select class="eu-form-select" onchange={handleEditPriorityChange} value={editPriority}>
-                                        <template for:each={priorityOptions} for:item="opt">
-                                            <option key={opt.value} value={opt.value}>{opt.label}</option>
-                                        </template>
-                                    </select>
-                                </div>
-                                <div class="eu-form-group eu-col-span-2">
-                                    <label class="eu-form-label">Description</label>
-                                    <textarea class="eu-form-textarea" oninput={handleEditDescriptionChange} value={editDescription}></textarea>
-                                </div>
-                            </div>
-
-                            <!-- Dropzone Placeholder -->
-                            <div class="eu-dropzone-container slds-m-bottom_large">
-                                <div class="eu-dropzone" onclick={triggerFileSelect} ondragover={handleDragOver} ondragenter={handleDragEnter} ondragleave={handleDragLeave} ondrop={handleDrop} style="cursor: pointer;">
-                                    <lightning-icon icon-name="utility:upload" size="medium" class="eu-upload-icon slds-m-bottom_small"></lightning-icon>
-                                    <p class="eu-dropzone-title">Upload Files</p>
-                                    <p class="eu-dropzone-subtitle">Drag & Drop files here, or click to browse</p>
-                                    <input type="file" class="slds-hide" multiple onchange={handleFileChange} accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.xls,.xlsx,.txt"></input>
-                                </div>
-                                
-                                <!-- Selected Files List -->
-                                <template if:true={selectedFiles.length}>
-                                    <div class="selected-files-list slds-m-top_small">
-                                        <template for:each={selectedFiles} for:item="file">
-                                            <div key={file.name} class="selected-file-item slds-grid slds-grid_vertical-align-center slds-p-around_xx-small slds-m-bottom_xx-small">
-                                                <lightning-icon icon-name="utility:attach" size="xx-small" class="slds-m-right_x-small" style="--slds-c-icon-color-foreground: #6b7280;"></lightning-icon>
-                                                <span class="file-name slds-truncate">{file.name} ({file.friendlySize})</span>
-                                                <button class="btn-remove-file slds-m-left_auto" onclick={handleRemoveFile} data-name={file.name} title="Remove file">✕</button>
-                                            </div>
-                                        </template>
-                                    </div>
-                                </template>
-                            </div>
-
-                            <!-- Action Buttons -->
-                            <div class="eu-form-actions slds-grid slds-grid_align-end">
-                                <button class="eu-btn-cancel slds-m-right_small" onclick={handleCancelEdit} disabled={isSaving}>Cancel</button>
-                                <button class="eu-btn-save" onclick={handleSaveChanges} disabled={isSaving}>
-                                    <template if:true={isSaving}>
-                                        Saving...
-                                    </template>
-                                    <template if:false={isSaving}>
-                                        Save Changes
-                                    </template>
-                                </button>
-                            </div>
-                        </div>
-                    </template>
-                </div>
+            <template if:true={isLoading}>
+                <c-page-loader alternative-text="Loading case details..."></c-page-loader>
             </template>
 
-            <!-- ==================== PARTNER VIEW ==================== -->
-            <template if:false={isEndUser}>
-                <main class="slds-p-around_large main-content">
-            <div class="slds-container_x-large slds-container_center content-center-1440">
-                <!-- 1. Header Section -->
-                <div class="slds-m-bottom_large slds-grid slds-wrap slds-grid_vertical-align-center slds-grid_align-spread">
-                    <div class="slds-grid slds-grid_vertical-align-center">
-                        <!-- Back Arrow Button -->
-                        <button class="btn-back slds-m-right_medium" onclick={handleBack} title="Back to Case Management">
-                            <svg class="icon-arrow" viewBox="0 0 24 24">
-                                <path fill="currentColor" d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
-                            </svg>
-                        </button>
-                        <div>
-                            <h1 class="case-title">{caseData.subject}</h1>
-                            <p class="case-subtitle">Case Number: {caseData.caseNumber}</p>
-                        </div>
-                    </div>
-
-                    <!-- Badges and Actions -->
-                    <div class="slds-grid slds-grid_vertical-align-center header-right-actions">
-                        <span class="badge-priority slds-m-right_small">{casePriority}</span>
-                        <span class="badge-status slds-m-right_large">{caseData.status}</span>
-                        
-                        <div class="header-buttons">
-                            <template if:true={showCloseButton}>
-                                <button class="btn-action btn-close-case" onclick={handleCloseCase}>Close Case</button>
-                            </template>
-                            <button class="btn-action" onclick={handlePrintableView}>Printable View</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. Main Columns Layout -->
-        <div class="slds-grid slds-wrap slds-gutters_large">
-
-            <!-- LEFT SIDE: Details and Related Tabs -->
-            <div class="slds-col slds-size_1-of-1 slds-large-size_8-of-12 slds-m-bottom_large">
-                <div class="card-container">
-                    
-                    <!-- Tab Headers -->
-                    <div class="tab-header-row slds-m-bottom_large">
-                        <button class={detailsTabClass} data-tab="details" onclick={handleTabClick}>DETAILS</button>
-                        <button class={relatedTabClass} data-tab="related" onclick={handleTabClick}>RELATED</button>
-                    </div>
-
-                    <!-- DETAILS TAB CONTENT -->
-                    <template if:true={isDetailsActive}>
-                        <div class="tab-content fade-in">
-                            <div class="grid-fields">
-                                
-                                <div class="field-item">
-                                    <span class="field-label">Case Number</span>
-                                    <span class="field-value bold">{caseData.caseNumber}</span>
-                                </div>
-                                <div class="field-item">
-                                    <span class="field-label">Status</span>
-                                    <span class="field-value bold">{caseData.status}</span>
-                                </div>
-
-                                <div class="field-item">
-                                    <span class="field-label">Customer Account</span>
-                                    <span class="field-value bold">{caseData.customerAccount}</span>
-                                </div>
-                                <div class="field-item">
-                                    <span class="field-label">Priority</span>
-                                    <span class="field-value bold">{casePriority}</span>
-                                </div>
-
-                                <div class="field-item">
-                                    <span class="field-label">Account Name</span>
-                                    <span class="field-value bold">{caseData.accountName}</span>
-                                </div>
-                                <div class="field-item">
-                                    <span class="field-label">Type</span>
-                                    <span class="field-value">{caseData.type}</span>
-                                </div>
-
-                                <div class="field-item">
-                                    <span class="field-label">Case Reason</span>
-                                    <span class="field-value">{caseData.reason}</span>
-                                </div>
-                                <div class="field-item">
-                                    <span class="field-label">Case Origin</span>
-                                    <span class="field-value">{caseData.origin}</span>
-                                </div>
-
-                                <div class="field-item">
-                                    <span class="field-label">Contact Name</span>
-                                    <span class="field-value blue-text">{caseData.contactName}</span>
-                                </div>
-                                <div class="field-item">
-                                    <span class="field-label">Contact Phone</span>
-                                    <span class="field-value">{caseData.contactPhone}</span>
-                                </div>
-
-                                <div class="field-item">
-                                    <span class="field-label">Contact Email</span>
-                                    <span class="field-value blue-text">{caseData.contactEmail}</span>
-                                </div>
-                                <div class="field-item">
-                                    <span class="field-label">Web Email</span>
-                                    <span class="field-value">{caseData.webEmail}</span>
-                                </div>
-
-                                <div class="field-item">
-                                    <span class="field-label">Web Name</span>
-                                    <span class="field-value">{caseData.webName}</span>
-                                </div>
-                                <div class="field-item">
-                                    <span class="field-label">Web Company</span>
-                                    <span class="field-value">{caseData.webCompany}</span>
-                                </div>
-
-                                <div class="field-item">
-                                    <span class="field-label">Web Phone</span>
-                                    <span class="field-value">{caseData.webPhone}</span>
-                                </div>
-                                <div class="field-item">
-                                    <span class="field-label">Date/Time Opened</span>
-                                    <span class="field-value">{caseData.dateOpened}</span>
-                                </div>
-
-                                <div class="field-item">
-                                    <span class="field-label">Date/Time Closed</span>
-                                    <span class="field-value">{caseData.dateClosed}</span>
-                                </div>
-                                <div class="field-item">
-                                    <span class="field-label">Product</span>
-                                    <span class="field-value">{caseData.product}</span>
-                                </div>
-
-                                <div class="field-item">
-                                    <span class="field-label">Engineering Req Number</span>
-                                    <span class="field-value">{caseData.engineeringReqNumber}</span>
-                                </div>
-                                <div class="field-item">
-                                    <span class="field-label">Potential Liability</span>
-                                    <span class="field-value">{caseData.potentialLiability}</span>
-                                </div>
-
-                                <div class="field-item">
-                                    <span class="field-label">SLX Violation</span>
-                                    <span class="field-value">{caseData.slxViolation}</span>
-                                </div>
-                            </div>
-
-                            <!-- Last Modified Footer inside Left Panel -->
-                            <div class="last-modified-section slds-m-top_large">
-                                <span class="field-label">Last Modified By</span>
-                                <span class="field-value bold">{caseData.lastModifiedBy}</span>
-                            </div>
-
-                            <!-- Subject & Description Box -->
-                            <div class="details-blocks slds-m-top_large">
-                                <div class="card-detail-block slds-m-bottom_medium">
-                                    <span class="field-label">Subject</span>
-                                    <div class="block-value-box">{caseData.subject}</div>
-                                </div>
-                                <div class="card-detail-block">
-                                    <span class="field-label">Description</span>
-                                    <div class="block-value-box">{caseData.description}</div>
-                                </div>
-                            </div>
-                        </div>
-                    </template>
-
-                    <!-- RELATED TAB CONTENT -->
-                    <template if:true={isRelatedActive}>
-                        <div class="tab-content fade-in slds-p-around_medium">
-                            <h3 class="related-section-title slds-m-bottom_medium">Related Lists</h3>
-                            
-                            <!-- Related Devices / Hardware -->
-                            <div class="related-card slds-m-bottom_medium">
-                                <div class="related-card-header slds-grid slds-grid_align-spread">
-                                    <span class="related-card-title">Assets / Devices ({assetCount})</span>
-                                    <button class="btn-outline-small">View All</button>
-                                </div>
-                                <template if:true={hasAsset}>
-                                    <div class="related-card-body">
-                                        <div class="related-item-row">
-                                            <div class="related-item-info">
-                                                <span class="item-primary-text">{caseData.assetName}</span>
-                                                <span class="item-secondary-text">Serial Number: {caseData.assetSerialNumber}</span>
-                                            </div>
-                                            <span class="item-status-pill">{caseData.assetStatus}</span>
+            <template if:false={isLoading}>
+                <template if:true={caseData}>
+                        <main class="slds-p-around_large main-content">
+                            <div class="slds-container_x-large slds-container_center content-center-1440">
+                                <!-- 1. Header Section -->
+                                <div
+                                    class="slds-m-bottom_large slds-grid slds-wrap slds-grid_vertical-align-center slds-grid_align-spread">
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        <!-- Back Arrow Button -->
+                                        <button class="btn-back slds-m-right_medium" onclick={handleBack}
+                                            title="Back to Case Management">
+                                            <svg class="icon-arrow" viewBox="0 0 24 24">
+                                                <path fill="currentColor"
+                                                    d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+                                            </svg>
+                                        </button>
+                                        <div>
+                                            <h1 class="case-title">{caseData.subject}</h1>
+                                            <p class="case-subtitle">Case Number: {caseData.caseNumber}</p>
                                         </div>
                                     </div>
-                                </template>
-                                <template if:false={hasAsset}>
-                                    <div class="related-card-body empty-state-related">
-                                        <span>No assets or devices associated with this support ticket.</span>
-                                    </div>
-                                </template>
-                            </div>
 
-                            <!-- Related Files -->
-                            <div class="related-card">
-                                <div class="related-card-header slds-grid slds-grid_align-spread">
-                                    <span class="related-card-title">Files & Attachments ({attachmentsCount})</span>
-                                    <button class="btn-outline-small" onclick={triggerDirectUpload}>Upload File</button>
-                                    <input type="file" class="slds-hide direct-file-input" onchange={handleDirectUpload} accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.xls,.xlsx,.txt"></input>
+                                    <!-- Badges and Actions -->
+                                    <div class="slds-grid slds-grid_vertical-align-center header-right-actions">
+                                        <span class="badge-priority slds-m-right_small">{casePriority}</span>
+                                        <span class="badge-status slds-m-right_large">{caseData.status}</span>
+
+                                        <div class="header-buttons">
+                                            <template if:true={showCloseButton}>
+                                                <button class="btn-action btn-close-case"
+                                                    onclick={handleCloseCase}>Close Case</button>
+                                            </template>
+                                            <button class="btn-action" onclick={handlePrintableView}>Printable
+                                                View</button>
+                                        </div>
+                                    </div>
                                 </div>
-                                <template if:true={hasAttachments}>
-                                    <div class="related-card-body" style="max-height: 250px; overflow-y: auto;">
-                                        <template for:each={caseData.attachments} for:item="att">
-                                            <div key={att.id} class="related-item-row" style="display: flex; align-items: center; justify-content: space-between; padding: 12px; border-bottom: 1px solid #f3f4f6;">
-                                                <div class="related-item-info" style="display: flex; flex-direction: column;">
-                                                    <span class="item-primary-text" style="font-weight: 600; color: #1f2937;">{att.title}.{att.extension}</span>
-                                                    <span class="item-secondary-text" style="font-size: 12px; color: #6b7280;">Size: {att.size} | Uploaded: {att.createdDate}</span>
-                                                </div>
-                                                <a href={att.downloadUrl} target="_blank" class="btn-outline-small" style="text-decoration: none;">Download</a>
-                                            </div>
+
+                                <!-- 2. Main Columns Layout -->
+                                <div class="slds-grid slds-wrap slds-gutters_small">
+
+                                    <!-- LEFT SIDE: Feed and Timeline updates (Wider: 8-of-12) -->
+                                    <div class="slds-col slds-size_1-of-1 slds-large-size_8-of-12 slds-m-bottom_large">
+                                        <div class="card-container feed-panel-container">
+                                            
+                                             <!-- Feed Tab Row -->
+                                             <div class="feed-tabs-row slds-m-bottom_medium">
+                                                 <div class="feed-tabs-container">
+                                                     <button class={interactionsTabClass} data-tab="interactions" onclick={handleFeedTabClick}>Interactions</button>
+                                                     <button class={emailsTabClass} data-tab="emails" onclick={handleFeedTabClick}>Emails</button>
+                                                     <button class={allUpdatesTabClass} data-tab="all" onclick={handleFeedTabClick}>All Updates</button>
+                                                     <button class={feedbackTabClass} data-tab="feedback" onclick={handleFeedTabClick} disabled={isFeedbackDisabled}>Feedback</button>
+                                                 </div>
+                                                 <button class="feed-refresh-btn" onclick={handleRefresh} title="Refresh Feed">
+                                                     <svg class="feed-refresh-icon" viewBox="0 0 24 24">
+                                                         <path fill="currentColor" d="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z"/>
+                                                     </svg>
+                                                 </button>
+                                             </div>
+
+                                             <!-- Feedback Component -->
+                                             <template if:true={isFeedbackTabActive}>
+                                                 <div class="fade-in">
+                                                     <c-case-feedback case-number={caseData.caseNumber} is-inline="true"></c-case-feedback>
+                                                 </div>
+                                             </template>
+
+                                             <!-- Feed Items List -->
+                                             <template if:false={isFeedbackTabActive}>
+                                                 <!-- Share Post Box -->
+                                                 <template if:true={isInteractionsTabActive}>
+                                                     <div class="post-box-container slds-m-bottom_large">
+                                                         <textarea class="post-textarea" placeholder="Share an update..."
+                                                             value={newPostText} oninput={handlePostTextChange}></textarea>
+                                                         <div class="slds-grid slds-grid_align-spread slds-m-top_small">
+                                                             <span></span>
+                                                             <button class="btn-share" onclick={handleShare} disabled={isSavingPost}>Share</button>
+                                                         </div>
+                                                     </div>
+                                                 </template>
+
+                                                 <!-- Feed Search Feed Wrapper -->
+                                                 <div class="search-feed-wrapper slds-m-bottom_large">
+                                                     <input type="text" placeholder="Search this feed..."
+                                                         class="feed-search-input" oninput={handleFeedSearch} value={feedSearchKey}>
+                                                     <svg class="search-feed-icon" viewBox="0 0 24 24">
+                                                         <path fill="currentColor"
+                                                             d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z" />
+                                                     </svg>
+                                                 </div>
+
+                                                 <!-- Timeline List -->
+                                                 <div class="feed-timeline-list">
+                                                     <template for:each={filteredFeeds} for:item="f">
+                                                         <div key={f.id} class="feed-item-row-wrapper">
+                                                             
+                                                             <!-- COLLAPSED VIEW -->
+                                                             <template if:false={f.isExpanded}>
+                                                                  <div class="feed-item-collapsed" onclick={handleToggleExpand} data-id={f.id} style="cursor: pointer;">
+                                                                      <span class="chevron-toggle-btn">
+                                                                          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                                                              <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/>
+                                                                          </svg>
+                                                                      </span>
+                                                                      <div class="avatar-circle-black">{f.authorInitial}</div>
+                                                                      <div class="collapsed-author-details">
+                                                                          <span class="collapsed-author">{f.author}</span>
+                                                                          <div class="collapsed-snippet-line">
+                                                                              <template if:true={f.isEmail}>
+                                                                                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" class="envelope-icon">
+                                                                                      <path d="M20,4H4C2.89,4 2,4.89 2,6V18C2,19.1 2.89,20 4,20H20C21.1,20 22,19.1 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/>
+                                                                                  </svg>
+                                                                              </template>
+                                                                              <span class="collapsed-snippet">{f.snippet}</span>
+                                                                          </div>
+                                                                      </div>
+                                                                      <span class="collapsed-date">{f.createdDate}</span>
+                                                                  </div>
+                                                              </template>
+
+                                                             <!-- EXPANDED VIEW -->
+                                                             <template if:true={f.isExpanded}>
+                                                                 <div class="feed-item-expanded">
+                                                                     <div class="expanded-header-row">
+                                                                         <div class="expanded-header-left" onclick={handleToggleExpand} data-id={f.id} style="cursor: pointer;">
+                                                                             <span class="chevron-toggle-btn">
+                                                                                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                                                                     <path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"/>
+                                                                                 </svg>
+                                                                             </span>
+                                                                             <div class="avatar-circle-black">{f.authorInitial}</div>
+                                                                             <div class="expanded-author-details">
+                                                                                 <span class="expanded-author">{f.author}</span>
+                                                                                 <template if:true={f.toAddress}>
+                                                                                     <div class="recipients-line">
+                                                                                         <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" class="envelope-icon">
+                                                                                             <path d="M20,4H4C2.89,4 2,4.89 2,6V18C2,19.1 2.89,20 4,20H20C21.1,20 22,19.1 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/>
+                                                                                         </svg>
+                                                                                         <span class="recipients-text">To: {f.friendlyRecipients}</span>
+                                                                                     </div>
+                                                                                 </template>
+                                                                             </div>
+                                                                         </div>
+                                                                         <span class="expanded-date">{f.createdDate}</span>
+                                                                     </div>
+
+                                                                     <div class="expanded-body-content">
+                                                                         <template if:true={f.hasThread}>
+                                                                             <div class="body-text-block">{f.primaryBody}</div>
+                                                                             <template if:false={f.isThreadExpanded}>
+                                                                                 <div class="expand-email-trigger-row">
+                                                                                     <button class="expand-email-btn" onclick={handleExpandEmail} data-id={f.id}>Expand Email</button>
+                                                                                 </div>
+                                                                             </template>
+                                                                             <template if:true={f.isThreadExpanded}>
+                                                                                 <div class="body-text-block secondary-thread fade-in">{f.secondaryBody}</div>
+                                                                             </template>
+                                                                         </template>
+                                                                         <template if:false={f.hasThread}>
+                                                                             <div class="body-text-block">{f.description}</div>
+                                                                         </template>
+                                                                     </div>
+
+                                                                     <template if:true={f.comments.length}>
+                                                                         <div class="comments-container-block">
+                                                                             <template for:each={f.comments} for:item="c">
+                                                                                 <div key={c.id} class="comment-item-row">
+                                                                                     <div class="comment-meta-row">
+                                                                                         <span class="comment-author-bold">{c.author}</span>
+                                                                                         <span class="comment-date-gray">{c.createdDate}</span>
+                                                                                     </div>
+                                                                                     <p class="comment-text-block">{c.text}</p>
+                                                                                 </div>
+                                                                             </template>
+                                                                         </div>
+                                                                     </template>
+                                                                 </div>
+                                                             </template>
+
+                                                         </div>
+                                                     </template>
+                                                     <template if:false={filteredFeeds.length}>
+                                                         <div class="empty-timeline-state">No updates found.</div>
+                                                     </template>
+                                                 </div>
+                                             </template>
+                                        </div>
+                                    </div>
+
+                                    <!-- RIGHT SIDE: Details and Related Tabs (Narrower: 4-of-12) -->
+                                    <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12">
+                                        <div class="card-container">
+                                             <!-- Tab Headers -->
+                                             <div class="tab-header-row slds-m-bottom_large">
+                                                 <button class={detailsTabClass} data-tab="details"
+                                                     onclick={handleTabClick}>DETAILS</button>
+                                                 <button class={relatedTabClass} data-tab="related"
+                                                     onclick={handleTabClick}>RELATED</button>
+                                             </div>
+
+                                             <!-- DETAILS TAB CONTENT -->
+                                             <template if:true={isDetailsActive}>
+                                                 <div class="tab-content fade-in">
+                                                     <template if:true={formattedCaseData}>
+                                                         <div class="grid-fields">
+
+                                                             <div class="field-item">
+                                                                 <span class="field-label">Case Number</span>
+                                                                 <span class="field-value bold">{formattedCaseData.caseNumber}</span>
+                                                             </div>
+                                                             <div class="field-item">
+                                                                 <span class="field-label">Status</span>
+                                                                 <span class="field-value bold">{formattedCaseData.status}</span>
+                                                             </div>
+
+                                                             <div class="field-item">
+                                                                 <span class="field-label">Customer Account</span>
+                                                                 <span class="field-value bold">{formattedCaseData.customerAccount}</span>
+                                                             </div>
+                                                             <div class="field-item">
+                                                                 <span class="field-label">Priority</span>
+                                                                 <span class="field-value bold">{formattedCaseData.priority}</span>
+                                                             </div>
+
+                                                             <div class="field-item">
+                                                                 <span class="field-label">Account Name</span>
+                                                                 <span class="field-value bold">{formattedCaseData.accountName}</span>
+                                                             </div>
+                                                             <div class="field-item">
+                                                                 <span class="field-label">Type</span>
+                                                                 <span class="field-value bold">{formattedCaseData.type}</span>
+                                                             </div>
+
+                                                             <div class="field-item">
+                                                                 <span class="field-label">Case Reason</span>
+                                                                 <span class="field-value bold">{formattedCaseData.reason}</span>
+                                                             </div>
+                                                             <div class="field-item">
+                                                                 <span class="field-label">Case Origin</span>
+                                                                 <span class="field-value bold">{formattedCaseData.origin}</span>
+                                                             </div>
+
+                                                             <div class="field-item">
+                                                                 <span class="field-label">Contact Name</span>
+                                                                 <span class="field-value bold">{formattedCaseData.contactName}</span>
+                                                             </div>
+                                                             <div class="field-item">
+                                                                 <span class="field-label">Contact Phone</span>
+                                                                 <span class="field-value bold">{formattedCaseData.contactPhone}</span>
+                                                             </div>
+
+                                                             <div class="field-item">
+                                                                 <span class="field-label">Contact Email</span>
+                                                                 <span class="field-value bold">{formattedCaseData.contactEmail}</span>
+                                                             </div>
+                                                             <div class="field-item">
+                                                                 <span class="field-label">Date/Time Opened</span>
+                                                                 <span class="field-value bold">{formattedCaseData.dateOpened}</span>
+                                                             </div>
+
+                                                             <div class="field-item">
+                                                                 <span class="field-label">Date/Time Closed</span>
+                                                                 <span class="field-value bold">{formattedCaseData.dateClosed}</span>
+                                                             </div>
+                                                             <div class="field-item">
+                                                                 <span class="field-label">Product</span>
+                                                                 <span class="field-value bold">{formattedCaseData.product}</span>
+                                                             </div>
+                                                         </div>
+
+                                                         <!-- Last Modified Footer inside Right Panel -->
+                                                         <div class="last-modified-section slds-m-top_large">
+                                                             <span class="field-label">Last Modified By</span>
+                                                             <span class="field-value bold">{formattedCaseData.lastModifiedBy}</span>
+                                                         </div>
+
+                                                         <!-- Subject & Description Box -->
+                                                         <div class="details-blocks slds-m-top_large">
+                                                             <div class="card-detail-block slds-m-bottom_medium">
+                                                                 <span class="field-label">Subject</span>
+                                                                 <div class="block-value-box">{formattedCaseData.subject}</div>
+                                                             </div>
+                                                             <div class="card-detail-block">
+                                                                 <span class="field-label">Description</span>
+                                                                 <div class="block-value-box">{formattedCaseData.description}</div>
+                                                             </div>
+                                                         </div>
+                                                     </template>
+                                                 </div>
+                                             </template>
+
+                                             <!-- RELATED TAB CONTENT -->
+                                             <template if:true={isRelatedActive}>
+                                                 <div class="tab-content fade-in slds-p-around_medium">
+                                                     <h3 class="related-section-title slds-m-bottom_medium">Related Lists</h3>
+
+                                                     <!-- Related Devices / Hardware -->
+                                                     <div class="related-card slds-m-bottom_medium">
+                                                         <div class="related-card-header slds-grid slds-grid_align-spread">
+                                                             <span class="related-card-title">Assets / Devices ({assetCount})</span>
+                                                         </div>
+                                                         <template if:true={hasAsset}>
+                                                             <div class="related-card-body">
+                                                                 <div class="related-item-row">
+                                                                     <div class="related-item-info">
+                                                                         <span class="item-primary-text">{caseData.assetName}</span>
+                                                                         <span class="item-secondary-text">Serial Number: {caseData.assetSerialNumber}</span>
+                                                                     </div>
+                                                                     <span class="item-status-pill">{caseData.assetStatus}</span>
+                                                                 </div>
+                                                             </div>
+                                                         </template>
+                                                         <template if:false={hasAsset}>
+                                                             <div class="related-card-body empty-state-related">
+                                                                 <span>No assets or devices associated with this support ticket.</span>
+                                                             </div>
+                                                         </template>
+                                                     </div>
+
+                                                     <!-- Related Files -->
+                                                     <div class="related-card">
+                                                         <div class="related-card-header slds-grid slds-grid_align-spread">
+                                                             <span class="related-card-title">Files & Attachments ({attachmentsCount})</span>
+                                                             <button class="btn-outline-small" onclick={triggerDirectUpload}>Upload File</button>
+                                                             <input type="file" class="slds-hide direct-file-input" onchange={handleDirectUpload}
+                                                                 accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.xls,.xlsx,.txt"></input>
+                                                         </div>
+                                                         <template if:true={hasAttachments}>
+                                                             <div class="related-card-body" style="max-height: 250px; overflow-y: auto;">
+                                                                 <template for:each={caseData.attachments} for:item="att">
+                                                                     <div key={att.id} class="related-item-row"
+                                                                         style="display: flex; align-items: center; justify-content: space-between; padding: 12px; border-bottom: 1px solid #f3f4f6;">
+                                                                         <div class="related-item-info" style="display: flex; flex-direction: column;">
+                                                                             <span class="item-primary-text" style="font-weight: 600; color: #1f2937;">{att.title}.{att.extension}</span>
+                                                                             <span class="item-secondary-text" style="font-size: 12px; color: #6b7280;">Size: {att.size} | Uploaded: {att.createdDate}</span>
+                                                                         </div>
+                                                                         <a href={att.downloadUrl} target="_blank" class="btn-outline-small" style="text-decoration: none;">Download</a>
+                                                                     </div>
+                                                                 </template>
+                                                             </div>
+                                                         </template>
+                                                         <template if:false={hasAttachments}>
+                                                             <div class="related-card-body empty-state-related">
+                                                                 <span>No files attached to this support ticket yet.</span>
+                                                             </div>
+                                                         </template>
+                                                     </div>
+                                                 </div>
+                                             </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                </template>
+                <!-- Custom Close Case Confirmation Modal -->
+                <template if:true={isCloseModalOpen}>
+                    <div class="modal-backdrop">
+                        <div class="confirm-modal-container">
+                            <div class="confirm-card text-center slds-p-around_large" style="text-align: center;">
+                                <button class="close-modal-btn" onclick={handleCloseCloseModal}
+                                    title="Cancel">✕</button>
+
+                                <div class="warning-icon-circle slds-m-bottom_medium"
+                                    style="display: flex; justify-content: center; margin-bottom: 1rem;">
+                                    <svg class="close-icon-svg" viewBox="0 0 24 24" width="48" height="48" fill="none"
+                                        stroke="#ef4444" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                    </svg>
+                                </div>
+                                <h3 class="confirm-title slds-m-bottom_small"
+                                    style="font-size: 1.25rem; font-weight: bold;">Close Case {caseData.caseNumber}?
+                                </h3>
+                                <p class="confirm-subtitle slds-m-bottom_medium"
+                                    style="color: #6b7280; margin-bottom: 1.5rem;">Please provide a reason and comment
+                                    for closing this case.</p>
+
+                                <div class="slds-text-align_left slds-m-bottom_large" style="text-align: left;">
+                                    <div class="eu-form-group slds-m-bottom_medium">
+                                        <label class="eu-form-label"
+                                            style="display: block; font-size: 0.875rem; font-weight: 500; color: #374151; margin-bottom: 0.5rem;">Reason
+                                            *</label>
+                                        <c-custom-dropdown options={reasonOptions} value={closeReason} name="closeReason"
+                                            placeholder="-- Select Reason --" onchange={handleCloseReasonChange}></c-custom-dropdown>
+                                    </div>
+                                    <div class="eu-form-group">
+                                        <label class="eu-form-label"
+                                            style="display: block; font-size: 0.875rem; font-weight: 500; color: #374151; margin-bottom: 0.5rem;">Comment</label>
+                                        <textarea class="eu-form-textarea" placeholder="Add a closing comment..."
+                                            oninput={handleCloseCommentChange} value={closeComment}
+                                            style="width: 100%; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 0.375rem; min-height: 80px;"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="modal-actions slds-m-top_large"
+                                    style="display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem;">
+                                    <button class="btn-cancel" onclick={handleCloseCloseModal}
+                                        style="padding: 0.5rem 1rem; border: 1px solid #d1d5db; background-color: white; color: #374151; border-radius: 0.375rem; font-weight: 500; cursor: pointer;"
+                                        disabled={isLoading}>Cancel</button>
+                                    <button class="btn-confirm-close" onclick={handleConfirmCloseCase}
+                                        disabled={isLoading}
+                                        style="padding: 0.5rem 1rem; background-color: #ef4444; color: white; border: none; border-radius: 0.375rem; font-weight: 500; cursor: pointer; position: relative;">
+                                        <template if:true={isLoading}>
+                                            <lightning-spinner size="small" variant="inverse"
+                                                style="position: absolute; display: inline-block; transform: translate(-50%, -50%); top: 50%; left: 1rem;"></lightning-spinner>
+                                            <span style="margin-left: 1.5rem;">Processing...</span>
                                         </template>
-                                    </div>
-                                </template>
-                                <template if:false={hasAttachments}>
-                                    <div class="related-card-body empty-state-related">
-                                        <span>No files attached to this support ticket yet.</span>
-                                    </div>
-                                </template>
-                            </div>
-                        </div>
-                    </template>
-                </div>
-            </div>
-
-            <!-- RIGHT SIDE: Case Feed -->
-            <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12">
-                <div class="card-container feed-panel-container">
-                    
-                    <!-- Feed Tab Selectors -->
-                    <div class="feed-tab-header slds-m-bottom_medium">
-                        <button class={postTabClass} data-tab="post" onclick={handleFeedTabClick}>Post</button>
-                        <button class={feedbackTabClass} data-tab="feedback" onclick={handleFeedTabClick} disabled={isFeedbackDisabled}>Feedback</button>
-                    </div>
-
-                    <template if:true={isPostTabActive}>
-                        <div class="fade-in">
-                            <!-- Share Post Box -->
-                            <div class="post-box-container slds-m-bottom_large">
-                                <textarea class="post-textarea" placeholder="Share an update..." value={newPostText} oninput={handlePostTextChange}></textarea>
-                                <div class="slds-grid slds-grid_align-spread slds-m-top_small">
-                                    <span></span>
-                                    <button class="btn-share" onclick={handleShare} disabled={isSavingPost}>Share</button>
-                                </div>
-                            </div>
-
-                            <!-- Feed Utility Bar -->
-                            <div class="feed-utility-bar slds-m-bottom_medium slds-grid slds-grid_vertical-align-center">
-                                <button class="btn-refresh" onclick={handleRefresh} title="Refresh Feed">
-                                    <svg class="utility-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z"/></svg>
-                                </button>
-                                <div class="search-feed-wrapper slds-m-horizontal_small">
-                                    <input type="text" placeholder="Search this feed..." class="feed-search-input" oninput={handleFeedSearch} value={feedSearchKey}>
-                                    <svg class="search-feed-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/></svg>
-                                </div>
-                                <button class="btn-feed-filter" title="Feed Filters">
-                                    <svg class="utility-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M14,12V19.88C14.04,20.18 13.94,20.5 13.71,20.71C13.32,21.1 12.69,21.1 12.3,20.71L10.29,18.7C10.06,18.47 9.96,18.16 10,17.87V12H9.97L4.21,4.62C3.82,4.11 3.94,3.39 4.47,3.03C4.69,2.88 4.96,2.8 5.22,2.8H18.78C19.44,2.8 19.97,3.33 19.97,4C19.97,4.23 19.9,4.46 19.76,4.62L14.03,12H14Z"/></svg>
-                                </button>
-                            </div>
-
-                            <!-- Feed Items List -->
-                            <div class="feed-items-list">
-                                <template for:each={filteredFeeds} for:item="f">
-                                    <div key={f.id} class="feed-item-card">
-                                        <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_small">
-                                            <div class="user-avatar-circle slds-m-right_small">
-                                                <span>U</span>
-                                            </div>
-                                            <div>
-                                                <h4 class="feed-author-name">{f.author}</h4>
-                                                <p class="feed-date-text">{f.createdDate}</p>
-                                            </div>
-                                        </div>
-
-                                        <p class="feed-post-text">{f.text}</p>
-
-                                        <!-- Likes and Comments Action Bar -->
-                                        <div class="feed-item-actions slds-grid slds-m-top_small">
-                                            <button class="btn-feed-action slds-m-right_medium" onclick={handleLike} data-id={f.id}>
-                                                <svg class={f.likeClass} style="width:16px;height:16px;margin-right:4px;" viewBox="0 0 24 24"><path fill="currentColor" d="M23,10C23,9.5 22.5,9 22,9H15V6C15,4.5 14,3 12.5,3C11,3 10,4.5 10,6V9H3C2.5,9 2,9.5 2,10V18C2,18.5 2.5,19 3,19H7.5V21H18C18.5,21 19,20.5 19,20V19C20,19 21,18 21,17V15C22,15 23,14 23,13V10M19,17C19,17.5 18.5,18 18,18H9V11H12V6C12,5.5 12.5,5 13,5C13.5,5 14,5.5 14,6V10.5H20C20.5,10.5 21,11 21,11.5V13C21,13.5 20.5,14 20,14H18.5V15.5C18.5,16 19,16.5 19,17M4,17V11H7V17H4Z"/></svg>
-                                                Like <span if:true={f.likesCount}>({f.likesCount})</span>
-                                            </button>
-                                            <button class="btn-feed-action">
-                                                <svg style="width:16px;height:16px;margin-right:4px;" viewBox="0 0 24 24"><path fill="currentColor" d="M9,22A1,1 0 0,1 8,21V18H4A2,2 0 0,1 2,16V4C2,2.89 2.9,2 4,2H20A2,2 0 0,1 22,4V16A2,2 0 0,1 20,18H13.9L10.2,21.71C10,21.9 9.75,22 9.5,22V22H9M10,16V19.08L13.08,16H20V4H4V16H10Z"/></svg>
-                                                Comment
-                                            </button>
-                                        </div>
-
-                                        <!-- Comments Sub-list -->
-                                        <template if:true={f.comments}>
-                                            <div class="comments-section slds-m-top_medium">
-                                                <template for:each={f.comments} for:item="c">
-                                                    <div key={c.id} class="comment-row">
-                                                        <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_xx-small">
-                                                            <span class="comment-author">{c.author}</span>
-                                                            <span class="comment-date">{c.createdDate}</span>
-                                                        </div>
-                                                        <p class="comment-text">{c.text}</p>
-                                                    </div>
-                                                </template>
-                                            </div>
+                                        <template if:false={isLoading}>
+                                            Submit
                                         </template>
-
-                                        <!-- Add Comment Input Box -->
-                                        <div class="comment-input-box slds-m-top_medium">
-                                            <input type="text" placeholder="Write a comment..." class="comment-inline-input" value={f.commentInput} oninput={handleCommentInputChange} onkeypress={handleCommentKeyPress} data-id={f.id}>
-                                            <button class="btn-send-comment" onclick={handleCommentSubmit} data-id={f.id} disabled={isSavingComment}>Send</button>
-                                        </div>
-                                    </div>
-                                </template>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </template>
-
-                    <template if:true={isFeedbackTabActive}>
-                        <div class="fade-in">
-                            <c-case-feedback case-number={caseData.caseNumber} is-inline="true"></c-case-feedback>
+                    </div>
+                </template>
+                <template if:false={caseData}>
+                    <div class="slds-align_absolute-center slds-p-around_large empty-state-container"
+                        style="min-height: 300px;">
+                        <div class="slds-text-align_center">
+                            <p class="empty-state-title">No Ticket Selected</p>
+                            <p class="empty-state-subtitle">The requested support ticket could not be found or you do
+                                not have permission to view it.</p>
+                            <button class="slds-m-top_medium eu-btn-cancel" onclick={handleBack}>Go Back</button>
                         </div>
-                    </template>
-                </div>
-            </div>
+                    </div>
+                </template>
+            </template>
         </div>
-            </div>
-        </main>
-
-       
-        </template>
-        </template>
-         <!-- Custom Close Case Confirmation Modal -->
-        <template if:true={isCloseModalOpen}>
-            <div class="modal-backdrop">
-                <div class="confirm-modal-container">
-                    <div class="confirm-card text-center slds-p-around_large" style="text-align: center;">
-                        <button class="close-modal-btn" onclick={handleCloseCloseModal} title="Cancel">✕</button>
-                        
-                        <div class="warning-icon-circle slds-m-bottom_medium" style="display: flex; justify-content: center; margin-bottom: 1rem;">
-                            <svg class="close-icon-svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <line x1="12" y1="8" x2="12" y2="12"></line>
-                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                            </svg>
-                        </div>
-                        <h3 class="confirm-title slds-m-bottom_small" style="font-size: 1.25rem; font-weight: bold;">Close Case {caseData.caseNumber}?</h3>
-                        <p class="confirm-subtitle slds-m-bottom_medium" style="color: #6b7280; margin-bottom: 1.5rem;">Please provide a reason and comment for closing this case.</p>
-                        
-                        <div class="slds-text-align_left slds-m-bottom_large" style="text-align: left;">
-                            <div class="eu-form-group slds-m-bottom_medium">
-                                <label class="eu-form-label" style="display: block; font-size: 0.875rem; font-weight: 500; color: #374151; margin-bottom: 0.5rem;">Reason *</label>
-                                <select class="eu-form-select" onchange={handleCloseReasonChange} value={closeReason} style="width: 100%; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 0.375rem;">
-                                    <option value="">-- Select Reason --</option>
-                                    <template for:each={reasonOptions} for:item="opt">
-                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
-                                    </template>
-                                </select>
-                            </div>
-                            <div class="eu-form-group">
-                                <label class="eu-form-label" style="display: block; font-size: 0.875rem; font-weight: 500; color: #374151; margin-bottom: 0.5rem;">Comment</label>
-                                <textarea class="eu-form-textarea" placeholder="Add a closing comment..." oninput={handleCloseCommentChange} value={closeComment} style="width: 100%; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 0.375rem; min-height: 80px;"></textarea>
-                            </div>
-                        </div>
-
-                        <div class="modal-actions slds-m-top_large" style="display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem;">
-                            <button class="btn-cancel" onclick={handleCloseCloseModal} style="padding: 0.5rem 1rem; border: 1px solid #d1d5db; background-color: white; color: #374151; border-radius: 0.375rem; font-weight: 500; cursor: pointer;" disabled={isLoading}>Cancel</button>
-                            <button class="btn-confirm-close" onclick={handleConfirmCloseCase} disabled={isLoading} style="padding: 0.5rem 1rem; background-color: #ef4444; color: white; border: none; border-radius: 0.375rem; font-weight: 500; cursor: pointer; position: relative;">
-                                <template if:true={isLoading}>
-                                    <lightning-spinner size="small" variant="inverse" style="position: absolute; display: inline-block; transform: translate(-50%, -50%); top: 50%; left: 1rem;"></lightning-spinner>
-                                    <span style="margin-left: 1.5rem;">Processing...</span>
-                                </template>
-                                <template if:false={isLoading}>
-                                    Submit
-                                </template>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </template>
-        <template if:false={caseData}>
-            <div class="slds-align_absolute-center slds-p-around_large empty-state-container" style="min-height: 300px;">
-                <div class="slds-text-align_center">
-                    <lightning-icon icon-name="utility:warning" size="large" class="slds-m-bottom_small empty-icon"></lightning-icon>
-                    <p class="empty-state-title">No Ticket Selected</p>
-                    <p class="empty-state-subtitle">The requested support ticket could not be found or you do not have permission to view it.</p>
-                    <button class="slds-m-top_medium eu-btn-cancel" onclick={handleBack}>Go Back</button>
-                </div>
-            </div>
-        </template>
-        </template>
-    </div>
     </template>
 </template>

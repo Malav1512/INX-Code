@@ -3,7 +3,6 @@
     <fullName>Feedback_Dismissed__c</fullName>
     <defaultValue>false</defaultValue>
     <description>Indicates whether the user has dismissed the feedback prompt for this case.</description>
-    <externalId>false</externalId>
     <label>Feedback Dismissed</label>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>

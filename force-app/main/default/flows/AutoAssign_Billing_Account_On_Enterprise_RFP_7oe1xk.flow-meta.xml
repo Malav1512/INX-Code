@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_Billing_Account</name>
+        <label>Set Billing Account</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.AccountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>AccountId_From_Label</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Billing_Account_RLM</name>
+        <label>Set Billing Account RLM</label>
+        <locationX>578</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.AccountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>AccountId_From_Label_RLM</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Check_Engagement_Model</name>
+        <label>Check Engagement Model</label>
+        <locationX>182</locationX>
+        <locationY>395</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Multi_SI_RFP</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Engagement_Model__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Multi-SI (RFP)</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Billing_Account</targetReference>
+            </connector>
+            <label>Multi-SI (RFP)</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Engagement_Model_RLM</name>
+        <label>Check Engagement Model RLM</label>
+        <locationX>710</locationX>
+        <locationY>395</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Multi_SI_RFP_RLM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Engagement_Model__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Multi-SI (RFP)</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Billing_Account_RLM</targetReference>
+            </connector>
+            <label>Multi-SI (RFP) RLM</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Revenue_cloud_user</name>
+        <label>Check Revenue cloud user</label>
+        <locationX>446</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Check_Engagement_Model_RLM</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Revenue_custom_permission</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.Revenue_cloud_user</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Engagement_Model</targetReference>
+            </connector>
+            <label>Revenue custom permission</label>
+        </rules>
+    </decisions>
+    <description>Automatically sets the Billing Account on new Enterprise RFP Opportunities.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>AccountId_From_Label</name>
+        <dataType>String</dataType>
+        <expression>{!$Label.TBD}</expression>
+    </formulas>
+    <formulas>
+        <name>AccountId_From_Label_RLM</name>
+        <dataType>String</dataType>
+        <expression>{!$Label.TBD_for_RLM}</expression>
+    </formulas>
+    <label>Set Billing Account for Enterprise RFP</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>320</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Revenue_cloud_user</targetReference>
+        </connector>
+        <object>Opportunity</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

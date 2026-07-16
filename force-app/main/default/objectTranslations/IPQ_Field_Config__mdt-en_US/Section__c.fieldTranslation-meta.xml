@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Section --></label>
+    <name>Section__c</name>
+    <picklistValues>
+        <masterLabel>Customer Project Details</masterLabel>
+        <translation><!-- Customer Project Details --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Opportunity Assessment</masterLabel>
+        <translation><!-- Opportunity Assessment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Solution Requirements</masterLabel>
+        <translation><!-- Solution Requirements --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

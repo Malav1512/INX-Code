@@ -1,0 +1,68 @@
+<template>
+    <div class="outer-wrapper">
+
+        <!-- Header -->
+        <div class="table-header">
+            <div class="header-left">
+                <div>
+                    <div class="header-title">Sales Targets Report 2026</div>
+                    <div class="header-subtitle">Currency: USD | Fiscal Year 2026</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="refresh-label">{lastRefreshed}</span>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <template lwc:if={isLoading}>
+            <div class="state-box">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                <p class="state-text">Loading sales data...</p>
+            </div>
+        </template>
+
+        <!-- Error -->
+        <template lwc:elseif={hasError}>
+            <div class="state-box error-box">
+                <p class="state-text">{error}</p>
+            </div>
+        </template>
+
+        <!-- Table -->
+        <template lwc:elseif={hasData}>
+            <div class="scroll-container">
+                <table class="sales-table">
+                    <thead>
+                        <tr>
+                            <th class="th-metric">Metrics / Sales Reps</th>
+                            <template for:each={repColumns} for:item="rep">
+                                <th key={rep.id} class="th-rep">{rep.name}</th>
+                            </template>
+                            <th class="th-total">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={metricRows} for:item="row">
+                            <tr key={row.key} class={row.rowClass}>
+                                <td class={row.labelClass}>{row.label}</td>
+                                <template for:each={row.cells} for:item="cell">
+                                    <td key={cell.key} class={cell.cellClass}>{cell.formatted}</td>
+                                </template>
+                                <td class={row.totalClass}>{row.total}</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+
+        <!-- Empty -->
+        <template lwc:else>
+            <div class="state-box">
+                <p class="state-text">No sales target data found for 2026.</p>
+            </div>
+        </template>
+
+    </div>
+</template>

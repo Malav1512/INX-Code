@@ -1,0 +1,105 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 05-29-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<apex:component controller="QuoteLineItemsController" access="global">
+    <apex:attribute name="quoteId" description="ID of the Quote record" type="Id" assignTo="{!internalQuoteId}"/>
+
+            <apex:repeat value="{!sortedLineItems}" var="item">
+
+                <!-- Red row: Unit Price is below the effective list price -->
+                <apex:outputPanel layout="none" rendered="{!item.isBelowListPrice}">
+                    <tr style="border-bottom: 2px solid #f2f2f2; color: #dc3545">
+                        <td style="padding: 8px">{!item.item.Product_Name__c}</td>
+                        <td style="padding: 8px; text-align: right">
+                            <apex:outputText value="{0, number, #,##0.00}" rendered="{!item.item.Customization_Line_Item__c}">
+                                <apex:param value="{!item.item.Customization_line_item_price__c}" />
+                            </apex:outputText>
+                            <apex:outputText value="{0, number, #,##0.00}" rendered="{!NOT(item.item.Customization_Line_Item__c)}">
+                                <apex:param value="{!item.item.ListPrice}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 8px; text-align: right; min-width: 90px; width: 120px;">
+                            <apex:outputText value="{0, number, #,##0.00}">
+                                <apex:param value="{!item.item.UnitPrice}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 8px; text-align: center">
+                            <apex:outputText value="{0, number, #,##0.00}">
+                                <apex:param value="{!item.item.Quantity}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 8px; text-align: center">
+                            <apex:outputText value="{0, number, #,##0.##}">
+                                <apex:param value="{!item.item.Discount}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 8px; text-align: right">
+                            <apex:outputText value="{0, number, #,##0.00}">
+                                <apex:param value="{!item.item.Discount__c}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 8px; text-align: right; min-width: 90px; width: 120px;">
+                            <apex:outputText value="{0, number, #,##0.00}">
+                                <apex:param value="{!item.item.Unit_Price__c}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 8px; text-align: right">
+                            <apex:outputText value="{0, number, #,##0.00}">
+                                <apex:param value="{!item.item.TotalPrice}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                </apex:outputPanel>
+
+                <!-- Normal row: Unit Price is at or above the effective list price -->
+                <apex:outputPanel layout="none" rendered="{!NOT(item.isBelowListPrice)}">
+                    <tr style="border-bottom: 2px solid #f2f2f2">
+                        <td style="padding: 8px">{!item.item.Product_Name__c}</td>
+                        <td style="padding: 8px; text-align: right">
+                            <apex:outputText value="{0, number, #,##0.00}" rendered="{!item.item.Customization_Line_Item__c}">
+                                <apex:param value="{!item.item.Customization_line_item_price__c}" />
+                            </apex:outputText>
+                            <apex:outputText value="{0, number, #,##0.00}" rendered="{!NOT(item.item.Customization_Line_Item__c)}">
+                                <apex:param value="{!item.item.ListPrice}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 8px; text-align: right; min-width: 90px; width: 90px;">
+                            <apex:outputText value="{0, number, #,##0.00}">
+                                <apex:param value="{!item.item.UnitPrice}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 8px; text-align: center">
+                            <apex:outputText value="{0, number, #,##0.00}">
+                                <apex:param value="{!item.item.Quantity}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 8px; text-align: center">
+                            <apex:outputText value="{0, number, #,##0.##}">
+                                <apex:param value="{!item.item.Discount}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 8px; text-align: right">
+                            <apex:outputText value="{0, number, #,##0.00}">
+                                <apex:param value="{!item.item.Discount__c}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 8px; text-align: right; min-width: 90px; width: 90px;">
+                            <apex:outputText value="{0, number, #,##0.00}">
+                                <apex:param value="{!item.item.Unit_Price__c}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 8px; text-align: right">
+                            <apex:outputText value="{0, number, #,##0.00}">
+                                <apex:param value="{!item.item.TotalPrice}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                </apex:outputPanel>
+
+            </apex:repeat>
+
+</apex:component>

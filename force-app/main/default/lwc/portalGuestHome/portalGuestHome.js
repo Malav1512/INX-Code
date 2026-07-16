@@ -3,10 +3,18 @@ import { NavigationMixin } from 'lightning/navigation';
 import getKnowledgeData from '@salesforce/apex/KnowledgeController.getKnowledgeData';
 import IXM_WEB_HERO_BANNER from '@salesforce/resourceUrl/ixm_web_hero_banner';
 
+import { resolveFeatureIconUrl } from 'c/featureIcons';
+import check_icon from '@salesforce/resourceUrl/check_icon';
+import IXMWEBHelpImage from '@salesforce/resourceUrl/IXMWEBHelpImage';
+import ProtalOpenBook from '@salesforce/resourceUrl/ProtalOpenBook';
+
 export default class PortalGuestHome extends NavigationMixin(LightningElement) {
     @track allModules = [];
     @track allUpdates = [];
     @track isLoading = true;
+    @track checkIconUrl = check_icon;
+    webHelpImage = IXMWEBHelpImage;
+    openbookImage = ProtalOpenBook;
 
     connectedCallback() {
         this._scrollKbHandler = () => {
@@ -44,10 +52,16 @@ export default class PortalGuestHome extends NavigationMixin(LightningElement) {
 
     get modulesList() {
         return this.allModules.map(mod => {
+            const isActive = this.activeTab === mod.API_Name__c;
+            const themeClass = mod.Theme_Color__c ? `theme-${mod.Theme_Color__c}` : '';
+            
             return {
                 ...mod,
-                iconCircleClass: `kb-icon-circle ${mod.Icon_Color__c || 'icon-orange'}`,
-                iconClass: `kb-icon-svg ${mod.Icon_Color__c || 'icon-orange'}`
+                cardClass: isActive ? `tab-card active-card ${themeClass}` : `tab-card ${themeClass}`,
+                iconCircleClass: `icon-circle ${mod.Icon_Color__c || 'icon-orange'}`,
+                iconClass: `category-icon-svg ${mod.Icon_Color__c || 'icon-orange'}`,
+                isCustomIcon: true,
+                customIconUrl: resolveFeatureIconUrl(mod.Icon__c)
             };
         });
     }
@@ -63,16 +77,13 @@ export default class PortalGuestHome extends NavigationMixin(LightningElement) {
 
     handleCardClick(event) {
         const moduleId = event.currentTarget.dataset.id;
-        const selectedMod = this.allModules.find(m => m.Id === moduleId);
-        const tabName = selectedMod ? selectedMod.API_Name__c : '';
-
         this[NavigationMixin.Navigate]({
             type: 'comm__namedPage',
             attributes: {
                 name: 'Knowledge_Management__c'
             },
             state: {
-                c__tab: tabName
+                c__tab: moduleId
             }
         });
     }

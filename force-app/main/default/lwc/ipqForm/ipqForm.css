@@ -1,0 +1,259 @@
+/* Host element should take full available width */
+:host {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.outer-modal {
+    height: 100%;
+    overflow: hidden;
+    /* Prevent scroll on outer container */
+}
+
+/* -------------------------------------------------
+   OUTER MODAL/PANEL STYLING
+   ------------------------------------------------- */
+.ipq-quick-action {
+    display: flex;
+    flex-direction: column;
+}
+
+.slds-modal__content {
+    overflow: hidden !important;
+    /* Force hide outer scroll */
+    padding: 0 !important;
+}
+
+.slds-form-element__label abbr.slds-required,
+td label.slds-form-element__label abbr.slds-required {
+    display: inline !important;
+    visibility: visible !important;
+    color: #ea001e !important;
+}
+
+/* -------------------------------------------------
+   STICKY HEADER CONTAINER - FIXED AT TOP
+   ------------------------------------------------- */
+.sticky-container {
+    width: 100%;
+    background: #fff;
+    border-bottom: 1px solid #d8dde6;
+    padding-bottom: 0px;
+    position: relative;
+    z-index: 200;
+}
+
+/* Header row layout */
+.header-row {
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    gap: 1rem;
+    padding: 0 2rem 0.5rem 1rem;
+}
+
+.title {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #032d60;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+/* -------------------------------------------------
+   PATH/PROGRESS CONTAINER
+   ------------------------------------------------- */
+.path-container {
+    background-color: #ffffff;
+    padding: 0.5rem 1rem 1rem 1rem;
+}
+
+.table-container {
+    padding: 1rem 0 0 0;
+}
+
+/* -------------------------------------------------
+   TABLE STYLES (Custom for IPQ)
+   ------------------------------------------------- */
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #d8dde6;
+}
+
+.custom-table th {
+    background-color: #032d60;
+    color: white;
+    text-align: left;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-bottom: none;
+}
+
+.custom-table td {
+    padding: 10px 16px;
+    vertical-align: middle;
+    background-color: white;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.col-field-label {
+    width: 320px;
+    font-weight: 500;
+    color: #323232;
+    background-color: #f8f9fa !important;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow: visible;
+}
+
+.col-value-input {
+    width: auto;
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+}
+
+/* Minimize individual input heights */
+.custom-table lightning-input,
+.custom-table lightning-combobox,
+.custom-table lightning-textarea,
+.custom-table lightning-record-picker {
+    --slds-c-input-spacing-vertical-start: 0.25rem;
+    --slds-c-input-spacing-vertical-end: 0.25rem;
+    margin-bottom: 0 !important;
+}
+
+.custom-table .slds-form-element {
+    margin-bottom: 0 !important;
+}
+
+/* -------------------------------------------------
+   INPUTS & DROPDOWNS
+   ------------------------------------------------- */
+.slds-form-element__label {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+.uploaded-files {
+    margin-top: 0.75rem;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    margin-top: -1rem;
+    justify-content: space-between;
+    padding: 0.6rem 1rem;
+    border: 1px solid #d8dde6;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    background-color: #f8f9fa;
+}
+
+/* Modal and Width Overrides */
+:host lightning-quick-action-panel {
+    --slds-c-modal-footer-padding: 1rem 2rem;
+    --slds-c-modal-content-spacing-block-start: 1.5rem;
+}
+
+
+.col-field-label,
+td:first-child {
+    width: 320px !important;
+    background-color: #f8f9fa !important;
+    font-weight: 500;
+    color: #323232;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    overflow: visible;
+}
+
+
+/* ================================================
+               RESPONSIVE DESIGN
+               ================================================ */
+
+@media (max-width: 1024px) {
+    .slds-modal__container {
+        width: 92% !important;
+    }
+
+    .col-field-label,
+    td:first-child {
+        width: 280px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .slds-modal__container {
+        width: 95% !important;
+        min-width: 320px !important;
+    }
+
+    .custom-table th,
+    .custom-table td {
+        padding: 0.5rem !important;
+    }
+
+    .slds-modal__footer {
+        padding: 0.75rem 1rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .slds-modal__container {
+        width: 100% !important;
+    }
+
+    .col-field-label,
+    td:first-child {
+        width: 100% !important;
+}
+
+     .slds-modal__container {
+                width: 94vw !important;
+                max-width: 94vw !important;
+                min-width: 480px !important;
+}
+
+  .slds-modal__content {
+                width: 100% !important;
+            }
+            .table-container {
+                width: 100% !important;
+                overflow-x: auto !important;
+                padding: 1rem 0 0 0;
+}
+
+            .custom-table {
+                width: 100%;
+                border-collapse: collapse;
+                border: 1px solid #d8dde6;
+                table-layout: fixed;
+            }
+
+            .custom-table th {
+                position: sticky !important;
+                top: 0 !important;
+                z-index: 450 !important;
+    background-color: #032d60 !important;
+    color: white !important;
+                text-align: left;
+                font-weight: 600;
+                padding: 0.5rem 1rem;
+                border-bottom: none;
+            }
+
+            .custom-table td {
+                padding: 10px 16px;
+                vertical-align: middle;
+                background-color: white;
+                border-bottom: 1px solid #e5e5e5;
+                pointer-events: auto !important;
+            }
+
+            .custom-table tr {
+                pointer-events: auto !important;
+            }
+}

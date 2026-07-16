@@ -1,0 +1,209 @@
+/* ── Modal container layout ─────────────────────────────────────── */
+.rma-modal-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 80vh;
+    background: #fff;
+}
+
+/* ── Header ─────────────────────────────────────────────────────── */
+.rma-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid #dddbda;
+    flex-shrink: 0;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-icon {
+    width: 28px;
+    height: 28px;
+    background: #ff5d2d;
+    color: #fff;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.header-subtitle {
+    font-size: 12px;
+    color: #706e6b;
+    margin: 0;
+}
+
+.header-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+    color: #080707;
+}
+
+/* ── Body (scrollable) ──────────────────────────────────────────── */
+.rma-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+    position: relative;
+}
+
+/* ── Section headers ────────────────────────────────────────────── */
+.section-header {
+    font-size: 11px;
+    font-weight: 500;
+    color: #514f4d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #dddbda;
+}
+
+.section-header:not(:first-child) {
+    margin-top: 18px;
+}
+
+.section-hint {
+    font-weight: 400;
+    color: #706e6b;
+    text-transform: none;
+    margin-left: 6px;
+    letter-spacing: 0;
+}
+
+/* ── Form grid ──────────────────────────────────────────────────── */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+    margin-bottom: 4px;
+}
+
+.grid-full {
+    grid-column: 1 / -1;
+}
+
+/* ── Custom field labels (for serial input) ─────────────────────── */
+.field-label {
+    font-size: 12px;
+    color: #3e3e3c;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.required {
+    color: #c23934;
+    text-decoration: none;
+    margin-right: 2px;
+}
+
+.field-help {
+    font-size: 11px;
+    color: #706e6b;
+    margin: 4px 0 0;
+}
+
+.field-error {
+    font-size: 12px;
+    color: #c23934;
+    margin: 4px 0 0;
+}
+
+/* ── Serial number input row ────────────────────────────────────── */
+.serial-input-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.serial-input-field {
+    flex: 1;
+}
+
+.lookup-spinner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #706e6b;
+    position: relative;
+    min-height: 20px;
+}
+
+/* ── Footer (sticky) ────────────────────────────────────────────── */
+.rma-modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid #dddbda;
+    background: #f3f2f2;
+    display: flex;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+/* ── Saving overlay ─────────────────────────────────────────────── */
+/* .saving-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.85);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+} */
+
+.saving-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(2px);
+}
+
+/* .saving-text {
+    font-size: 14px;
+    color: #080707;
+    margin: 0;
+    margin-top: 30px;
+} */
+
+.saving-text {
+    font-size: 14px;
+    color: #080707;
+    margin-top: 12px;
+}
+
+.readonly-field-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.readonly-field-value {
+    min-height: 2.5rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #dddbda;
+    font-size: 0.875rem;
+    color: #080707;
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Card Support --></label>
+    <name>Card_Support__c</name>
+    <picklistValues>
+        <masterLabel>EM Prox</masterLabel>
+        <translation><!-- EM Prox --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>HID Prox</masterLabel>
+        <translation><!-- HID Prox --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>HID SEOS</masterLabel>
+        <translation><!-- HID SEOS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>HID iclass</masterLabel>
+        <translation><!-- HID iclass --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mifare</masterLabel>
+        <translation><!-- Mifare --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mifare DESfire EV1</masterLabel>
+        <translation><!-- Mifare DESfire EV1 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mifare DESfire EV2</masterLabel>
+        <translation><!-- Mifare DESfire EV2 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mifare DESfire EV3</masterLabel>
+        <translation><!-- Mifare DESfire EV3 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

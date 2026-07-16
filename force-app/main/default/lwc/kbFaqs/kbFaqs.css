@@ -58,13 +58,8 @@
 .accordion-list {
     border-radius: 8px;
     overflow: hidden;
-    background: #ffffff;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-.accordion-row-item {
-    border-bottom: 1px solid #e5e7eb;
-}
 
 .accordion-row-item:last-child {
     border-bottom: none;
@@ -90,7 +85,7 @@
 }
 
 .accordion-title {
-    font-size: 14px;
+    font-size: 18px;
     font-weight: 600;
     color: #111827;
 }
@@ -105,7 +100,6 @@
 
 .accordion-body {
     background: #ffffff;
-    border-top: 1px solid #e5e7eb;
 }
 
 /* FAQ List Wrapper - Matches Figma typography and color scheme */

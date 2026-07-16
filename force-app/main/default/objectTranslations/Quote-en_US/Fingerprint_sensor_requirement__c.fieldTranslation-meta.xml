@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Fingerprint sensor requirement --></label>
+    <name>Fingerprint_sensor_requirement__c</name>
+    <picklistValues>
+        <masterLabel>Finger vein</masterLabel>
+        <translation><!-- Finger vein --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Lumidigm</masterLabel>
+        <translation><!-- Lumidigm --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>None</masterLabel>
+        <translation><!-- None --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Secugen</masterLabel>
+        <translation><!-- Secugen --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

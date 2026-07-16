@@ -13,48 +13,56 @@
                 <div class="welcome-left">
                     <h2 class="welcome-title">Welcome to the Invixium Customer Portal</h2>
                     <p class="welcome-body">
-                        This portal is available exclusively for <u>Invixium Customers</u> and provides access to a curated library of assets and data sheets designed to
-                        streamline your onboarding process and give you quick access to important manuals, documents, firmware, and support resources.
+                        This portal is available exclusively for <u>Invixium Customers</u> and provides access to a
+                        curated library of assets and data sheets designed to
+                        streamline your onboarding process and give you quick access to important manuals, documents,
+                        firmware, and support resources.
                     </p>
                     <p class="welcome-body">
-                        Should you require any assistance or simply have a comment about how we can improve your experience, please feel free to reach out at
+                        Should you require any assistance or simply have a comment about how we can improve your
+                        experience, please feel free to reach out at
                         <br>
-                        <lightning-icon icon-name="utility:email" size="xx-small" class="email-icon"></lightning-icon>
-                        <a href="mailto:experience@invixium.com" class="email-link">experience@invixium.com</a>.
+                        <b>&#9993; <a href="mailto:experience@invixium.com" class="email-link">experience@invixium.com</a>.</b>
                     </p>
+                    <i class="fa-solid fa-book-open"></i> 
                     <button class="access-kb-btn" onclick={scrollToKnowledgeBase}>
-                        <lightning-icon icon-name="utility:chevronright" size="xx-small" class="btn-icon-white"></lightning-icon>
-                        Access Knowledge Base →
+                        <img class="check-icon" src={openbookImage} />
+                       <i class="fa-solid fa-book-open"></i> Access Knowledge Base →
                     </button>
                 </div>
                 <div class="welcome-right">
                     <h3 class="available-heading">WHAT'S AVAILABLE</h3>
                     <ul class="available-list">
                         <li class="available-item">
-                            <span class="check-icon">✓</span>
+                            <img class="check-icon" src={checkIconUrl} />
                             <div>
-                                <strong>Feature Description Documents</strong> – Individual FDDs for every hardware and software feature, easy to search and navigate.
+                                <strong>Feature Description Documents</strong> – Individual FDDs for every hardware and
+                                software feature, easy to search and navigate.
                             </div>
                         </li>
                         <li class="available-item">
-                            <span class="check-icon">✓</span>
+                            <img class="check-icon" src={checkIconUrl} />
                             <div>
-                                <strong>Downloads &amp; Resources</strong> – IXM WEB software, device firmware, datasheets, installation guides, and marketing kits.
+                                <strong>Downloads &amp; Resources</strong> – IXM WEB software, device firmware,
+                                datasheets, installation guides, and marketing kits.
                             </div>
                         </li>
                         <li class="available-item">
-                            <span class="check-icon">✓</span>
+                            <img class="check-icon" src={checkIconUrl} />
                             <div>
-                                <strong>Videos &amp; Webinars</strong> – Product demonstrations, best-practice recordings, and step-by-step feature tutorials.
+                                <strong>Videos &amp; Webinars</strong> – Product demonstrations, best-practice
+                                recordings, and step-by-step feature tutorials.
                             </div>
                         </li>
                         <li class="available-item">
-                            <span class="check-icon">✓</span>
+                            <img class="check-icon" src={checkIconUrl} />
                             <div>
-                                <strong>Policies &amp; Support Docs</strong> – Warranty, RMA, and support policy documentation in one place.
+                                <strong>Policies &amp; Support Docs</strong> – Warranty, RMA, and support policy
+                                documentation in one place.
                             </div>
                         </li>
                     </ul>
+                    <br/>
                 </div>
             </div>
         </section>
@@ -62,28 +70,36 @@
         <!-- 4. KNOWLEDGE BASE CATEGORIES -->
         <section class="kb-section" data-id="kb-section">
             <div class="kb-inner">
-                <h2 class="kb-title">Knowledge Base</h2>
+                <div class="kb-title">Knowledge Base</div>
                 <p class="kb-subtitle">Select a category to explore resources and documentation</p>
 
                 <template if:true={isLoading}>
-                    <div class="kb-loader">
-                        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
-                    </div>
+                    <c-page-loader alternative-text="Loading categories..."></c-page-loader>
                 </template>
 
                 <template if:false={isLoading}>
                     <template if:true={hasModules}>
-                        <div class="kb-grid">
-                            <template for:each={modulesList} for:item="mod">
-                                <div key={mod.Id} class="kb-card" onclick={handleCardClick} data-id={mod.Id} style="cursor: pointer;">
+                        
+                        <div class="tabs-grid slds-grid slds-wrap slds-gutters_small slds-m-bottom_large">
+                        <template for:each={modulesList} for:item="mod">
+                            <div key={mod.Id} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6 slds-m-bottom_small">
+                                <div class={mod.cardClass} data-id={mod.API_Name__c} onclick={handleCardClick}>
                                     <div class={mod.iconCircleClass}>
-                                        <lightning-icon icon-name={mod.Icon__c} size="small" class={mod.iconClass}></lightning-icon>
+                                        <template if:true={mod.isCustomIcon}>
+                                            <img src={mod.customIconUrl} class="custom-tab-icon" alt={mod.Name} />
+                                        </template>
+                                        <template if:false={mod.isCustomIcon}>
+                                            <lightning-icon icon-name={mod.Icon__c} size="small" class={mod.iconClass}></lightning-icon>
+                                        </template>
                                     </div>
-                                    <h3 class="kb-card-title">{mod.Name}</h3>
-                                    <p class="kb-card-subtitle">{mod.Subtitle__c}</p>
+                                    <div class="tab-label-box">
+                                        <span class="tab-main-title">{mod.Name}</span>
+                                        <span class="tab-sub-title">{mod.Subtitle__c}</span>
+                                    </div>
                                 </div>
-                            </template>
-                        </div>
+                            </div>
+                        </template>
+                    </div>
                     </template>
                     <template if:false={hasModules}>
                         <div class="kb-empty">
@@ -95,30 +111,26 @@
         </section>
 
         <!-- 5. IXM WEB HELP + LATEST UPDATES -->
-        <section class="help-updates-section">
+        <section class="help-updates-section slds-m-bottom_x-large">
             <div class="help-updates-inner">
                 <div class="help-card">
-                    <h3 class="section-heading">IXM WEB Help</h3>
+                    <div class="section-heading">IXM WEB Help</div>
                     <div class="manual-card">
-                        <div class="manual-card-visual">
-                            <span class="new-badge">NEW</span>
-                            <h4 class="manual-product-name">IXM WEB</h4>
-                            <p class="manual-label">User Manual</p>
-                            <button class="open-manual-btn" onclick={handleOpenManual}>
-                                OPEN
-                            </button>
-                        </div>
+                        <img class="help-cardimg" src={webHelpImage} />
                     </div>
                 </div>
                 <div class="updates-card">
-                    <c-kb-latest-updates updates={allUpdates}></c-kb-latest-updates>
+                    <c-kb-latest-updates is-home-page="home" updates={allUpdates}></c-kb-latest-updates>
                 </div>
             </div>
         </section>
 
         <!-- 6. FOOTER -->
         <footer class="guest-footer">
-            <p>© 2026 Invixium. All rights reserved. | Privacy Policy | Terms of Service</p>
+            <p>
+                © 2026 Invixium. All rights reserved. | 
+                <a href="https://www.invixium.com/privacy-legal-terms/" target="_blank" rel="noopener noreferrer" class="footer-link"> Privacy &amp; Legal Terms</a>
+            </p>
         </footer>
     </div>
 </template>

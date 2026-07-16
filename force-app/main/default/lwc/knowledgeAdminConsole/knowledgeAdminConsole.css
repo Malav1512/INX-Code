@@ -216,7 +216,8 @@
 }
 
 .content-center-1440 {
-    max-width: 1440px;
+    /* max-width: 1440px; */
+    max-width: 1585px;
     margin: 0 auto;
 }
 

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Type of Installation --></label>
+    <name>Type_of_Installation__c</name>
+    <picklistValues>
+        <masterLabel>Expansion of existing project ( IXM )</masterLabel>
+        <translation><!-- Expansion of existing project ( IXM ) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New Installation</masterLabel>
+        <translation><!-- New Installation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Replacement of existing system</masterLabel>
+        <translation><!-- Replacement of existing system --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

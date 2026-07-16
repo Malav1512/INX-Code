@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Shipping Country Lookup --></label>
+    <name>pw_cc__ShippingCountryLookup__c</name>
+    <relationshipLabel><!-- Accounts (Shipping Country Lookup) --></relationshipLabel>
+</CustomFieldTranslation>

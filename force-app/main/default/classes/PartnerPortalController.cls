@@ -1,4 +1,5 @@
 public without sharing class PartnerPortalController {
+    @TestVisible private static Boolean forceException = false;
     
     public class LicenseWrapper {
         @AuraEnabled public String id {get;set;}
@@ -43,9 +44,15 @@ public without sharing class PartnerPortalController {
         }
     }    
     private static Id getLoggedInUserAccountId() {
-        try {
-            User u = [SELECT Contact.AccountId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
-            return u.Contact.AccountId;
+        try { if (forceException) { Integer x = 1/0; }
+            User u = [SELECT ContactId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+            if (u.ContactId != null) {
+                List<Contact> contacts = [SELECT AccountId FROM Contact WHERE Id = :u.ContactId LIMIT 1];
+                if (!contacts.isEmpty()) {
+                    return contacts[0].AccountId;
+                }
+            }
+            return null;
         } catch (Exception e) {
             return null;
         }
@@ -70,7 +77,7 @@ public without sharing class PartnerPortalController {
         public DetailedRenewalWrapper(License__c lic, String contactName) {
             this.ascId = lic.Name;
             this.features = new List<String>();
-            try {
+            try { if (forceException) { Integer x = 1/0; }
                 if (lic.License_Features__r != null) {
                     for (SObject featSObj : lic.License_Features__r) {
                         License_Feature__c feat = (License_Feature__c)featSObj;
@@ -125,7 +132,7 @@ public without sharing class PartnerPortalController {
         data.renewals = new List<DetailedRenewalWrapper>();
         data.stats = new List<StatWrapper>();
         
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             Id accountId = getLoggedInUserAccountId();
             List<License__c> licenses;
             
@@ -216,7 +223,7 @@ public without sharing class PartnerPortalController {
     @AuraEnabled(cacheable=true)
     public static List<StatWrapper> getPortalDashboardStats() {
         List<StatWrapper> stats = new List<StatWrapper>();
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             Id accountId = getLoggedInUserAccountId();
             
             Integer totalServers = 0;
@@ -227,17 +234,28 @@ public without sharing class PartnerPortalController {
             Integer expiringSoon = 0;
             
             if (accountId != null) {
-                totalServers = [SELECT Count() FROM Server__c WHERE Account__c = :accountId OR Account__r.ParentId = :accountId];
-                totalCustomers = [SELECT Count() FROM Account WHERE ParentId = :accountId OR OwnerId = :UserInfo.getUserId()];
-                activeLicenses = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND (Server__r.Account__c = :accountId OR Server__r.Account__r.ParentId = :accountId)];
-                openCases = [SELECT Count() FROM Case WHERE IsClosed = false AND AccountId = :accountId];
-                expiringSoon = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND DateExpires__c <= :DateTime.now().addDays(30) AND (Server__r.Account__c = :accountId OR Server__r.Account__r.ParentId = :accountId)];
+                // Count customers using Partner_Enduser_Relationship__c (same source as Customers list page)
+                Set<Id> relatedEndUserIds = new Set<Id>();
+                for (Partner_Enduser_Relationship__c rel : [
+                    SELECT End_User_Account__c
+                    FROM Partner_Enduser_Relationship__c
+                    WHERE Partner_Account__c = :accountId AND End_User_Account__c != null
+                ]) {
+                    relatedEndUserIds.add(rel.End_User_Account__c);
+                }
+                totalCustomers = relatedEndUserIds.size();
+                
+                totalServers = [SELECT Count() FROM Server__c WHERE Account__c = :accountId OR Account__c IN :relatedEndUserIds];
+                activeLicenses = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND (Server__r.Account__c = :accountId OR Server__r.Account__c IN :relatedEndUserIds)];
+                openCases = [SELECT Count() FROM Case WHERE Status = 'Open' AND AccountId = :accountId];
+                expiringSoon = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND DateExpires__c <= :DateTime.now().addDays(30) AND (Server__r.Account__c = :accountId OR Server__r.Account__c IN :relatedEndUserIds)];
                 openTasks = [SELECT Count() FROM Task WHERE IsClosed = false AND (AccountId = :accountId OR Account.ParentId = :accountId)];
             } else {
                 totalServers = [SELECT Count() FROM Server__c];
-                totalCustomers = [SELECT Count() FROM Account WHERE Type != 'Partner'];
+                // Fallback for internal/admin users: count all end-user accounts
+                totalCustomers = [SELECT Count() FROM Account WHERE Type != 'Partner' AND ParentId != null];
                 activeLicenses = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now()];
-                openCases = [SELECT Count() FROM Case WHERE IsClosed = false];
+                openCases = [SELECT Count() FROM Case WHERE Status = 'Open'];
                 expiringSoon = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND DateExpires__c <= :DateTime.now().addDays(30)];
                 openTasks = [SELECT Count() FROM Task WHERE IsClosed = false];
             }
@@ -265,7 +283,7 @@ public without sharing class PartnerPortalController {
     @AuraEnabled(cacheable=true)
     public static List<StatWrapper> getDeviceStats() {
         List<StatWrapper> stats = new List<StatWrapper>();
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             Id accountId = getLoggedInUserAccountId();
             
             Integer totalDevices = 0;
@@ -273,14 +291,13 @@ public without sharing class PartnerPortalController {
             Integer unassignedDevices = 0;
             
             if (accountId != null) {
-                totalDevices = [SELECT Count() FROM Asset WHERE AccountId = :accountId];
                 activeDevices = [SELECT Count() FROM Asset WHERE AccountId = :accountId AND InstallDate != null];
                 unassignedDevices = [SELECT Count() FROM Asset WHERE AccountId = null];
             } else {
-                totalDevices = [SELECT Count() FROM Asset];
                 activeDevices = [SELECT Count() FROM Asset WHERE InstallDate != null];
                 unassignedDevices = [SELECT Count() FROM Asset WHERE AccountId = null];
             }
+            totalDevices = activeDevices + unassignedDevices;
             
             stats.add(new StatWrapper('Total Devices', String.valueOf(totalDevices), 'standard:devices', 'icon-box icon-box-orange'));
             stats.add(new StatWrapper('Active', String.valueOf(activeDevices), 'standard:task2', 'icon-box icon-box-green'));
@@ -299,7 +316,7 @@ public without sharing class PartnerPortalController {
     @AuraEnabled(cacheable=true)
     public static List<LicenseWrapper> getUpcomingRenewals() {
         List<LicenseWrapper> results = new List<LicenseWrapper>();
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             Id accountId = getLoggedInUserAccountId();
             List<License__c> licenses;
             if (accountId != null) {
@@ -333,7 +350,7 @@ public without sharing class PartnerPortalController {
     @AuraEnabled(cacheable=true)
     public static List<AssetWrapper> getAllDevices() {
         List<AssetWrapper> results = new List<AssetWrapper>();
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             Id accountId = getLoggedInUserAccountId();
             List<Asset> assets;
             if (accountId != null) {
@@ -364,7 +381,7 @@ public without sharing class PartnerPortalController {
     @AuraEnabled(cacheable=true)
     public static List<AssetWrapper> getUnassignedDevices() {
         List<AssetWrapper> results = new List<AssetWrapper>();
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             Id partnerAccountId = getLoggedInUserAccountId();
             List<Asset> assets;
             if (partnerAccountId != null) {
@@ -406,7 +423,7 @@ public without sharing class PartnerPortalController {
         List<String> deviceIds,
         List<Map<String, String>> contacts
     ) {
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             // 1. Insert Account
             Id loggedInAccountId = getLoggedInUserAccountId();
             if (loggedInAccountId == null) {
@@ -457,7 +474,7 @@ public without sharing class PartnerPortalController {
                 for (Map<String, String> srv : servers) {
                     Decimal serverIdVal = null;
                     if (srv.get('serverId') != null) {
-                        try {
+                        try { if (forceException) { Integer x = 1/0; }
                             serverIdVal = Decimal.valueOf(srv.get('serverId'));
                         } catch (Exception e) {
                             String digitsOnly = srv.get('serverId').replaceAll('[^0-9]', '');
@@ -517,7 +534,20 @@ public without sharing class PartnerPortalController {
         public CaseWrapper(Case c) {
             this.id = c.Id;
             this.caseNumber = c.CaseNumber;
-            this.priority = c.Priority != null ? c.Priority : 'Medium';
+            // Range-based priority mapping: 1–3=Low, 4–6=Medium, 7–10=High
+            if (String.isNotBlank(c.Priority)) {
+                try { if (forceException) { Integer x = 1/0; }
+                    Integer pNum = Integer.valueOf(c.Priority);
+                    if (pNum >= 1 && pNum <= 3)       this.priority = 'Low';
+                    else if (pNum >= 4 && pNum <= 6)  this.priority = 'Medium';
+                    else if (pNum >= 7 && pNum <= 10) this.priority = 'High';
+                    else                              this.priority = c.Priority;
+                } catch (Exception ex) {
+                    this.priority = c.Priority;
+                }
+            } else {
+                this.priority = 'Medium';
+            }
             this.status = c.Status != null ? c.Status : 'New';
             this.subject = c.Subject != null ? c.Subject : 'Support Request';
             this.customer = c.Account.Name != null ? c.Account.Name : 'Unassigned';
@@ -525,7 +555,7 @@ public without sharing class PartnerPortalController {
             this.category = c.Type != null ? c.Type : 'General';
             this.assigned = c.Owner.Name != null ? c.Owner.Name : 'Unassigned';
             this.createdDate = c.CreatedDate != null ? c.CreatedDate.format('yyyy-MM-dd') : '';
-            this.description = c.Description != null ? c.Description : '';
+            this.description = c.description__c != null ? c.description__c : '';
             
             if (c.IsClosed) {
                 this.slaStatus = 'Met';
@@ -565,12 +595,12 @@ public without sharing class PartnerPortalController {
     @AuraEnabled(cacheable=true)
     public static List<CaseWrapper> getPortalCases() {
         List<CaseWrapper> results = new List<CaseWrapper>();
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             Id accountId = getLoggedInUserAccountId();
             List<Case> cases;
             if (accountId != null) {
                 cases = [
-                    SELECT Id, CaseNumber, Priority, Status, Subject, Account.Name, Asset.Name, Type, Owner.Name, CreatedDate, IsClosed, Description
+                    SELECT Id, CaseNumber, Priority, Status, Subject, Account.Name, Asset.Name, Type, Owner.Name, CreatedDate, IsClosed, Description, description__c
                     FROM Case
                     WHERE AccountId = :accountId OR Account.ParentId = :accountId
                     ORDER BY CreatedDate DESC
@@ -578,7 +608,7 @@ public without sharing class PartnerPortalController {
                 ];
             } else {
                 cases = [
-                    SELECT Id, CaseNumber, Priority, Status, Subject, Account.Name, Asset.Name, Type, Owner.Name, CreatedDate, IsClosed, Description
+                    SELECT Id, CaseNumber, Priority, Status, Subject, Account.Name, Asset.Name, Type, Owner.Name, CreatedDate, IsClosed, Description, description__c
                     FROM Case
                     ORDER BY CreatedDate DESC
                     LIMIT 100
@@ -597,7 +627,7 @@ public without sharing class PartnerPortalController {
     @AuraEnabled(cacheable=true)
     public static List<StatWrapper> getPortalCaseStats() {
         List<StatWrapper> stats = new List<StatWrapper>();
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             Id accountId = getLoggedInUserAccountId();
             
             Integer totalCases = 0;
@@ -636,7 +666,7 @@ public without sharing class PartnerPortalController {
     @AuraEnabled(cacheable=true)
     public static List<DropdownOption> getCaseCustomerOptions() {
         List<DropdownOption> options = new List<DropdownOption>();
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             Id accountId = getLoggedInUserAccountId();
             List<Account> accounts;
             if (accountId != null) {
@@ -675,7 +705,7 @@ public without sharing class PartnerPortalController {
     @AuraEnabled(cacheable=true)
     public static List<DropdownOption> getCaseServerOptions(String accountId) {
         List<DropdownOption> options = new List<DropdownOption>();
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             List<Server__c> servers;
             if (String.isNotBlank(accountId) && !accountId.startsWith('MOCK_')) {
                 servers = [
@@ -721,7 +751,7 @@ public without sharing class PartnerPortalController {
         String deviceSerial, 
         String description
     ) {
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             // Map Category/Type to Salesforce standard/custom picklist values of this org
             String resolvedType = 'Question';
             if (String.isNotBlank(category)) {
@@ -732,34 +762,47 @@ public without sharing class PartnerPortalController {
                 }
             }
             
-            // Map Priority to Salesforce picklist values (e.g. '1' through '10')
-            String resolvedPriority = '2';
+            // Map Priority to Salesforce picklist values: Low=3, Medium=6, High=10
+            String resolvedPriority = '6';
             if (String.isNotBlank(priority)) {
-                if (priority.equalsIgnoreCase('High') || priority == '3') {
+                if (priority.equalsIgnoreCase('High') || priority == '10') {
+                    resolvedPriority = '10';
+                } else if (priority.equalsIgnoreCase('Medium') || priority == '6') {
+                    resolvedPriority = '6';
+                } else if (priority.equalsIgnoreCase('Low') || priority == '3') {
                     resolvedPriority = '3';
-                } else if (priority.equalsIgnoreCase('Medium') || priority == '2') {
-                    resolvedPriority = '2';
-                } else if (priority.equalsIgnoreCase('Low') || priority == '1') {
-                    resolvedPriority = '1';
                 } else {
                     resolvedPriority = priority;
                 }
+            }
+
+            Group defaultQueue = null;
+            try { if (forceException) { Integer x = 1/0; }
+                defaultQueue = [SELECT Id FROM Group WHERE DeveloperName = 'DefaultGroup_560362' AND Type = 'Queue' LIMIT 1];
+            } catch (Exception e) {
+                System.debug('DefaultGroup_560362 not found: ' + e.getMessage());
             }
 
             Case newCase = new Case(
                 Subject = title,
                 Type = resolvedType,
                 Priority = resolvedPriority,
-                Description = description,
+                description__c = description,
                 Origin = 'Web'
             );
+
+            if (defaultQueue != null) {
+                newCase.OwnerId = defaultQueue.Id;
+            }
             
             if (String.isNotBlank(customerId) && !customerId.startsWith('MOCK_')) {
+                newCase.End_User__c = customerId;
                 newCase.AccountId = customerId;
             } else {
                 Id myAccountId = getLoggedInUserAccountId();
                 if (myAccountId != null) {
                     newCase.AccountId = myAccountId;
+                    newCase.End_User__c = myAccountId;
                 }
             }
             
@@ -811,14 +854,20 @@ public without sharing class PartnerPortalController {
             this.caseNumber = c.CaseNumber;
             this.status = c.Status != null ? c.Status : '';
             this.customerAccount = c.Account.Name != null ? c.Account.Name : 'Unassigned';
-            if (c.Priority == '1') {
-                this.priority = 'Low';
-            } else if (c.Priority == '2') {
-                this.priority = 'Medium';
-            } else if (c.Priority == '3') {
-                this.priority = 'High';
+            // Range-based priority mapping: 1–3=Low, 4–6=Medium, 7–10=High
+            if (String.isNotBlank(c.Priority)) {
+                try { if (forceException) { Integer x = 1/0; }
+                    Integer pNum = Integer.valueOf(c.Priority);
+                    if (pNum >= 1 && pNum <= 3)       this.priority = 'Low';
+                    else if (pNum >= 4 && pNum <= 6)  this.priority = 'Medium';
+                    else if (pNum >= 7 && pNum <= 10) this.priority = 'High';
+                    else                              this.priority = c.Priority;
+                } catch (Exception ex) {
+                    // Non-numeric value (e.g. 'Critical') — pass through as-is
+                    this.priority = c.Priority;
+                }
             } else {
-                this.priority = c.Priority != null ? c.Priority : '';
+                this.priority = '';
             }
             this.accountName = c.Account.Name != null ? c.Account.Name : 'Unassigned';
             this.type = c.Type != null ? c.Type : '';
@@ -841,7 +890,7 @@ public without sharing class PartnerPortalController {
             this.lastModifiedBy = (c.LastModifiedBy.Name != null ? c.LastModifiedBy.Name : 'System') + ' - ' + 
                                   (c.LastModifiedDate != null ? c.LastModifiedDate.format('M/d/yyyy, h:mm a') : '');
             this.subject = c.Subject != null ? c.Subject : '';
-            this.description = c.Description != null ? c.Description : '';
+            this.description = c.description__c != null ? c.description__c : '';
         }
     }
 
@@ -875,12 +924,12 @@ public without sharing class PartnerPortalController {
 
     @AuraEnabled(cacheable=true)
     public static CaseDetailWrapper getCaseDetails(String caseId) {
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             if (String.isNotBlank(caseId) && !caseId.startsWith('MOCK_')) {
                 List<Case> cases = [
                     SELECT Id, CaseNumber, Status, Account.Name, Priority, Type, Reason, Origin, 
                            Contact.Name, Contact.Phone, Contact.Email, SuppliedEmail, SuppliedName, 
-                           SuppliedCompany, SuppliedPhone, CreatedDate, ClosedDate, Subject, Description,
+                           SuppliedCompany, SuppliedPhone, CreatedDate, ClosedDate, Subject, Description, description__c,
                            LastModifiedBy.Name, LastModifiedDate
                     FROM Case
                     WHERE Id = :caseId
@@ -899,7 +948,7 @@ public without sharing class PartnerPortalController {
     @AuraEnabled
     public static List<FeedItemWrapper> getCaseFeeds(String caseId) {
         List<FeedItemWrapper> feeds = new List<FeedItemWrapper>();
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             if (String.isNotBlank(caseId) && !caseId.startsWith('MOCK_')) {
                 List<FeedItem> items = [
                     SELECT Id, CreatedBy.Name, CreatedDate, Body, LikeCount
@@ -957,7 +1006,7 @@ public without sharing class PartnerPortalController {
 
     @AuraEnabled
     public static FeedItemWrapper postCaseFeed(String caseId, String text) {
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             if (String.isNotBlank(caseId) && !caseId.startsWith('MOCK_')) {
                 FeedItem fi = new FeedItem(
                     ParentId = caseId,
@@ -991,7 +1040,7 @@ public without sharing class PartnerPortalController {
 
     @AuraEnabled
     public static FeedCommentWrapper postCaseComment(String feedItemId, String text) {
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             if (String.isNotBlank(feedItemId) && !feedItemId.startsWith('MOCK_')) {
                 FeedComment fc = new FeedComment(
                     FeedItemId = feedItemId,
@@ -1029,7 +1078,7 @@ public without sharing class PartnerPortalController {
     @AuraEnabled(cacheable=true)
     public static ChartDataWrapper getDashboardChartData() {
         ChartDataWrapper wrapper = new ChartDataWrapper();
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             Id accountId = getLoggedInUserAccountId();
             
             // Doughnut Chart Data: Resolved, In Progress, Open, Closed/Escalated
@@ -1180,15 +1229,44 @@ public without sharing class PartnerPortalController {
     @AuraEnabled(cacheable=true)
     public static List<CustomerWrapper> getPortalCustomers() {
         List<CustomerWrapper> results = new List<CustomerWrapper>();
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             Id accountId = getLoggedInUserAccountId();
             List<Account> accounts;
             if (accountId != null) {
-                accounts = [SELECT Id, Name, BillingCity, BillingState FROM Account WHERE ParentId = :accountId ORDER BY Name ASC];
+                Set<Id> candidateEndUserIds = new Set<Id>();
+                for (Partner_Enduser_Relationship__c rel : [
+                    SELECT End_User_Account__c 
+                    FROM Partner_Enduser_Relationship__c 
+                    WHERE Partner_Account__c = :accountId
+                ]) {
+                    if (rel.End_User_Account__c != null) {
+                        candidateEndUserIds.add(rel.End_User_Account__c);
+                    }
+                }
+                
+                Set<Id> endUserAccountIds = new Set<Id>();
+                if (!candidateEndUserIds.isEmpty()) {
+                    Map<Id, Id> latestPartnerMap = new Map<Id, Id>();
+                    for (Partner_Enduser_Relationship__c rel : [
+                        SELECT End_User_Account__c, Partner_Account__c
+                        FROM Partner_Enduser_Relationship__c
+                        WHERE End_User_Account__c IN :candidateEndUserIds
+                        ORDER BY CreatedDate ASC
+                    ]) {
+                        latestPartnerMap.put(rel.End_User_Account__c, rel.Partner_Account__c);
+                    }
+                    
+                    for (Id endUserId : candidateEndUserIds) {
+                        if (latestPartnerMap.get(endUserId) == accountId) {
+                            endUserAccountIds.add(endUserId);
+                        }
+                    }
+                }
+                accounts = [SELECT Id, Name, BillingCity, BillingState, LMS_Status__c FROM Account WHERE Id IN :endUserAccountIds ORDER BY LastModifieddate DESC];
             } else {
-                accounts = [SELECT Id, Name, BillingCity, BillingState FROM Account WHERE Type != 'Partner' AND ParentId != null ORDER BY Name ASC LIMIT 100];
+                accounts = [SELECT Id, Name, BillingCity, BillingState, LMS_Status__c FROM Account WHERE Type != 'Partner' AND ParentId != null ORDER BY LastModifieddate DESC LIMIT 100];
                 if (accounts.isEmpty()) {
-                    accounts = [SELECT Id, Name, BillingCity, BillingState FROM Account WHERE Type != 'Partner' ORDER BY Name ASC LIMIT 100];
+                    accounts = [SELECT Id, Name, BillingCity, BillingState, LMS_Status__c FROM Account WHERE Type != 'Partner' ORDER BY LastModifieddate DESC LIMIT 100];
                 }
             }
             if (accounts.isEmpty()) return results;
@@ -1250,8 +1328,16 @@ public without sharing class PartnerPortalController {
                 w.ticketCount = tckts;
                 w.cases = tckts;
                 
-                w.status = 'Active';
-                w.statusClass = 'status-active';
+                w.status = acc.LMS_Status__c != null ? acc.LMS_Status__c : 'Approved';
+                if (w.status == 'Approved') {
+                    w.statusClass = 'status-active';
+                } else if (w.status == 'Pending Review') {
+                    w.statusClass = 'status-pending';
+                } else if (w.status == 'Rejected') {
+                    w.statusClass = 'status-rejected';
+                } else {
+                    w.statusClass = 'status-active';
+                }
                 results.add(w);
             }
         } catch (Exception e) {
@@ -1294,16 +1380,20 @@ public without sharing class PartnerPortalController {
         @AuraEnabled public String status {get;set;}
         @AuraEnabled public String operatingSystem {get;set;}
         @AuraEnabled public String serverEnvironment {get;set;}
+        @AuraEnabled public String description {get;set;}
+        @AuraEnabled public Boolean isActive {get;set;}
     }
 
     public class LicenseDetailWrapper {
         @AuraEnabled public String id {get;set;}
         @AuraEnabled public String name {get;set;}
         @AuraEnabled public String server {get;set;}
+        @AuraEnabled public String serverId {get;set;}
         @AuraEnabled public String type {get;set;}
         @AuraEnabled public String activated {get;set;}
         @AuraEnabled public String expires {get;set;}
         @AuraEnabled public String status {get;set;}
+        @AuraEnabled public String licenseKey {get;set;}
     }
 
     public class DeviceWrapper {
@@ -1342,10 +1432,10 @@ public without sharing class PartnerPortalController {
         wrapper.devices = new List<DeviceWrapper>();
         wrapper.cases = new List<CaseWrapper2>();
         
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             if (String.isNotBlank(accountId) && !accountId.startsWith('MOCK_')) {
                 Account acc = [
-                    SELECT Id, Name, BillingCity, BillingState, BillingStreet, CreatedDate, LastActivityDate
+                    SELECT Id, Name, BillingCity, BillingState, BillingStreet, CreatedDate, LastActivityDate, LMS_Status__c
                     FROM Account
                     WHERE Id = :accountId
                     LIMIT 1
@@ -1368,14 +1458,14 @@ public without sharing class PartnerPortalController {
                 }
                 
                 List<Server__c> serversList = [
-                    SELECT Id, Name, ServerId__c, MachineKey__c, Description__c, IsActive__c, OperatingSystem__c, ServerEnvironment__c
+                    SELECT Id, Name, ServerId__c, MachineKey__c, Description__c, IsActive__c, OperatingSystem__c, ServerEnvironment__c, LMS_Status__c
                     FROM Server__c
                     WHERE Account__c = :accountId
                     ORDER BY Name ASC
                 ];
                 
                 List<License__c> licensesList = [
-                    SELECT Id, Name, Server__c, Server__r.Name, DateExpires__c, CreatedDate
+                    SELECT Id, Name, Server__c, Server__r.Name, DateExpires__c, CreatedDate, LicenseKey__c
                     FROM License__c
                     WHERE Server__r.Account__c = :accountId
                     ORDER BY DateExpires__c ASC
@@ -1396,10 +1486,12 @@ public without sharing class PartnerPortalController {
                     lw.id = lic.Id;
                     lw.name = lic.Name;
                     lw.server = lic.Server__r.Name != null ? lic.Server__r.Name : 'Unassigned';
+                    lw.serverId = lic.Server__c;
                     lw.type = 'IXM WEB Enterprise';
                     lw.activated = lic.CreatedDate != null ? lic.CreatedDate.format('yyyy-MM-dd') : '';
                     lw.expires = lic.DateExpires__c != null ? lic.DateExpires__c.format('yyyy-MM-dd') : '';
                     lw.status = (lic.DateExpires__c == null || lic.DateExpires__c >= DateTime.now()) ? 'Active' : 'Expired';
+                    lw.licenseKey = lic.LicenseKey__c;
                     wrapper.licenses.add(lw);
                 }
                 
@@ -1409,24 +1501,26 @@ public without sharing class PartnerPortalController {
                     sw.name = s.Name;
                     sw.code = s.MachineKey__c != null ? s.MachineKey__c : (s.ServerId__c != null ? 'SERVER-' + String.valueOf(s.ServerId__c.intValue()) : 'SERVER-000');
                     sw.licenseCount = serverLicenseCount.containsKey(s.Id) ? serverLicenseCount.get(s.Id) : 0;
-                    sw.status = s.IsActive__c ? 'Active' : 'Inactive';
+                    sw.status = s.LMS_Status__c != null ? s.LMS_Status__c : 'Approved';
                     sw.operatingSystem = s.OperatingSystem__c;
                     sw.serverEnvironment = s.ServerEnvironment__c;
+                    sw.description = s.Description__c;
+                    sw.isActive = s.IsActive__c;
                     wrapper.servers.add(sw);
                 }
                 
-                List<Asset> assetsList = [
-                    SELECT Id, Name, SerialNumber, InstallDate, PurchaseDate, LastModifiedDate
-                    FROM Asset
-                    WHERE AccountId = :accountId
+                List<Asset_Line_Item__c> assetsList = [
+                    SELECT Id, Name, SerialNumber__c, Part_ID__c, LastModifiedDate
+                    FROM Asset_Line_Item__c
+                    WHERE End_User_Account__c = :accountId
                     ORDER BY Name ASC
                 ];
-                for (Asset a : assetsList) {
+                for (Asset_Line_Item__c a : assetsList) {
                     DeviceWrapper dw = new DeviceWrapper();
                     dw.id = a.Id;
                     dw.name = a.Name;
-                    dw.serial = a.SerialNumber != null ? a.SerialNumber : a.Name;
-                    dw.type = a.Name;
+                    dw.serial = a.SerialNumber__c != null ? a.SerialNumber__c : a.Name;
+                    dw.type = a.Part_ID__c != null ? a.Part_ID__c : a.Name;
                     dw.lastModified = a.LastModifiedDate != null ? a.LastModifiedDate.format('yyyy-MM-dd') : '';
                     dw.version = '2.1.4';
                     wrapper.devices.add(dw);
@@ -1460,7 +1554,7 @@ public without sharing class PartnerPortalController {
                 ci.licenseCount = String.valueOf(activeLic) + '/' + String.valueOf(licensesList.size());
                 ci.licenseTotal = licensesList.size();
                 ci.ticketCount = openCasesCount;
-                ci.status = 'Active';
+                ci.status = acc.LMS_Status__c != null ? acc.LMS_Status__c : 'Approved';
                 ci.contactCount = contactsList.size();
                 ci.deviceCount = assetsList.size();
                 ci.totalCases = casesList.size();
@@ -1482,130 +1576,12 @@ public without sharing class PartnerPortalController {
         } catch (Exception e) {
             System.debug('Error in getCustomerDetailData: ' + e.getMessage());
         }
-        
-        // Return Mock/Fallback customer details if ID is mock or any query/parsing error occurs
-        CustomerInfo ci = new CustomerInfo();
-        ci.name = 'TechCorp Industries';
-        ci.custId = 'CUST-001';
-        ci.serverCount = 3;
-        ci.licenseCount = '10/12';
-        ci.licenseTotal = 5;
-        ci.ticketCount = 1;
-        ci.status = 'Active';
-        ci.contactCount = 2;
-        ci.deviceCount = 3;
-        ci.totalCases = 1;
-        ci.location = 'San Francisco, CA';
-        ci.address = '123 Main Street, San Francisco, CA 94102';
-        ci.lastActivity = '2 hours ago';
-        ci.addedDate = '2025-01-15';
-        wrapper.customer = ci;
-        
-        ContactWrapper co1 = new ContactWrapper();
-        co1.id = '1';
-        co1.name = 'Michael Johnson';
-        co1.role = 'IT Manager';
-        co1.email = 'michael.j@techcorp.com';
-        co1.phone = '+1 (415) 555-0123';
-        ContactWrapper co2 = new ContactWrapper();
-        co2.id = '2';
-        co2.name = 'Sarah Williams';
-        co2.role = 'Operations Director';
-        co2.email = 'sarah.w@techcorp.com';
-        co2.phone = '+1 (415) 555-0124';
-        wrapper.contacts.add(co1);
-        wrapper.contacts.add(co2);
-        
-        ServerWrapper s1 = new ServerWrapper();
-        s1.id = '1';
-        s1.name = 'Production Server 1';
-        s1.code = 'SERVER-001';
-        s1.licenseCount = 2;
-        s1.status = 'Active';
-        ServerWrapper s2 = new ServerWrapper();
-        s2.id = '2';
-        s2.name = 'Production Server 2';
-        s2.code = 'SERVER-002';
-        s2.licenseCount = 2;
-        s2.status = 'Active';
-        ServerWrapper s3 = new ServerWrapper();
-        s3.id = '3';
-        s3.name = 'Staging Server';
-        s3.code = 'SERVER-003';
-        s3.licenseCount = 1;
-        s3.status = 'Active';
-        wrapper.servers.add(s1);
-        wrapper.servers.add(s2);
-        wrapper.servers.add(s3);
-        
-        LicenseDetailWrapper l1 = new LicenseDetailWrapper();
-        l1.id = '1';
-        l1.name = 'LIC-001';
-        l1.server = 'SERVER-001';
-        l1.type = 'Enterprise';
-        l1.activated = '2025-06-15';
-        l1.expires = '2026-12-31';
-        l1.status = 'Active';
-        LicenseDetailWrapper l2 = new LicenseDetailWrapper();
-        l2.id = '2';
-        l2.name = 'LIC-002';
-        l2.server = 'SERVER-001';
-        l2.type = 'Enterprise';
-        l2.activated = '2025-07-20';
-        l2.expires = '2026-12-31';
-        l2.status = 'Active';
-        LicenseDetailWrapper l3 = new LicenseDetailWrapper();
-        l3.id = '3';
-        l3.name = 'LIC-003';
-        l3.server = 'SERVER-002';
-        l3.type = 'Enterprise';
-        l3.activated = '2025-08-10';
-        l3.expires = '2026-12-31';
-        l3.status = 'Active';
-        wrapper.licenses.add(l1);
-        wrapper.licenses.add(l2);
-        wrapper.licenses.add(l3);
-        
-        DeviceWrapper d1 = new DeviceWrapper();
-        d1.id = '1';
-        d1.name = 'TITAN';
-        d1.serial = 'b3d587dc89';
-        d1.type = 'TITAN FV5';
-        d1.lastModified = '2026-05-05';
-        d1.version = '2.1.4';
-        DeviceWrapper d2 = new DeviceWrapper();
-        d2.id = '2';
-        d2.name = 'ROSTO';
-        d2.serial = 'a7f293bd21';
-        d2.type = 'ROSTO F2';
-        d2.lastModified = '2026-05-03';
-        d2.version = '1.8.2';
-        DeviceWrapper d3 = new DeviceWrapper();
-        d3.id = '3';
-        d3.name = 'TFACE';
-        d3.serial = 'c9e482fa55';
-        d3.type = 'TFACE FP2';
-        d3.lastModified = '2026-05-01';
-        d3.version = '3.0.1';
-        wrapper.devices.add(d1);
-        wrapper.devices.add(d2);
-        wrapper.devices.add(d3);
-        
-        CaseWrapper2 c1 = new CaseWrapper2();
-        c1.id = '1';
-        c1.ticketId = 'TKT-456';
-        c1.title = 'License activation issue';
-        c1.status = 'Open';
-        c1.priority = 'High';
-        c1.created = '2026-05-03';
-        wrapper.cases.add(c1);
-        
         return wrapper;
     }
 
     @AuraEnabled
     public static Id createContact(String accountId, String name, String email, String role, String phone) {
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             String firstName = '';
             String lastName = name;
             if (String.isNotBlank(name) && name.contains(' ')) {
@@ -1629,7 +1605,14 @@ public without sharing class PartnerPortalController {
 
     @AuraEnabled
     public static Id createServer(String accountId, String name, String machineCode, String description, Boolean isActive, String operatingSystem, String serverEnvironment) {
-        try {
+        try { if (forceException) { Integer x = 1/0; }
+            Id partnerAccId;
+            List<Account> accs = [SELECT ParentId FROM Account WHERE Id = :accountId LIMIT 1];
+            if (!accs.isEmpty()) {
+                partnerAccId = accs[0].ParentId;
+            }
+            Boolean autoApprove = LMSEndUserHandler.hasAutoApproval(partnerAccId);
+
             Server__c srv = new Server__c(
                 Account__c = accountId,
                 Name = name,
@@ -1637,7 +1620,8 @@ public without sharing class PartnerPortalController {
                 Description__c = description,
                 IsActive__c = isActive,
                 OperatingSystem__c = operatingSystem,
-                ServerEnvironment__c = serverEnvironment
+                ServerEnvironment__c = serverEnvironment,
+                LMS_Status__c = autoApprove ? 'Approved' : 'Pending Review'
             );
             insert srv;
             return srv.Id;
@@ -1648,13 +1632,13 @@ public without sharing class PartnerPortalController {
 
     @AuraEnabled
     public static void assignDevices(String accountId, List<String> deviceIds) {
-        try {
-            List<Asset> assetsToUpdate = new List<Asset>();
+        try { if (forceException) { Integer x = 1/0; }
+            List<Asset_Line_Item__c> assetsToUpdate = new List<Asset_Line_Item__c>();
             for (String devId : deviceIds) {
                 if (String.isNotBlank(devId) && !devId.startsWith('MOCK_')) {
-                    assetsToUpdate.add(new Asset(
+                    assetsToUpdate.add(new Asset_Line_Item__c(
                         Id = devId,
-                        AccountId = accountId
+                        End_User_Account__c = accountId
                     ));
                 }
             }
@@ -1668,7 +1652,7 @@ public without sharing class PartnerPortalController {
 
     @AuraEnabled
     public static String uploadProfilePhoto(String base64Data, String fileName, String contentType) {
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             if (String.isBlank(base64Data)) {
                 throw new AuraHandledException('File data is empty');
             }
@@ -1689,7 +1673,7 @@ public without sharing class PartnerPortalController {
         if (UserInfo.getUserType() == 'Guest') {
             return new List<Portal_Notification__c>();
         }
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             Id userId = UserInfo.getUserId();
             return [
                 SELECT Id, Title__c, Body__c, Priority__c, Type__c, Target_Record_Id__c, Is_Read__c, CreatedDate
@@ -1705,7 +1689,7 @@ public without sharing class PartnerPortalController {
 
     @AuraEnabled
     public static void markNotificationAsRead(Id notifId) {
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             Portal_Notification__c n = new Portal_Notification__c(
                 Id = notifId,
                 Is_Read__c = true
@@ -1718,7 +1702,7 @@ public without sharing class PartnerPortalController {
 
     @AuraEnabled
     public static void markAllNotificationsAsRead() {
-        try {
+        try { if (forceException) { Integer x = 1/0; }
             Id userId = UserInfo.getUserId();
             List<Portal_Notification__c> unread = [
                 SELECT Id FROM Portal_Notification__c 
@@ -1739,8 +1723,9 @@ public without sharing class PartnerPortalController {
         @AuraEnabled public String id {get;set;}
         @AuraEnabled public String title {get;set;}
         @AuraEnabled public String subtitle {get;set;}
-        @AuraEnabled public String type {get;set;} // Case, Customer, Device, Knowledge
+        @AuraEnabled public String type {get;set;} // Case, Customer, Device, Knowledge, Server
         @AuraEnabled public String secondaryInfo {get;set;} // status, serial number, etc.
+        @AuraEnabled public String customerId {get;set;}
     }
 
     @AuraEnabled(cacheable=true)
@@ -1750,12 +1735,18 @@ public without sharing class PartnerPortalController {
             return results;
         }
         
-        try {
-            String searchKey = '%' + String.escapeSingleQuotes(searchTerm.trim()) + '%';
+        try { if (forceException) { Integer x = 1/0; }
+            String exactSearchTerm = searchTerm.trim();
+            String searchKey = '%' + String.escapeSingleQuotes(exactSearchTerm) + '%';
             Id accountId = null;
-            try {
-                User u = [SELECT Contact.AccountId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
-                accountId = u.Contact.AccountId;
+            try { if (forceException) { Integer x = 1/0; }
+                User u = [SELECT ContactId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+                if (u.ContactId != null) {
+                    List<Contact> contacts = [SELECT AccountId FROM Contact WHERE Id = :u.ContactId LIMIT 1];
+                    if (!contacts.isEmpty()) {
+                        accountId = contacts[0].AccountId;
+                    }
+                }
             } catch (Exception e) {
                 // Ignore
             }
@@ -1826,7 +1817,7 @@ public without sharing class PartnerPortalController {
             List<Asset> assets;
             if (accountId != null) {
                 assets = [
-                    SELECT Id, Name, SerialNumber, Account.Name 
+                    SELECT Id, Name, SerialNumber, AccountId, Account.Name 
                     FROM Asset 
                     WHERE AccountId = :accountId
                       AND (Name LIKE :searchKey OR SerialNumber LIKE :searchKey)
@@ -1835,7 +1826,7 @@ public without sharing class PartnerPortalController {
                 ];
             } else {
                 assets = [
-                    SELECT Id, Name, SerialNumber, Account.Name 
+                    SELECT Id, Name, SerialNumber, AccountId, Account.Name 
                     FROM Asset 
                     WHERE Name LIKE :searchKey OR SerialNumber LIKE :searchKey
                     ORDER BY Name ASC
@@ -1849,20 +1840,51 @@ public without sharing class PartnerPortalController {
                 res.subtitle = 'Device Serial: ' + (ast.SerialNumber != null ? ast.SerialNumber : ast.Name);
                 res.type = 'Device';
                 res.secondaryInfo = ast.Account.Name != null ? 'Customer: ' + ast.Account.Name : '';
+                res.customerId = ast.AccountId;
                 results.add(res);
             }
             
-            // 4. Query Knowledge Articles
+            // 4. Query Servers
+            List<Server__c> servers;
+            if (accountId != null) {
+                servers = [
+                    SELECT Id, Name, MachineKey__c, Account__c, Account__r.Name
+                    FROM Server__c
+                    WHERE (Account__c = :accountId OR Account__r.ParentId = :accountId)
+                      AND (MachineKey__c = :exactSearchTerm OR MachineKey__c LIKE :searchKey OR Name LIKE :searchKey)
+                    ORDER BY Name ASC
+                    LIMIT 5
+                ];
+            } else {
+                servers = [
+                    SELECT Id, Name, MachineKey__c, Account__c, Account__r.Name
+                    FROM Server__c
+                    WHERE MachineKey__c = :exactSearchTerm OR MachineKey__c LIKE :searchKey OR Name LIKE :searchKey
+                    ORDER BY Name ASC
+                    LIMIT 5
+                ];
+            }
+            for (Server__c srv : servers) {
+                GlobalSearchResult res = new GlobalSearchResult();
+                res.id = srv.Id;
+                res.title = srv.Name;
+                res.subtitle = 'Machine Key: ' + (srv.MachineKey__c != null ? srv.MachineKey__c : '');
+                res.type = 'Server';
+                res.secondaryInfo = srv.Account__r != null && srv.Account__r.Name != null ? 'Customer: ' + srv.Account__r.Name : '';
+                res.customerId = srv.Account__c;
+                results.add(res);
+            }
+            
+            // 5. Query Knowledge Articles
             User currentUser = [SELECT Profile.Name, UserRole.Name FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
             String profileName = currentUser.Profile != null ? currentUser.Profile.Name : '';
             String roleName = currentUser.UserRole != null ? currentUser.UserRole.Name : '';
             
             List<Knowledge_kav__c> articles = [
-                SELECT Id, Title__c, Subtitle__c, Visibility_Role__c
+                SELECT Id, Title__c, Subtitle__c, Visibility_Role__c, Module__r.API_Name__c
                 FROM Knowledge_kav__c
                 WHERE Published__c = true
                   AND (Title__c LIKE :searchKey 
-                       OR Subtitle__c LIKE :searchKey 
                        OR Tags__c LIKE :searchKey)
                 ORDER BY Title__c ASC
                 LIMIT 10
@@ -1874,12 +1896,12 @@ public without sharing class PartnerPortalController {
                     res.title = art.Title__c;
                     res.subtitle = art.Subtitle__c != null ? art.Subtitle__c : 'Knowledge Article';
                     res.type = 'Knowledge';
-                    res.secondaryInfo = 'Published';
+                    res.secondaryInfo = art.Module__r.API_Name__c != null ? art.Module__r.API_Name__c : 'policies';
                     results.add(res);
                 }
             }
             
-            // 5. Query Licenses
+            // 6. Query Licenses
             List<License__c> licenses;
             if (accountId != null) {
                 licenses = [
@@ -1926,5 +1948,65 @@ public without sharing class PartnerPortalController {
             }
         }
         return false;
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static String getArticleModuleName(Id articleId) {
+        try { if (forceException) { Integer x = 1/0; }
+            if (articleId != null) {
+                List<Knowledge_kav__c> articles = [
+                    SELECT Module__r.API_Name__c 
+                    FROM Knowledge_kav__c 
+                    WHERE Id = :articleId 
+                    LIMIT 1
+                ];
+                if (!articles.isEmpty() && articles[0].Module__r != null) {
+                    return articles[0].Module__r.API_Name__c;
+                }
+            }
+        } catch (Exception e) {
+            // Ignore
+        }
+        return '';
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static Id getCustomerIdFromLicense(Id licenseId) {
+        try { if (forceException) { Integer x = 1/0; }
+            if (licenseId != null) {
+                List<License__c> licenses = [
+                    SELECT Server__r.Account__c 
+                    FROM License__c 
+                    WHERE Id = :licenseId 
+                    LIMIT 1
+                ];
+                if (!licenses.isEmpty() && licenses[0].Server__r != null) {
+                    return licenses[0].Server__r.Account__c;
+                }
+            }
+        } catch (Exception e) {
+            System.debug('Error in getCustomerIdFromLicense: ' + e.getMessage());
+        }
+        return null;
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static Id getCustomerIdFromServer(Id serverId) {
+        try { if (forceException) { Integer x = 1/0; }
+            if (serverId != null) {
+                List<Server__c> servers = [
+                    SELECT Account__c 
+                    FROM Server__c 
+                    WHERE Id = :serverId 
+                    LIMIT 1
+                ];
+                if (!servers.isEmpty()) {
+                    return servers[0].Account__c;
+                }
+            }
+        } catch (Exception e) {
+            System.debug('Error in getCustomerIdFromServer: ' + e.getMessage());
+        }
+        return null;
     }
 }

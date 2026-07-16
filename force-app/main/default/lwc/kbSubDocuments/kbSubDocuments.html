@@ -1,4 +1,6 @@
 <template>
+    <lightning-layout>
+        <lightning-layout-item size="9">
     <!-- Page Header with Back Button -->
     <div class="details-nav-header slds-m-bottom_large">
         <button class="back-btn" onclick={handleBack} title="Back">
@@ -11,8 +13,9 @@
             </template>
         </div>
     </div>
-
-    <!-- Search Bar -->
+    </lightning-layout-item>
+    <lightning-layout-item size="3" class="slds-p-top_medium">
+            <!-- Search Bar -->
     <template if:true={hasRawDocuments}>
         <div class="details-search-wrapper slds-m-bottom_large">
             <div class="details-search-container">
@@ -24,7 +27,8 @@
             </div>
         </div>
     </template>
-
+    </lightning-layout-item>
+    </lightning-layout>
     <!-- Table Card Container -->
     <div class="v99_5882">
         <div class="v99_5883">

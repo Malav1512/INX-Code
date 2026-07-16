@@ -748,6 +748,12 @@
                 <default>false</default>
                 <label>Configuration Query</label>
             </value>
+            <value>
+                <fullName>LINK License Request</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>LINK License Request</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

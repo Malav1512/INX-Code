@@ -4,32 +4,36 @@
             <div class="slds-container_x-large slds-container_center content-center-1440">
 
                 <!-- Knowledge Base Header -->
-<div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_large">
-                        <div class="slds-col">
+                <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread subtitle-bottom">
+                    <div class="slds-col">
                         <h1 class="page-title">Knowledge Base</h1>
-                        <p class="page-subtitle">Access comprehensive resources, documentation, and support materials</p>
+                        <p class="page-subtitle">Access comprehensive resources, documentation, and support materials
+                        </p>
                     </div>
                 </div>
 
                 <!-- Spinner for Loading State -->
                 <template if:true={isLoading}>
                     <div class="slds-align_absolute-center slds-m-around_xx-large">
-                        <lightning-spinner alternative-text="Loading Knowledge Base..." size="medium"></lightning-spinner>
+                        <lightning-spinner alternative-text="Loading Knowledge Base..."
+                            size="medium"></lightning-spinner>
                     </div>
                 </template>
 
                 <template if:false={isLoading}>
                     <!-- 1. Dynamic Horizontal Category Tab Cards -->
-                    <div class="tabs-grid slds-grid slds-wrap slds-gutters_small slds-m-bottom_large">
+                    <div class="tabs-grid slds-grid slds-wrap slds-gutters_small slds-m-bottom_small">
                         <template for:each={modulesList} for:item="mod">
-                            <div key={mod.Id} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6 slds-m-bottom_small">
+                            <div key={mod.Id}
+                                class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-6 slds-m-bottom_small">
                                 <div class={mod.cardClass} data-id={mod.API_Name__c} onclick={handleTabSelect}>
                                     <div class={mod.iconCircleClass}>
                                         <template if:true={mod.isCustomIcon}>
                                             <img src={mod.customIconUrl} class="custom-tab-icon" alt={mod.Name} />
                                         </template>
                                         <template if:false={mod.isCustomIcon}>
-                                            <lightning-icon icon-name={mod.Icon__c} size="small" class={mod.iconClass}></lightning-icon>
+                                            <lightning-icon icon-name={mod.Icon__c} size="small"
+                                                class={mod.iconClass}></lightning-icon>
                                         </template>
                                     </div>
                                     <div class="tab-label-box">
@@ -46,72 +50,51 @@
 
                         <!-- TAB PANE: Feature Descriptions -->
                         <template if:true={isFeatureDescriptionsTab}>
-                            <c-kb-feature-descriptions 
-                                categories={activeCategories} 
-                                articles={activeArticles}
-                                pane-title={activeModule.Name}
-                                pane-description={activeModule.Description__c}>
+                            <c-kb-feature-descriptions categories={activeCategories} articles={activeArticles}
+                                pane-title={activeModule.Name} pane-description={activeModule.Description__c}>
                             </c-kb-feature-descriptions>
                         </template>
 
                         <!-- TAB PANE: Videos -->
                         <template if:true={isVideosTab}>
-                            <c-kb-videos 
-                                categories={activeCategories} 
-                                articles={activeArticles}
-                                pane-title={activeModule.Name}
-                                pane-description={activeModule.Description__c}>
+                            <c-kb-videos categories={activeCategories} articles={activeArticles}
+                                pane-title={activeModule.Name} pane-description={activeModule.Description__c}>
                             </c-kb-videos>
                         </template>
 
                         <!-- TAB PANE: FAQs -->
                         <template if:true={isFAQsTab}>
-                            <c-kb-faqs 
-                                categories={activeCategories} 
-                                articles={activeArticles}
-                                pane-title={activeModule.Name}
-                                pane-description={activeModule.Description__c}>
+                            <c-kb-faqs categories={activeCategories} articles={activeArticles}
+                                pane-title={activeModule.Name} pane-description={activeModule.Description__c}>
                             </c-kb-faqs>
                         </template>
 
                         <!-- TAB PANE: Downloads -->
                         <template if:true={isDownloadsTab}>
-                            <c-kb-downloads 
-                                categories={activeCategories} 
-                                articles={activeArticles}
-                                pane-title={activeModule.Name}
-                                pane-description={activeModule.Description__c}>
+                            <c-kb-downloads categories={activeCategories} articles={activeArticles}
+                                pane-title={activeModule.Name} pane-description={activeModule.Description__c}>
                             </c-kb-downloads>
                         </template>
 
                         <!-- TAB PANE: Policies -->
                         <template if:true={isPoliciesTab}>
-                            <c-kb-policies 
-                                categories={activeCategories} 
-                                articles={activeArticles}
-                                pane-title={activeModule.Name}
-                                pane-description={activeModule.Description__c}>
+                            <c-kb-policies categories={activeCategories} articles={activeArticles}
+                                pane-title={activeModule.Name} pane-description={activeModule.Description__c}>
                             </c-kb-policies>
                         </template>
 
                         <!-- TAB PANE: IXM WEB User Manual -->
                         <template if:true={isUserManualTab}>
-                            <c-kb-user-manual 
-                                categories={activeCategories} 
-                                articles={activeArticles}
-                                pane-title={activeModule.Name}
-                                pane-description={activeModule.Description__c}>
+                            <c-kb-user-manual categories={activeCategories} articles={activeArticles}
+                                pane-title={activeModule.Name} pane-description={activeModule.Description__c}>
                             </c-kb-user-manual>
                         </template>
 
                         <!-- Generic Fallback for Admin-Created Tabs -->
                         <template if:true={isCustomTab}>
                             <div class="slds-p-around_large">
-                                <c-kb-feature-descriptions 
-                                    categories={activeCategories} 
-                                    articles={activeArticles}
-                                    pane-title={activeModule.Name}
-                                    pane-description={activeModule.Description__c}>
+                                <c-kb-feature-descriptions categories={activeCategories} articles={activeArticles}
+                                    pane-title={activeModule.Name} pane-description={activeModule.Description__c}>
                                 </c-kb-feature-descriptions>
                             </div>
                         </template>

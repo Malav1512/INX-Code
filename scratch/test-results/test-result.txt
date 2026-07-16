@@ -1,0 +1,65 @@
+=== Test Results
+TEST NAME                                                                OUTCOME  MESSAGE  RUNTIME (MS)
+───────────────────────────────────────────────────────────────────────  ───────  ───────  ────────────
+CustomLoginControllerTest.testCheckSessionVariations                     Pass              367         
+CustomLoginControllerTest.testCustomLogin                                Pass              19          
+CustomLoginControllerTest.testGuestSession                               Pass              66          
+CustomLoginControllerTest.testMFAFlow                                    Pass              2053        
+ReportsControllerTest.testGetDeviceAndLicenseReportDataAsPartner         Pass              595         
+ReportsControllerTest.testGetPartnerAccountIdAndCaseReportDataAsPartner  Pass              565         
+ReportsControllerTest.testGetReports                                     Pass              35          
+ReportsControllerTest.testGetReportsAndDataAsAdmin                       Pass              121         
+PartnerPortalDeviceControllerTest.testDeviceOperations                   Pass              3087        
+PartnerPortalDeviceControllerTest.testDevicePortalOperations             Pass              2674        
+PartnerPortalDeviceControllerTest.testExtraCoverages                     Pass              536         
+
+
+=== Apex Code Coverage by Class
+CLASSES                            PERCENT  UNCOVERED LINES        
+─────────────────────────────────  ───────  ───────────────────────
+CustomPermissionUtil               100%                            
+PricebookAssignmentHandler         52%      147,149,161,179,183,...
+TriggerExecutionGuard              63%      22,28,29               
+CaseTriggerHandler                 34%      38,49,56,58,60,...     
+BaseTriggerHandler                 59%      19,20,21,22,23,...     
+AutoResponseQueueable              100%                            
+CustomLoginController              78%      18,23,24,37,38,...     
+LMSAuthService                     72%      13,21,22,23,28,...     
+LMSEmailService                    77%      10,23,24,25,26,...     
+LMSEndUserHandler                  68%      27,38,42,43,47,...     
+LMSServerAPIService                58%      28,29,33,36,37,...     
+PartnerPortalDeviceController      78%      13,14,82,84,85,...     
+PartnerPortalLicenseController     16%      3,4,5,6,7,...          
+ReportsController                  71%      4,5,6,7,8,...          
+AccountTrigger                     73%      68,72,111,112,113,...  
+LicenseTrigger                     94%      22,43,59,60            
+ServerTrigger                      48%      81,85,91,92,93,...     
+CaseTrigger                        60%      8,11,12,13,14,...      
+AssetLineItemTrigger               73%      11,17,18,19            
+ContactTrigger                     33%      11,12,13,14,15,...     
+PortalNotificationTrigger          89%      30,48,54,55,74         
+PartnerEnduserRelationshipTrigger  86%      10,11,12,13,14,...     
+CaseTriggerHelper                  100%                            
+
+
+=== Test Setup Time by Test Class for Run 707Aq00001YzqE2
+TEST SETUP METHOD NAME               SETUP TIME
+───────────────────────────────────  ──────────
+ReportsControllerTest.setupTestData  2243      
+
+
+=== Test Summary
+NAME                 VALUE                             
+───────────────────  ──────────────────────────────────
+Outcome              Passed                            
+Tests Ran            12                                
+Pass Rate            100%                              
+Fail Rate            0%                                
+Skip Rate            0%                                
+Test Run Id          707Aq00001YzqE2                   
+Test Setup Time      2243 ms                           
+Test Execution Time  10118 ms                          
+Test Total Time      12361 ms                          
+Org Id               00DAq00000BbGsHMAV                
+Username             jay.sorathia@getoncrm.com.fullcopy
+Org Wide Coverage    54%                               

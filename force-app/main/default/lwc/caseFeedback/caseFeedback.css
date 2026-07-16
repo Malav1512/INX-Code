@@ -1,22 +1,60 @@
+/* Ensure the shadow host behaves as a standard block container */
+:host {
+    display: block;
+    width: 100%;
+}
+
+:host(.is-inline) {
+    display: block !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    z-index: auto !important;
+    overflow: visible !important;
+}
+
+.inline-backdrop-wrapper {
+    position: relative;
+    width: 100%;
+    height: auto;
+    background: transparent;
+    display: block;
+    padding: 0;
+    box-sizing: border-box;
+    z-index: auto;
+    backdrop-filter: none;
+}
+
+.inline-container {
+    width: 100%;
+    max-width: 100%;
+}
+
 .modal-backdrop {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgba(17, 24, 39, 0.6); /* Sleek backdrop overlay */
-    backdrop-filter: blur(4px); /* Modern blur effect */
-    z-index: 9999;
+    background: rgba(17, 24, 39, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 99999;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 16px;
+    box-sizing: border-box;
 }
 
 .feedback-modal-container {
     width: 100%;
-    max-width: 620px;
+    max-width: 580px;
     animation: fadeInScale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 32px);
 }
 
 @keyframes fadeInScale {
@@ -36,10 +74,11 @@
     border: none;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     position: relative;
-    overflow-y: auto;
-    max-height: 90vh;
-    padding: 40px 32px 32px 32px;
+    overflow: hidden;
+    padding: 28px 28px 24px 28px;
     font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    box-sizing: border-box;
+    width: 100%;
 }
 
 /* Close Button (X) */
@@ -69,15 +108,15 @@
 
 /* Circle star icon on top center */
 .orange-circle-icon {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     border: 2px solid #FF7A00;
     background: #FFF7ED;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 20px auto;
+    margin: 0 auto 12px auto;
     box-shadow: 0 4px 10px rgba(255, 122, 0, 0.15);
 }
 
@@ -87,18 +126,18 @@
 }
 
 .feedback-title {
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 700;
     color: #111827;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     letter-spacing: -0.01em;
 }
 
 .feedback-subtitle {
-    font-size: 13.5px;
+    font-size: 13px;
     color: #6B7280;
     font-weight: 500;
-    margin-bottom: 28px;
+    margin-bottom: 16px;
 }
 
 .case-no {
@@ -110,16 +149,18 @@
 .categories-list {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    margin-bottom: 24px;
+    gap: 10px;
+    margin-bottom: 14px;
 }
 
 .category-row {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     border-bottom: 1px solid #f1f5f9;
-    padding-bottom: 16px;
+    padding-bottom: 10px;
+    gap: 12px;
 }
 
 .category-row:last-child {
@@ -128,11 +169,12 @@
 }
 
 .category-label {
-    font-size: 13.5px;
+    font-size: 12.5px;
     font-weight: 600;
     color: #374151;
-    margin-bottom: 8px;
+    margin-bottom: 0;
     text-align: left;
+    flex: 1;
 }
 
 .stars-row {
@@ -141,9 +183,9 @@
 }
 
 .star-item {
-    font-size: 32px;
+    font-size: 26px;
     color: transparent;
-    -webkit-text-stroke: 1.5px #CBD5E1; /* Slate outline matching mockup */
+    -webkit-text-stroke: 1.5px #CBD5E1;
     cursor: pointer;
     transition: all 0.15s ease;
     line-height: 1;
@@ -169,20 +211,22 @@
 /* Comment block */
 .comment-box {
     width: 100%;
+    margin-bottom: 14px !important;
 }
 
 .custom-textarea {
     width: 100%;
-    height: 100px;
-    padding: 14px 16px;
+    height: 72px;
+    padding: 10px 14px;
     background: #f9fafb;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 13px;
     color: #111827;
     outline: none;
     resize: none;
     transition: all 0.2s ease;
+    box-sizing: border-box;
 }
 
 .custom-textarea:focus {
@@ -203,17 +247,15 @@
     width: 100%;
     padding: 14px;
     border-radius: 8px;
-    font-weight: 700;
-    font-size: 14.5px;
+    font-weight: 500;
+    font-size: 14px;
     cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 12px rgba(255, 122, 0, 0.2);
+    /* transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(255, 122, 0, 0.2); */
 }
 
 .btn-submit:hover {
-    background: #E66E00;
-    box-shadow: 0 6px 16px rgba(255, 122, 0, 0.3);
-    transform: translateY(-1px);
+    background: #D55A03;
 }
 
 .btn-submit:active {
@@ -316,3 +358,28 @@
     width: 100% !important;
 }
 
+/* Agent Info on Feedback Form */
+.agent-info-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.agent-info {
+    font-size: 13.5px;
+    color: #4b5563;
+    font-weight: 600;
+    background: #f8fafc;
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    border: 1px dashed #cbd5e1;
+    margin: 0;
+}
+
+.agent-name {
+    color: #FF7A00;
+    font-weight: 700;
+    margin-left: 5px;
+}

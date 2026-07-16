@@ -1,0 +1,220 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 04-23-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <!-- ══════════════════════════════════════════════════════════════
+         QUOTE QUICK ACTION CONTEXT  (context="quote")
+         Salesforce wraps this in its own modal — we just render body.
+    ══════════════════════════════════════════════════════════════════ -->
+    <template if:true={isQuoteContext}>
+
+        <!-- Cloning spinner -->
+        <template if:true={isLoading}>
+            <div class="qa-state-container">
+                <lightning-spinner
+                    alternative-text="Cloning quote..."
+                    size="medium"
+                    variant="brand"
+                ></lightning-spinner>
+                <p class="qa-label">Cloning quote&hellip; please wait</p>
+            </div>
+        </template>
+
+        <!-- Error state -->
+        <template if:true={hasError}>
+            <div class="qa-state-container">
+                <lightning-icon
+                    icon-name="utility:error"
+                    variant="error"
+                    size="medium"
+                ></lightning-icon>
+                <p class="qa-error">{errorMessage}</p>
+                <div class="qa-footer">
+                    <lightning-button
+                        label="Close"
+                        variant="neutral"
+                        onclick={closeModal}
+                    ></lightning-button>
+                </div>
+            </div>
+        </template>
+
+    </template>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         OPPORTUNITY PAGE CONTEXT  (context="opportunity" — default)
+         Parent controls visibility via is-open prop.
+         Full slds-modal wrapper rendered here by this component.
+    ══════════════════════════════════════════════════════════════════ -->
+    <template if:false={isQuoteContext}>
+        <template if:true={isOpen}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                aria-modal="true"
+                aria-labelledby="modal-heading"
+                class="slds-modal slds-fade-in-open"
+            >
+                <div class="slds-modal__container">
+
+                    <!-- Header -->
+                    <header class="slds-modal__header">
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close"
+                            onclick={closeModal}
+                            disabled={isSaving}
+                        >
+                            <lightning-icon
+                                icon-name="utility:close"
+                                alternative-text="Close"
+                                size="small"
+                            ></lightning-icon>
+                        </button>
+                        <h2 id="modal-heading" class="slds-modal__title slds-has-flexi-truncate">
+                            <lightning-icon
+                                icon-name="utility:copy"
+                                size="small"
+                                class="slds-m-right_x-small header-icon"
+                            ></lightning-icon>
+                            Clone Quote
+                        </h2>
+                        <p class="slds-m-top_xx-small modal-subtitle">
+                            Select a quote from this opportunity to clone
+                        </p>
+                    </header>
+
+                    <!-- Body -->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content">
+
+                        <!-- Loading -->
+                        <template if:true={isLoading}>
+                            <div class="loading-container">
+                                <lightning-spinner
+                                    alternative-text="Loading quotes..."
+                                    size="medium"
+                                    variant="brand"
+                                ></lightning-spinner>
+                                <p class="loading-label">Loading quotes&hellip;</p>
+                            </div>
+                        </template>
+
+                        <!-- Error -->
+                        <template if:true={hasError}>
+                            <div class="error-container">
+                                <lightning-icon
+                                    icon-name="utility:error"
+                                    variant="error"
+                                    size="medium"
+                                ></lightning-icon>
+                                <p class="error-message">{errorMessage}</p>
+                            </div>
+                        </template>
+
+                        <!-- Empty -->
+                        <template if:true={hasNoQuotes}>
+                            <div class="empty-container">
+                                <lightning-icon
+                                    icon-name="utility:search"
+                                    size="large"
+                                    class="empty-icon"
+                                ></lightning-icon>
+                                <p class="empty-title">No Quotes Found</p>
+                                <p class="empty-subtitle">
+                                    There are no quotes associated with this opportunity.
+                                </p>
+                            </div>
+                        </template>
+
+                        <!-- Quote picker list -->
+                        <template if:true={hasQuotes}>
+                            <p class="section-label">Available Quotes</p>
+                            <ul class="quote-list" role="listbox">
+                                <template for:each={quotes} for:item="quote">
+                                    <li
+                                        key={quote.id}
+                                        role="option"
+                                        data-id={quote.id}
+                                        class={quote.itemClass}
+                                        aria-selected={quote.isSelected}
+                                        onclick={selectQuote}
+                                    >
+                                        <div class="quote-card-inner">
+                                            <div class="quote-radio">
+                                                <span class={quote.radioClass}></span>
+                                            </div>
+                                            <div class="quote-info">
+                                                <span class="quote-name">{quote.name}</span>
+                                                <div class="quote-meta">
+                                                    <span class="quote-badge">{quote.subStage}</span>
+                                                    <span class="quote-currency">{quote.currencyCode}</span>
+                                                    <span class="quote-date">{quote.formattedDate}</span>
+                                                </div>
+                                            </div>
+                                            <template if:true={quote.isSelected}>
+                                                <lightning-icon
+                                                    icon-name="utility:check"
+                                                    size="x-small"
+                                                    class="check-icon"
+                                                ></lightning-icon>
+                                            </template>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+
+                            <!-- Selected summary -->
+                            <template if:true={selectedQuote}>
+                                <div class="selected-summary">
+                                    <lightning-icon
+                                        icon-name="utility:info"
+                                        size="x-small"
+                                        class="info-icon"
+                                    ></lightning-icon>
+                                    <span>
+                                        <strong>{selectedQuote.name}</strong> will be cloned along with
+                                        its line items, customization items, and IPQ attachments.
+                                    </span>
+                                </div>
+                            </template>
+                        </template>
+
+                        <!-- Saving overlay -->
+                        <template if:true={isSaving}>
+                            <div class="saving-overlay">
+                                <lightning-spinner
+                                    alternative-text="Cloning quote..."
+                                    size="medium"
+                                    variant="brand"
+                                ></lightning-spinner>
+                                <p class="saving-label">Cloning quote&hellip; please wait</p>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            label="Cancel"
+                            variant="neutral"
+                            onclick={closeModal}
+                            disabled={isSaving}
+                        ></lightning-button>
+                        <lightning-button
+                            label={saveLabel}
+                            variant="brand"
+                            icon-name="utility:copy"
+                            onclick={handleSave}
+                            disabled={isSaveDisabled}
+                        ></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </template>
+</template>

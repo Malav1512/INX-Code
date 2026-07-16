@@ -1,55 +1,77 @@
 <template>
     <div class="manual-layout-grid">
         <!-- Left Column: Manual Overview & Actions -->
-        <div class="manual-left-col">
-            <h2 class="manual-title">{mainArticle.title}</h2>
-            <p class="manual-description">{mainArticle.description}</p>
-            
-            <!-- What's Included / Content Box -->
-            <div class="manual-included-box slds-m-top_medium">
-                <lightning-formatted-rich-text value={mainArticle.content}></lightning-formatted-rich-text>
-            </div>
+        <template if:true={hasArticles}>
+            <div class="manual-left-col">
+                <h2 class="manual-title">{mainArticle.title}</h2>
+                <p class="manual-description">{mainArticle.description}</p>
 
-            <!-- Action Button -->
-            <button class="manual-access-btn" onclick={handleAccessManual}>
-                <svg class="manual-btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                </svg>
-                {mainArticle.ctaLabel}
-            </button>
-
-            <!-- Metadata Info Footer -->
-            <div class="manual-metadata-footer">
-                <div class="meta-info-block">
-                    <span class="meta-info-label">Version Information</span>
-                    <span class="meta-info-value">Latest Version: {mainArticle.version}</span>
-                    <span class="meta-info-value">Last Updated: {mainArticle.lastUpdated}</span>
+                <!-- What's Included / Content Box -->
+                <div class="manual-included-box slds-m-top_medium">
+                    <lightning-formatted-rich-text value={mainArticle.content}></lightning-formatted-rich-text>
                 </div>
-                <div class="meta-info-block">
-                    <span class="meta-info-label">Support</span>
-                    <span class="meta-info-value">For questions, contact: <a href="mailto:support@invixium.com" class="support-email-link">support@invixium.com</a></span>
+
+                <!-- Action Button -->
+                <button class="manual-access-btn" onclick={handleAccessManual}>
+                    <svg class="manual-btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                    {mainArticle.ctaLabel}
+                </button>
+
+                <!-- Metadata Info Footer -->
+                <div class="manual-metadata-footer">
+                    <div class="meta-info-block">
+                        <span class="meta-info-label">Version Information</span>
+                        <span class="meta-info-value">Latest Version: {mainArticle.version}</span>
+                        <span class="meta-info-value">Last Updated: {mainArticle.lastUpdated}</span>
+                    </div>
+                    <div class="meta-info-block">
+                        <span class="meta-info-label">Support</span>
+                        <span class="meta-info-value">For questions, contact: <a href="mailto:support@invixium.com"
+                                class="support-email-link">support@invixium.com</a></span>
+                    </div>
                 </div>
             </div>
-        </div>
+        </template>
+
+        <template if:false={hasArticles}>
+            <div class="manual-left-col no-article-message">
+                <h2 class="manual-title">No User Manual Available</h2>
+                <p class="manual-description">There are no user manual articles available at this time. Please contact
+                    support if you need assistance.</p>
+            </div>
+        </template>
 
         <!-- Right Column: Quick Links -->
         <div class="manual-right-col">
             <h3 class="quicklinks-title">Quick Links to Popular Sections</h3>
-            <div class="quicklinks-list">
-                <template for:each={quickLinks} for:item="link">
-                    <div key={link.id} class="quicklink-item-row cursor-pointer" data-url={link.url} onclick={handleQuickLinkClick}>
-                        <div class="quicklink-left">
-                            <svg class="quicklink-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                            </svg>
-                            <span class="quicklink-text">{link.title}</span>
+            <template if:true={hasQuickLinks}>
+                <div class="quicklinks-list">
+                    <template for:each={quickLinks} for:item="link">
+                        <div key={link.id} class="quicklink-item-row cursor-pointer" data-url={link.url}
+                            onclick={handleQuickLinkClick}>
+                            <div class="quicklink-left">
+                                <svg class="quicklink-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                                </svg>
+                                <span class="quicklink-text">{link.title}</span>
+                            </div>
                         </div>
-                    </div>
-                </template>
-            </div>
+                    </template>
+                </div>
+            </template>
+            <template if:false={hasQuickLinks}>
+                <div class="quicklinks-list no-links-message">
+                    <div class="quicklink-empty">No quick link articles are available at this time.</div>
+                </div>
+            </template>
         </div>
     </div>
 </template>

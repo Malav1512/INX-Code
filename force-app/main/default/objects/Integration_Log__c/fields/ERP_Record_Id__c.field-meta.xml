@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ERP_Record_Id__c</fullName>
+    <description>External ID from ERP for the record being synced. e.g. CID for Account, extConId for Contact, ERP_Order_ID__c for Order. Indexed for fast retry lookups.</description>
+    <externalId>false</externalId>
+    <label>ERP Record Id</label>
+    <length>100</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

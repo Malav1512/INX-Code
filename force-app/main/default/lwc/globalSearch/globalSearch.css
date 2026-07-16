@@ -68,3 +68,44 @@
 .icon-brand { --slds-c-icon-color-background: #111827; }
 .icon-orange { --slds-c-icon-color-background: #ff6b35; }
 .icon-blue { --slds-c-icon-color-background: #3B82F6; }
+
+/* ─── Loading and Empty States ──────────────────────────────────── */
+.loading-container {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #0000001A;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.empty-state-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #0000001A;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.empty-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.empty-description {
+    font-size: 14px;
+    color: #6B7280;
+    max-width: 400px;
+    margin-top: 8px;
+}
+
+.empty-icon {
+    --slds-c-icon-color-foreground: #9CA3AF;
+}

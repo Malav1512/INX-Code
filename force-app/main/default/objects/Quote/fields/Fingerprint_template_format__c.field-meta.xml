@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fingerprint_template_format__c</fullName>
+    <label>Fingerprint template format</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ANSI 378</fullName>
+                <default>false</default>
+                <label>ANSI 378</label>
+            </value>
+            <value>
+                <fullName>ISO 19794-2</fullName>
+                <default>false</default>
+                <label>ISO 19794-2</label>
+            </value>
+            <value>
+                <fullName>Bioscrypt proprietary</fullName>
+                <default>false</default>
+                <label>Bioscrypt proprietary</label>
+            </value>
+            <value>
+                <fullName>Bioscrypt ANSI</fullName>
+                <default>false</default>
+                <label>Bioscrypt ANSI</label>
+            </value>
+            <value>
+                <fullName>Raw Images</fullName>
+                <default>false</default>
+                <label>Raw Images</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

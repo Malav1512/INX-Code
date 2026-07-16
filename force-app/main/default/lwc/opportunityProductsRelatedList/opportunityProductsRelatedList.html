@@ -1,0 +1,406 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 01-19-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <div class="slds-card" style="background-color: #f8f8f8;">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <lightning-icon icon-name="standard:product" size="small"></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <a href="javascript:void(0);" class="slds-card__header-link" onclick={handleTitleClick}>
+                            <span> Products ({recordCountLabel})</span>
+                        </a>
+                    </h2>
+                </div>
+                <div class="slds-no-flex slds-m-left_auto">
+                    <template if:true={showAddProductAction}>
+                        <lightning-button label="Add Product" title="Add Product" onclick={handleAddProduct}
+                            class="slds-m-right_x-small"></lightning-button>
+                    </template>
+                    <lightning-button-icon icon-name="utility:refresh" alternative-text="Refresh" title="Refresh"
+                        variant="border-filled" onclick={refreshData}>
+                    </lightning-button-icon>
+                </div>
+            </header>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner slds-is-relative"
+            style="background-color: #f8f8f8; min-height: 100px;">
+            <!-- Loading State -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small" variant="brand"></lightning-spinner>
+            </template>
+
+            <!-- Error State (No synced quote) -->
+            <template if:true={showError}>
+                <div class="slds-p-around_medium slds-text-align_center slds-text-color_weak">
+                    <lightning-icon icon-name="utility:info" size="small" alternative-text="Info"
+                        class="slds-m-right_x-small">
+                    </lightning-icon>
+                    <span>{errorMessage}</span>
+                </div>
+            </template>
+
+            <!-- Empty State (Synced quote exists but no line items) -->
+            <template if:true={showEmptyState}>
+                <div class="slds-p-around_medium slds-text-align_center slds-text-color_weak">
+                    <p>No products found on the synced quote.</p>
+                </div>
+            </template>
+
+            <!-- Stacked Card View (like quoteRelatedList) -->
+            <template if:true={hasData}>
+                <template for:each={displayedItems} for:item="item">
+                    <div key={item.Id} class="product-item">
+                        <div class="slds-grid slds-grid_vertical-align-center">
+                            <div class="slds-col slds-size_1-of-2">
+                                <span class="slds-text-body_small slds-text-title_bold">{item.ProductName}</span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                <lightning-button-menu icon-size="x-small" alternative-text="Show menu"
+                                    variant="border-filled"
+                                    class="slds-m-left_xx-small slds-button-menu-container record-menu-button"
+                                    menu-alignment="right" disabled={isLocked}>
+                                    <lightning-menu-item value="edit" label="Edit" onclick={handleEditItem}
+                                        data-id={item.Id}>
+                                    </lightning-menu-item>
+                                    <lightning-menu-item value="delete" label="Delete" onclick={handleDeleteItem}
+                                        data-id={item.Id}>
+                                    </lightning-menu-item  >
+                                    <lightning-menu-item value="configure" label="Configure" onclick={handleConfigureItem}
+                                        data-id={item.Id}>
+                                    </lightning-menu-item>
+                                </lightning-button-menu>
+                            </div>
+                        </div>
+
+                        <div class="slds-grid slds-m-bottom_x-small">
+                            <div class="slds-col slds-size_1-of-3 slds-text-color_weak slds-text-body_small">List
+                                Price:</div>
+                            <div class="slds-col slds-size_2-of-3 slds-text-body_small">
+                                <lightning-formatted-number value={item.ListPrice} format-style="currency"
+                                    currency-code={item.CurrencyIsoCode}
+                                    currency-display-as="code"></lightning-formatted-number>
+                            </div>
+                        </div>
+
+                        <div class="slds-grid slds-m-bottom_x-small">
+                            <div class="slds-col slds-size_1-of-3 slds-text-color_weak slds-text-body_small">Sales
+                                Price:</div>
+                            <div class="slds-col slds-size_2-of-3 slds-text-body_small">
+                                <lightning-formatted-number value={item.UnitPrice} format-style="currency"
+                                    currency-code={item.CurrencyIsoCode}
+                                    currency-display-as="code"></lightning-formatted-number>
+                            </div>
+                        </div>
+
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_1-of-3 slds-text-color_weak slds-text-body_small">
+                                Quantity:</div>
+                            <div class="slds-col slds-size_2-of-3 slds-text-body_small">{item.Quantity}</div>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- View All Link -->
+                <div class="slds-text-align_center slds-m-top_small">
+                    <a href="javascript:void(0);" onclick={handleViewAll} class="slds-text-link">View All</a>
+                </div>
+            </template>
+        </div>
+    </div>
+
+    <!-- View All Modal -->
+    <template if:true={isViewAllModalOpen}>
+        <section role="dialog" tabindex="-1" class={viewAllModalClass} aria-labelledby="view-all-modal-heading"
+            aria-modal="true">
+            <div class="slds-modal__container">
+                <!-- <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close"
+                    onclick={closeViewAllModal}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                        size="small"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button> -->
+                <lightning-button-icon icon-name="utility:close" alternative-text="Close" onclick={closeViewAllModal}
+                    variant="bare" class="slds-modal__close" size="small">
+                </lightning-button-icon>
+                <div class="slds-modal__header">
+                    <h1 id="view-all-modal-heading" class="slds-modal__title slds-hyphenate">Opportunity Products</h1>
+                    <template if:true={showAddProductAction}>
+                        <div class="slds-float_right slds-m-top_xx-small" style="margin-top: -1.5rem;">
+                            <!-- <lightning-button label="Add Product" title="Add Product"
+                                onclick={handleAddProduct}></lightning-button> -->
+                        </div>
+                    </template>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium slds-is-relative">
+                    <template if:true={isLoading}>
+                        <lightning-spinner alternative-text="Loading" size="small" variant="brand"></lightning-spinner>
+                    </template>
+                    <!-- Tree Grid -->
+                    <div style="height: 400px;">
+                        <lightning-tree-grid key-field="Id" data={lineItems} columns={columnsWithActions}
+                            hide-checkbox-column onrowaction={handleRowAction}>
+                        </lightning-tree-grid>
+                    </div>
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeViewAllModal}>Close</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Edit Modal -->
+    <template if:true={isEditModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium"
+            aria-labelledby="modal-heading-01" aria-modal="true">
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close"
+                    onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                        size="small"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Edit Opportunity Product</h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium edit-modal-content">
+                    <div class="slds-grid slds-gutters">
+                        <!-- Left Column -->
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Opportunity" value={editedItem.OpportunityName} readonly
+                                class="slds-m-bottom_small">
+                            </lightning-input>
+                            <lightning-input label="Product Name" data-field="ProductName"
+                                value={editedItem.ProductName} required onchange={handleInputChange}
+                                class="slds-m-bottom_small">
+                            </lightning-input>
+                            <lightning-input label="Product Code" value={editedItem.ProductCode} readonly
+                                class="slds-m-bottom_small">
+                            </lightning-input>
+                            <lightning-input label="Product Family" value={editedItem.ProductFamily} readonly
+                                class="slds-m-bottom_small">
+                            </lightning-input>
+                            <lightning-textarea label="Product Description" data-field="ProductDescription"
+                                value={editedItem.ProductDescription} onchange={handleInputChange}>
+                            </lightning-textarea>
+                        </div>
+                        <!-- Right Column -->
+                        <div class="slds-col slds-size_1-of-2">
+                            <!-- List Price (Read Only) -->
+                            <div class="slds-m-bottom_small">
+                                <label class="slds-form-element__label">{itemCurrencyListPriceLabel}</label>
+                                <div class="slds-form-element__control slds-border_bottom slds-p-bottom_xx-small">
+                                    <lightning-formatted-number value={editedItem.ListPrice} format-style="currency"
+                                        currency-code={editedItem.CurrencyIsoCode}
+                                        currency-display-as="code"></lightning-formatted-number>
+                                </div>
+                            </div>
+
+                            <!-- Sales Price (Editable) - Removed formatter="currency" to avoid misleading locale symbol -->
+                            <lightning-input type="number" label={itemCurrencySalesPriceLabel} data-field="UnitPrice"
+                                value={editedItem.UnitPrice} step="0.01" required onchange={handleInputChange}
+                                class="slds-m-bottom_small">
+                            </lightning-input>
+
+                            <lightning-input type="number" label="Quantity" data-field="Quantity"
+                                value={editedItem.Quantity} step="0.01" min="1" required
+                                message-when-range-underflow="Quantity must be at least 1."
+                                message-when-bad-input="Quantity must be a whole number." onchange={handleInputChange}
+                                class="slds-m-bottom_small">
+                            </lightning-input>
+
+                            <!-- Subtotal (Read Only) -->
+                            <div class="slds-m-bottom_small">
+                                <label class="slds-form-element__label">{itemCurrencySubtotalLabel}</label>
+                                <div class="slds-form-element__control slds-border_bottom slds-p-bottom_xx-small">
+                                    <lightning-formatted-number value={editedItem.Subtotal} format-style="currency"
+                                        currency-code={editedItem.CurrencyIsoCode}
+                                        currency-display-as="code"></lightning-formatted-number>
+                                </div>
+                            </div>
+
+                            <lightning-input type="number" label="Discount (%)" data-field="Discount"
+                                value={editedItem.Discount} step="0.01" onchange={handleInputChange}
+                                class="slds-m-bottom_small">
+                            </lightning-input>
+
+                            <!-- Total Price (Read Only) -->
+                            <div class="slds-m-bottom_small">
+                                <label class="slds-form-element__label">{itemCurrencyTotalPriceLabel}</label>
+                                <div class="slds-form-element__control slds-border_bottom slds-p-bottom_xx-small">
+                                    <lightning-formatted-number value={editedItem.TotalPrice} format-style="currency"
+                                        currency-code={editedItem.CurrencyIsoCode}
+                                        currency-display-as="code"></lightning-formatted-number>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeModal}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={handleSave}
+                        disabled={isSaveButtonDisabled}>{saveButtonLabel}</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <!-- Add Product Redirect Logic -->
+    <template if:true={triggerAddProduct}>
+        <c-add-product-redirect record-id={recordId}></c-add-product-redirect>
+    </template>
+
+    <!-- Configure Modal -->
+    
+    <!-- <template if:true={showFlow}>
+        <div class="slds-p-around_medium slds-border_top slds-m-top_medium">
+            <lightning-card title="Configure Product">
+                <div class="slds-p-around_medium">
+                    <lightning-flow
+                        flow-api-name="Custom_Product_Configurator_Flow"
+                        flow-input-variables={flowInputVariables}
+                        onstatuschange={handleFlowStatus}>
+                    </lightning-flow>
+                </div>
+            </lightning-card>
+        </div>
+    </template> -->
+
+    <template if:true={showFlow}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium"
+            aria-labelledby="modal-heading-01" aria-modal="true">
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close"
+                    onclick={closeConfigureModal}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                        size="small"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-03" class="slds-modal__title slds-hyphenate">Edit Opportunity Product</h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium edit-modal-content">
+                    <template if:true={showFlow}>
+                        <div class="slds-p-around_medium slds-border_top slds-m-top_medium">
+                            <lightning-card title="Configure Product">
+                                <div class="slds-p-around_medium">
+                                    <lightning-flow
+                                        flow-api-name="Custom_Product_Configurator_Flow"
+                                        flow-input-variables={flowInputVariables}
+                                        onstatuschange={handleFlowStatus}>
+                                    </lightning-flow>
+                                </div>
+                            </lightning-card>
+                        </div>
+                    </template>
+                        
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeModal}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={handleSave}
+                        disabled={isSaveButtonDisabled}>{saveButtonLabel}</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- New Configure Modal -->
+    <template if:true={isConfigureModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium"
+            aria-labelledby="configure-modal-heading" aria-modal="true">
+            <div class="slds-modal__container">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close"
+                    onclick={closeConfigureModal}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                        size="small"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <div class="slds-modal__header">
+                    <h1 id="configure-modal-heading" class="slds-modal__title slds-hyphenate">Configure Bundle</h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium">
+                     <template if:true={isConfigureSaving}>
+                        <lightning-spinner alternative-text="Loading" size="small" variant="brand"></lightning-spinner>
+                    </template>
+                    <template if:true={configureLoading}>
+                        <lightning-spinner alternative-text="Loading" size="small" variant="brand"></lightning-spinner>
+                    </template>
+                    <template if:false={configureLoading}>
+                        <!-- Parent Details -->
+                        <lightning-card title="Parent Product" class="slds-m-bottom_medium">
+                            <div class="slds-p-around_medium">
+                                <p><strong>Name:</strong> {configureParent.ProductName}</p>
+                                <p><strong>Description:</strong> {configureParent.ProductDescription}</p>
+                                <p><strong>List Price:</strong> 
+                                    <lightning-formatted-number value={configureParent.ListPrice} format-style="currency"
+                                        currency-code={configureParent.CurrencyIsoCode} currency-display-as="code">
+                                    </lightning-formatted-number>
+                                </p>
+                                <!-- Add more parent fields if needed -->
+                            </div>
+                        </lightning-card>
+
+                        <!-- Options List -->
+                        <lightning-card title="Bundle Options">
+                            <div class="slds-p-around_medium">
+                                <template for:each={bundleOptions} for:item="option">
+                                    <div key={option.key} class="slds-box slds-box_x-small slds-m-bottom_small">
+                                        <div class="slds-grid slds-gutters">
+                                            <div class="slds-col slds-size_1-of-12">
+                                                <lightning-input type="checkbox" 
+                                                    checked={option.selected} 
+                                                    data-key={option.key} 
+                                                    onchange={handleOptionCheckboxChange}>
+                                                </lightning-input>
+                                            </div>
+                                            <div class="slds-col slds-size_4-of-12">
+                                                <p><strong>{option.ProductName}</strong></p>
+                                                <p>{option.ProductDescription}</p>
+                                            </div>
+                                            <div class="slds-col slds-size_3-of-12">
+                                                <p><strong>List Price:</strong> 
+                                                    <lightning-formatted-number value={option.ListPrice} format-style="currency"
+                                                        currency-code={option.CurrencyIsoCode} currency-display-as="code">
+                                                    </lightning-formatted-number>
+                                                </p>
+                                            </div>
+                                            <div class="slds-col slds-size_2-of-12">
+                                                <lightning-input type="number" label="Quantity" 
+                                                    value={option.Quantity} 
+                                                    data-key={option.key} 
+                                                    min="1" step="0.01" 
+                                                    onchange={handleOptionQuantityChange}
+                                                    disabled={option.selectedFalse}>
+                                                </lightning-input>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template if:false={hasBundleOptions}>
+                                    <p>No bundle options available.</p>
+                                </template>
+                            </div>
+                        </lightning-card>
+                    </template>
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeConfigureModal}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={handleSaveConfigure}
+                        disabled={isConfigureSaving}>Save</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

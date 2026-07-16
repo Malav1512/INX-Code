@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payload_Reference__c</fullName>
+    <description>ERP batch ID, message ID, or payload hash for end-to-end traceability. Helps correlate SF log entries with ERP system logs.</description>
+    <externalId>false</externalId>
+    <label>Payload Reference</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -7,6 +7,12 @@
     background: #f8fafc;
 }
 
+.add-icon {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
 .page-title {
     font-size: 1.5rem;
     font-weight: 500;
@@ -26,6 +32,7 @@
     height: 36px;
     background: rgba(0,0,0,1);
     border-radius: 6px;
+     gap: 12px;              /* icon ↔ text spacing */
     border: none;
     display: flex;
     align-items: center;
@@ -33,36 +40,17 @@
     padding: 0;
     transition: background 0.2s ease;
     padding-right: 16px;
+    padding-left: 16px;
 }
 .figma-add-customer-btn:hover {
-    background: #222222;
+    background: #5C5C5C;
 }
-.figma-add-customer-icon {
-    width: 16px;
-    height: 16px;
-    position: relative;
-    margin-left: 12px;
-}
-.figma-icon-line-h {
-    width: 9px;
-    position: absolute;
-    top: 8px;
-    left: 3px;
-    border-top: 1.33px solid rgba(255,255,255,1);
-}
-.figma-icon-line-v {
-    height: 9px;
-    position: absolute;
-    top: 3px;
-    left: 8px;
-    border-left: 1.33px solid rgba(255,255,255,1);
-}
+
 .figma-add-customer-text {
     color: rgba(255,255,255,1);
     font-family: 'Euclid Circular A', sans-serif;
     font-weight: 500;
     font-size: 14px;
-    margin-left: 16px;
 }
 
 /* ─── End User Dashboard Welcome ──────────────────────────────────── */
@@ -71,18 +59,36 @@
     margin-bottom: 2rem;
 }
 .welcome-title-small {
-    font-size: 13px;
-    font-weight: 600;
-    color: #64748b;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 16px;
+    font-weight: 400;
+    color: #6B7280;
+   line-height: 24px;
 }
 .welcome-title-large {
-    font-size: 1.75rem;
-    font-weight: 800;
-    color: #0f172a;
-    margin-top: 4px;
-    letter-spacing: -0.02em;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 30px;
+}
+
+/* ─── End User Stats Grid ─────────────────────────────────────────── */
+.stats-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 1023.98px) {
+    .stats-metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .stats-metrics-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* ─── End User Stat Cards ─────────────────────────────────────────── */
@@ -131,29 +137,35 @@
     border: 1px solid rgba(0, 0, 0, 0.06);
     border-radius: 16px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-    margin-top: 1.5rem;
+    margin-top: 0;
 }
 .panel-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #0f172a;
+    font-family: 'Euclid Circular A', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #111827;
     letter-spacing: -0.01em;
 }
 .btn-new-ticket {
-    background: #000000;
-    color: #ffffff;
+    height: 36px;
+    background: rgba(0, 0, 0, 1);
+    border-radius: 6px;
+    gap: 10px; /* icon ↔ text spacing */
     border: none;
-    border-radius: 8px;
-    padding: 8px 18px;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    cursor: pointer;
+    padding: 0;
     transition: background 0.2s ease;
+    padding-right: 16px;
+    padding-left: 12px;
+    color: rgba(255, 255, 255, 1);
+    font-family: 'Euclid Circular A', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
 }
 .btn-new-ticket:hover {
-    background: #1a1a1a;
+    background: #5C5C5C;
 }
 .btn-icon {
     --slds-c-icon-color-foreground: #ffffff;
@@ -161,43 +173,43 @@
 
 /* Capsule Subtabs Navigation */
 .tabs-wrapper {
-    background: #f1f5f9;
-    border-radius: 100px;
-    padding: 4px;
-    display: inline-block;
+    background: #ececf0;
+    border-radius: 12px;
+    padding: 3px;
+    display: inline-flex;
+    height: 36px;
+    align-items: center;
 }
 .sub-tab {
     background: transparent;
-    color: #475569;
+    color: #111827;
     border: none;
-    border-radius: 100px;
-    padding: 8px 20px;
-    font-size: 13px;
-    font-weight: 700;
+    border-radius: 12px;
+    padding: 0 16px;
+    height: 30px;
+    font-family: 'Euclid Circular A', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .sub-tab:hover {
-    color: #0f172a;
+    color: #000000;
 }
 .sub-tab.active {
     background: #000000;
     color: #ffffff;
-}
-.sub-tab.active .tab-icon {
-    --slds-c-icon-color-foreground: #ffffff;
-}
-.tab-icon {
-    --slds-c-icon-color-foreground: #475569;
+    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 /* ─── List Item Cards ────────────────────────────────────────────── */
 .list-item-card {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
     transition: all 0.2s ease;
 }
 .list-item-card:hover {
@@ -207,28 +219,31 @@
     box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.03);
 }
 .item-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: #0f172a;
+    font-family: 'Euclid Circular A', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #111827;
 }
 .item-subject {
-    font-size: 13px;
-    color: #334155;
-    font-weight: 600;
+    font-family: 'Euclid Circular A', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #111827;
 }
 .item-footer {
+    font-family: 'Euclid Circular A', sans-serif;
     font-size: 12px;
-    color: #64748b;
-    font-weight: 500;
+    font-weight: 400;
+    color: #6b7280;
 }
 
 /* Action Buttons */
 .action-btn {
-    width: 32px;
+    width: 36px;
     height: 32px;
-    border-radius: 50%;
+    border-radius: 6px;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e5e7eb;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -246,35 +261,33 @@
 
 /* Badges */
 .badge {
-    font-size: 9px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-family: 'Euclid Circular A', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
     padding: 2px 8px;
     border-radius: 6px;
     display: inline-block;
     line-height: 1.3;
 }
-.badge-red { background: #fee2e2; color: #ef4444; }
+.badge-red { background: #fee2e2; color: #dc2626; }
 .badge-orange { background: #fef3c7; color: #d97706; }
-.badge-blue { background: #dbeafe; color: #3b82f6; }
+.badge-blue { background: #e0f2fe; color: #0369a1; }
 
 .status-badge {
-    font-size: 9px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-family: 'Euclid Circular A', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
     padding: 2px 8px;
     border-radius: 6px;
     display: inline-block;
     line-height: 1.3;
 }
-.status-open { background: #e0f2fe; color: #0284c7; }
-.status-in-progress { background: #fef3c7; color: #d97706; }
-.status-resolved { background: #dcfce7; color: #16a34a; }
-.status-closed { background: #f1f5f9; color: #475569; }
-.status-active { background: #dcfce7; color: #16a34a; }
-.status-expired { background: #fee2e2; color: #ef4444; }
+.status-open { background: #dbeafe; color: #1e40af; }
+.status-in-progress { background: #fef3c7; color: #92400e; }
+.status-resolved { background: #d1fae5; color: #065f46; }
+.status-closed { background: #e5e7eb; color: #374151; }
+.status-active { background: #d1fae5; color: #065f46; }
+.status-expired { background: #fee2e2; color: #dc2626; }
 
 /* Empty state panel */
 .empty-state-panel {
@@ -296,4 +309,22 @@
     font-size: 12px;
     color: #64748b;
     margin-top: 2px;
+}
+
+.stat-icon-img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.btn-icon-img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.tab-icon-img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
 }

@@ -33,11 +33,19 @@ public with sharing class ReportsController {
         Id currentUserId = UserInfo.getUserId();
         
         try {
-            Id partnerFolderId = '00lAu0000099IIHIA2';
+            Set<Id> folderIds = new Set<Id>{ '00lAu0000099IIHIA2' };
+            for (Folder f : [
+                SELECT Id 
+                FROM Folder 
+                WHERE Type = 'Report'
+            ]) {
+                folderIds.add(f.Id);
+            }
+            
             List<Report> reports = [
                 SELECT Id, Name, Description, CreatedById, CreatedBy.Name, CreatedDate, OwnerId, Owner.Name 
                 FROM Report 
-                WHERE OwnerId = :partnerFolderId
+                WHERE OwnerId IN :folderIds
                 ORDER BY CreatedDate DESC
                 LIMIT 100
             ];
@@ -66,8 +74,14 @@ public with sharing class ReportsController {
     @AuraEnabled(cacheable=true)
     public static String getPartnerAccountId() {
         try {
-            User u = [SELECT Contact.AccountId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
-            return u.Contact?.AccountId;
+            User u = [SELECT ContactId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+            if (u.ContactId != null) {
+                List<Contact> contacts = [SELECT AccountId FROM Contact WHERE Id = :u.ContactId LIMIT 1];
+                if (!contacts.isEmpty()) {
+                    return contacts[0].AccountId;
+                }
+            }
+            return null;
         } catch (Exception e) {
             System.debug('Error getting Partner Account ID: ' + e.getMessage());
             return null;
@@ -75,21 +89,54 @@ public with sharing class ReportsController {
     }
     
     @AuraEnabled(cacheable=true)
-    public static List<CaseReportWrapper> getCaseReportData() {
+    public static List<CaseReportWrapper> getCaseReportData(String statusFilter, String priorityFilter, String searchFilter) {
         List<CaseReportWrapper> caseList = new List<CaseReportWrapper>();
         
         try {
-            User u = [SELECT Contact.AccountId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
-            Id accountId = u.Contact?.AccountId;
+            User u = [SELECT ContactId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+            Id accountId = null;
+            if (u.ContactId != null) {
+                List<Contact> contacts = [SELECT AccountId FROM Contact WHERE Id = :u.ContactId LIMIT 1];
+                if (!contacts.isEmpty()) {
+                    accountId = contacts[0].AccountId;
+                }
+            }
+
+            List<String> filters = new List<String>();
+            if (!String.isBlank(statusFilter) && !statusFilter.contains('All')) {
+                filters.add('Status = :statusFilter');
+            }
+            if (!String.isBlank(priorityFilter)) {
+                if(priorityFilter == 'High') {
+                    filters.add('Priority IN (\'10\', \'9\', \'8\', \'7\')');
+                } else if(priorityFilter == 'Medium') {
+                    filters.add('Priority IN (\'6\', \'5\', \'4\')');     
+                } else if(priorityFilter == 'Low') {
+                    filters.add('Priority IN (\'3\', \'2\', \'1\')');
+                }
+            }
+            if (!String.isBlank(searchFilter)) {
+                filters.add('(Account.Name LIKE :(\'%' + searchFilter + '%\') OR Subject LIKE :(\'%' + searchFilter + '%\') OR Description LIKE :(\'%' + searchFilter + '%\'))');
+            }
             
             Id userId = UserInfo.getUserId();
-            List<Case> cases = [
-                SELECT Id, CaseNumber, Subject, Status, Account.Name, CreatedDate, LastModifiedBy.Name, Type, Description, IsClosed 
-                FROM Case 
-                WHERE CreatedById = :userId
-                ORDER BY Status ASC, CreatedDate DESC
-                LIMIT 200
-            ];
+            List<Case> cases;
+            String query = 'SELECT Id, CaseNumber, Subject, Status, Account.Name, CreatedDate, LastModifiedBy.Name, Type, Description, IsClosed FROM Case WHERE ';
+            if (accountId != null) {
+                query += ' (AccountId = :accountId OR CreatedById = :userId) ';
+                if(filters.size() > 0) {
+                    query += ' AND ' + String.join(filters, ' AND ');
+                }
+                query += ' ORDER BY Status ASC, CreatedDate DESC LIMIT 200';
+                cases = database.query(query);
+            } else {
+                query += ' CreatedById = :userId ';
+                if(filters.size() > 0) {
+                    query += ' AND ' + String.join(filters, ' AND ');
+                }
+                query += ' ORDER BY Status ASC, CreatedDate DESC LIMIT 200';
+                cases = database.query(query);
+            }
             
             for (Case c : cases) {
                 CaseReportWrapper w = new CaseReportWrapper();
@@ -114,38 +161,23 @@ public with sharing class ReportsController {
             System.debug('Error querying Cases: ' + e.getMessage());
         }
         
-        // Fallback to high-fidelity mock data if no cases are returned
-        if (caseList.isEmpty()) {
-            caseList.addAll(getMockCases());
-        }
-        
         return caseList;
     }
 
     @AuraEnabled(cacheable=true)
-    public static List<PartnerPortalDeviceController.AssetWrapper> getDeviceReportData() {
+    public static List<PartnerPortalDeviceController.AssetWrapper> getDeviceReportData(String searchFilter) {
         List<PartnerPortalDeviceController.AssetWrapper> wrappers = new List<PartnerPortalDeviceController.AssetWrapper>();
         try {
-            User u = [SELECT Contact.AccountId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
-            Id accountId = u.Contact?.AccountId;
-            
-            List<Asset> assets;
-            if (accountId != null) {
-                assets = [
-                    SELECT Id, Name, SerialNumber, Account.Name, InstallDate, PurchaseDate
-                    FROM Asset
-                    WHERE AccountId = :accountId
-                    ORDER BY Name ASC
-                    LIMIT 100
-                ];
-            } else {
-                assets = [
-                    SELECT Id, Name, SerialNumber, Account.Name, InstallDate, PurchaseDate
-                    FROM Asset
-                    ORDER BY Name ASC
-                    LIMIT 100
-                ];
+            User u = [SELECT ContactId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+            Id accountId = null;
+            if (u.ContactId != null) {
+                List<Contact> contacts = [SELECT AccountId FROM Contact WHERE Id = :u.ContactId LIMIT 1];
+                if (!contacts.isEmpty()) {
+                    accountId = contacts[0].AccountId;
+                }
             }
+            
+            List<Asset> assets = new QueryHelper().queryAssets(accountId, searchFilter);
             
             for (Asset a : assets) {
                 wrappers.add(new PartnerPortalDeviceController.AssetWrapper(a));
@@ -157,32 +189,23 @@ public with sharing class ReportsController {
     }
 
     @AuraEnabled(cacheable=true)
-    public static List<PartnerPortalLicenseController.DetailedRenewalWrapper> getLicenseReportData() {
+    public static List<PartnerPortalLicenseController.DetailedRenewalWrapper> getLicenseReportData(String searchFilter) {
         List<PartnerPortalLicenseController.DetailedRenewalWrapper> wrappers = new List<PartnerPortalLicenseController.DetailedRenewalWrapper>();
         try {
-            User u = [SELECT Contact.AccountId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
-            Id accountId = u.Contact?.AccountId;
-            
-            List<License__c> licenses;
-            if (accountId != null) {
-                licenses = [
-                    SELECT Id, Name, DateExpires__c, Is_Featured__c, Server__r.Name, Server__r.Account__c, Server__r.Account__r.Name,
-                           (SELECT Id, FeatureName__c FROM License_Features__r)
-                    FROM License__c
-                    WHERE DateExpires__c != null AND Server__r.Account__c = :accountId
-                    ORDER BY DateExpires__c ASC
-                    LIMIT 100
-                ];
-            } else {
-                licenses = [
-                    SELECT Id, Name, DateExpires__c, Is_Featured__c, Server__r.Name, Server__r.Account__c, Server__r.Account__r.Name,
-                           (SELECT Id, FeatureName__c FROM License_Features__r)
-                    FROM License__c
-                    WHERE DateExpires__c != null
-                    ORDER BY DateExpires__c ASC
-                    LIMIT 100
-                ];
+            User u = [SELECT ContactId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+            Id accountId = null;
+            if (u.ContactId != null) {
+                List<Contact> contacts = [SELECT AccountId FROM Contact WHERE Id = :u.ContactId LIMIT 1];
+                if (!contacts.isEmpty()) {
+                    accountId = contacts[0].AccountId;
+                }
             }
+            
+            if (accountId == null) {
+                return wrappers;
+            }
+            
+            List<License__c> licenses = new QueryHelper().queryLicenses(accountId, searchFilter);
             
             Set<Id> accountIds = new Set<Id>();
             for (License__c lic : licenses) {
@@ -203,7 +226,7 @@ public with sharing class ReportsController {
             
             for (License__c lic : licenses) {
                 String contactName = accountToContactMap.get(lic.Server__r.Account__c);
-                wrappers.add(new PartnerPortalLicenseController.DetailedRenewalWrapper(lic, contactName));
+                wrappers.add(new PartnerPortalLicenseController.DetailedRenewalWrapper(lic, contactName, null, false));
             }
         } catch (Exception e) {
             System.debug('Error: ' + e.getMessage());
@@ -213,6 +236,7 @@ public with sharing class ReportsController {
     
 
 
+    @TestVisible
     private static List<CaseReportWrapper> getMockCases() {
         List<CaseReportWrapper> mocks = new List<CaseReportWrapper>();
 
@@ -251,6 +275,39 @@ public with sharing class ReportsController {
         w.description = '-';
         w.isOpen = isOpen;
         return w;
+    }
+
+    private without sharing class QueryHelper {
+        public List<Asset> queryAssets(Id accountId, String searchFilter) {
+            String likeFilter = '%' + searchFilter + '%';
+            String queryStr = 'SELECT Id, Name, SerialNumber, Account.Name, InstallDate, PurchaseDate FROM Asset';
+            List<String> conditions = new List<String>();
+            if (accountId != null) {
+                conditions.add('AccountId = :accountId');
+            }
+            if (!String.isBlank(searchFilter)) {
+                conditions.add('(Name LIKE :likeFilter OR SerialNumber LIKE :likeFilter OR Account.Name LIKE :likeFilter)');
+            }
+            if (!conditions.isEmpty()) {
+                queryStr += ' WHERE ' + String.join(conditions, ' AND ');
+            }
+            queryStr += ' ORDER BY Name ASC LIMIT 100';
+            return Database.query(queryStr);
+        }
+
+        public List<License__c> queryLicenses(Id accountId, String searchFilter) {
+            String likeFilter = '%' + searchFilter + '%';
+            String queryStr = 'SELECT Id, Name, DateExpires__c, Is_Featured__c, Server__r.Name, Server__r.Account__c, Server__r.Account__r.Name, ' +
+                'Renewal_Opportunity_Window__c, LicenseTypeName__c, ModuleName__c, LicenseKey__c, (SELECT Id, FeatureName__c FROM License_Features__r) ' +
+                'FROM License__c ' +
+                'WHERE DateExpires__c != null ' +
+                'AND (Server__r.Account__c = :accountId OR Server__r.Account__r.ParentId = :accountId) ';
+            if (!String.isBlank(searchFilter)) {
+                queryStr += 'AND (Name LIKE :likeFilter OR Server__r.Name LIKE :likeFilter OR Server__r.Account__r.Name LIKE :likeFilter OR LicenseTypeName__c LIKE :likeFilter OR ModuleName__c LIKE :likeFilter) ';
+            }
+            queryStr += 'ORDER BY DateExpires__c ASC LIMIT 100';
+            return Database.query(queryStr);
+        }
     }
 
 }

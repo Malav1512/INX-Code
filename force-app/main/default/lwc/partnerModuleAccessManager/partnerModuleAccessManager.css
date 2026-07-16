@@ -146,3 +146,56 @@
 .search-input {
     --slds-c-input-spacing-padding-left: 2rem;
 }
+
+/* ─── Auto Approval Section ───────────────────────────────────────── */
+.custom-section-title {
+    background: transparent !important;
+    border-bottom: 2px solid #e0e5ee;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.custom-section-title .slds-truncate {
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    color: #032d60;
+}
+
+.auto-approval-card {
+    background: #f7f9fc;
+    border: 1px solid #e0e5ee;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.auto-approval-card:hover {
+    background: #f0f4f9;
+    border-color: #0070d2;
+    box-shadow: 0 4px 6px rgba(0, 70, 210, 0.08);
+}
+
+.auto-approval-card .slds-media__figure {
+    background: #e0f0ff;
+    padding: 0.5rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auto-approval-card .slds-media__body h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #080707;
+    margin-bottom: 0.25rem;
+}
+
+.auto-approval-card .slds-media__body p {
+    font-size: 0.85rem;
+    color: #514f4d;
+    line-height: 1.35;
+}

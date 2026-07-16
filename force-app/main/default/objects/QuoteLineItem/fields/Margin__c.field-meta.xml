@@ -2,9 +2,26 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Margin__c</fullName>
     <formula>IF(
-    Total_Price__c &gt; 0,
-    Total_Price__c - (PricebookEntry.UnitPrice * Quantity),
-    Total_Price__c
+Total_Price__c &gt; 0,
+/* New Logic */
+Total_Price__c - (
+IF(
+OR(
+Customization_Line_Item__c = TRUE,
+LOWER(Product2.Name) = &quot;customization&quot;
+),
+/* Use Customization Price if it&apos;s a customization product */
+IF(
+ISBLANK(Customization_line_item_price__c),
+PricebookEntry.UnitPrice, /* fallback if customization price is blank */
+Customization_line_item_price__c
+),
+/* Normal Product - use PricebookEntry.UnitPrice */
+PricebookEntry.UnitPrice
+) * Quantity
+),
+/* If Total_Price__c &lt;= 0 */
+Total_Price__c
 )</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Margin</label>

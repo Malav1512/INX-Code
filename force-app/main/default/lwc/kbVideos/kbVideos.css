@@ -62,8 +62,8 @@
 
 .accordion-row-item {
     border-bottom: 1px solid #0000001a;
-    padding-bottom: 16px;
-    margin-bottom: 8px;
+    /*padding-bottom: 16px;
+    margin-bottom: 8px;*/
 }
 
 .accordion-row-item:last-child {
@@ -199,4 +199,97 @@
     font-size: 14px;
     color: #6b7280;
     font-weight: 500;
+}
+
+/* FDD Grid & Card Layout styling */
+.fdd-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.subcategory-card {
+    background-color: #ffffff;
+    border: 1px solid #0000001a;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 170px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.subcategory-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.1);
+    border-color: #cbd5e1;
+}
+
+.subcategory-icon-wrapper {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+}
+
+.subcategory-icon-img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    display: block;
+}
+
+.subcategory-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+    line-height: 24px;
+}
+
+.subcategory-count {
+    font-size: 13px;
+    font-weight: 500;
+    color: #9ca3af;
+    line-height: 18px;
+}
+
+/* Details view header and navigation */
+.details-nav-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 16px;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.back-btn:hover {
+    background-color: #f3f4f6;
+    border-color: #d1d5db;
+}
+
+.back-icon-svg {
+    --slds-c-icon-color-foreground: #4b5563;
 }

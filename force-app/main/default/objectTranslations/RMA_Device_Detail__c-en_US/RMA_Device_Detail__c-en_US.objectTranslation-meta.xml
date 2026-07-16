@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>RMA Device Detail</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>RMA Device Details</value>
+    </caseValues>
+    <layouts>
+        <layout>RMA Device Detail Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Service_RMA Device Detail Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Edit --></label>
+        <name>Edit</name>
+    </quickActions>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- You are not authorize to edit any ERP Driven field --></errorMessage>
+        <name>Restrict_Edit_Access_on_Required_Field</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This Case already has an associated RMA record. You cannot create or move multiple RMAs under a single Case. --></errorMessage>
+        <name>Restrict_Multiple_RMAs_Per_Case</name>
+    </validationRules>
+</CustomObjectTranslation>

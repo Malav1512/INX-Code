@@ -1,0 +1,608 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 06-06-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="Customization Line Items" icon-name="standard:scan_card" class="custom-line-items-card">
+        <!-- Add Proposal -->
+        <template if:true={showAddProposal}>
+            <lightning-button slot="actions" style="padding: 5px;" label="Add Proposal" icon-name="utility:add"
+                variant="brand" onclick={handleAddProposal} disabled={hasUnsavedChanges}></lightning-button>
+        </template>
+        <!-- Send to Tech Sales -->
+        <template if:true={showSendToTechSalesButton}>
+            <lightning-button 
+                slot="actions" style="padding: 5px;"
+                label="Send to Tech Sales" icon-name="utility:forward" variant="brand"
+                onclick={handleSendToTechnicalSales}>
+            </lightning-button>
+        </template>
+        <!-- Back to Engineering -->
+        <template if:true={showBackToEngineeringButton}>
+            <lightning-button 
+                slot="actions" style="padding: 5px;"
+                label="Back to Engineering" icon-name="utility:back"
+                variant="brand"
+                onclick={handleOpenSendBackModal}>
+            </lightning-button>
+        </template>
+        <!-- Technical Sales -->
+        <template if:true={showFinalizeProposalButton}>
+            <lightning-button slot="actions" style="padding: 5px;" label="Finalize & Send to Sales"
+                icon-name="utility:forward" variant="brand" onclick={handleFinalizeAndSendToSales}></lightning-button>
+        </template>
+        <!-- Start of Send To Engineering -->
+        <template if:true={showSendToEngineeringButton}>
+            <lightning-button slot="actions" style="padding: 5px;" label="Send To Engineering"
+                icon-name="utility:forward" variant="brand" disabled={hasNoLineItems} onclick={handleSendToEngineering}>
+            </lightning-button>
+        </template>
+        <template if:true={showSendToEngModal}>
+            <section role="dialog" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <c-send-to-eng-action record-id={recordId} onclose={handleSendToEngineeringCloseModal}>
+                    </c-send-to-eng-action>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <!-- Start of Submit To CEO -->
+        <template if:true={showSubmitToCEOButton}>
+            <lightning-button slot="actions" style="padding: 5px;" label="Submit To CEO" icon-name="utility:forward"
+                variant="brand" onclick={handleSubmitToCEO}>
+            </lightning-button>
+        </template>
+        <template if:true={showSubmitToCEOModal}>
+            <section role="dialog" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <c-submit-to-c-e-o-action record-id={recordId} onclose={handleSubmitToCEOCloseModal}
+                        is-back-to-engineering={backToEngineering} onsubmit={handleSubmitToCEOWithComment}>
+                    </c-submit-to-c-e-o-action>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <!-- NEW: Create Quote Line Items Button for Sales/Sagar -->
+        <template if:true={showCreateQLIButton}>
+            <lightning-button slot="actions" style="padding: 5px;" label="Create Quote Line Items"
+                icon-name="utility:add" variant="brand" onclick={handleCreateQLIs} disabled={noSelections}>
+            </lightning-button>
+        </template>
+        <div class="slds-p-around_medium">
+            <template for:each={proposalGroups} for:item="group">
+                <div key={group.prop} class={group.sectionClass}>
+                    <div class="proposal-header-container">
+                        <h2 class="proposal-header">Proposal {group.prop}</h2>
+                        <div class="actions-group">
+                            <template if:true={showNewLineItem}>
+                                <lightning-button label="New Line Item" icon-name="utility:add" variant="brand-outline"
+                                    onclick={handleAddLineItem} data-prop={group.prop}></lightning-button>
+                            </template>
+                            <template if:true={showMergeButton}>
+                                <lightning-button label="Merge Selected" icon-name="utility:merge"
+                                    variant="brand-outline" onclick={handleMergeSelected}
+                                    data-prop={group.prop}></lightning-button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="datatable-wrapper">
+                        <lightning-datatable data-prop={group.prop} key-field="Id" data={group.data} columns={columns}
+                            draft-values={group.draftValues} selected-rows={group.selectedRows}
+                            hide-checkbox-column={hideCheckboxColumn} column-widths-mode={columnWidthsMode} onsave={handleSave}
+                            oncellchange={handleCellChange} onrowselection={handleRowSelection} oncancel={handleDraftCancel}
+                            onrowaction={handleRowAction}>
+                        </lightning-datatable>
+                    </div>
+
+                    <!-- Proposal Details Strip (shown only in Proposal Sent stage) -->
+                   <template if:true={showProposalDetails}>
+                        <template if:true={group.proposalDetail}>
+                            <div class="proposal-detail-strip">
+                                <div class="detail-strip-inner">
+
+                                    <!-- TIMELINE CHIP -->
+                                    <div class="detail-chip detail-chip--clickable"
+                                        data-prop={group.prop}
+                                        data-field="timeline"
+                                        onmouseenter={handleChipHover}
+                                        onmouseleave={handleChipLeave}
+                                        onclick={handleChipClick}>
+                                        <div class="chip-header">
+                                            <lightning-icon icon-name="utility:clock" size="xx-small" class="chip-icon"></lightning-icon>
+                                            <span class="detail-chip__label">Timeline</span>
+                                            <template if:true={group.proposalDetail.timelineIsMultiline}>
+                                                <span class="detail-chip__count">{group.proposalDetail.timelineLineCount} lines</span>
+                                            </template>
+                                        </div>
+                                        <span class="detail-chip__value detail-chip__value--single">
+                                            {group.proposalDetail.timelineFirstLine}
+                                        </span>
+                                        <template if:true={group.proposalDetail.timelineIsMultiline}>
+                                            <span class="detail-chip__hint">👆 Click to view all</span>
+                                        </template>
+                                        <!-- HOVER TOOLTIP -->
+                                        <template if:true={group.proposalDetail.timelineShowTooltip}>
+                                            <div class="chip-tooltip">
+                                                <p class="chip-tooltip__text">{group.proposalDetail.timeline}</p>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <!-- ADDITIONAL LICENSE CHIP -->
+                                    <div class="detail-chip detail-chip--clickable"
+                                        data-prop={group.prop}
+                                        data-field="additionalLicense"
+                                        onmouseenter={handleChipHover}
+                                        onmouseleave={handleChipLeave}
+                                        onclick={handleChipClick}>
+                                        <div class="chip-header">
+                                            <lightning-icon icon-name="utility:key" size="xx-small" class="chip-icon"></lightning-icon>
+                                            <span class="detail-chip__label">Additional License</span>
+                                            <template if:true={group.proposalDetail.additionalLicenseIsMultiline}>
+                                                <span class="detail-chip__count">{group.proposalDetail.additionalLicenseLineCount} lines</span>
+                                            </template>
+                                        </div>
+                                        <span class="detail-chip__value detail-chip__value--single">
+                                            {group.proposalDetail.additionalLicenseFirstLine}
+                                        </span>
+                                        <template if:true={group.proposalDetail.additionalLicenseIsMultiline}>
+                                            <span class="detail-chip__hint">👆 Click to view all</span>
+                                        </template>
+                                        <!-- HOVER TOOLTIP -->
+                                        <template if:true={group.proposalDetail.additionalLicenseShowTooltip}>
+                                            <div class="chip-tooltip">
+                                                <p class="chip-tooltip__text">{group.proposalDetail.additionalLicense}</p>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <!-- ONSITE VISIT -->
+                                    <div class="detail-chip">
+                                        <div class="chip-header">
+                                            <lightning-icon icon-name="utility:location" size="xx-small" class="chip-icon"></lightning-icon>
+                                            <span class="detail-chip__label">Onsite Visit</span>
+                                        </div>
+                                        <span class="detail-chip__value detail-chip__value--badge"
+                                            data-value={group.proposalDetail.onsiteVisitDisplay}>
+                                            {group.proposalDetail.onsiteVisitDisplay}
+                                        </span>
+                                    </div>
+
+                                    <!-- REMOTE CONFIG -->
+                                    <div class="detail-chip">
+                                        <div class="chip-header">
+                                            <lightning-icon icon-name="utility:settings" size="xx-small" class="chip-icon"></lightning-icon>
+                                            <span class="detail-chip__label">Remote Config</span>
+                                        </div>
+                                        <span class="detail-chip__value detail-chip__value--badge"
+                                            data-value={group.proposalDetail.remoteConfigDisplay}>
+                                            {group.proposalDetail.remoteConfigDisplay}
+                                        </span>
+                                    </div>
+
+                                    <!-- NOTES CHIP -->
+                                    <template if:true={group.proposalDetail.notes}>
+                                        <div class="detail-chip detail-chip--notes detail-chip--clickable"
+                                            data-prop={group.prop}
+                                            data-field="notes"
+                                            onmouseenter={handleChipHover}
+                                            onmouseleave={handleChipLeave}
+                                            onclick={handleChipClick}>
+                                            <div class="chip-header">
+                                                <lightning-icon icon-name="utility:note" size="xx-small" class="chip-icon"></lightning-icon>
+                                                <span class="detail-chip__label">Notes</span>
+                                                <template if:true={group.proposalDetail.notesIsMultiline}>
+                                                    <span class="detail-chip__count">{group.proposalDetail.notesLineCount} lines</span>
+                                                </template>
+                                            </div>
+                                            <span class="detail-chip__value detail-chip__value--single">
+                                                {group.proposalDetail.notesFirstLine}
+                                            </span>
+                                            <template if:true={group.proposalDetail.notesIsMultiline}>
+                                                <span class="detail-chip__hint">👆 Click to view all</span>
+                                            </template>
+                                            <!-- HOVER TOOLTIP -->
+                                            <template if:true={group.proposalDetail.notesShowTooltip}>
+                                                <div class="chip-tooltip">
+                                                    <p class="chip-tooltip__text">{group.proposalDetail.notes}</p>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+
+                                </div>
+                            </div>
+
+                            <!-- CLICK POPOVER -->
+                            <template if:true={group.proposalDetail.showPopover}>
+                                <div class="chip-popover-overlay" onclick={handleClosePopover}></div>
+                                <div class="chip-popover">
+                                    <div class="chip-popover__header">
+                                        <span class="chip-popover__title">{group.proposalDetail.popoverTitle}</span>
+                                        <button class="chip-popover__close"
+                                                data-prop={group.prop}
+                                                onclick={handleClosePopover}>✕</button>
+                                    </div>
+                                    <div class="chip-popover__body">
+                                        <p class="chip-popover__text">{group.proposalDetail.popoverText}</p>
+                                    </div>
+                                </div>
+                            </template>
+
+                        </template>
+                    </template>
+                    <!-- Per-Proposal Total -->
+                    <template if:true={showProposalTotal}>
+                        <div class="proposal-total slds-text-align_right slds-m-top_medium">
+                            <strong>Total Customization Cost for Proposal {group.prop}: </strong>
+                            <span>US $</span>
+                            <lightning-formatted-number value={group.total} format-style="decimal" 
+                                maximum-fraction-digits="0" minimum-fraction-digits="0"
+                                currency-code="USD"></lightning-formatted-number>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+        
+        <!-- old Proposal Details – Accordion (Read-only, Multi-Proposal) -->
+        <!-- <template if:true={showProposalDetails}>
+            <div class="slds-box slds-theme_default slds-m-bottom_medium proposal-details-box">
+                <h3 class="slds-text-heading_small slds-m-bottom_x-small">
+                    Proposal Details
+                </h3>
+                
+                <lightning-accordion active-section-name={activeDetailsSection} 
+                                    allow-multiple-sections-open
+                                    class="proposal-accordion">
+                    <template for:each={proposalDetailsData} for:item="proposal">
+                        <lightning-accordion-section key={proposal.proposalNumber} 
+                                                    name={proposal.proposalNumber}
+                                                    label={proposal.label}>
+                            <div class="slds-grid slds-gutters">
+                                
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p><strong>Timeline:</strong></p>
+                                    <p class="slds-text-body_regular">{proposal.timeline}</p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p><strong>Additional License:</strong></p>
+                                    <p class="slds-text-body_regular">{proposal.additionalLicense}</p>
+                                </div>
+                            </div>
+
+                            <div class="slds-grid slds-gutters slds-m-top_medium">
+                                
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p><strong>Onsite Visit:</strong></p>
+                                    <p class="slds-text-body_regular">
+                                        {proposal.onsiteVisitDisplay}
+                                    </p>
+                                </div>
+
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p><strong>Remote Config:</strong></p>
+                                    <p class="slds-text-body_regular">
+                                        {proposal.remoteConfigDisplay}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <template if:true={proposal.notes}>
+                                <div class="slds-m-top_medium">
+                                    <p><strong>Notes:</strong></p>
+                                    <lightning-formatted-rich-text value={proposal.notes}></lightning-formatted-rich-text>
+                                </div>
+                            </template>
+
+                        </lightning-accordion-section>
+                    </template>
+
+                </lightning-accordion>
+            </div>
+        </template> -->
+        <!-- COMMENT HISTORY - KEPT -->
+        <template if:true={showCommentHistory}>
+            <lightning-card title="Comment History" icon-name="standard:feed" class="slds-m-top_medium">
+                <div class="slds-p-around_medium">
+                    <template for:each={commentHistory} for:item="cmt">
+                        <div key={cmt.Id} class="slds-box slds-m-bottom_x-small">
+                            <p class="slds-text-body_small">
+                                <strong>{cmt.CreatedByName}</strong> •
+                                <lightning-formatted-date-time value={cmt.CreatedDate} year="numeric" month="short"
+                                    day="2-digit" hour="2-digit" minute="2-digit">
+                                </lightning-formatted-date-time>
+                            </p>
+                            <p class="slds-text-body_regular slds-m-top_xx-small comment-history-body">{cmt.Body}</p>
+                        </div>
+                    </template>
+                </div>
+            </lightning-card>
+        </template>
+    </lightning-card>
+    <!-- Send Back Modal - FIXED (Clean UI - No blank space) -->
+    <template if:true={showSendBackModal}>
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="max-width: 620px;">
+                <div class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Send Back to Engineering</h2>
+                    <button class="slds-button slds-button_icon slds-modal__close" onclick={handleCloseModal}
+                        title="Close">
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                    </button>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-textarea label="CEO Comment" name="ceoComment" value={ceoComment}
+                        onchange={handleCommentChange} placeholder="Enter mandatory comment for Engineering team..."
+                        required>
+                    </lightning-textarea>
+                </div>
+                <div class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={handleCloseModal}></lightning-button>
+                    <lightning-button label="Send Back" variant="brand" class="slds-m-left_x-small"
+                        onclick={handleSendBack}></lightning-button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <!-- New Line Item Modal (custom overlay — no SLDS modal shadow) -->
+    <template if:true={showNewLineItemModal}>
+        <div class="new-line-item-overlay" role="dialog" aria-modal="true">
+            <div class="new-line-item-dialog">
+                <div class="new-line-item-dialog__header">
+                    <h2 class="new-line-item-dialog__title">{newLineItemModalTitle}</h2>
+                    <button type="button" class="new-line-item-dialog__close" onclick={handleCloseNewLineItemModal} title="Close">
+                        <lightning-icon icon-name="utility:close" size="small" variant="inverse"></lightning-icon>
+                    </button>
+                </div>
+                <div class="new-line-item-dialog__body new-line-item-modal-body">
+
+                    <!-- Description -->
+                    <lightning-textarea
+                        label="Description"
+                        value={newLineItemDescription}
+                        onchange={handleNewLineItemFieldChange}
+                        data-field="Description__c"
+                        placeholder="Enter description..."
+                        disabled={descriptionDisabledInModal}
+                        class="new-li-description">
+                    </lightning-textarea>
+
+                     <!-- Actual Rate -->
+                    <template if:true={showNewLineItemRate}>
+                        <div class="slds-m-top_medium">
+                            <lightning-input
+                                type="number"
+                                formatter="currency"
+                                step="0.01"
+                                label="Actual Rate (per day)"
+                                value={newLineItemRate}
+                                min="0"
+                                data-field="Rates__c"
+                                onchange={handleNewLineItemFieldChange}
+                                disabled={ratesDisabledInModal}
+                                placeholder="Enter actual rate..."
+                                class="new-li-rate-input">
+                            </lightning-input>
+                        </div>
+                    </template>
+
+                    <!-- Efforts Table -->
+                    <div class="new-li-efforts-section slds-m-top_medium">
+                        <p class="new-li-section-label">Efforts (Mandays)</p>
+                        <div class="new-li-efforts-grid">
+
+                            <div class="new-li-effort-cell">
+                                <span class="new-li-effort-label">Dev Efforts<br/>(Mandays)</span>
+                                <div class="new-li-effort-input-wrap">
+                                    <lightning-input
+                                        type="number"
+                                        value={newLineItemDev}
+                                        min="0"
+                                        data-field="Development_Efforts__c"
+                                        onchange={handleNewLineItemFieldChange}
+                                        disabled={effortsDisabledInModal}
+                                        class="new-li-effort-input">
+                                    </lightning-input>
+                                </div>
+                            </div>
+
+                            <div class="new-li-effort-cell">
+                                <span class="new-li-effort-label">QA Efforts<br/>(Mandays)</span>
+                                <div class="new-li-effort-input-wrap">
+                                    <lightning-input
+                                        type="number"
+                                        value={newLineItemQA}
+                                        min="0"
+                                        data-field="QA_Efforts__c"
+                                        onchange={handleNewLineItemFieldChange}
+                                        disabled={effortsDisabledInModal}
+                                        class="new-li-effort-input">
+                                    </lightning-input>
+                                </div>
+                            </div>
+
+ 
+                            <div class="new-li-effort-cell">
+                                <span class="new-li-effort-label">Doc Efforts<br/>(Mandays)</span>
+                                <div class="new-li-effort-input-wrap">
+                                    <lightning-input
+                                        type="number"
+                                        value={newLineItemDoc}
+                                        min="0"
+                                        data-field="Documentation_Efforts__c"
+                                        onchange={handleNewLineItemFieldChange}
+                                        disabled={effortsDisabledInModal}
+                                        class="new-li-effort-input">
+                                    </lightning-input>
+                                </div>
+                            </div>
+
+                            <div class="new-li-effort-cell">
+                                <span class="new-li-effort-label">Other Efforts<br/>(Mandays)</span>
+                                <div class="new-li-effort-input-wrap">
+                                    <lightning-input
+                                        type="number"
+                                        value={newLineItemOther}
+                                        min="0"
+                                        data-field="Other_Efforts__c"
+                                        onchange={handleNewLineItemFieldChange}
+                                        disabled={effortsDisabledInModal}
+                                        class="new-li-effort-input">
+                                    </lightning-input>
+                                </div>
+                            </div>
+
+                            <div class="new-li-effort-cell new-li-effort-cell--total">
+                                <span class="new-li-effort-label">Total Efforts<br/>(Mandays)</span>
+                                <div class="new-li-total-value">{newLineItemTotalEfforts}</div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                  
+
+                    <!-- Technical Remarks -->
+                    <template if:true={showNewLineItemTechRemarks}>
+                        <div class="slds-m-top_medium">
+                            <lightning-textarea
+                                label="Technical Remarks"
+                                value={newLineItemTechRemarks}
+                                onchange={handleNewLineItemFieldChange}
+                                data-field="Tech_Sales_Remarks__c"
+                                disabled={techRemarksDisabledInModal}
+                                placeholder="Enter technical remarks...">
+                            </lightning-textarea>
+                        </div>
+                    </template>
+
+                    <!-- Engineering Remarks -->
+                    <template if:true={showNewLineItemEngRemarks}>
+                        <div class="slds-m-top_medium">
+                            <lightning-textarea
+                                label="Engineering Remarks"
+                                value={newLineItemEngRemarks}
+                                onchange={handleNewLineItemFieldChange}
+                                data-field="Engineering_Remarks__c"
+                                disabled={engRemarksDisabledInModal}
+                                placeholder="Enter engineering remarks...">
+                            </lightning-textarea>
+                        </div>
+                    </template>
+
+                </div>
+                <div class="new-line-item-dialog__footer new-li-modal-footer">
+                    <lightning-button
+                        label="Cancel"
+                        onclick={handleCloseNewLineItemModal}
+                        disabled={isSavingNewLineItem}>
+                    </lightning-button>
+                    <lightning-button
+                        label={saveButtonLabel}
+                        variant="brand"
+                        class="slds-m-left_x-small"
+                        onclick={handleSaveNewLineItemModal}
+                        disabled={isSavingNewLineItem}>
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template if:true={showMultiProposalWarningModal}>
+        <div
+            style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9000; display: flex; align-items: center; justify-content: center;">
+            <div
+                style="background: #fff; border-radius: 8px; width: 100%; max-width: 400px; margin: 0 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.18); overflow: hidden;">
+                <!-- Close button row -->
+                <div style="display: flex; justify-content: flex-end; padding: 12px 12px 0 12px;">
+                    <button onclick={handleCloseMultiProposalWarning}
+                        style="background: none; border: none; cursor: pointer; padding: 4px; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
+                        <lightning-icon icon-name="utility:close" size="small"
+                            alternative-text="Close"></lightning-icon>
+                    </button>
+                </div>
+                <!-- Body -->
+                <div style="padding: 8px 32px 24px 32px; text-align: center;">
+                    <lightning-icon icon-name="utility:warning" size="large" variant="warning"
+                        style="display: block; margin-bottom: 16px;">
+                    </lightning-icon>
+                    <h2 style="font-size: 16px; font-weight: 600; margin: 0 0 12px 0;">
+                        Multiple Proposals Selected
+                    </h2>
+                    <p style="font-size: 13px; color: #555; line-height: 1.7; margin: 0;">
+                        You have selected line items from&#160;<strong>{multiProposalSelectedCount} proposals</strong>.
+                        Please select line items from only&#160;<strong>one proposal</strong>&#160;at a time to create
+                        Quote Line Items.
+                    </p>
+                </div>
+                <!-- Footer -->
+                <div style="padding: 0 32px 28px 32px; display: flex; justify-content: center;">
+                    <lightning-button label="Okay, Got It" variant="brand" onclick={handleCloseMultiProposalWarning}>
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+    </template>
+    <!-- Proposal Finalization Modal -->
+    <template if:true={showProposalFinalizationModal}>
+        <section role="dialog" class="slds-modal slds-fade-in-open ipq-confirmation-modal">
+            <div class="slds-modal__container" style="max-width: 800px;">
+                <div class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        onclick={handleCloseFinalizationModal} title="Close">
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium">Proposal Finalization</h2>
+                </div>
+                <!-- Modal Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-accordion active-section-name={activeProposalSection} allow-multiple-sections-open
+                        class="proposal-accordion">
+                        <template for:each={proposalFinalizationData} for:item="proposal">
+                            <lightning-accordion-section key={proposal.proposalNumber} name={proposal.proposalNumber}
+                                label={proposal.label}>
+                                <lightning-textarea label="Timeline" name="timeline" type="text" value={proposal.timeline}
+                                    data-proposal={proposal.proposalNumber} onchange={handleTimelineChange}
+                                    placeholder="Enter timeline" required class="slds-m-bottom_medium">
+                                </lightning-textarea>
+                                <lightning-textarea label="Additional License" name="additionalLicense" type="text"
+                                    value={proposal.additionalLicense} data-proposal={proposal.proposalNumber}
+                                    onchange={handleAdditionalLicenseChange}
+                                    placeholder="Enter additional license details" required
+                                    class="slds-m-bottom_medium">
+                                </lightning-textarea>
+                                <lightning-input label="Onsite Visit" name="onsiteVisit" type="checkbox"
+                                    checked={proposal.onsiteVisit} data-proposal={proposal.proposalNumber}
+                                    onchange={handleOnsiteVisitChange} class="slds-m-bottom_medium">
+                                </lightning-input>
+                                <lightning-input label="Remote Config" name="remoteConfig" type="checkbox"
+                                    checked={proposal.remoteConfig} data-proposal={proposal.proposalNumber}
+                                    onchange={handleRemoteConfigChange} class="slds-m-bottom_medium">
+                                </lightning-input>
+                                <lightning-textarea label="Notes" name="notes" value={proposal.notes}
+                                    data-proposal={proposal.proposalNumber} onchange={handleNotesChange}
+                                    placeholder="Enter any additional notes" required class="slds-m-bottom_medium">
+                                </lightning-textarea>
+                            </lightning-accordion-section>
+                        </template>
+                    </lightning-accordion>
+                </div>
+                <div class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={handleCloseFinalizationModal}>
+                    </lightning-button>
+                    <lightning-button label="Submit & Finalize" variant="brand" class="slds-m-left_x-small"
+                        onclick={handleSubmitFinalization}>
+                    </lightning-button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

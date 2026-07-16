@@ -2,13 +2,7 @@ import { LightningElement, track, wire } from 'lwc';
 import getKnowledgeData from '@salesforce/apex/KnowledgeController.getKnowledgeData';
 import { CurrentPageReference } from 'lightning/navigation';
 
-// Static resources for custom module icons
-import kbFeatureIcon from '@salesforce/resourceUrl/kb_feature_icon';
-import kbVideoIcon from '@salesforce/resourceUrl/kb_video_icon';
-import kbFaqIcon from '@salesforce/resourceUrl/kb_faq_icon';
-import kbDownloadIcon from '@salesforce/resourceUrl/kb_download_icon';
-import kbPolicyIcon from '@salesforce/resourceUrl/kb_policy_icon';
-import kbManualIcon from '@salesforce/resourceUrl/kb_manual_icon';
+import { resolveFeatureIconUrl } from 'c/featureIcons';
 
 export default class KnowledgeManagement extends LightningElement {
     @track activeTab = ''; // Set dynamically to first module API Name
@@ -51,28 +45,8 @@ export default class KnowledgeManagement extends LightningElement {
             const isActive = this.activeTab === mod.API_Name__c;
             const themeClass = mod.Theme_Color__c ? `theme-${mod.Theme_Color__c}` : '';
             
-            let customIconUrl = '';
-            let isCustomIcon = false;
-
-            if (mod.API_Name__c === 'feature-descriptions') {
-                customIconUrl = kbFeatureIcon;
-                isCustomIcon = true;
-            } else if (mod.API_Name__c === 'videos') {
-                customIconUrl = kbVideoIcon;
-                isCustomIcon = true;
-            } else if (mod.API_Name__c === 'faqs') {
-                customIconUrl = kbFaqIcon;
-                isCustomIcon = true;
-            } else if (mod.API_Name__c === 'downloads') {
-                customIconUrl = kbDownloadIcon;
-                isCustomIcon = true;
-            } else if (mod.API_Name__c === 'policies') {
-                customIconUrl = kbPolicyIcon;
-                isCustomIcon = true;
-            } else if (mod.API_Name__c === 'user-manual') {
-                customIconUrl = kbManualIcon;
-                isCustomIcon = true;
-            }
+            let customIconUrl = resolveFeatureIconUrl(mod.Icon__c);
+            let isCustomIcon = true;
 
             return {
                 ...mod,

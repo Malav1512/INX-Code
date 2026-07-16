@@ -3,6 +3,7 @@
     <fullName>RLM_Record_Type</fullName>
     <active>true</active>
     <businessProcess>Sales</businessProcess>
+    <compactLayoutAssignment>Revenue_Compact_Layout</compactLayoutAssignment>
     <label>RLM Record Type</label>
     <picklistValues>
         <picklist>Approval_Stage__c</picklist>
@@ -458,7 +459,7 @@
         <picklist>Customization__c</picklist>
         <values>
             <fullName>No</fullName>
-            <default>true</default>
+            <default>false</default>
         </values>
         <values>
             <fullName>Yes</fullName>
@@ -565,10 +566,6 @@
         </values>
         <values>
             <fullName>Consulting</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Datacenters</fullName>
             <default>false</default>
         </values>
         <values>
@@ -1012,123 +1009,11 @@
     <picklistValues>
         <picklist>Payment_Terms__c</picklist>
         <values>
-            <fullName>1%25 10 N30</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>10%25-40%25-50%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>10%25-90%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>10%2F90</fullName>
+            <fullName>100%25 ADVANCE</fullName>
             <default>false</default>
         </values>
         <values>
             <fullName>100%25 Advance with PO</fullName>
-            <default>true</default>
-        </values>
-        <values>
-            <fullName>10DAYS</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>120 DAYS</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>15DAYS</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>2%25 10 N30</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>20%25 %2F 80%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>20%2F20%2F60</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>21 DAYS</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>25%25 75%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>25%25%2F75%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>25%25%2F75%25N30</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>30%25-30%25-40%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>30%2570%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>30%2F70</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>30DAYS</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>30DAYS%2C 10%25 HB</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>40%25-60%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>40%2530%2530%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>40-60</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>45DAYS</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>50%25 25%25 25%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>50%25 45%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>50%25 50%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>50%25 50%25 NET 30</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>50%25%2F50%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>50%25-50%25</fullName>
             <default>false</default>
         </values>
         <values>
@@ -1136,47 +1021,7 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>60%25-40%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>60DAYS</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>70%25 - 30%25</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>90DAYS</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>CAD</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>CUSTOM</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>IMMEDIATE</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>INTERNAL</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>LC</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>LC-45</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>LC-SIGHT</fullName>
             <default>false</default>
         </values>
         <values>
@@ -1196,62 +1041,18 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>N60%2B10</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>N90</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>NET 120 DAYS</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>NET 180 DAYS</fullName>
             <default>false</default>
         </values>
         <values>
             <fullName>NET 50</fullName>
             <default>false</default>
         </values>
-        <values>
-            <fullName>Net0</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Not Set</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>PRE</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>PREPAY 30%2F20%2F50</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Special terms%2C see notes</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>TBD</fullName>
-            <default>false</default>
-        </values>
     </picklistValues>
     <picklistValues>
         <picklist>Pricebook_type__c</picklist>
         <values>
-            <fullName>ACM NA - Access Control Manufacter</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>Access End User</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>DIST ROW - Sub-Distributor</fullName>
             <default>false</default>
         </values>
         <values>
@@ -1306,22 +1107,6 @@
             <fullName>SHPBMNA</fullName>
             <default>false</default>
         </values>
-        <values>
-            <fullName>SI NA - System Integrator</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>SI ROW - System Integrator</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>VAR NA - Distributor</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>VAR ROW - Distributor</fullName>
-            <default>false</default>
-        </values>
     </picklistValues>
     <picklistValues>
         <picklist>Region__c</picklist>
@@ -1371,10 +1156,6 @@
         </values>
         <values>
             <fullName>Saudi Arabia</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>South Africa</fullName>
             <default>false</default>
         </values>
         <values>

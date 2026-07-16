@@ -2,8 +2,14 @@ public without sharing class PartnerPortalDeviceController {
 
     private static Id getLoggedInUserAccountId() {
         try {
-            User u = [SELECT Contact.AccountId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
-            return u.Contact.AccountId;
+            User u = [SELECT ContactId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+            if (u.ContactId != null) {
+                List<Contact> contacts = [SELECT AccountId FROM Contact WHERE Id = :u.ContactId LIMIT 1];
+                if (!contacts.isEmpty()) {
+                    return contacts[0].AccountId;
+                }
+            }
+            return null;
         } catch (Exception e) {
             return null;
         }
@@ -25,6 +31,14 @@ public without sharing class PartnerPortalDeviceController {
             this.warrantyDate = ast.InstallDate != null ? ast.InstallDate.format() : '2026-12-31';
             this.shipDate = ast.PurchaseDate != null ? ast.PurchaseDate.format() : '2024-12-31';
             this.assignedTo = ast.Account.Name != null ? ast.Account.Name : 'Unassigned';
+        }
+        public AssetWrapper(Asset_Line_Item__c ali) {
+            this.id = ali.Id;
+            this.serial = ali.SerialNumber__c != null ? ali.SerialNumber__c : ali.Name;
+            this.type = ali.Part_ID__c != null ? ali.Part_ID__c : ali.Name;
+            this.warrantyDate = ali.Warranty_End_Date__c != null ? ali.Warranty_End_Date__c.format() : '';
+            this.shipDate = ali.Warranty_Start_Date__c != null ? ali.Warranty_Start_Date__c.format() : '';
+            this.assignedTo = ali.End_User_Account__r.Name != null ? ali.End_User_Account__r.Name : (ali.Asset__r.Account.Name != null ? ali.Asset__r.Account.Name : 'Unassigned');
         }
     }
 
@@ -53,14 +67,13 @@ public without sharing class PartnerPortalDeviceController {
             Integer unassignedDevices = 0;
             
             if (accountId != null) {
-                totalDevices = [SELECT Count() FROM Asset WHERE AccountId = :accountId];
-                activeDevices = [SELECT Count() FROM Asset WHERE AccountId = :accountId AND InstallDate != null];
-                unassignedDevices = [SELECT Count() FROM Asset WHERE AccountId = null];
+                activeDevices = [SELECT Count() FROM Asset_Line_Item__c WHERE Asset__r.AccountId = :accountId AND Warranty_End_Date__c >= :Date.today()];
+                unassignedDevices = [SELECT Count() FROM Asset_Line_Item__c WHERE Asset__r.AccountId = :accountId AND End_User_Account__c = null];
             } else {
-                totalDevices = [SELECT Count() FROM Asset];
-                activeDevices = [SELECT Count() FROM Asset WHERE InstallDate != null];
-                unassignedDevices = [SELECT Count() FROM Asset WHERE AccountId = null];
+                activeDevices = [SELECT Count() FROM Asset_Line_Item__c WHERE Warranty_End_Date__c >= :Date.today()];
+                unassignedDevices = [SELECT Count() FROM Asset_Line_Item__c WHERE End_User_Account__c = null];
             }
+            totalDevices = activeDevices + unassignedDevices;
             
             stats.add(new StatWrapper('Total Devices', String.valueOf(totalDevices), 'standard:devices', 'icon-box icon-box-orange'));
             stats.add(new StatWrapper('Active', String.valueOf(activeDevices), 'standard:task2', 'icon-box icon-box-green'));
@@ -68,62 +81,45 @@ public without sharing class PartnerPortalDeviceController {
             
         } catch (Exception e) {
             System.debug('Error: ' + e.getMessage());
-            // Fallback mock stats
-            stats.add(new StatWrapper('Total Devices', '4', 'standard:devices', 'icon-box icon-box-orange'));
-            stats.add(new StatWrapper('Active', '2', 'standard:task2', 'icon-box icon-box-green'));
-            stats.add(new StatWrapper('Unassigned', '2', 'standard:record', 'icon-box icon-box-yellow'));
+            stats.add(new StatWrapper('Total Devices', '0', 'standard:devices', 'icon-box icon-box-orange'));
+            stats.add(new StatWrapper('Active', '0', 'standard:task2', 'icon-box icon-box-green'));
+            stats.add(new StatWrapper('Unassigned', '0', 'standard:record', 'icon-box icon-box-yellow'));
         }
         return stats;
     }
 
-    @AuraEnabled(cacheable=true)
-    public static List<AssetWrapper> getAllDevices() {
+    @AuraEnabled
+    public static List<AssetWrapper> getAllDevices(String statusFilter) {
         List<AssetWrapper> results = new List<AssetWrapper>();
         try {
             Id accountId = getLoggedInUserAccountId();
-            List<Asset> assets;
+            List<Asset_Line_Item__c> items;
             if (accountId != null) {
-                assets = [
-                    SELECT Id, Name, SerialNumber, Account.Name, InstallDate, PurchaseDate
-                    FROM Asset
-                    WHERE AccountId = :accountId
-                    ORDER BY Name ASC
-                    LIMIT 50
-                ];
+                String query =  'SELECT Id, Name, SerialNumber__c, Asset__c, Asset__r.Name, Asset__r.Account.Name, Part_ID__c, Warranty_End_Date__c, Warranty_Start_Date__c, End_User_Account__c, End_User_Account__r.Name FROM Asset_Line_Item__c WHERE Asset__r.AccountId = :accountId ';
+                if (statusFilter == 'Active') {
+                    query += ' AND Warranty_End_Date__c >= TODAY ';
+                } else if (statusFilter == 'Unassigned') {
+                    query += 'AND End_User_Account__c = null ';
+                }
+                query += 'ORDER BY Name ASC LIMIT 50';
+                items = Database.query(query);
             } else {
-                assets = [
-                    SELECT Id, Name, SerialNumber, Account.Name, InstallDate, PurchaseDate
-                    FROM Asset
-                    ORDER BY Name ASC
-                    LIMIT 50
-                ];
+                String query =  'SELECT Id, Name, SerialNumber__c, Asset__c, Asset__r.Name, Asset__r.Account.Name, Part_ID__c, Warranty_End_Date__c, Warranty_Start_Date__c, End_User_Account__c, End_User_Account__r.Name FROM Asset_Line_Item__c  ';
+                if (statusFilter == 'Active') {
+                    query += ' Where Warranty_End_Date__c >= TODAY ';
+                } else if (statusFilter == 'Unassigned') {
+                    query += 'WHERE End_User_Account__c = null ';
+                }
+                query += 'ORDER BY Name ASC LIMIT 50';
+                items = Database.query(query);
             }
-            for (Asset ast : assets) {
-                results.add(new AssetWrapper(ast));
+            for (Asset_Line_Item__c ali : items) {
+                results.add(new AssetWrapper(ali));
             }
         } catch (Exception e) {
             System.debug('Error: ' + e.getMessage());
         }
         
-        // Fallback mock data if none exists
-        if (results.isEmpty()) {
-            String[] serials = new String[]{'SRI50QDXNW', 'O3KT9S6DMW', 'CLF791HVR5', 'KTORB9YQWV'};
-            String[] types = new String[]{'TITAN FV5', 'ROSTO F2', 'TFACE FP2', 'TITAN FV5'};
-            String[] accounts = new String[]{'TechCorp Industries', 'Global Solutions Inc', 'Innovate Systems', 'Digital Dynamics'};
-            String[] warranties = new String[]{'2026-12-21', '2026-04-13', '2026-04-27', '2026-04-06'};
-            String[] ships = new String[]{'2024-12-21', '2024-04-13', '2024-04-27', '2024-04-06'};
-            
-            for (Integer i = 0; i < serials.size(); i++) {
-                AssetWrapper w = new AssetWrapper();
-                w.id = 'MOCK_' + i;
-                w.serial = serials[i];
-                w.type = types[i];
-                w.warrantyDate = warranties[i];
-                w.shipDate = ships[i];
-                w.assignedTo = accounts[i];
-                results.add(w);
-            }
-        }
         return results;
     }
 
@@ -132,53 +128,35 @@ public without sharing class PartnerPortalDeviceController {
         List<AssetWrapper> results = new List<AssetWrapper>();
         try {
             Id partnerAccountId = getLoggedInUserAccountId();
-            List<Asset> assets;
+            List<Asset_Line_Item__c> items;
             if (partnerAccountId != null) {
-                assets = [
-                    SELECT Id, Name, SerialNumber
-                    FROM Asset
-                    WHERE AccountId = :partnerAccountId
+                items = [
+                    SELECT Id, Name, SerialNumber__c, Part_ID__c
+                    FROM Asset_Line_Item__c
+                    WHERE Asset__r.AccountId = :partnerAccountId AND End_User_Account__c = null
                     ORDER BY Name ASC
                     LIMIT 50
                 ];
             } else {
-                assets = [
-                    SELECT Id, Name, SerialNumber
-                    FROM Asset
-                    WHERE AccountId = null
+                items = [
+                    SELECT Id, Name, SerialNumber__c, Part_ID__c
+                    FROM Asset_Line_Item__c
+                    WHERE End_User_Account__c = null
                     ORDER BY Name ASC
                     LIMIT 50
                 ];
             }
-            for (Asset ast : assets) {
+            for (Asset_Line_Item__c ali : items) {
                 AssetWrapper w = new AssetWrapper();
-                w.id = ast.Id;
-                w.serial = ast.SerialNumber != null ? ast.SerialNumber : ast.Name;
-                w.type = ast.Name;
+                w.id = ali.Id;
+                w.serial = ali.SerialNumber__c != null ? ali.SerialNumber__c : ali.Name;
+                w.type = ali.Part_ID__c != null ? ali.Part_ID__c : ali.Name;
                 results.add(w);
             }
         } catch (Exception e) {
             System.debug('Error: ' + e.getMessage());
         }
         
-        // Fallback mock devices if empty
-        if (results.isEmpty()) {
-            String[] fallbackNames = new String[]{
-                'TFACE - ela692fc34 (TFACE FP2)',
-                'TITAN - f8b234ad12 (TITAN FV5)',
-                'ROSTO - c3d892fb56 (ROSTO F2)',
-                'TOUCH3 - d9f123bc78 (TOUCH3)',
-                'TITAN - a5e673cd90 (TITAN FV5)',
-                'ROSTO - b2c891de45 (ROSTO F2)'
-            };
-            for (Integer i = 0; i < fallbackNames.size(); i++) {
-                AssetWrapper w = new AssetWrapper();
-                w.id = 'MOCK_UNASSIGNED_' + i;
-                w.serial = 'SN_' + i + 'XYZ';
-                w.type = fallbackNames[i];
-                results.add(w);
-            }
-        }
         return results;
     }
 
@@ -205,13 +183,25 @@ public without sharing class PartnerPortalDeviceController {
                     }
                 }
             }
+            Boolean autoApprove = LMSEndUserHandler.hasAutoApproval(loggedInAccountId);
             Account acc = new Account(
                 Name = customerName,
                 BillingCity = location,
                 BillingStreet = address,
-                ParentId = loggedInAccountId
+                ParentId = loggedInAccountId,
+                LMS_Status__c = 'Pending Review'
             );
-            insert acc;
+            Database.DMLOptions dml = new Database.DMLOptions();
+            dml.DuplicateRuleHeader.allowSave = true;
+            dml.DuplicateRuleHeader.runAsCurrentUser = true;
+            Database.SaveResult sr = Database.insert(acc, dml);
+            if (!sr.isSuccess()) {
+                String errorMsg = '';
+                for (Database.Error err : sr.getErrors()) {
+                    errorMsg += err.getMessage() + '; ';
+                }
+                throw new AuraHandledException('Error saving customer: ' + errorMsg);
+            }
             
             // 1.2 Insert Partner Enduser Relationship
             if (loggedInAccountId != null) {
@@ -221,6 +211,16 @@ public without sharing class PartnerPortalDeviceController {
                     LMS_Status__c = 'Pending Review'
                 );
                 insert per;
+            }
+
+            // Send notification email to Technical_Service_Team public group
+            List<Id> adminGroupUsers = LMSEmailService.getPublicGroupUsers('Technical_Service_Team');
+            if (!adminGroupUsers.isEmpty()) {
+                LMSEmailService.sendEmailUsingTemplate(
+                    'LMS_End_User_Approve_Reject_Template',
+                    adminGroupUsers,
+                    acc.Id
+                );
             }
             
             // 1.5 Insert Contacts
@@ -243,7 +243,19 @@ public without sharing class PartnerPortalDeviceController {
                         AccountId = acc.Id
                     ));
                 }
-                insert contactsToInsert;
+                Database.DMLOptions dmlContact = new Database.DMLOptions();
+                dmlContact.DuplicateRuleHeader.allowSave = true;
+                dmlContact.DuplicateRuleHeader.runAsCurrentUser = true;
+                List<Database.SaveResult> srs = Database.insert(contactsToInsert, dmlContact);
+                for (Database.SaveResult csr : srs) {
+                    if (!csr.isSuccess()) {
+                        String errorMsg = '';
+                        for (Database.Error err : csr.getErrors()) {
+                            errorMsg += err.getMessage() + '; ';
+                        }
+                        throw new AuraHandledException('Error saving customer contact: ' + errorMsg);
+                    }
+                }
             }
             
             // 2. Insert Servers
@@ -259,20 +271,21 @@ public without sharing class PartnerPortalDeviceController {
                         IsActive__c = srv.get('status') == 'Active',
                         Account__c = acc.Id,
                         OperatingSystem__c = osVal,
-                        ServerEnvironment__c = envVal
+                        ServerEnvironment__c = envVal,
+                        LMS_Status__c = autoApprove ? 'Approved' : 'Pending Review'
                     ));
                 }
                 insert serversToInsert;
             }
             
-            // 3. Assign Devices (Assets)
+            // 3. Assign Devices (Asset Line Items)
             if (deviceIds != null && !deviceIds.isEmpty()) {
-                List<Asset> assetsToUpdate = new List<Asset>();
+                List<Asset_Line_Item__c> assetsToUpdate = new List<Asset_Line_Item__c>();
                 for (String devId : deviceIds) {
                     if (!devId.startsWith('MOCK_')) {
-                        assetsToUpdate.add(new Asset(
+                        assetsToUpdate.add(new Asset_Line_Item__c(
                             Id = devId,
-                            AccountId = acc.Id
+                            End_User_Account__c = acc.Id
                         ));
                     }
                 }
@@ -346,13 +359,13 @@ public without sharing class PartnerPortalDeviceController {
                 wrapper.servers.add(sm);
             }
 
-            // Devices (Assets)
-            for (Asset a : [SELECT Id, Name, SerialNumber FROM Asset WHERE AccountId = :accountId ORDER BY Name ASC]) {
+            // Devices (Asset Line Items)
+            for (Asset_Line_Item__c a : [SELECT Id, Name, SerialNumber__c, Part_ID__c FROM Asset_Line_Item__c WHERE End_User_Account__c = :accountId ORDER BY Name ASC]) {
                 Map<String, String> dm = new Map<String, String>();
                 dm.put('id', a.Id);
                 dm.put('name', a.Name);
-                dm.put('serial', a.SerialNumber != null ? a.SerialNumber : a.Name);
-                dm.put('type', a.Name);
+                dm.put('serial', a.SerialNumber__c != null ? a.SerialNumber__c : a.Name);
+                dm.put('type', a.Part_ID__c != null ? a.Part_ID__c : a.Name);
                 wrapper.devices.add(dm);
             }
 
@@ -385,7 +398,17 @@ public without sharing class PartnerPortalDeviceController {
                 BillingCity = location,
                 BillingStreet = address
             );
-            update acc;
+            Database.DMLOptions dml = new Database.DMLOptions();
+            dml.DuplicateRuleHeader.allowSave = true;
+            dml.DuplicateRuleHeader.runAsCurrentUser = true;
+            Database.SaveResult sr = Database.update(acc, dml);
+            if (!sr.isSuccess()) {
+                String errorMsg = '';
+                for (Database.Error err : sr.getErrors()) {
+                    errorMsg += err.getMessage() + '; ';
+                }
+                throw new AuraHandledException('Error updating customer: ' + errorMsg);
+            }
 
             // 2. Delete removed Contacts
             if (removedContactIds != null && !removedContactIds.isEmpty()) {
@@ -435,8 +458,36 @@ public without sharing class PartnerPortalDeviceController {
                         ));
                     }
                 }
-                if (!contactsToUpdate.isEmpty()) update contactsToUpdate;
-                if (!contactsToInsert.isEmpty()) insert contactsToInsert;
+                if (!contactsToUpdate.isEmpty()) {
+                    Database.DMLOptions dmlContact = new Database.DMLOptions();
+                    dmlContact.DuplicateRuleHeader.allowSave = true;
+                    dmlContact.DuplicateRuleHeader.runAsCurrentUser = true;
+                    List<Database.SaveResult> srs = Database.update(contactsToUpdate, dmlContact);
+                    for (Database.SaveResult csr : srs) {
+                        if (!csr.isSuccess()) {
+                            String errorMsg = '';
+                            for (Database.Error err : csr.getErrors()) {
+                                errorMsg += err.getMessage() + '; ';
+                            }
+                            throw new AuraHandledException('Error updating customer contact: ' + errorMsg);
+                        }
+                    }
+                }
+                if (!contactsToInsert.isEmpty()) {
+                    Database.DMLOptions dmlContact = new Database.DMLOptions();
+                    dmlContact.DuplicateRuleHeader.allowSave = true;
+                    dmlContact.DuplicateRuleHeader.runAsCurrentUser = true;
+                    List<Database.SaveResult> srs = Database.insert(contactsToInsert, dmlContact);
+                    for (Database.SaveResult csr : srs) {
+                        if (!csr.isSuccess()) {
+                            String errorMsg = '';
+                            for (Database.Error err : csr.getErrors()) {
+                                errorMsg += err.getMessage() + '; ';
+                            }
+                            throw new AuraHandledException('Error saving customer contact: ' + errorMsg);
+                        }
+                    }
+                }
             }
 
             // 4. Delete removed Servers
@@ -478,7 +529,8 @@ public without sharing class PartnerPortalDeviceController {
                             IsActive__c = srv.get('status') == 'Active',
                             Account__c = accountId,
                             OperatingSystem__c = osVal,
-                            ServerEnvironment__c = envVal
+                            ServerEnvironment__c = envVal,
+                            LMS_Status__c = 'Pending Review'
                         ));
                     }
                 }
@@ -488,10 +540,10 @@ public without sharing class PartnerPortalDeviceController {
 
             // 6. Unassign removed Devices
             if (removedDeviceIds != null && !removedDeviceIds.isEmpty()) {
-                List<Asset> toUnassign = new List<Asset>();
+                List<Asset_Line_Item__c> toUnassign = new List<Asset_Line_Item__c>();
                 for (String devId : removedDeviceIds) {
                     if (String.isNotBlank(devId) && !devId.startsWith('MOCK_')) {
-                        toUnassign.add(new Asset(Id = devId, AccountId = null));
+                        toUnassign.add(new Asset_Line_Item__c(Id = devId, End_User_Account__c = null));
                     }
                 }
                 if (!toUnassign.isEmpty()) update toUnassign;
@@ -499,12 +551,12 @@ public without sharing class PartnerPortalDeviceController {
 
             // 7. Assign new Devices
             if (deviceIds != null && !deviceIds.isEmpty()) {
-                List<Asset> assetsToUpdate = new List<Asset>();
+                List<Asset_Line_Item__c> assetsToUpdate = new List<Asset_Line_Item__c>();
                 for (String devId : deviceIds) {
                     if (!devId.startsWith('MOCK_')) {
-                        assetsToUpdate.add(new Asset(
+                        assetsToUpdate.add(new Asset_Line_Item__c(
                             Id = devId,
-                            AccountId = accountId
+                            End_User_Account__c = accountId
                         ));
                     }
                 }

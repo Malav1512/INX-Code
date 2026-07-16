@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Enter Target Achievement for Q4 --></help>
+    <label><!-- Q4 Achievement --></label>
+    <name>Q4_Achievement__c</name>
+</CustomFieldTranslation>

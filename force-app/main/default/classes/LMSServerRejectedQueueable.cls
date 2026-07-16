@@ -11,47 +11,52 @@ implements Queueable {
 
     public void execute( QueueableContext context){
 
-       List<Server__c> servers = [
+        List<Server__c> servers = [
             SELECT Id,
                    Name,
+                   Rejection_Comments__c,
+                   CreatedById,
                    CreatedBy.Email,
                    CreatedBy.UserType,
+                   CreatedBy.AccountId,
                    Account__c
             FROM Server__c
             WHERE Id IN :serverIds
         ];
 
-
         List<Server__c> serversToDelete = new List<Server__c>();
 
-    /*    for(Server__c acc : servers){
+        for(Server__c srv : servers){
 
-             if(
-                acc.CreatedBy.UserType == 'PowerPartner'
-            ){
+             if(srv.CreatedBy.UserType == 'PowerPartner'){
                 List<Id> recipients = new List<Id>();
                 // Partner User
-                recipients.add(acc.CreatedById);
-                // Technical Service Team Public Group
-                recipients.addAll(
-                    LMSEmailService.getPublicGroupUsers(
-                        'Technical_Service_Team'
-                    )
-                );  
+                recipients.add(srv.CreatedById);
+                if (srv.CreatedBy.AccountId != null) {
+                    for (User u : [
+                        SELECT Id 
+                        FROM User 
+                        WHERE AccountId = :srv.CreatedBy.AccountId 
+                        AND IsActive = true
+                    ]) {
+                        if (u.Id != srv.CreatedById) {
+                            recipients.add(u.Id);
+                        }
+                    }
+                }
 
                 LMSEmailService.sendEmailUsingTemplate(
-                    'LMS_End_User_Approve_Reject_Template',
+                    'LMS_Server_Approve_Reject_Template',
                     recipients,
-                    acc.Id
+                    srv.Id
                 );
 
-                accountsToDelete.add(acc);
+                serversToDelete.add(srv);
             }
-            
         }
 
-        if(!accountsToDelete.isEmpty()){
-            delete accountsToDelete;
-        }*/
-}
+        if(!serversToDelete.isEmpty()){
+            delete serversToDelete;
+        }
+    }
 }

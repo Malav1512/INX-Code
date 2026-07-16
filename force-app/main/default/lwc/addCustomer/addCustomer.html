@@ -5,22 +5,69 @@
             <div class="slds-container_x-large slds-container_center content-center-1440">
 
                 <!-- 1. Header Section -->
-                <div class="slds-m-bottom_large header-row">
+                <div class="subtitle-bottom header-row">
                     <template if:true={isEditMode}>
-                        <button class="back-btn" onclick={handleBack}>
-                            <lightning-icon icon-name="utility:chevronleft" size="small" class="back-icon-svg"></lightning-icon>
+                        <button class="btn-back slds-m-right_medium" onclick={handleCancel}
+                            title="Back to My Support Tickets">
+                            <svg class="icon-arrow" viewBox="0 0 24 24">
+                                <path fill="currentColor"
+                                    d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+                            </svg>
                         </button>
                     </template>
                     <div>
-                        <h1 class="page-title">{pageTitle}</h1>
-                        <p class="page-subtitle">{pageSubtitle}</p>
+                        <lightning-layout>
+                            <lightning-layout-item if:false={isEditMode}>
+                                <button class="btn-back slds-m-right_medium" onclick={handleCancel}
+                                    title="Back to My Support Tickets">
+                                    <svg class="icon-arrow" viewBox="0 0 24 24">
+                                        <path fill="currentColor"
+                                            d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+                                    </svg>
+                                </button>
+                            </lightning-layout-item>
+                            <lightning-layout-item>
+                                <h1 class="page-title">{pageTitle}</h1>
+                                <p class="page-subtitle">{pageSubtitle}</p>
+                            </lightning-layout-item>
+                        </lightning-layout>
                     </div>
                 </div>
 
-                <!-- Loading Spinner -->
+                <!-- Error Toast Banner -->
+                <template if:true={errorMessage}>
+                    <div class="error-banner slds-m-bottom_large">
+                        <div class="error-banner-content">
+                            <lightning-icon icon-name="utility:error" size="small" variant="inverse"
+                                class="error-icon-svg slds-m-right_small"></lightning-icon>
+                            <div class="error-text-container">
+                                <span class="error-title">{errorTitle}</span>
+                                <p class="error-msg-detail">{errorMessage}</p>
+                            </div>
+                        </div>
+                        <button class="close-banner-btn" onclick={handleCloseErrorBanner}>×</button>
+                    </div>
+                </template>
+
+                <!-- Success Toast Banner -->
+                <template if:true={successMessage}>
+                    <div class="success-banner slds-m-bottom_large">
+                        <div class="success-banner-content">
+                            <lightning-icon icon-name="utility:success" size="small" variant="inverse"
+                                class="success-icon-svg slds-m-right_small"></lightning-icon>
+                            <div class="success-text-container">
+                                <span class="success-title">Success</span>
+                                <p class="success-msg-detail">{successMessage}</p>
+                            </div>
+                        </div>
+                        <button class="close-banner-btn" onclick={handleCloseSuccessBanner}>×</button>
+                    </div>
+                </template>
+
+                <!-- Loading Spinner Overlay -->
                 <template if:true={isLoading}>
-                    <div class="spinner-container">
-                        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+                    <div class="loader-overlay">
+                        <lightning-spinner alternative-text="Loading..." size="large" variant="brand"></lightning-spinner>
                     </div>
                 </template>
 
@@ -31,131 +78,143 @@
                     <div class="slds-grid slds-wrap slds-gutters_medium">
                         <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_medium">
                             <label class="custom-label">Customer Name *</label>
-                            <input type="text" placeholder="Enter customer name" class="custom-input" value={customerName} onchange={handleCustomerNameChange}>
+                            <input type="text" placeholder="Enter customer name" class="custom-input"
+                                value={customerName} onchange={handleCustomerNameChange}>
                         </div>
                         <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_medium">
                             <label class="custom-label">Location *</label>
-                            <input type="text" placeholder="City, State/Country" class="custom-input" value={customerLocation} onchange={handleLocationChange}>
+                            <input type="text" placeholder="City, State/Country" class="custom-input"
+                                value={customerLocation} onchange={handleLocationChange}>
                         </div>
                         <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
                             <label class="custom-label">Address</label>
-                            <input type="text" placeholder="Street address" class="custom-input" value={customerAddress} onchange={handleAddressChange}>
+                            <input type="text" placeholder="Street address" class="custom-input" value={customerAddress}
+                                onchange={handleAddressChange}>
                         </div>
                     </div>
                 </div>
 
                 <!-- 3. Contact Persons Card (Full Width) — Edit Mode Only -->
                 <template if:true={isEditMode}>
-                <div class="form-card slds-m-bottom_large slds-p-around_large">
-                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
-                        <h2 class="section-title">Contact Persons</h2>
-                        <button class="btn-add" onclick={openContactModal}>+ Add</button>
+                    <div class="form-card slds-m-bottom_large slds-p-around_large">
+                        <div
+                            class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
+                            <h2 class="section-title">Contact Persons</h2>
+                            <button class="btn-secondary" onclick={openContactModal}>+ Add</button>
+                        </div>
+
+                        <template if:false={hasContacts}>
+                            <div class="empty-state">No contacts added</div>
+                        </template>
+
+                        <template if:true={hasContacts}>
+                            <div class="cards-grid">
+                                <template for:each={contacts} for:item="con">
+                                    <div key={con.id} class="item-card">
+                                        <div class="item-card-header">
+                                            <div class="item-card-icon-row">
+                                                <div class="item-icon-box">
+                                                    <lightning-icon icon-name="standard:contact" size="x-small"
+                                                        class="item-icon-svg"></lightning-icon>
+                                                </div>
+                                                <div class="item-card-title-block">
+                                                    <p class="item-card-name">{con.name}</p>
+                                                    <p class="item-card-sub">{con.role}</p>
+                                                </div>
+                                            </div>
+                                            <button class="btn-remove" data-id={con.id}
+                                                onclick={handleRemoveContact}>×</button>
+                                        </div>
+                                        <div class="item-card-meta">
+                                            <p class="item-meta-text">{con.email}</p>
+                                            <p class="item-meta-text">{con.phone}</p>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
                     </div>
 
-                    <template if:false={hasContacts}>
-                        <div class="empty-state">No contacts added</div>
-                    </template>
-
-                    <template if:true={hasContacts}>
-                        <div class="cards-grid">
-                            <template for:each={contacts} for:item="con">
-                                <div key={con.id} class="item-card">
-                                    <div class="item-card-header">
-                                        <div class="item-card-icon-row">
-                                            <div class="item-icon-box">
-                                                <lightning-icon icon-name="standard:contact" size="x-small" class="item-icon-svg"></lightning-icon>
-                                            </div>
-                                            <div class="item-card-title-block">
-                                                <p class="item-card-name">{con.name}</p>
-                                                <p class="item-card-sub">{con.role}</p>
-                                            </div>
-                                        </div>
-                                        <button class="btn-remove" data-id={con.id} onclick={handleRemoveContact}>×</button>
-                                    </div>
-                                    <div class="item-card-meta">
-                                        <p class="item-meta-text">{con.email}</p>
-                                        <p class="item-meta-text">{con.phone}</p>
-                                    </div>
-                                </div>
-                            </template>
+                    <!-- 4. Servers Card (Full Width) -->
+                    <div class="form-card slds-m-bottom_large slds-p-around_large">
+                        <div
+                            class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
+                            <h2 class="section-title">Servers</h2>
+                            <button class="btn-secondary" onclick={openServerModal}>+ Add</button>
                         </div>
-                    </template>
-                </div>
 
-                <!-- 4. Servers Card (Full Width) -->
-                <div class="form-card slds-m-bottom_large slds-p-around_large">
-                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
-                        <h2 class="section-title">Servers</h2>
-                        <button class="btn-add" onclick={openServerModal}>+ Add</button>
+                        <template if:false={hasServers}>
+                            <div class="empty-state">No servers added</div>
+                        </template>
+
+                        <template if:true={hasServers}>
+                            <div class="cards-grid">
+                                <template for:each={servers} for:item="srv">
+                                    <div key={srv.id} class="item-card">
+                                        <div class="item-card-header">
+                                            <div class="item-card-icon-row">
+                                                <div class="item-icon-box server-icon-box">
+                                                    <lightning-icon icon-name="standard:service_resource" size="x-small"
+                                                        class="item-icon-svg"></lightning-icon>
+                                                </div>
+                                                <div class="item-card-title-block">
+                                                    <p class="item-card-name">{srv.name}</p>
+                                                    <p class="item-card-sub">{srv.serverId}</p>
+                                                </div>
+                                            </div>
+                                            <button class="btn-remove" data-id={srv.id}
+                                                onclick={handleRemoveServer}>×</button>
+                                        </div>
+                                        <div class="item-card-meta">
+                                            <span class="status-badge-small">{srv.status}</span>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
                     </div>
 
-                    <template if:false={hasServers}>
-                        <div class="empty-state">No servers added</div>
-                    </template>
-
-                    <template if:true={hasServers}>
-                        <div class="cards-grid">
-                            <template for:each={servers} for:item="srv">
-                                <div key={srv.id} class="item-card">
-                                    <div class="item-card-header">
-                                        <div class="item-card-icon-row">
-                                            <div class="item-icon-box server-icon-box">
-                                                <lightning-icon icon-name="standard:service_resource" size="x-small" class="item-icon-svg"></lightning-icon>
-                                            </div>
-                                            <div class="item-card-title-block">
-                                                <p class="item-card-name">{srv.name}</p>
-                                                <p class="item-card-sub">{srv.serverId}</p>
-                                            </div>
-                                        </div>
-                                        <button class="btn-remove" data-id={srv.id} onclick={handleRemoveServer}>×</button>
-                                    </div>
-                                    <div class="item-card-meta">
-                                        <span class="status-badge-small">{srv.status}</span>
-                                    </div>
-                                </div>
-                            </template>
+                    <!-- 5. Assigned Devices Card (Full Width) -->
+                    <div class="form-card slds-m-bottom_large slds-p-around_large">
+                        <div
+                            class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
+                            <h2 class="section-title">Assigned Devices</h2>
+                            <button class="btn-secondary" onclick={openDeviceModal}>+ Assign</button>
                         </div>
-                    </template>
-                </div>
 
-                <!-- 5. Assigned Devices Card (Full Width) -->
-                <div class="form-card slds-m-bottom_large slds-p-around_large">
-                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
-                        <h2 class="section-title">Assigned Devices</h2>
-                        <button class="btn-add" onclick={openDeviceModal}>+ Assign</button>
+                        <template if:false={hasDevices}>
+                            <div class="empty-state">No devices assigned</div>
+                        </template>
+
+                        <template if:true={hasDevices}>
+                            <div class="cards-grid">
+                                <template for:each={devices} for:item="dev">
+                                    <div key={dev.id} class="item-card">
+                                        <div class="item-card-header">
+                                            <div class="item-card-icon-row">
+                                                <div class="item-icon-box device-icon-box">
+                                                    <lightning-icon icon-name="standard:product" size="x-small"
+                                                        class="item-icon-svg"></lightning-icon>
+                                                </div>
+                                                <div class="item-card-title-block">
+                                                    <p class="item-card-name">{dev.name}</p>
+                                                </div>
+                                            </div>
+                                            <button class="btn-remove" data-id={dev.id}
+                                                onclick={handleRemoveDevice}>×</button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
                     </div>
-
-                    <template if:false={hasDevices}>
-                        <div class="empty-state">No devices assigned</div>
-                    </template>
-
-                    <template if:true={hasDevices}>
-                        <div class="cards-grid">
-                            <template for:each={devices} for:item="dev">
-                                <div key={dev.id} class="item-card">
-                                    <div class="item-card-header">
-                                        <div class="item-card-icon-row">
-                                            <div class="item-icon-box device-icon-box">
-                                                <lightning-icon icon-name="standard:product" size="x-small" class="item-icon-svg"></lightning-icon>
-                                            </div>
-                                            <div class="item-card-title-block">
-                                                <p class="item-card-name">{dev.name}</p>
-                                            </div>
-                                        </div>
-                                        <button class="btn-remove" data-id={dev.id} onclick={handleRemoveDevice}>×</button>
-                                    </div>
-                                </div>
-                            </template>
-                        </div>
-                    </template>
-                </div>
 
                 </template>
 
                 <!-- 6. Footer Actions -->
                 <div class="slds-grid slds-grid_vertical-align-center footer-actions">
-                    <button class="btn-cancel slds-m-right_medium" onclick={handleCancel}>Cancel</button>
-                    <button class="btn-submit" onclick={handleSubmit}>{submitButtonLabel}</button>
+                    <button class="btn-secondary slds-m-right_medium" onclick={handleCancel}>Cancel</button>
+                    <button class="btn-primary-orange" onclick={handleSubmit}>{submitButtonLabel}</button>
                 </div>
 
             </div>
@@ -177,28 +236,32 @@
                         <template if:true={isContactModal}>
                             <div class="slds-m-bottom_medium">
                                 <label class="custom-label">Name *</label>
-                                <input type="text" placeholder="Contact name" class="custom-input" value={modalContactName} onchange={handleContactNameChange}>
+                                <input type="text" placeholder="Contact name" class="custom-input"
+                                    value={modalContactName} onchange={handleContactNameChange}>
                                 <template if:true={modalErrors.name}>
                                     <p class="error-msg">{modalErrors.name}</p>
                                 </template>
                             </div>
                             <div class="slds-m-bottom_medium">
                                 <label class="custom-label">Email *</label>
-                                <input type="email" placeholder="email@example.com" class="custom-input" value={modalContactEmail} onchange={handleContactEmailChange}>
+                                <input type="email" placeholder="email@example.com" class="custom-input"
+                                    value={modalContactEmail} onchange={handleContactEmailChange}>
                                 <template if:true={modalErrors.email}>
                                     <p class="error-msg">{modalErrors.email}</p>
                                 </template>
                             </div>
                             <div class="slds-m-bottom_medium">
                                 <label class="custom-label">Designation *</label>
-                                <input type="text" placeholder="Job title" class="custom-input" value={modalContactRole} onchange={handleContactRoleChange}>
+                                <input type="text" placeholder="Job title" class="custom-input" value={modalContactRole}
+                                    onchange={handleContactRoleChange}>
                                 <template if:true={modalErrors.role}>
                                     <p class="error-msg">{modalErrors.role}</p>
                                 </template>
                             </div>
                             <div class="slds-m-bottom_medium">
                                 <label class="custom-label">Mobile *</label>
-                                <input type="tel" placeholder="+1 (XXX) XXX-XXXX" class="custom-input" value={modalContactPhone} onchange={handleContactPhoneChange}>
+                                <input type="tel" placeholder="+1 (XXX) XXX-XXXX" class="custom-input"
+                                    value={modalContactPhone} onchange={handleContactPhoneChange}>
                                 <template if:true={modalErrors.phone}>
                                     <p class="error-msg">{modalErrors.phone}</p>
                                 </template>
@@ -209,39 +272,36 @@
                         <template if:true={isServerModal}>
                             <div class="slds-m-bottom_medium">
                                 <label class="custom-label">Server Name *</label>
-                                <input type="text" placeholder="Production Server 1" class="custom-input" value={modalServerName} onchange={handleServerNameChange}>
+                                <input type="text" placeholder="Production Server 1" class="custom-input"
+                                    value={modalServerName} onchange={handleServerNameChange}>
                                 <template if:true={modalErrors.name}>
                                     <p class="error-msg">{modalErrors.name}</p>
                                 </template>
                             </div>
                             <div class="slds-m-bottom_medium">
                                 <label class="custom-label">Machine Code (Key) *</label>
-                                <input type="text" placeholder="MAC-001" class="custom-input" value={modalServerMachineCode} onchange={handleServerMachineCodeChange}>
+                                <input type="text" placeholder="MAC-001" class="custom-input"
+                                    value={modalServerMachineCode} onchange={handleServerMachineCodeChange}>
                                 <template if:true={modalErrors.machineCode}>
                                     <p class="error-msg">{modalErrors.machineCode}</p>
                                 </template>
                             </div>
                             <div class="slds-m-bottom_medium">
                                 <label class="custom-label">Description</label>
-                                <input type="text" placeholder="Server Description" class="custom-input" value={modalServerDescription} onchange={handleServerDescriptionChange}>
+                                <input type="text" placeholder="Server Description" class="custom-input"
+                                    value={modalServerDescription} onchange={handleServerDescriptionChange}>
                             </div>
                             <div class="slds-m-bottom_medium">
                                 <label class="custom-label">Operating System</label>
-                                <select class="custom-input" value={modalServerOS} onchange={handleServerOSChange}>
-                                    <option value="">-- Select Operating System --</option>
-                                    <template for:each={osOptions} for:item="opt">
-                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
-                                    </template>
-                                </select>
+                                <c-custom-dropdown options={osOptions} value={modalServerOS}
+                                    placeholder="Select Operating System" name="serverOS"
+                                    onchange={handleServerOSChange}></c-custom-dropdown>
                             </div>
                             <div class="slds-m-bottom_medium">
                                 <label class="custom-label">Server Environment</label>
-                                <select class="custom-input" value={modalServerEnv} onchange={handleServerEnvChange}>
-                                    <option value="">-- Select Server Environment --</option>
-                                    <template for:each={envOptions} for:item="opt">
-                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
-                                    </template>
-                                </select>
+                                <c-custom-dropdown options={envOptions} value={modalServerEnv}
+                                    placeholder="Select Server Environment" name="serverEnv"
+                                    onchange={handleServerEnvChange}></c-custom-dropdown>
                             </div>
                             <!-- <div class="slds-m-bottom_medium">
                                 <label class="custom-label">Status</label>
@@ -253,13 +313,9 @@
                         <template if:true={isDeviceModal}>
                             <div class="slds-m-bottom_medium">
                                 <label class="custom-label">Select Device *</label>
-                                <c-custom-dropdown
-                                    options={deviceOptions}
-                                    value={modalSelectedDeviceId}
-                                    placeholder="Choose a device..."
-                                    name="device"
-                                    onchange={handleDeviceChange}
-                                ></c-custom-dropdown>
+                                <c-custom-dropdown options={deviceOptions} value={modalSelectedDeviceId}
+                                    placeholder="Choose a device..." name="device"
+                                    onchange={handleDeviceChange}></c-custom-dropdown>
                                 <template if:true={modalErrors.deviceId}>
                                     <p class="error-msg">{modalErrors.deviceId}</p>
                                 </template>
@@ -269,8 +325,8 @@
 
                     <!-- Modal Footer -->
                     <div class="modal-footer slds-m-top_large slds-grid slds-grid_align-end">
-                        <button class="btn-ghost slds-m-right_medium" onclick={closeModals}>Cancel</button>
-                        <button class="btn-orange-action" onclick={handleModalSubmit}>{modalBtnLabel}</button>
+                        <button class="btn-secondary slds-m-right_medium" onclick={closeModals}>Cancel</button>
+                        <button class="btn-primary-orange" onclick={handleModalSubmit}>{modalBtnLabel}</button>
                     </div>
                 </section>
             </div>

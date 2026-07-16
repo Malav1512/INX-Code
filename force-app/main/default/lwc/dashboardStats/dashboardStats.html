@@ -1,49 +1,128 @@
 <template>
-    <div class="slds-grid slds-wrap slds-gutters_small">
-        <template for:each={stats} for:item="stat">
-            <div key={stat.label} class={columnClass}>
-                <div class="stat-card slds-grid slds-grid_vertical-align-center">
-                    <div class={stat.iconClass}>
-                        <template if:true={stat.isCustomIcon}>
-                            <img src={stat.customIconUrl} alt={stat.label} class="stat-custom-icon" />
-                        </template>
-                        <template if:false={stat.isCustomIcon}>
-                            <template if:true={stat.isTotalCases}>
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon-svg">
-                                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
-                                    <line x1="13" y1="5" x2="13" y2="19" stroke-dasharray="2 2"></line>
-                                </svg>
-                            </template>
-                            <template if:true={stat.isOpen}>
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="stat-icon-svg">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <line x1="12" y1="8" x2="12" y2="12"></line>
-                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                                </svg>
-                            </template>
-                            <template if:true={stat.isInProgress}>
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="stat-icon-svg">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <polyline points="12 6 12 12 15 14"></polyline>
-                                </svg>
-                            </template>
-                            <template if:true={stat.isResolved}>
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="stat-icon-svg">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <polyline points="8 12 11 15 16 9"></polyline>
-                                </svg>
-                            </template>
-                            <template if:true={stat.isStandardIcon}>
-                                <lightning-icon icon-name={stat.icon} size="small" class="stat-icon"></lightning-icon>
-                            </template>
-                        </template>
+    <template if:true={isCaseStats}>
+        <div class="case-stats-container">
+            <!-- Left Card: Open/Pending Cases -->
+            <div class="case-stats-card card-left">
+                <div class="card-icon-box box-blue">
+                    <!-- Ticket SVG -->
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="stat-icon-svg blue-icon">
+                        <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+                        <line x1="13" y1="5" x2="13" y2="19" stroke-dasharray="2 2"></line>
+                    </svg>
+                </div>
+                <div class="card-values-container">
+                    <div class="stat-group first-group">
+                        <div class="stat-value">{leftStats.total.value}</div>
+                        <div class="stat-label">{leftStats.total.label}</div>
                     </div>
-                    <div class="slds-m-left_medium">
-                        <div class="stat-value">{stat.value}</div>
-                        <div class="stat-label">{stat.label}</div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-group">
+                        <div class="stat-value">{leftStats.new.value}</div>
+                        <div class="stat-label">{leftStats.new.label}</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-group">
+                        <div class="stat-value">{leftStats.open.value}</div>
+                        <div class="stat-label">{leftStats.open.label}</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-group">
+                        <div class="stat-value">{leftStats.pending.value}</div>
+                        <div class="stat-label">{leftStats.pending.label}</div>
                     </div>
                 </div>
             </div>
-        </template>
-    </div>
+
+            <!-- Right Card: Resolved/Closed/RMA Cases -->
+            <div class="case-stats-card card-right">
+                <div class="card-icon-box box-green">
+                    <!-- Checkmark SVG -->
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                        class="stat-icon-svg green-icon">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="8 12 11 15 16 9"></polyline>
+                    </svg>
+                </div>
+                <div class="card-values-container">
+                    <div class="stat-group first-group">
+                        <div class="stat-value">{rightStats.resolved.value}</div>
+                        <div class="stat-label">{rightStats.resolved.label}</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-group">
+                        <div class="stat-value">{rightStats.closed.value}</div>
+                        <div class="stat-label">{rightStats.closed.label}</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-group">
+                        <div class="stat-value">{rightStats.rma.value}</div>
+                        <div class="stat-label">{rightStats.rma.label}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template if:false={isCaseStats}>
+        <div class="dashboard-stats-grid slds-grid">
+            <template for:each={stats} for:item="stat">
+                <div key={stat.label} class={columnClass}>
+                    <div class="stat-card slds-grid slds-grid_vertical-align-center">
+                        <div class={stat.iconClass}>
+                            <template if:true={stat.isCustomIcon}>
+                                <img src={stat.customIconUrl} alt={stat.label} class="stat-custom-icon" />
+                            </template>
+                            <template if:false={stat.isCustomIcon}>
+                                <template if:true={stat.isTotalCases}>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        class="stat-icon-svg">
+                                        <path
+                                            d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z">
+                                        </path>
+                                        <line x1="13" y1="5" x2="13" y2="19" stroke-dasharray="2 2"></line>
+                                    </svg>
+                                </template>
+                                <template if:true={stat.isOpen}>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                        class="stat-icon-svg">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                    </svg>
+                                </template>
+                                <template if:true={stat.isInProgress}>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                        class="stat-icon-svg">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 15 14"></polyline>
+                                    </svg>
+                                </template>
+                                <template if:true={stat.isResolved}>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                        class="stat-icon-svg">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="8 12 11 15 16 9"></polyline>
+                                    </svg>
+                                </template>
+                                <template if:true={stat.isStandardIcon}>
+                                    <lightning-icon icon-name={stat.icon} size="small" class="stat-icon"></lightning-icon>
+                                </template>
+                            </template>
+                        </div>
+                        <div class="slds-m-left_medium">
+                            <div class="stat-value">{stat.value}</div>
+                            <div class="stat-label">{stat.label}</div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </template>
 </template>

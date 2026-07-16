@@ -3,5 +3,5 @@
     <fullName>Probability</fullName>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>true</trackHistory>
-    <trackTrending>true</trackTrending>
+    <trackTrending>false</trackTrending>
 </CustomField>

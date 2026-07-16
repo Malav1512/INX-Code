@@ -162,6 +162,48 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Business_Classification__c</picklist>
+        <values>
+            <fullName>Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>End User</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Integrator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reseller</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Credit_Status__c</picklist>
+        <values>
+            <fullName>OK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ON HOLD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ORDERS ON HOLD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SHIPMENTS ON HOLD</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Incoterms__c</picklist>
         <values>
             <fullName>CIF DEST</fullName>
@@ -356,6 +398,21 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>LMS_Status__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Lead_Source__c</picklist>
         <values>
             <fullName>Advertisement</fullName>
@@ -487,6 +544,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>1%2510 NET60</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>10%25-40%25-50%25</fullName>
             <default>false</default>
         </values>
@@ -496,6 +557,10 @@
         </values>
         <values>
             <fullName>10%2F90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>100%25 ADVANCE</fullName>
             <default>false</default>
         </values>
         <values>
@@ -543,6 +608,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>30 ADV %26 70 N30</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>30%25-30%25-40%25</fullName>
             <default>false</default>
         </values>
@@ -579,6 +648,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>50 DAYS</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>50%25 25%25 25%25</fullName>
             <default>false</default>
         </values>
@@ -592,6 +665,14 @@
         </values>
         <values>
             <fullName>50%25 50%25 NET 30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50%25%2C50%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50%25%2C50%25%28NET%29</fullName>
             <default>false</default>
         </values>
         <values>
@@ -675,11 +756,23 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>NET 100</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>NET 120 DAYS</fullName>
             <default>false</default>
         </values>
         <values>
+            <fullName>NET 150 DAYS</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>NET 180 DAYS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NET 200</fullName>
             <default>false</default>
         </values>
         <values>
@@ -691,7 +784,55 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Net0-1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net0-10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net0-11</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net0-2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net0-3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net0-4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net0-5</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net0-6</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net0-7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net0-8</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net0-9</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Not Set</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PHASE COMPLETIO</fullName>
             <default>false</default>
         </values>
         <values>

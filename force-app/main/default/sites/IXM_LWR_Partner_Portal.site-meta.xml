@@ -12,6 +12,7 @@
     <bandwidthExceededPage>BandwidthExceeded</bandwidthExceededPage>
     <browserXssProtection>true</browserXssProtection>
     <cachePublicVisualforcePagesInProxyServers>true</cachePublicVisualforcePagesInProxyServers>
+    <changePasswordPage>Invixium_ChangePassword</changePasswordPage>
     <clickjackProtectionLevel>SameOriginOnly</clickjackProtectionLevel>
     <contentSniffingProtection>true</contentSniffingProtection>
     <enableAuraRequests>true</enableAuraRequests>
@@ -23,9 +24,9 @@
     <redirectToCustomDomain>false</redirectToCustomDomain>
     <referrerPolicyOriginWhenCrossOrigin>true</referrerPolicyOriginWhenCrossOrigin>
     <selfRegPage>CommunitiesSelfReg</selfRegPage>
-    <serverIsDown>SNA_rr4io_sf_default_cdn_IXM_LWR_Partner_Portal1</serverIsDown>
-    <siteAdmin>jay.sorathia@getoncrm.com.prod</siteAdmin>
-    <siteGuestRecordDefaultOwner>jay.sorathia@getoncrm.com.prod</siteGuestRecordDefaultOwner>
+    <serverIsDown>SNA_8iATT_sf_default_cdn_IXM_LWR_Partner_Portal1</serverIsDown>
+    <siteAdmin>jay.sorathia@getoncrm.com</siteAdmin>
+    <siteGuestRecordDefaultOwner>jay.sorathia@getoncrm.com</siteGuestRecordDefaultOwner>
     <siteType>ChatterNetwork</siteType>
-    <urlPathPrefix>partnervforcesite</urlPathPrefix>
+    <urlPathPrefix>vforcesite</urlPathPrefix>
 </CustomSite>

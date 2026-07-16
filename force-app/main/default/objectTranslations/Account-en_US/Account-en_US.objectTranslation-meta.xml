@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldSets>
+        <label><!-- Account Filter Fields --></label>
+        <name>MC4SF__Account_Filter_Fields</name>
+    </fieldSets>
+    <layouts>
+        <layout>Account Layout</layout>
+        <sections>
+            <label><!-- Account Profile Health --></label>
+            <section>Account Profile Health</section>
+        </sections>
+        <sections>
+            <label><!-- Key Contacs --></label>
+            <section>Key Contacs</section>
+        </sections>
+        <sections>
+            <label><!-- Lead Information --></label>
+            <section>Lead Information</section>
+        </sections>
+        <sections>
+            <label><!-- Quote Information --></label>
+            <section>Quote Information</section>
+        </sections>
+        <sections>
+            <label><!-- Sales Summary --></label>
+            <section>Sales Summary</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>RLM Account Layput</layout>
+        <sections>
+            <label><!-- Account Profile Health --></label>
+            <section>Account Profile Health</section>
+        </sections>
+        <sections>
+            <label><!-- Account Summary --></label>
+            <section>Account Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Key Contacs --></label>
+            <section>Key Contacs</section>
+        </sections>
+        <sections>
+            <label><!-- Lead Information --></label>
+            <section>Lead Information</section>
+        </sections>
+        <sections>
+            <label><!-- Quote Information --></label>
+            <section>Quote Information</section>
+        </sections>
+        <sections>
+            <label><!-- Sales Summary --></label>
+            <section>Sales Summary</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Case --></label>
+        <name>Case</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Child Account --></label>
+        <name>Child_Account</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Contact --></label>
+        <name>Contact</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Log a Call --></label>
+        <name>Log_a_Call</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Log A Note --></label>
+        <name>Note</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Opportunity --></label>
+        <name>Opportunity</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Sync LMS Data --></label>
+        <name>Sync_LMS_Data</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Task --></label>
+        <name>Task</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Update Account --></label>
+        <name>Update_Account</name>
+    </quickActions>
+    <recordTypes>
+        <label><!-- RLM Record Type --></label>
+        <name>RLM_Record_Type</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Sales Cloud User --></label>
+        <name>Sales_Cloud_User</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Record type for Service cloud users --></description>
+        <label><!-- Service Cloud User --></label>
+        <name>Service_Cloud_User</name>
+    </recordTypes>
+    <validationRules>
+        <errorMessage><!-- You are not Authorized to use Non RLM Pricebook on RLM Pricebook Field --></errorMessage>
+        <name>Block_Non_RLM_Pricebook_For_RLM_Users</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You are not Authorized to use Non RLM Pricebook on RLM Pricbeook Field --></errorMessage>
+        <name>Block_Non_RLM_Pricebook_on_RLM_Pricebook</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You are not authorized to use RLM pricebooks. --></errorMessage>
+        <name>Block_RLM_Pricebook_For_Non_RLM_Users</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please Select Any Valid Country. --></errorMessage>
+        <name>Country_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please select a Non-RLM Pricebook in this field. --></errorMessage>
+        <name>Pricebook_Validation_Non_RLM_Field</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please select an RLM Pricebook in this field. --></errorMessage>
+        <name>Pricebook_Validation_RLM_Field</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Rejection Comments are required when rejecting the customer. --></errorMessage>
+        <name>Rejection_Reason_Required</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Create_Sales_Quote --></label>
+        <name>Create_Sales_Quote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleMaps --></label>
+        <name>GoogleMaps</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleNews --></label>
+        <name>GoogleNews</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleSearch --></label>
+        <name>GoogleSearch</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- HooversProfile --></label>
+        <name>HooversProfile</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- MailChimp_Subscriptions --></label>
+        <name>MC4SF__MailChimp_Subscriptions</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- YahooMaps --></label>
+        <name>YahooMaps</name>
+    </webLinks>
+</CustomObjectTranslation>

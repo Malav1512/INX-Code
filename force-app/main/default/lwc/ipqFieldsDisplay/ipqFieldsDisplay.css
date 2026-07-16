@@ -1,0 +1,45 @@
+/* Standardize alignment with Salesforce record details */
+
+/* Override SLDS borders and add only one row border */
+.field-row {
+    border-bottom: 1px solid #dddbda;
+    margin-left: 0.5rem;
+    /* Match standard section indentation */
+    margin-right: 0.5rem;
+}
+
+.field-row:last-child {
+    border-bottom: none;
+}
+
+/* Remove any SLDS default borders */
+.slds-form-element_stacked,
+.slds-form-element_readonly,
+.slds-form-element,
+.slds-form-element__static,
+.slds-form-element__control {
+    border: none !important;
+    border-bottom: none !important;
+}
+
+/* Adjust column padding to match standard layout */
+.field-col-left {
+    padding-right: 12px;
+    padding-left: 8px;
+    /* Slight left padding to align text */
+}
+
+.field-col-right {
+    padding-left: 12px;
+    padding-right: 0;
+}
+
+.field-value {
+    min-height: 20px;
+}
+
+.slds-form-element__label {
+    color: #444444;
+    /* Standard label color */
+    font-size: 0.75rem;
+}

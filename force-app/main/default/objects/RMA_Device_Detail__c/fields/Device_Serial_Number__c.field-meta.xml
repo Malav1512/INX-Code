@@ -3,7 +3,7 @@
     <fullName>Device_Serial_Number__c</fullName>
     <label>Device Serial Number</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>TextArea</type>
 </CustomField>

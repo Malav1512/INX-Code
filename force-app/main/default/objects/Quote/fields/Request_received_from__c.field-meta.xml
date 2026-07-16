@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Request_received_from__c</fullName>
+    <label>Request received from</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>One partner</fullName>
+                <default>false</default>
+                <label>One partner</label>
+            </value>
+            <value>
+                <fullName>More than one partner</fullName>
+                <default>false</default>
+                <label>More than one partner</label>
+            </value>
+            <value>
+                <fullName>Direct Customer</fullName>
+                <default>false</default>
+                <label>Direct Customer</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

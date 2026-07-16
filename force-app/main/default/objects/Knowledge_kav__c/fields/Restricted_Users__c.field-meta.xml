@@ -2,9 +2,9 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Restricted_Users__c</fullName>
     <label>Restricted Users</label>
-    <required>false</required>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>LongTextArea</type>
-    <length>32768</length>
     <visibleLines>5</visibleLines>
 </CustomField>

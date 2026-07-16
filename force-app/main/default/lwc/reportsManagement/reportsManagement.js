@@ -3,11 +3,14 @@ import { NavigationMixin } from 'lightning/navigation';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import getReports from '@salesforce/apex/ReportsController.getReports';
 import getPartnerAccountId from '@salesforce/apex/ReportsController.getPartnerAccountId';
+import getEndUserDashboardData from '@salesforce/apex/PartnerPortalDashboardController.getEndUserDashboardData';
 
 export default class ReportsManagement extends NavigationMixin(LightningElement) {
-    @track selectedCategory = 'folder_cases';
+    @track selectedCategory = '';
     @track searchKey = '';
     @track reportsList = [];
+    @track rawReports = [];
+    @track isEndUser = false;
     @track selectedFolder = null;
     @track partnerAccountId = null;
     error;
@@ -21,43 +24,103 @@ export default class ReportsManagement extends NavigationMixin(LightningElement)
         }
     }
 
-    @wire(getReports)
-    wiredReports({ error, data }) {
+    @wire(getEndUserDashboardData)
+    wiredEndUserData({ error, data }) {
         if (data) {
-            this.reportsList = data;
-            this.error = undefined;
+            this.isEndUser = data.isEndUser;
+            this.updateReportsList();
         } else if (error) {
-            this.error = error;
-            console.error('Error loading reports:', error);
+            console.error('Error loading end user info:', error);
         }
     }
 
-    // Getters for Dynamic Sidebar Selection Classes
-    get casesFolderClass() {
-        return this.selectedCategory === 'folder_cases' ? 'nav-item active' : 'nav-item';
+    @wire(getReports)
+    wiredReports({ error, data }) {
+        if (data) {
+            this.rawReports = [...data];
+            this.error = undefined;
+        } else if (error) {
+            this.rawReports = [];
+            this.error = error;
+            console.error('Error loading reports:', error);
+        }
+        this.updateReportsList();
     }
 
-    get serverFolderClass() {
-        return this.selectedCategory === 'folder_server' ? 'nav-item active' : 'nav-item';
+    updateReportsList() {
+        const customReport = {
+            id: 'customer_ticket_report',
+            name: 'Tickets by Customer',
+            description: 'Detailed report showing tickets by customer with charts and metrics.',
+            folder: 'Ticket By Customer',
+            createdBy: 'System Admin',
+            createdOn: '6/23/2026, 12:00 PM',
+            isFolder: false,
+            isSubscribed: false
+        };
+
+        let baseList = this.rawReports || [];
+        if (this.isEndUser) {
+            this.reportsList = [...baseList];
+        } else {
+            const hasCustom = baseList.some(r => r.id === 'customer_ticket_report');
+            if (hasCustom) {
+                this.reportsList = [...baseList];
+            } else {
+                this.reportsList = [customReport, ...baseList];
+            }
+        }
+
+        // Set the first folder as selected if current category is not in the list of folders
+        const FOLDER_ORDER = ['cases', 'Licenses', 'Ticket By Customer'];
+        const folders = Array.from(new Set(this.reportsList.map(r => r.folder))).sort((a, b) => {
+            const indexA = FOLDER_ORDER.indexOf(a);
+            const indexB = FOLDER_ORDER.indexOf(b);
+            if (indexA !== -1 && indexB !== -1) {
+                return indexA - indexB;
+            }
+            if (indexA !== -1) return -1;
+            if (indexB !== -1) return 1;
+            return a.localeCompare(b);
+        });
+
+        if (folders.length > 0) {
+            if (!this.selectedCategory || !folders.includes(this.selectedCategory)) {
+                this.selectedCategory = folders[0];
+            }
+        }
     }
 
-    get devicesFolderClass() {
-        return this.selectedCategory === 'folder_devices' ? 'nav-item active' : 'nav-item';
-    }
-
-    get licenseFolderClass() {
-        return this.selectedCategory === 'folder_license' ? 'nav-item active' : 'nav-item';
+    get sidebarFolders() {
+        const uniqueFolders = new Set();
+        if (this.reportsList) {
+            this.reportsList.forEach(r => {
+                if (r.folder) {
+                    uniqueFolders.add(r.folder);
+                }
+            });
+        }
+        const FOLDER_ORDER = ['cases', 'Licenses', 'Ticket By Customer'];
+        return Array.from(uniqueFolders).sort((a, b) => {
+            const indexA = FOLDER_ORDER.indexOf(a);
+            const indexB = FOLDER_ORDER.indexOf(b);
+            if (indexA !== -1 && indexB !== -1) {
+                return indexA - indexB;
+            }
+            if (indexA !== -1) return -1;
+            if (indexB !== -1) return 1;
+            return a.localeCompare(b);
+        }).map(folderName => {
+            return {
+                name: folderName,
+                className: this.selectedCategory === folderName ? 'nav-item active' : 'nav-item'
+            };
+        });
     }
 
     // Getters for Dynamic Titles
     get pageTitle() {
-        switch (this.selectedCategory) {
-            case 'folder_cases': return 'Cases Reports';
-            case 'folder_server': return 'Server Reports';
-            case 'folder_devices': return 'Devices Reports';
-            case 'folder_license': return 'License Reports';
-            default: return 'Reports';
-        }
+        return this.selectedCategory ? `${this.selectedCategory} Reports` : 'Reports';
     }
 
     get nameColumnHeader() {
@@ -81,15 +144,9 @@ export default class ReportsManagement extends NavigationMixin(LightningElement)
     get filteredItems() {
         let items = [];
 
-        // 1. Sidebar Tab filter
-        if (this.selectedCategory === 'folder_cases') {
-            items = this.reportsList.filter(r => r.name && r.name.toLowerCase().includes('case'));
-        } else if (this.selectedCategory === 'folder_server') {
-            items = this.reportsList.filter(r => r.name && r.name.toLowerCase().includes('server'));
-        } else if (this.selectedCategory === 'folder_devices') {
-            items = this.reportsList.filter(r => r.name && r.name.toLowerCase().includes('device'));
-        } else if (this.selectedCategory === 'folder_license') {
-            items = this.reportsList.filter(r => r.name && r.name.toLowerCase().includes('license'));
+        // 1. Sidebar Tab filter (Filter by folder name)
+        if (this.selectedCategory) {
+            items = this.reportsList.filter(r => r.folder === this.selectedCategory);
         } else {
             items = [...this.reportsList];
         }
@@ -166,6 +223,36 @@ export default class ReportsManagement extends NavigationMixin(LightningElement)
             const reportName = event.currentTarget.dataset.name;
             this.navigateToReport(id, reportName);
         }
+    }
+
+    handleBackToReports(event) {
+        event.preventDefault();
+    }
+
+    handleToggleSubscription(event) {
+        const id = event.target.dataset.id;
+        const checked = event.target.checked;
+        
+        this.rawReports = this.rawReports.map(item => {
+            if (item.id === id) {
+                return { ...item, isSubscribed: checked };
+            }
+            return item;
+        });
+
+        this.reportsList = this.reportsList.map(item => {
+            if (item.id === id) {
+                return { ...item, isSubscribed: checked };
+            }
+            return item;
+        });
+
+        const toastEvent = new ShowToastEvent({
+            title: checked ? 'Subscribed' : 'Unsubscribed',
+            message: `Successfully ${checked ? 'subscribed to' : 'unsubscribed from'} report.`,
+            variant: 'success'
+        });
+        this.dispatchEvent(toastEvent);
     }
 
     handleActionSelect(event) {

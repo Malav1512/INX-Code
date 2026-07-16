@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Card_Support__c</fullName>
+    <label>Card Support</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Mifare</fullName>
+                <default>false</default>
+                <label>Mifare</label>
+            </value>
+            <value>
+                <fullName>Mifare DESfire EV1</fullName>
+                <default>false</default>
+                <label>Mifare DESfire EV1</label>
+            </value>
+            <value>
+                <fullName>Mifare DESfire EV2</fullName>
+                <default>false</default>
+                <label>Mifare DESfire EV2</label>
+            </value>
+            <value>
+                <fullName>Mifare DESfire EV3</fullName>
+                <default>false</default>
+                <label>Mifare DESfire EV3</label>
+            </value>
+            <value>
+                <fullName>HID Prox</fullName>
+                <default>false</default>
+                <label>HID Prox</label>
+            </value>
+            <value>
+                <fullName>HID iclass</fullName>
+                <default>false</default>
+                <label>HID iclass</label>
+            </value>
+            <value>
+                <fullName>HID SEOS</fullName>
+                <default>false</default>
+                <label>HID SEOS</label>
+            </value>
+            <value>
+                <fullName>EM Prox</fullName>
+                <default>false</default>
+                <label>EM Prox</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>None</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>None</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

@@ -3,6 +3,7 @@
     <fullName>File_URL__c</fullName>
     <label>File URL</label>
     <required>false</required>
+    <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Url</type>
 </CustomField>

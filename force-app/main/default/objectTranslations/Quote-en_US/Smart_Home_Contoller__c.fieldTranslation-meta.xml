@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Smart Home Contoller --></label>
+    <name>Smart_Home_Contoller__c</name>
+    <picklistValues>
+        <masterLabel>Control 4</masterLabel>
+        <translation><!-- Control 4 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Creston</masterLabel>
+        <translation><!-- Creston --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RTI</masterLabel>
+        <translation><!-- RTI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Savant</masterLabel>
+        <translation><!-- Savant --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

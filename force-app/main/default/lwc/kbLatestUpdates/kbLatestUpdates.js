@@ -2,9 +2,14 @@ import { LightningElement, api } from 'lwc';
 
 export default class KbLatestUpdates extends LightningElement {
     @api updates = [];
+    @api isHomePage;
 
     get hasUpdates() {
         return this.updates && this.updates.length > 0;
+    }
+
+    get listPints() {
+        return 'slds-m-top_small updates-list ' + (this.isHomePage ? ' updates-listui' : '') ;
     }
 
     get formattedUpdates() {

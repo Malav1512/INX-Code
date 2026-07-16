@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Section__c</fullName>
+    <description>Section of the IPQ fields</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Section</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Customer Project Details</fullName>
+                <default>true</default>
+                <label>Customer Project Details</label>
+            </value>
+            <value>
+                <fullName>Solution Requirements</fullName>
+                <default>false</default>
+                <label>Solution Requirements</label>
+            </value>
+            <value>
+                <fullName>Opportunity Assessment</fullName>
+                <default>false</default>
+                <label>Opportunity Assessment</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

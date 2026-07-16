@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Quote_Award_Status_In_IPQ</fullName>
+    <active>false</active>
+    <description>If IPQ is Initiated  and is in Progress than Quote award status can not be change, It Allowed only in  Proposal Sent, Closed-Won, Closed-Lost, IPQ Rejected</description>
+    <errorConditionFormula>AND(
+    ISCHANGED(Quote_Award_Status__c),
+    NOT(ISBLANK(TEXT(IPQ_Sub_Stage__c))),
+    TEXT(IPQ_Sub_Stage__c) &lt;&gt; &quot;Proposal Sent&quot;,
+    TEXT(IPQ_Sub_Stage__c) &lt;&gt; &quot;Closed-Won&quot;,
+    TEXT(IPQ_Sub_Stage__c) &lt;&gt; &quot;Closed-Lost&quot;,
+    TEXT(IPQ_Sub_Stage__c) &lt;&gt; &quot;IPQ Rejected&quot;
+)</errorConditionFormula>
+    <errorMessage>IPQ in Progress so you can not make any changes related to Quote Award status</errorMessage>
+</ValidationRule>

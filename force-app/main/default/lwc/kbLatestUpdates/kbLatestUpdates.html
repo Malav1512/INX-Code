@@ -1,14 +1,20 @@
 <template>
+    <h3 if:true={isHomePage} class="updates-header">
+        Latest Update
+         <span class="dot">&nbsp;</span>
+    </h3>
     <div class="latest-updates-panel slds-p-around_large">
-        <h3 class="updates-header">Latest Updates</h3>
-        <ul class="updates-list slds-m-top_small">
+        <h3 if:false={isHomePage} class="updates-header">
+            Latest Update
+        </h3>
+        <ul class={listPints}>
             <template if:true={hasUpdates}>
                 <template for:each={formattedUpdates} for:item="upd">
                     <li key={upd.Id} class="update-bullet-item">
                         {upd.Title__c}
-                        <template if:true={upd.Link__c}>
+                        <span if:true={upd.Link__c}>
                             &nbsp;<a href="#" class="update-inline-link" data-url={upd.Link__c} onclick={handleUpdateClick}>{upd.linkLabel}</a>
-                        </template>
+                        </span>
                     </li>
                 </template>
             </template>

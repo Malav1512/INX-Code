@@ -16,6 +16,7 @@ IF(ISPICKVAL(StageName,&quot;Order Received&quot;),&quot;Generated&quot;,&quot;P
     <label>Generated/Pipeline</label>
     <required>false</required>
     <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
     <type>Text</type>
     <unique>false</unique>
 </CustomField>

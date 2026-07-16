@@ -152,7 +152,7 @@
 
                                                 <!-- Module Grid (Max 4 per line) -->
                                                 <div class="slds-grid slds-wrap slds-gutters_small">
-                                                    <template for:each={partner.modules} for:item="mod">
+                                                    <template for:each={partner.standardModules} for:item="mod">
                                                         <div key={mod.moduleId}
                                                             class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-large-size_1-of-6 slds-m-bottom_medium">
                                                             <div class="module-item-plain">
@@ -180,6 +180,45 @@
                                                         </div>
                                                     </template>
                                                 </div>
+
+                                                <!-- Auto Approval Section -->
+                                                <template if:true={partner.showAutoApproval}>
+                                                    <div class="slds-m-top_medium slds-p-top_medium">
+                                                        <div class="slds-section slds-is-open">
+                                                            <div class="slds-section__content slds-p-top_small">
+                                                                <div class="auto-approval-card">
+                                                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                                                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                                                            <div class="slds-media slds-media_center">
+                                                                                <div class="slds-media__figure">
+                                                                                    <lightning-icon icon-name={partner.autoApprovalModule.iconName} size="small"></lightning-icon>
+                                                                                </div>
+                                                                                <div class="slds-media__body">
+                                                                                    <h4 class="slds-text-title_bold">{partner.autoApprovalModule.label}</h4>
+                                                                                    <p class="slds-text-body_small slds-text-color_weak">
+                                                                                        Bypasses the standard admin review.
+                                                                                    </p>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="slds-col slds-no-flex slds-m-left_large">
+                                                                            <lightning-input type="toggle" label=""
+                                                                                variant="label-hidden"
+                                                                                checked={partner.autoApprovalModule.enabled}
+                                                                                message-toggle-active="Enabled"
+                                                                                message-toggle-inactive="Disabled"
+                                                                                data-account-id={partner.accountId}
+                                                                                data-module-id={partner.autoApprovalModule.moduleId}
+                                                                                onchange={handleToggle}>
+                                                                            </lightning-input>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </template>
+
 
                                                 <!-- Save Action -->
                                                 <div

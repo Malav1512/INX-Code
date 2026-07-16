@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Fingerprint template format --></label>
+    <name>Fingerprint_template_format__c</name>
+    <picklistValues>
+        <masterLabel>ANSI 378</masterLabel>
+        <translation><!-- ANSI 378 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bioscrypt ANSI</masterLabel>
+        <translation><!-- Bioscrypt ANSI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bioscrypt proprietary</masterLabel>
+        <translation><!-- Bioscrypt proprietary --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ISO 19794-2</masterLabel>
+        <translation><!-- ISO 19794-2 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Raw Images</masterLabel>
+        <translation><!-- Raw Images --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

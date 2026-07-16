@@ -2,8 +2,14 @@ public without sharing class PartnerPortalCaseController {
 
     private static Id getLoggedInUserAccountId() {
         try {
-            User u = [SELECT Contact.AccountId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
-            return u.Contact.AccountId;
+            User u = [SELECT ContactId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+            if (u.ContactId != null) {
+                List<Contact> contacts = [SELECT AccountId FROM Contact WHERE Id = :u.ContactId LIMIT 1];
+                if (!contacts.isEmpty()) {
+                    return contacts[0].AccountId;
+                }
+            }
+            return null;
         } catch (Exception e) {
             return null;
         }
@@ -29,7 +35,20 @@ public without sharing class PartnerPortalCaseController {
         public CaseWrapper(Case c) {
             this.id = c.Id;
             this.caseNumber = c.CaseNumber;
-            this.priority = c.Priority != null ? c.Priority : 'Medium';
+            // Range-based priority mapping: 1–3=Low, 4–6=Medium, 7–10=High
+            if (String.isNotBlank(c.Priority)) {
+                try {
+                    Integer pNum = Integer.valueOf(c.Priority);
+                    if (pNum >= 1 && pNum <= 3)       this.priority = 'Low';
+                    else if (pNum >= 4 && pNum <= 6)  this.priority = 'Medium';
+                    else if (pNum >= 7 && pNum <= 10) this.priority = 'High';
+                    else                              this.priority = c.Priority;
+                } catch (Exception ex) {
+                    this.priority = c.Priority;
+                }
+            } else {
+                this.priority = 'Medium';
+            }
             this.status = c.Status != null ? c.Status : 'New';
             this.subject = c.Subject != null ? c.Subject : 'Support Request';
             this.customer = c.Account.Name != null ? c.Account.Name : 'Unassigned';
@@ -37,7 +56,7 @@ public without sharing class PartnerPortalCaseController {
             this.category = c.Type != null ? c.Type : 'General';
             this.assigned = c.Owner.Name != null ? c.Owner.Name : 'Unassigned';
             this.createdDate = c.CreatedDate != null ? c.CreatedDate.format('yyyy-MM-dd') : '';
-            this.description = c.Description != null ? c.Description : '';
+            this.description = c.description__c != null ? c.description__c : '';
             this.lastModifiedDate = c.LastModifiedDate != null ? c.LastModifiedDate.format('yyyy-MM-dd\'T\'HH:mm:ss.SSSZ') : '';
             
             if (c.IsClosed) {
@@ -129,12 +148,14 @@ public without sharing class PartnerPortalCaseController {
         @AuraEnabled public String lastModifiedBy {get;set;}
         @AuraEnabled public String subject {get;set;}
         @AuraEnabled public String description {get;set;}
+        @AuraEnabled public String description_c {get;set;}
         @AuraEnabled public String lastModifiedDate {get;set;}
         @AuraEnabled public String assetId {get;set;}
         @AuraEnabled public String assetName {get;set;}
         @AuraEnabled public String assetSerialNumber {get;set;}
         @AuraEnabled public String assetStatus {get;set;}
         @AuraEnabled public List<FileWrapper> attachments {get;set;}
+        @AuraEnabled public String createdDate {get;set;}
         
         public CaseDetailWrapper() {}
         public CaseDetailWrapper(Case c) {
@@ -142,14 +163,20 @@ public without sharing class PartnerPortalCaseController {
             this.caseNumber = c.CaseNumber;
             this.status = c.Status != null ? c.Status : '';
             this.customerAccount = c.Account.Name != null ? c.Account.Name : 'Unassigned';
-            if (c.Priority == '1') {
-                this.priority = 'Low';
-            } else if (c.Priority == '2') {
-                this.priority = 'Medium';
-            } else if (c.Priority == '3') {
-                this.priority = 'High';
+            // Range-based priority mapping: 1–3=Low, 4–6=Medium, 7–10=High
+            if (String.isNotBlank(c.Priority)) {
+                try {
+                    Integer pNum = Integer.valueOf(c.Priority);
+                    if (pNum >= 1 && pNum <= 3)       this.priority = 'Low';
+                    else if (pNum >= 4 && pNum <= 6)  this.priority = 'Medium';
+                    else if (pNum >= 7 && pNum <= 10) this.priority = 'High';
+                    else                              this.priority = c.Priority;
+                } catch (Exception ex) {
+                    // Non-numeric value (e.g. 'Critical') — pass through as-is
+                    this.priority = c.Priority;
+                }
             } else {
-                this.priority = c.Priority != null ? c.Priority : '';
+                this.priority = '';
             }
             this.accountName = c.Account.Name != null ? c.Account.Name : 'Unassigned';
             this.type = c.Type != null ? c.Type : '';
@@ -172,12 +199,14 @@ public without sharing class PartnerPortalCaseController {
             this.lastModifiedBy = (c.LastModifiedBy.Name != null ? c.LastModifiedBy.Name : 'System') + ' - ' + 
                                   (c.LastModifiedDate != null ? c.LastModifiedDate.format('M/d/yyyy, h:mm a') : '');
             this.subject = c.Subject != null ? c.Subject : '';
-            this.description = c.Description != null ? c.Description : '';
+            this.description = c.description__c != null ? c.description__c : '';
+            this.description_c = c.description__c != null ? c.description__c : '';
             this.lastModifiedDate = c.LastModifiedDate != null ? c.LastModifiedDate.format('yyyy-MM-dd\'T\'HH:mm:ss.SSSZ') : '';
             this.assetId = c.AssetId;
             this.assetName = c.Asset != null && c.Asset.Name != null ? c.Asset.Name : '';
             this.assetSerialNumber = c.Asset != null && c.Asset.SerialNumber != null ? c.Asset.SerialNumber : '';
             this.assetStatus = c.Asset != null && c.Asset.Status != null ? c.Asset.Status : '';
+            this.createdDate = c.CreatedDate != null ? c.CreatedDate.format('yyyy-MM-dd') : '';
             this.attachments = new List<FileWrapper>();
             for (ContentDocumentLink cdl : [
                 SELECT ContentDocumentId, ContentDocument.Title, ContentDocument.FileExtension, ContentDocument.ContentSize, ContentDocument.CreatedDate 
@@ -214,10 +243,14 @@ public without sharing class PartnerPortalCaseController {
         @AuraEnabled public String id {get;set;}
         @AuraEnabled public String author {get;set;}
         @AuraEnabled public String createdDate {get;set;}
+        @AuraEnabled public String sortDate {get;set;}
         @AuraEnabled public String text {get;set;}
+        @AuraEnabled public String description {get;set;}
         @AuraEnabled public Integer likesCount {get;set;}
         @AuraEnabled public Boolean isLiked {get;set;}
         @AuraEnabled public List<FeedCommentWrapper> comments {get;set;}
+        @AuraEnabled public String type {get;set;}
+        @AuraEnabled public String toAddress {get;set;}
         
         public FeedItemWrapper() {
             this.comments = new List<FeedCommentWrapper>();
@@ -266,7 +299,7 @@ public without sharing class PartnerPortalCaseController {
             List<Case> cases;
             if (accountId != null) {
                 cases = [
-                    SELECT Id, CaseNumber, Priority, Status, Subject, Account.Name, Asset.Name, Type, Owner.Name, CreatedDate, ClosedDate, Description, IsClosed, LastModifiedDate
+                    SELECT Id, CaseNumber, Priority, Status, Subject, Account.Name, Asset.Name, Type, Owner.Name, CreatedDate, ClosedDate, Description, description__c, IsClosed, LastModifiedDate
                     FROM Case
                     WHERE (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId
                     ORDER BY CreatedDate DESC
@@ -274,7 +307,7 @@ public without sharing class PartnerPortalCaseController {
                 ];
             } else {
                 cases = [
-                    SELECT Id, CaseNumber, Priority, Status, Subject, Account.Name, Asset.Name, Type, Owner.Name, CreatedDate, ClosedDate, Description, IsClosed, LastModifiedDate
+                    SELECT Id, CaseNumber, Priority, Status, Subject, Account.Name, Asset.Name, Type, Owner.Name, CreatedDate, ClosedDate, Description, description__c, IsClosed, LastModifiedDate
                     FROM Case
                     WHERE CreatedById = :userId
                     ORDER BY CreatedDate DESC
@@ -301,34 +334,63 @@ public without sharing class PartnerPortalCaseController {
             Id userId = UserInfo.getUserId();
             
             Integer totalCases = 0;
+            Integer newCases = 0;
             Integer openCases = 0;
-            Integer progressCases = 0;
+            Integer pendingCases = 0;
             Integer resolvedCases = 0;
+            Integer closedCases = 0;
+            Integer openRmaCount = 0;
             
+            Set<String> openRmaStatuses = new Set<String>{
+                'Initiated',
+                'Device Received',
+                'Under Reapir',
+                'Under Repair',
+                'Under Repaired',
+                'Under Burning',
+                'Replacement',
+                'RMA On Hold'
+            };
+
             if (accountId != null) {
                 totalCases = [SELECT Count() FROM Case WHERE (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
-                openCases = [SELECT Count() FROM Case WHERE Status = 'New' AND (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
-                progressCases = [SELECT Count() FROM Case WHERE Status = 'Working' AND (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
-                resolvedCases = [SELECT Count() FROM Case WHERE IsClosed = true AND (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
+                newCases = [SELECT Count() FROM Case WHERE Status = 'New' AND (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
+                openCases = [SELECT Count() FROM Case WHERE Status NOT IN ('New', 'Pending', 'Resolved', 'Closed') AND (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
+                pendingCases = [SELECT Count() FROM Case WHERE Status = 'Pending' AND (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
+                resolvedCases = [SELECT Count() FROM Case WHERE Status = 'Resolved' AND (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
+                closedCases = [SELECT Count() FROM Case WHERE Status = 'Closed' AND (AccountId = :accountId OR Account.ParentId = :accountId) AND CreatedById = :userId];
+                openRmaCount = [SELECT Count() FROM Case WHERE IsClosed = false AND CreatedById = :userId AND (AccountId = :accountId OR Account.ParentId = :accountId)
+                    AND (RMA_Number__c != null OR custom_rma_number__c != null)
+                    AND (RMA_Status__c IN :openRmaStatuses OR custom_rma_status__c IN :openRmaStatuses)];
             } else {
                 totalCases = [SELECT Count() FROM Case WHERE CreatedById = :userId];
-                openCases = [SELECT Count() FROM Case WHERE Status = 'New' AND CreatedById = :userId];
-                progressCases = [SELECT Count() FROM Case WHERE Status = 'Working' AND CreatedById = :userId];
-                resolvedCases = [SELECT Count() FROM Case WHERE IsClosed = true AND CreatedById = :userId];
+                newCases = [SELECT Count() FROM Case WHERE Status = 'New' AND CreatedById = :userId];
+                openCases = [SELECT Count() FROM Case WHERE Status NOT IN ('New', 'Pending', 'Resolved', 'Closed') AND CreatedById = :userId];
+                pendingCases = [SELECT Count() FROM Case WHERE Status = 'Pending' AND CreatedById = :userId];
+                resolvedCases = [SELECT Count() FROM Case WHERE Status = 'Resolved' AND CreatedById = :userId];
+                closedCases = [SELECT Count() FROM Case WHERE Status = 'Closed' AND CreatedById = :userId];
+                openRmaCount = [SELECT Count() FROM Case WHERE IsClosed = false AND CreatedById = :userId
+                    AND (RMA_Number__c != null OR custom_rma_number__c != null)
+                    AND (RMA_Status__c IN :openRmaStatuses OR custom_rma_status__c IN :openRmaStatuses)];
             }
             
             stats.add(new StatWrapper('Total Cases', String.valueOf(totalCases), 'standard:case', 'icon-box icon-box-grey'));
+            stats.add(new StatWrapper('New', String.valueOf(newCases), 'standard:announcement', 'icon-box icon-box-blue'));
             stats.add(new StatWrapper('Open', String.valueOf(openCases), 'standard:announcement', 'icon-box icon-box-blue'));
-            stats.add(new StatWrapper('In Progress', String.valueOf(progressCases), 'standard:clock', 'icon-box icon-box-yellow'));
+            stats.add(new StatWrapper('Pending', String.valueOf(pendingCases), 'standard:clock', 'icon-box icon-box-yellow'));
             stats.add(new StatWrapper('Resolved', String.valueOf(resolvedCases), 'standard:task2', 'icon-box icon-box-green'));
+            stats.add(new StatWrapper('Close', String.valueOf(closedCases), 'standard:close', 'icon-box icon-box-red'));
+            stats.add(new StatWrapper('Open RMA', String.valueOf(openRmaCount), 'standard:task2', 'icon-box icon-box-purple'));
             
         } catch (Exception e) {
             System.debug('Error: ' + e.getMessage());
-            // Fallback stats (0 values if there is no data/error)
             stats.add(new StatWrapper('Total Cases', '0', 'standard:case', 'icon-box icon-box-grey'));
+            stats.add(new StatWrapper('New', '0', 'standard:announcement', 'icon-box icon-box-blue'));
             stats.add(new StatWrapper('Open', '0', 'standard:announcement', 'icon-box icon-box-blue'));
-            stats.add(new StatWrapper('In Progress', '0', 'standard:clock', 'icon-box icon-box-yellow'));
+            stats.add(new StatWrapper('Pending', '0', 'standard:clock', 'icon-box icon-box-yellow'));
             stats.add(new StatWrapper('Resolved', '0', 'standard:task2', 'icon-box icon-box-green'));
+            stats.add(new StatWrapper('Close', '0', 'standard:close', 'icon-box icon-box-red'));
+            stats.add(new StatWrapper('Open RMA', '0', 'standard:task2', 'icon-box icon-box-purple'));
         }
         return stats;
     }
@@ -437,14 +499,14 @@ public without sharing class PartnerPortalCaseController {
                 }
             }
             
-            String resolvedPriority = '2';
+            String resolvedPriority = '6';
             if (String.isNotBlank(priority)) {
-                if (priority.equalsIgnoreCase('High') || priority == '3') {
+                if (priority.equalsIgnoreCase('High') || priority == '10') {
+                    resolvedPriority = '10';
+                } else if (priority.equalsIgnoreCase('Medium') || priority == '6') {
+                    resolvedPriority = '6';
+                } else if (priority.equalsIgnoreCase('Low') || priority == '3') {
                     resolvedPriority = '3';
-                } else if (priority.equalsIgnoreCase('Medium') || priority == '2') {
-                    resolvedPriority = '2';
-                } else if (priority.equalsIgnoreCase('Low') || priority == '1') {
-                    resolvedPriority = '1';
                 } else {
                     resolvedPriority = priority;
                 }
@@ -458,24 +520,37 @@ public without sharing class PartnerPortalCaseController {
                 // Ignore
             }
 
+            Group defaultQueue = null;
+            try {
+                defaultQueue = [SELECT Id FROM Group WHERE DeveloperName = 'DefaultGroup_560362' AND Type = 'Queue' LIMIT 1];
+            } catch (Exception e) {
+                System.debug('DefaultGroup_560362 not found: ' + e.getMessage());
+            }
+
             Case newCase = new Case(
                 Subject = title,
                 Type = resolvedType,
                 Priority = resolvedPriority,
-                Description = description,
+                description__c = description,
                 Origin = 'Web'
             );
+
+            if (defaultQueue != null) {
+                newCase.OwnerId = defaultQueue.Id;
+            }
             
             if (myContactId != null) {
                 newCase.ContactId = myContactId;
             }
             
             if (String.isNotBlank(customerId) && !customerId.startsWith('MOCK_')) {
+                newCase.End_User__c = customerId;
                 newCase.AccountId = customerId;
             } else {
                 Id myAccountId = getLoggedInUserAccountId();
                 if (myAccountId != null) {
                     newCase.AccountId = myAccountId;
+                    newCase.End_User__c = myAccountId;
                 }
             }
             
@@ -484,6 +559,10 @@ public without sharing class PartnerPortalCaseController {
                 if (!assets.isEmpty()) {
                     newCase.AssetId = assets[0].Id;
                 }
+            }
+
+            if (String.isNotBlank(serverId)) {
+                newCase.Server__c = serverId;
             }
             
             insert newCase;
@@ -500,7 +579,7 @@ public without sharing class PartnerPortalCaseController {
                 List<Case> cases = [
                     SELECT Id, CaseNumber, Status, Account.Name, Priority, Type, Reason, Origin, 
                            Contact.Name, Contact.Phone, Contact.Email, SuppliedEmail, SuppliedName, 
-                           SuppliedCompany, SuppliedPhone, CreatedDate, ClosedDate, Subject, Description,
+                           SuppliedCompany, SuppliedPhone, CreatedDate, ClosedDate, Subject, Description, description__c,
                            LastModifiedBy.Name, LastModifiedDate,
                            AssetId, Asset.Name, Asset.SerialNumber, Asset.Status
                     FROM Case
@@ -522,8 +601,18 @@ public without sharing class PartnerPortalCaseController {
         List<FeedItemWrapper> feeds = new List<FeedItemWrapper>();
         try {
             if (String.isNotBlank(caseId) && !caseId.startsWith('MOCK_')) {
+                Case cRecord;
+                List<Case> caseList = [SELECT Id, Subject, Priority, Status, CaseNumber FROM Case WHERE Id = :caseId LIMIT 1];
+                if (!caseList.isEmpty()) {
+                    cRecord = caseList[0];
+                }
+
+                // Collect User IDs to fetch their Contact names in a bulkified query later
+                Set<Id> userIds = new Set<Id>();
+
+                // 1. Fetch FeedItems
                 List<FeedItem> items = [
-                    SELECT Id, CreatedBy.Name, CreatedDate, Body, LikeCount
+                    SELECT Id, CreatedById, CreatedDate, Body, Title, Type, LikeCount
                     FROM FeedItem
                     WHERE ParentId = :caseId
                     ORDER BY CreatedDate DESC
@@ -533,40 +622,231 @@ public without sharing class PartnerPortalCaseController {
                 Set<Id> itemIds = new Set<Id>();
                 for (FeedItem fi : items) {
                     itemIds.add(fi.Id);
+                    userIds.add(fi.CreatedById);
                 }
                 
                 Map<Id, List<FeedCommentWrapper>> commentMap = new Map<Id, List<FeedCommentWrapper>>();
+                List<FeedComment> comments = new List<FeedComment>();
                 if (!itemIds.isEmpty()) {
-                    List<FeedComment> comments = [
-                        SELECT Id, FeedItemId, CreatedBy.Name, CreatedDate, CommentBody
+                    comments = [
+                        SELECT Id, FeedItemId, CreatedById, CreatedDate, CommentBody
                         FROM FeedComment
                         WHERE FeedItemId IN :itemIds
                         ORDER BY CreatedDate ASC
                     ];
                     for (FeedComment fc : comments) {
+                        userIds.add(fc.CreatedById);
+                    }
+                }
+
+                // 2. Fetch CaseHistory
+                List<CaseHistory> historyItems = [
+                    SELECT Id, CreatedById, CreatedDate, Field, OldValue, NewValue
+                    FROM CaseHistory
+                    WHERE CaseId = :caseId
+                    ORDER BY CreatedDate DESC
+                    LIMIT 50
+                ];
+                for (CaseHistory ch : historyItems) {
+                    userIds.add(ch.CreatedById);
+                }
+
+                // 3. Fetch CaseComments
+                List<CaseComment> caseComments = [
+                    SELECT Id, CommentBody, CreatedById, CreatedDate
+                    FROM CaseComment
+                    WHERE ParentId = :caseId
+                    ORDER BY CreatedDate DESC
+                    LIMIT 50
+                ];
+                for (CaseComment cc : caseComments) {
+                    userIds.add(cc.CreatedById);
+                }
+
+                // Bulk query Users and their Contact Names
+                Map<Id, User> usersMap = new Map<Id, User>();
+                if (!userIds.isEmpty()) {
+                    usersMap = new Map<Id, User>([
+                        SELECT Id, Name, Contact.Name 
+                        FROM User 
+                        WHERE Id IN :userIds
+                    ]);
+                }
+
+                // Map FeedComments to their respective wrapper
+                if (!comments.isEmpty()) {
+                    for (FeedComment fc : comments) {
                         if (!commentMap.containsKey(fc.FeedItemId)) {
                             commentMap.put(fc.FeedItemId, new List<FeedCommentWrapper>());
                         }
+                        User usr = usersMap.get(fc.CreatedById);
+                        String fcAuthorName = (usr != null && usr.Contact != null && String.isNotBlank(usr.Contact.Name)) ? usr.Contact.Name : (usr != null ? usr.Name : 'System');
                         commentMap.get(fc.FeedItemId).add(new FeedCommentWrapper(
                             fc.Id,
-                            fc.CreatedBy.Name,
-                            fc.CreatedDate.format('M/d/yyyy, h:mm a'),
+                            fcAuthorName,
+                            fc.CreatedDate.formatGmt('yyyy-MM-dd\'T\'HH:mm:ss.SSS\'Z\''),
                             fc.CommentBody
                         ));
                     }
                 }
-                
+
                 for (FeedItem fi : items) {
                     FeedItemWrapper w = new FeedItemWrapper();
                     w.id = fi.Id;
-                    w.author = fi.CreatedBy.Name;
+                    User usr = usersMap.get(fi.CreatedById);
+                    w.author = (usr != null && usr.Contact != null && String.isNotBlank(usr.Contact.Name)) ? usr.Contact.Name : (usr != null ? usr.Name : 'System');
                     w.createdDate = fi.CreatedDate.format('M/d/yyyy, h:mm a');
-                    w.text = fi.Body != null ? fi.Body.replaceAll('<[^>]*>', '') : ''; 
+                    w.sortDate = fi.CreatedDate.formatGmt('yyyy-MM-dd\'T\'HH:mm:ss.SSS\'Z\'');
+                    String feedText = '';
+                    if (fi.Type == 'CreateRecordEvent' && cRecord != null) {
+                        String priorityVal = cRecord.Priority;
+                        if (priorityVal == '10') {
+                            priorityVal = 'High';
+                        } else if (priorityVal == '6') {
+                            priorityVal = 'Medium';
+                        } else if (priorityVal == '3') {
+                            priorityVal = 'Low';
+                        }
+                        feedText = 'Subject: ' + (cRecord.Subject != null ? cRecord.Subject : '') + '\n' +
+                                   'Priority: ' + (priorityVal != null ? priorityVal : '') + '\n' +
+                                   'Status: ' + (cRecord.Status != null ? cRecord.Status : '') + '\n' +
+                                   'Case Number: ' + (cRecord.CaseNumber != null ? cRecord.CaseNumber : '');
+                    } else {
+                        if (fi.Title != null && fi.Title.trim().length() > 0) {
+                            feedText += fi.Title;
+                        }
+                        if (fi.Body != null && fi.Body.trim().length() > 0) {
+                            if (feedText != '') {
+                                    feedText += '\n\n';
+                            }
+                            feedText += fi.Body.replaceAll('<[^>]*>', '');
+                        }
+                    }
+                    w.text = feedText;
+                    w.description = feedText;
                     w.likesCount = fi.LikeCount != null ? fi.LikeCount : 0;
                     w.isLiked = false;
+                    w.type = 'Post';
                     if (commentMap.containsKey(fi.Id)) {
                         w.comments = commentMap.get(fi.Id);
                     }
+                    feeds.add(w);
+                }
+
+                for (CaseHistory ch : historyItems) {
+                    FeedItemWrapper w = new FeedItemWrapper();
+                    w.id = ch.Id;
+                    User usr = usersMap.get(ch.CreatedById);
+                    w.author = (usr != null && usr.Contact != null && String.isNotBlank(usr.Contact.Name)) ? usr.Contact.Name : (usr != null ? usr.Name : 'System');
+                    w.createdDate = ch.CreatedDate.format('M/d/yyyy, h:mm a');
+                    w.sortDate = ch.CreatedDate.formatGmt('yyyy-MM-dd\'T\'HH:mm:ss.SSS\'Z\'');
+                    String historyText = '';
+                    if (ch.Field != null) {
+                        String fieldName = ch.Field;
+                        if (fieldName.equalsIgnoreCase('created')) {
+                            historyText = 'Case created.';
+                        } else {
+                            String oldVal = (ch.OldValue != null) ? String.valueOf(ch.OldValue) : null;
+                            String newVal = (ch.NewValue != null) ? String.valueOf(ch.NewValue) : null;
+                            
+                            // Map Priority values
+                            if (fieldName.equalsIgnoreCase('priority')) {
+                                if (oldVal == '10') oldVal = 'High';
+                                else if (oldVal == '6') oldVal = 'Medium';
+                                else if (oldVal == '3') oldVal = 'Low';
+                                
+                                if (newVal == '10') newVal = 'High';
+                                else if (newVal == '6') newVal = 'Medium';
+                                else if (newVal == '3') newVal = 'Low';
+                            }
+                            
+                            String fieldLabel = fieldName;
+                            if (fieldLabel.equalsIgnoreCase('priority')) {
+                                fieldLabel = 'Priority';
+                            } else if (fieldLabel.equalsIgnoreCase('status')) {
+                                fieldLabel = 'Status';
+                            } else if (fieldLabel.equalsIgnoreCase('owner')) {
+                                fieldLabel = 'Owner';
+                            } else if (fieldLabel.equalsIgnoreCase('subject')) {
+                                fieldLabel = 'Subject';
+                            } else if (fieldLabel.equalsIgnoreCase('description')) {
+                                fieldLabel = 'Description';
+                            } else if (fieldLabel.length() > 0) {
+                                fieldLabel = fieldLabel.substring(0, 1).toUpperCase() + fieldLabel.substring(1);
+                            }
+                            
+                            if (oldVal != null && newVal != null) {
+                                historyText = fieldLabel + ' changed to ' + newVal + ' from ' + oldVal + '.';
+                            } else if (newVal != null) {
+                                historyText = fieldLabel + ' set to ' + newVal + '.';
+                            } else if (oldVal != null) {
+                                historyText = fieldLabel + ' was ' + oldVal + '.';
+                            }
+                        }
+                    }
+                    w.text = historyText;
+                    w.description = historyText;
+                    w.likesCount = 0;
+                    w.isLiked = false;
+                    w.type = 'History';
+                    feeds.add(w);
+                }
+
+                // 3. Fetch EmailMessages
+                List<EmailMessage> emails = [
+                    SELECT Id, Subject, TextBody, HtmlBody, FromName, FromAddress, ToAddress, CreatedDate
+                    FROM EmailMessage
+                    WHERE ParentId = :caseId
+                    ORDER BY CreatedDate DESC
+                    LIMIT 50
+                ];
+                for (EmailMessage em : emails) {
+                    FeedItemWrapper w = new FeedItemWrapper();
+                    w.id = em.Id;
+                    w.author = String.isNotBlank(em.FromName) ? em.FromName : em.FromAddress;
+                    w.createdDate = em.CreatedDate.format('M/d/yyyy, h:mm a');
+                    w.sortDate = em.CreatedDate.formatGmt('yyyy-MM-dd\'T\'HH:mm:ss.SSS\'Z\'');
+                    
+                    String subject = em.Subject != null ? em.Subject : '';
+                    subject = subject.replaceAll('(?i)\\[\\s*thread::[a-zA-Z0-9]+::\\s*\\]', '');
+                    subject = subject.replaceAll('(?i)thread::[a-zA-Z0-9]+::', '');
+                    subject = subject.trim();
+                    
+                    String body = '';
+                    if (String.isNotBlank(em.TextBody)) {
+                        body = em.TextBody;
+                    } else if (String.isNotBlank(em.HtmlBody)) {
+                        body = em.HtmlBody.replaceAll('<[^>]*>', '');
+                    }
+                    body = body.replaceAll('(?i)\\[\\s*thread::[a-zA-Z0-9]+::\\s*\\]', '');
+                    body = body.replaceAll('(?i)thread::[a-zA-Z0-9]+::', '');
+                    body = body.trim();
+                    
+                    String emailText = 'Subject: ' + subject;
+                    if (String.isNotBlank(body)) {
+                        emailText += '\n\n' + body;
+                    }
+                    w.text = emailText;
+                    w.description = emailText;
+                    w.likesCount = 0;
+                    w.isLiked = false;
+                    w.type = 'Email';
+                    w.toAddress = String.isNotBlank(em.ToAddress) ? em.ToAddress : '';
+                    feeds.add(w);
+                }
+
+                for (CaseComment cc : caseComments) {
+                    FeedItemWrapper w = new FeedItemWrapper();
+                    w.id = cc.Id;
+                    User usr = usersMap.get(cc.CreatedById);
+                    w.author = (usr != null && usr.Contact != null && String.isNotBlank(usr.Contact.Name)) ? usr.Contact.Name : (usr != null ? usr.Name : 'System');
+                    w.createdDate = cc.CreatedDate.format('M/d/yyyy, h:mm a');
+                    w.sortDate = cc.CreatedDate.formatGmt('yyyy-MM-dd\'T\'HH:mm:ss.SSS\'Z\'');
+                    w.text = cc.CommentBody;
+                    w.description = cc.CommentBody;
+                    w.likesCount = 0;
+                    w.isLiked = false;
+                    w.type = 'Comment';
                     feeds.add(w);
                 }
             }
@@ -590,9 +870,12 @@ public without sharing class PartnerPortalCaseController {
                 w.id = fi.Id;
                 w.author = UserInfo.getName();
                 w.createdDate = DateTime.now().format('M/d/yyyy, h:mm a');
+                w.sortDate = DateTime.now().formatGmt('yyyy-MM-dd\'T\'HH:mm:ss.SSS\'Z\'');
                 w.text = text;
+                w.description = text;
                 w.likesCount = 0;
                 w.isLiked = false;
+                w.type = 'Post';
                 return w;
             }
         } catch (Exception e) {
@@ -603,9 +886,12 @@ public without sharing class PartnerPortalCaseController {
         w.id = 'MOCK_FEED_' + DateTime.now().getTime();
         w.author = 'You (Portal Partner)';
         w.createdDate = DateTime.now().format('M/d/yyyy, h:mm a');
+        w.sortDate = DateTime.now().formatGmt('yyyy-MM-dd\'T\'HH:mm:ss.SSS\'Z\'');
         w.text = text;
+        w.description = text;
         w.likesCount = 0;
         w.isLiked = false;
+        w.type = 'Post';
         return w;
     }
 
@@ -622,7 +908,7 @@ public without sharing class PartnerPortalCaseController {
                 return new FeedCommentWrapper(
                     fc.Id,
                     UserInfo.getName(),
-                    DateTime.now().format('M/d/yyyy, h:mm a'),
+                    DateTime.now().formatGmt('yyyy-MM-dd\'T\'HH:mm:ss.SSS\'Z\''),
                     text
                 );
             }
@@ -633,7 +919,7 @@ public without sharing class PartnerPortalCaseController {
         return new FeedCommentWrapper(
             'MOCK_COMMENT_' + DateTime.now().getTime(),
             'You (Portal Partner)',
-            DateTime.now().format('M/d/yyyy, h:mm a'),
+            DateTime.now().formatGmt('yyyy-MM-dd\'T\'HH:mm:ss.SSS\'Z\''),
             text
         );
     }
@@ -642,7 +928,7 @@ public without sharing class PartnerPortalCaseController {
     public static void closePortalCase(String caseId, String reason, String comment) {
         try {
             if (String.isNotBlank(caseId) && !caseId.startsWith('MOCK_')) {
-                Case c = [SELECT Id, ContactId, Cause_Code__c, Defect_Code__c, Reason FROM Case WHERE Id = :caseId LIMIT 1];
+                Case c = [SELECT Id, ContactId, Cause_Code__c, Defect_Code__c, Reason, AccountId, CreatedById FROM Case WHERE Id = :caseId LIMIT 1];
                 c.Status = 'Closed';
                 
                 if (String.isNotBlank(reason)) {
@@ -654,9 +940,14 @@ public without sharing class PartnerPortalCaseController {
                 }
                 
                 if (c.ContactId == null) {
-                    User u = [SELECT ContactId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
-                    if (u.ContactId != null) {
-                        c.ContactId = u.ContactId;
+                    User creator = [SELECT ContactId FROM User WHERE Id = :c.CreatedById LIMIT 1];
+                    if (creator.ContactId != null) {
+                        c.ContactId = creator.ContactId;
+                    } else {
+                        User currentUser = [SELECT ContactId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+                        if (currentUser.ContactId != null) {
+                            c.ContactId = currentUser.ContactId;
+                        }
                     }
                 }
                 
@@ -693,6 +984,7 @@ public without sharing class PartnerPortalCaseController {
         @AuraEnabled public Decimal overall {get;set;}
         @AuraEnabled public String comments {get;set;}
         @AuraEnabled public Boolean exists {get;set;}
+        @AuraEnabled public String agentName {get;set;}
     }
 
     @AuraEnabled
@@ -734,6 +1026,15 @@ public without sharing class PartnerPortalCaseController {
         wrapper.exists = false;
         try {
             if (String.isNotBlank(caseNumber) && !caseNumber.startsWith('MOCK_')) {
+                List<Case> cases = [SELECT Owner.Name, Owner.Type, LastModifiedBy.Name FROM Case WHERE CaseNumber = :caseNumber LIMIT 1];
+                if (!cases.isEmpty()) {
+                    if (cases[0].Owner.Type == 'User') {
+                        wrapper.agentName = cases[0].Owner.Name;
+                    } else {
+                        wrapper.agentName = cases[0].LastModifiedBy.Name;
+                    }
+                }
+
                 List<Case_Feedback__c> feedbacks = [
                     SELECT Technical_Rating__c, Communication_Rating__c, Speed_Rating__c, Overall_Rating__c, Comments__c
                     FROM Case_Feedback__c
@@ -819,13 +1120,13 @@ public without sharing class PartnerPortalCaseController {
                 resolvedType = category;
             }
             
-            String resolvedPriority = 'Medium';
+            String resolvedPriority = '6';
             if (priority == 'High') {
-                resolvedPriority = '3';
+                resolvedPriority = '10';
             } else if (priority == 'Medium') {
-                resolvedPriority = '2';
+                resolvedPriority = '6';
             } else if (priority == 'Low') {
-                resolvedPriority = '1';
+                resolvedPriority = '3';
             } else if (priority == 'Critical') {
                 resolvedPriority = 'Critical';
             } else {

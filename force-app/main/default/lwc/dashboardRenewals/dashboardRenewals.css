@@ -1,3 +1,49 @@
+/* ─── Inline Notification Banner ──────────────────────────────── */
+.inline-notification {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 13px;
+    font-weight: 500;
+    animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.inline-notification_success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+}
+.inline-notification_success .notification-icon {
+    --slds-c-icon-color-foreground: #16a34a;
+}
+.inline-notification_error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+.inline-notification_error .notification-icon {
+    --slds-c-icon-color-foreground: #dc2626;
+}
+.notification-message { flex: 1; }
+.notification-close {
+    background: transparent;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.6;
+    margin-left: 0.75rem;
+    padding: 0;
+    line-height: 1;
+}
+.notification-close:hover { opacity: 1; }
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
 .renewal-card {
     background: #F9FAFB;
     padding: 1.25rem;
@@ -7,14 +53,15 @@
     transition: background-color 0.2s ease;
 }
 
+
 .renewal-card:hover {
     background-color: #F3F4F6;
 }
 
 .footer-icon {
     color: #6b7280;
-    width: 14px;
-    height: 14px;
+    width: 26.67px;
+    height: 26.67px;
     vertical-align: middle;
 }
 
@@ -75,6 +122,8 @@
     height: 100%;
 }
 
+
+
 /* ─── Premium Modal Backdrop ──────────────────────────────────── */
 .modal-backdrop {
     position: fixed !important;
@@ -88,6 +137,8 @@
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+    padding: 2rem 1rem !important;
+    box-sizing: border-box !important;
     animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -96,6 +147,8 @@
     border-radius: 16px !important;
     width: 90% !important;
     max-width: 600px !important;
+    max-height: calc(100vh - 4rem) !important;
+    overflow-y: auto !important;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
     position: relative !important;
     border: 1px solid #e2e8f0 !important;
@@ -184,34 +237,51 @@
 }
 
 .btn-secondary {
-    background: #ffffff !important;
-    border: 1px solid #cbd5e1 !important;
-    color: #334155 !important;
-    padding: 0.5rem 1.25rem !important;
-    border-radius: 8px !important;
-    font-weight: 600 !important;
-    cursor: pointer !important;
-    transition: all 0.2s !important;
+width: 82;
+height: 36;
+border-radius: 6px;
+gap: 8px;
+opacity: 1;
+border-width: 1px;
+padding-top: 8px;
+padding-right: 16px;
+padding-bottom: 8px;
+padding-left: 16px;
+background: #FFFFFF;
+border: 1px solid #E5E7EB;
+font-weight: 500;
+font-size: 14px;
+line-height: 19.6px;
+letter-spacing: 0px;
+text-align: center;
+color: #111827;
 }
 
 .btn-secondary:hover {
-    background: #f8fafc !important;
-    border-color: #94a3b8 !important;
+    background: #F6F6F6 !important;
 }
 
-.btn-primary-orange {
-    background: #000000 !important;
-    color: #ffffff !important;
-    border: none !important;
-    padding: 0.5rem 1.5rem !important;
-    border-radius: 8px !important;
-    font-weight: 600 !important;
-    cursor: pointer !important;
-    transition: all 0.2s !important;
+.btn-primary-black {
+      height: 36px;
+    background: rgba(0,0,0,1);
+    border-radius: 6px;
+     gap: 12px;             
+    border: none;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s ease;
+    padding-right: 16px;
+    padding-left: 16px;
+     color: rgba(255,255,255,1);
+    font-family: 'Euclid Circular A', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
 }
 
-.btn-primary-orange:hover {
-    background: #1a1a1a !important;
+.btn-primary-black:hover {
+    background: #5C5C5C;
 }
 
 .days-badge {
@@ -253,4 +323,8 @@
 .empty-state-subtitle {
     font-size: 0.85rem;
     color: #64748b;
+}
+
+.clock-icon-wrapper {
+    margin-right: 5.67px;
 }

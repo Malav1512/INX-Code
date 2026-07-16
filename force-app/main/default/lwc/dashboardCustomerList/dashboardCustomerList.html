@@ -7,16 +7,16 @@
                     <p class="section-subtitle">Quick access to customer accounts</p>
                 </div>
                 <div class="slds-col">
-                    <lightning-button-icon class="btn-chevron" icon-name="utility:chevronright" variant="border-filled"
+                    <lightning-button-icon class="btn-chevron" icon-name="utility:chevronright" variant="container"
                         alternative-text="View All" onclick={handleViewAllCustomers}></lightning-button-icon>
                 </div>
             </div>
 
             <template if:true={hasCustomers}>
-                <div class="slds-grid slds-wrap slds-gutters_small">
-                    <template for:each={customers} for:item="cust">
+                <div class="slds-grid slds-wrap customer-grid customer-card-padding">
+                    <template for:each={displayedCustomers} for:item="cust">
                         <div key={cust.id}
-                            class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_medium">
+                            class="slds-col customer-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
                             <c-dashboard-customer-card customer={cust}></c-dashboard-customer-card>
                         </div>
                     </template>
@@ -25,7 +25,6 @@
             <template if:false={hasCustomers}>
                 <div class="slds-align_absolute-center slds-p-around_large empty-state-container">
                     <div class="slds-text-align_center">
-                        <lightning-icon icon-name="utility:people" size="large" class="slds-m-bottom_small empty-icon"></lightning-icon>
                         <p class="empty-state-title">No customers yet</p>
                         <p class="empty-state-subtitle">Customer accounts will appear here once added</p>
                     </div>

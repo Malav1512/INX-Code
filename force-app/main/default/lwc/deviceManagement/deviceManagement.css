@@ -7,7 +7,8 @@
 }
 
 .content-center-1440 {
-    max-width: 1440px;
+    /* max-width: 1440px; */
+    max-width: 1585px;
     margin: 0 auto;
 }
 
@@ -33,6 +34,18 @@ line-height: 16px; /* 133.333% */
 /* Stats Row & Cards */
 .stats-row {
     margin-bottom: 24px !important;
+    gap: 16px;
+}
+
+.stats-row .slds-col {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+@media (min-width: 48rem) {
+    .stats-row .slds-col {
+        width: calc(33.333% - 10.667px);
+    }
 }
 
 .stat-card {

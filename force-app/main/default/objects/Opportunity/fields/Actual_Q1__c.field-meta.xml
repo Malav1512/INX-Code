@@ -14,6 +14,7 @@ ISPICKVAL(StageName, &quot;Shipped&quot;)),Amount,0)</formula>
     <required>false</required>
     <scale>0</scale>
     <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
     <type>Number</type>
     <unique>false</unique>
 </CustomField>

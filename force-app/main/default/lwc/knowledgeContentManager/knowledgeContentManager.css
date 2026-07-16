@@ -301,3 +301,23 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+/* Horizontal alignment for toggles */
+.toggle-horizontal-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    min-height: 48px;
+    margin-top: 4px;
+}
+
+.toggle-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155;
+    margin-right: 12px;
+}

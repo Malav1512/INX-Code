@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Quote_Notes_Decision</name>
+        <label>Quote Notes Decision</label>
+        <locationX>182</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Update_notes_with_value</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>check_For_Notes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Notes__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Update_notes_field</targetReference>
+            </connector>
+            <label>check For Notes</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>Insert Payment Terms and Incoterms {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Insert Payment Terms and Incoterms</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_notes_field</name>
+        <label>Update notes field</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Notes__c</field>
+            <value>
+                <elementReference>Notes</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_notes_with_value</name>
+        <label>Update notes with value</label>
+        <locationX>314</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Notes__c</field>
+            <value>
+                <elementReference>$Record.Notes__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Payment_Terms_and_Incoterms</name>
+        <label>Update Payment Terms and Incoterms</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <connector>
+            <targetReference>Quote_Notes_Decision</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>IncoTerms__c</field>
+            <value>
+                <elementReference>$Record.QuoteAccount.Incoterms__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Payment_Terms__c</field>
+            <value>
+                <elementReference>$Record.QuoteAccount.Payment_Terms__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Payment_Terms_and_Incoterms</targetReference>
+        </connector>
+        <object>Quote</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>Notes</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;span style=&quot;color: rgb(160, 153, 153);&quot;&gt;- Payment terms: 100% advance with PO or as agreed by our Commercial &amp;amp; Finance Department.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(160, 153, 153);&quot;&gt;- Prices quoted are Incoterm: Ex-works Canada or selected port as determined by INVIXIUM, and are exclusive of all taxes, import/customs duty, brokerage fee and any other fees or charges.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(160, 153, 153);&quot;&gt;&amp;nbsp;&amp;nbsp;Where required by applicable law, these will be charged at prevailing rates at the time of invoicing and must also be paid.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(160, 153, 153);&quot;&gt;- This quotation is subject to the terms and conditions of sale available on request.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(160, 153, 153);&quot;&gt;- If tax exempt, please provide exemption number &amp;amp; certificate of exemption.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(160, 153, 153);&quot;&gt;- If your organization does not issue Purchase Orders, please sign below as acceptance of this quotation, and return to confirm order.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(160, 153, 153);&quot;&gt;- Handling Fee: If there is a requirement for certification of documents, a US$500 charge will apply for each instance.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(160, 153, 153);&quot;&gt;- For support and updates on IXM WEB software from 2nd year ASC must be purchased; ASC is not hardware extended warranty it is the phone and online support for IXM WEB software.&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+</Flow>

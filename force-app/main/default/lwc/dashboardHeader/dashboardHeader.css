@@ -5,61 +5,60 @@
     display: flex;
     align-items: center;
     width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .header-container > .header-inner {
-    max-width: 1490px;
+    /* max-width: 1490px; */
+     max-width: 1630px;
     margin: 0 auto;
     width: 100%;
     height: 100%;
 }
 
+/* Logo wrapper — height matches the header exactly so it never shifts. */
 .logo-container {
     width: 87px;
     min-width: 87px;
-    height: 144px;
+    height: 56px;
     position: relative;
     overflow: visible;
     z-index: 10;
-    transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* (No height change needed on scroll, container stays static) */
 .logo-container.logo-sticky {
-    height: 56px;
 }
 
-.logo-primary,
+/* Primary (tall hanging) logo */
+.logo-primary {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 87px;
+    height: 146px;
+    object-fit: contain;
+    opacity: 1;
+    z-index: 2;
+}
+
+/* Secondary (small sticky) logo */
 .logo-secondary {
     position: absolute;
     left: 0;
+    top: 0;
     width: 87px;
+    height: 56px;
     object-fit: contain;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.logo-primary {
-    height: 233px;
-    top: 0;
     opacity: 1;
-    transform: translateY(0);
+    z-index: 1;
 }
 
-.logo-primary.hidden {
-    height: 56px;
-    opacity: 0;
-    transform: translateY(-60px);
-}
-
-.logo-secondary {
-    height: 56px;
-    top: 0;
-    opacity: 0;
-    transform: translateY(60px);
-}
-
-.logo-secondary.visible {
-    opacity: 1;
-    transform: translateY(0);
+/* On scroll: hide primary instantly */
+.logo-container.logo-sticky .logo-primary {
+    display: none;
 }
 
 
@@ -151,6 +150,7 @@
 
 .nav-item.active a {
     color: #000000;
+    font-weight: 600;
 }
 
 .nav-item::after {
@@ -204,22 +204,32 @@
 }
 .icon-trigger:hover { background: #f3f4f6; }
 
+.custom-bell-svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
 .notification-badge {
     position: absolute;
-    top: 4px;
-    right: 4px;
+    top: -2px;
+    right: -2px;
     background: #DC2626;
     color: #fff;
-    font-size: 10px;
-    font-weight: 500;
-    min-width: 16px;
-    height: 16px;
+    font-size: 8px;
+    font-weight: 600;
+    min-width: 15px;
+    height: 15px;
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 4px;
-    border: 2px solid #fff;
+    padding: 0 3px;
+    border: 1.5px solid #fff;
+    z-index: 2;
+    line-height: 1;
 }
 
 
@@ -629,8 +639,9 @@
     font-size: 14px;
 }
 
-/* ─── Profile Dropdown Overlay & Card (Matching Image 1) ───────────────── */
-.profile-dropdown-overlay {
+/* ─── Profile & Notification Dropdown Overlay & Card (Matching Image 1) ─── */
+.profile-dropdown-overlay,
+.notification-dropdown-overlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -1013,22 +1024,82 @@
     justify-content: center;
 }
 
-.profile-photo-upload-btn {
-    background: #ffffff;
-    border: 1px solid #D1D5DB;
-    color: #374151;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 6px;
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    font-family: Montserrat, sans-serif;
+    width: auto;
+    height: 36px;
+    border-radius: 6px;
+    gap: 8px;
+    opacity: 1;
+    border-width: 1px;
+    padding-top: 8px;
+    padding-right: 16px;
+    padding-bottom: 8px;
+    padding-left: 16px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 19.6px;
+    letter-spacing: 0px;
+    text-align: center;
+    color: #111827;
+}
+
+.profile-menu-actions .btn-secondary {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.btn-secondary.signout-action-capsule {
+    font-family: 'Euclid Circular A', Montserrat, sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 19.6px;
+    letter-spacing: 0px;
+    text-align: center;
+    color: #D4183D;
+    border-color: #FEE2E2;
+}
+
+.btn-secondary.signout-action-capsule:hover {
+    background: #FEF2F2 !important;
+    border-color: #FCA5A5;
+}
+
+.action-icon-img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+}
+
+.btn-secondary:hover {
+    background: #F6F6F6 !important;
+}
+
+
+.btn-primary-orange {
+    background: #fd6533;
+    color: #ffffff;
+    padding: 0 16px;
+    height: 36px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
     transition: all 0.2s;
 }
 
-.profile-photo-upload-btn:hover:not([disabled]) {
-    background: #F9FAFB;
-    border-color: #9CA3AF;
+.btn-primary-orange:hover {
+    background: #e04f20 !important;
+    box-shadow: 0 4px 12px -1px rgba(253, 101, 51, 0.3) !important;
 }
 
 .uploading-text {

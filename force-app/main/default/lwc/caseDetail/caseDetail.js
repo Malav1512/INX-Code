@@ -1,5 +1,5 @@
 import { LightningElement, api, track, wire } from 'lwc';
-import { NavigationMixin } from 'lightning/navigation';
+import { NavigationMixin, CurrentPageReference } from 'lightning/navigation';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { refreshApex } from '@salesforce/apex';
 import getCaseDetails from '@salesforce/apex/PartnerPortalCaseController.getCaseDetails';
@@ -20,7 +20,7 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
     @track feeds = [];
     @track filteredFeeds = [];
     @track activeTab = 'details';
-    @track feedActiveTab = 'post';
+    @track feedTab = 'interactions';
     @track feedSearchKey = '';
     @track newPostText = '';
     @track isLoading = true;
@@ -43,20 +43,32 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
 
     wiredCaseResult;
 
+    @wire(CurrentPageReference)
+    getStateParameters(pageRef) {
+        if (pageRef && pageRef.state) {
+            const urlId = pageRef.state.c__caseId || pageRef.state.recordId || pageRef.state.id;
+            if (urlId && urlId !== this.caseId) {
+                this.caseId = urlId;
+                if (!this.isPrintMode) {
+                    this.loadFeeds();
+                }
+            }
+        }
+    }
+
     // Category and Priority options for edit form
     categoryOptions = [
         { label: 'Technical Issue', value: 'Technical Issue' },
         { label: 'License Related', value: 'License Related' },
         { label: 'Billing', value: 'Billing' },
         { label: 'Feature Request', value: 'Feature Request' },
-        { label: 'General', value: 'General' }
+        { label: 'General Inquiry', value: 'General' }
     ];
 
     priorityOptions = [
         { label: 'Low', value: 'Low' },
         { label: 'Medium', value: 'Medium' },
-        { label: 'High', value: 'High' },
-        { label: 'Critical', value: 'Critical' }
+        { label: 'High', value: 'High' }
     ];
 
     @wire(getEndUserDashboardData)
@@ -106,12 +118,72 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
         this.isLoading = true;
         getCaseFeeds({ caseId: this.caseId })
             .then(data => {
-                this.feeds = data.map(item => ({
-                    ...item,
-                    commentInput: '',
-                    likeClass: item.isLiked ? 'like-icon active' : 'like-icon',
-                    authorInitial: item.author ? item.author.charAt(0).toUpperCase() : 'U'
-                }));
+                const sortedData = [...data].sort((a, b) => new Date(b.sortDate || b.createdDate) - new Date(a.sortDate || a.createdDate));
+                this.feeds = sortedData.map((item, index) => {
+                    const isEmail = item.type === 'Email';
+                    
+                    // Recipient parsing
+                    let friendlyRecipients = '';
+                    if (item.toAddress) {
+                        friendlyRecipients = item.toAddress.split(',')
+                            .map(email => {
+                                const trimmed = email.trim();
+                                const atIndex = trimmed.indexOf('@');
+                                return atIndex !== -1 ? trimmed.substring(0, atIndex) : trimmed;
+                            })
+                            .join(', ');
+                    }
+
+                    // Snippet generation
+                    const fullText = item.description || item.text || '';
+                    let snippet = fullText.replace(/\s+/g, ' ');
+                    if (snippet.length > 120) {
+                        snippet = snippet.substring(0, 120) + '...';
+                    }
+
+                    // Email thread folding
+                    let primaryBody = fullText;
+                    let secondaryBody = '';
+                    let hasThread = false;
+                    const threadHeaders = [
+                        /On\s+[A-Za-z]{3},\s+[A-Za-z]{3}\s+\d+,\s+\d{4}/i,
+                        /-----Original Message-----/i,
+                        /________________________________/
+                    ];
+                    let splitIndex = -1;
+                    for (const regex of threadHeaders) {
+                        const match = fullText.match(regex);
+                        if (match) {
+                            splitIndex = match.index;
+                            break;
+                        }
+                    }
+                    if (splitIndex !== -1) {
+                        primaryBody = fullText.substring(0, splitIndex).trim();
+                        secondaryBody = fullText.substring(splitIndex).trim();
+                        hasThread = true;
+                    }
+
+                    // First 3 items are expanded by default, the rest are collapsed
+                    const isExpanded = index < 3;
+
+                    return {
+                        ...item,
+                        isEmail,
+                        friendlyRecipients,
+                        snippet,
+                        primaryBody,
+                        secondaryBody,
+                        hasThread,
+                        isThreadExpanded: false,
+                        isExpanded,
+                        commentInput: '',
+                        createdDate: this.formatFeedDate(item.sortDate),
+                        sortDate: item.sortDate,
+                        comments: (item.comments || []).map(c => ({ ...c, createdDate: this.formatFeedDate(c.createdDate) })),
+                        authorInitial: item.author ? item.author.charAt(0).toUpperCase() : 'U'
+                    };
+                });
                 this.applyFeedFilter();
                 this.isLoading = false;
             })
@@ -141,10 +213,11 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
     // ──── End User Detail Computed Properties ────
     get displayCaseNumber() {
         let displayNum = this.caseData?.caseNumber;
-        if (displayNum && displayNum.length >= 3) {
+        if (displayNum) {
             const matches = displayNum.match(/\d+$/);
             if (matches) {
-                return 'TKT-' + matches[0].padStart(3, '0').slice(-3);
+                const numStr = parseInt(matches[0], 10).toString();
+                return 'TKT-' + (numStr.length < 3 ? numStr.padStart(3, '0') : numStr);
             }
         }
         return displayNum || '';
@@ -155,26 +228,14 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
         const t = this.caseData.type;
         if (t === 'Problem') return 'Technical Issue';
         if (t === 'Feature Request') return 'Feature Request';
-        if (t === 'Question') return 'General';
+        if (t === 'Question') return 'License Related';
+        if (t === 'Billing') return 'Billing';
+        if (t === 'General' || t === 'General Inquiry') return 'General Inquiry';
         return t || '-';
     }
 
     get endUserCreatedDate() {
-        if (!this.caseData || !this.caseData.dateOpened) return '-';
-        // dateOpened is like "2/18/2026, 4:30 AM" — extract date part
-        const d = this.caseData.dateOpened;
-        const parts = d.split(',');
-        if (parts.length > 0) {
-            // Convert M/d/yyyy to yyyy-MM-dd
-            const dateParts = parts[0].trim().split('/');
-            if (dateParts.length === 3) {
-                const month = dateParts[0].padStart(2, '0');
-                const day = dateParts[1].padStart(2, '0');
-                const year = dateParts[2];
-                return `${year}-${month}-${day}`;
-            }
-        }
-        return d;
+        return this.caseData?.createdDate || '-';
     }
 
     get endUserLastUpdated() {
@@ -213,7 +274,7 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
         // Initialize edit fields from current case data
         this.editCategory = this.endUserCategory;
         this.editPriority = this.casePriority;
-        this.editDescription = this.caseData?.description || '';
+        this.editDescription = this.caseData?.description_c || this.caseData?.description || '';
         this.isEditMode = true;
     }
 
@@ -294,9 +355,13 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
                 const item = {
                     ...newFeedItem,
                     commentInput: '',
-                    likeClass: 'like-icon',
+                    createdDate: this.formatFeedDate(newFeedItem.sortDate),
+                    sortDate: new Date().toISOString(),
+                    description: newFeedItem.text || '',
                     comments: [],
-                    authorInitial: newFeedItem.author ? newFeedItem.author.charAt(0).toUpperCase() : 'U'
+                    authorInitial: newFeedItem.author ? newFeedItem.author.charAt(0).toUpperCase() : 'U',
+                    type: 'Post',
+                    typeClass: 'interaction-type-badge type-post'
                 };
                 this.feeds = [item, ...this.feeds];
                 this.euNewComment = '';
@@ -317,20 +382,25 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
         if (this.caseData?.dateOpened) {
             items.push({
                 id: 'history-created',
-                action: 'Case Created',
+                action: this.isEndUser ? 'Ticket Created' : 'Case Created',
                 detail: `Case ${this.caseData.caseNumber || ''} was created`,
-                date: this.caseData.dateOpened,
+                date: this.isEndUser ? this.endUserCreatedDate : this.caseData.dateOpened,
+                dotClass: 'eu-dot-black',
                 icon: 'utility:new'
             });
         }
 
         // Last modified
         if (this.caseData?.lastModifiedBy) {
+            const isClosed = this.caseData.status === 'Closed' || this.caseData.status === 'Resolved';
             items.push({
                 id: 'history-modified',
-                action: 'Last Modified',
+                action: this.isEndUser 
+                    ? `Status changed to ${this.endUserStatus}` 
+                    : 'Last Modified',
                 detail: `Modified by ${this.caseData.lastModifiedBy}`,
-                date: '',
+                date: this.isEndUser ? this.endUserLastUpdated : '',
+                dotClass: isClosed ? 'eu-dot-green' : 'eu-dot-orange',
                 icon: 'utility:edit'
             });
         }
@@ -342,6 +412,7 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
                 action: 'Case Closed',
                 detail: `Case was closed on ${this.caseData.dateClosed}`,
                 date: this.caseData.dateClosed,
+                dotClass: 'eu-dot-green',
                 icon: 'utility:check'
             });
         }
@@ -361,33 +432,80 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
     get detailsTabClass() { return this.activeTab === 'details' ? 'tab-pill active' : 'tab-pill'; }
     get relatedTabClass() { return this.activeTab === 'related' ? 'tab-pill active' : 'tab-pill'; }
 
-    // Right Feed Tab navigation
+    // Left Feed Tab navigation
     handleFeedTabClick(event) {
         const tab = event.target.dataset.tab;
         if (tab === 'feedback' && this.isFeedbackDisabled) {
             return;
         }
-        this.feedActiveTab = tab;
+        this.feedTab = tab;
+        this.applyFeedFilter();
     }
 
     get isFeedbackDisabled() {
-        return !this.caseData || !this.caseData.status || this.caseData.status !== 'Closed';
+        if (!this.caseData || !this.caseData.status) {
+            return true;
+        }
+        const status = this.caseData.status.toLowerCase();
+        return status !== 'closed' && status !== 'resolved';
     }
 
-    get isPostTabActive() {
-        return this.feedActiveTab === 'post';
+    get isAllUpdatesTabActive() { return this.feedTab === 'all'; }
+    get isEmailsTabActive() { return this.feedTab === 'emails'; }
+    get isInteractionsTabActive() { return this.feedTab === 'interactions'; }
+    get isFeedbackTabActive() { return this.feedTab === 'feedback'; }
+
+    get allUpdatesTabClass() { return this.feedTab === 'all' ? 'feed-tab-pill active' : 'feed-tab-pill'; }
+    get emailsTabClass() { return this.feedTab === 'emails' ? 'feed-tab-pill active' : 'feed-tab-pill'; }
+    get interactionsTabClass() { return this.feedTab === 'interactions' ? 'feed-tab-pill active' : 'feed-tab-pill'; }
+    get feedbackTabClass() { return this.feedTab === 'feedback' ? 'feed-tab-pill active' : 'feed-tab-pill'; }
+
+    get formattedCaseData() {
+        if (!this.caseData) return null;
+        const format = (val) => (!val || val === '-' || val === 'null' ? '—' : val);
+        return {
+            ...this.caseData,
+            caseNumber: format(this.caseData.caseNumber),
+            status: format(this.caseData.status),
+            customerAccount: format(this.caseData.customerAccount),
+            priority: format(this.casePriority),
+            accountName: format(this.caseData.accountName),
+            type: format(this.caseData.type),
+            reason: format(this.caseData.reason),
+            origin: format(this.caseData.origin),
+            contactName: format(this.caseData.contactName),
+            contactPhone: format(this.caseData.contactPhone),
+            contactEmail: format(this.caseData.contactEmail),
+            dateOpened: format(this.caseData.dateOpened),
+            dateClosed: format(this.caseData.dateClosed),
+            product: format(this.caseData.product),
+            subject: format(this.caseData.subject),
+            description: format(this.caseData.description_c || this.caseData.description),
+            lastModifiedBy: this.caseData.lastModifiedBy ? this.caseData.lastModifiedBy : '—'
+        };
     }
 
-    get isFeedbackTabActive() {
-        return this.feedActiveTab === 'feedback';
+    handleToggleExpand(event) {
+        const feedId = event.currentTarget.dataset.id;
+        this.feeds = this.feeds.map(f => {
+            if (f.id === feedId) {
+                return { ...f, isExpanded: !f.isExpanded };
+            }
+            return f;
+        });
+        this.applyFeedFilter();
     }
 
-    get postTabClass() {
-        return this.feedActiveTab === 'post' ? 'feed-tab-pill active' : 'feed-tab-pill';
-    }
-
-    get feedbackTabClass() {
-        return this.feedActiveTab === 'feedback' ? 'feed-tab-pill active' : 'feed-tab-pill';
+    handleExpandEmail(event) {
+        event.stopPropagation();
+        const feedId = event.currentTarget.dataset.id;
+        this.feeds = this.feeds.map(f => {
+            if (f.id === feedId) {
+                return { ...f, isThreadExpanded: true };
+            }
+            return f;
+        });
+        this.applyFeedFilter();
     }
 
     get showCloseButton() {
@@ -423,7 +541,7 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
     }
 
     handleCloseReasonChange(event) {
-        this.closeReason = event.target.value;
+        this.closeReason = event.detail.value || event.target.value;
     }
 
     handleCloseCommentChange(event) {
@@ -441,6 +559,7 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
     }
 
     handleConfirmCloseCase() {
+        console.log('test');
         if (!this.closeReason) {
             this.dispatchEvent(new ShowToastEvent({
                 title: 'Validation Error',
@@ -449,7 +568,7 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
             }));
             return;
         }
-        
+
         this.isCloseModalOpen = false;
         this.isLoading = true;
         closePortalCase({ caseId: this.caseId, reason: this.closeReason, comment: this.closeComment })
@@ -459,7 +578,8 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
                     message: 'Case closed successfully',
                     variant: 'success'
                 }));
-                this.feedActiveTab = 'feedback';
+                //this.feedTab = 'feedback';
+                 this.handleBack();
                 return refreshApex(this.wiredCaseResult);
             })
             .catch(error => {
@@ -480,9 +600,24 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
             return '';
         }
         const p = this.caseData.priority;
-        if (p === '1') return 'Low';
-        if (p === '2') return 'Medium';
-        if (p === '3') return 'High';
+
+        // If the Apex layer already returned a humanized label, pass it through
+        if (p === 'Low' || p === 'Medium' || p === 'High' || p === 'Critical') {
+            return p;
+        }
+
+        // Range-based mapping for numeric Salesforce priority values
+        // 1–3  → Low
+        // 4–6  → Medium
+        // 7–10 → High
+        const num = parseInt(p, 10);
+        if (!isNaN(num)) {
+            if (num >= 1 && num <= 3) return 'Low';
+            if (num >= 4 && num <= 6) return 'Medium';
+            if (num >= 7 && num <= 10) return 'High';
+        }
+
+        // Fallback: return raw value if unrecognised
         return p;
     }
 
@@ -502,14 +637,31 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
     }
 
     applyFeedFilter() {
-        if (!this.feedSearchKey) {
-            this.filteredFeeds = [...this.feeds];
-        } else {
-            this.filteredFeeds = this.feeds.filter(f => 
+        let baseFeeds = [...this.feeds];
+        
+        // Filter out empty feeds
+        baseFeeds = baseFeeds.filter(f => f.text && f.text.trim() !== '');
+        
+        // Filter by tab
+        if (this.feedTab === 'emails') {
+            baseFeeds = baseFeeds.filter(f => f.type === 'Email');
+        } else if (this.feedTab === 'interactions') {
+            baseFeeds = baseFeeds.filter(f => f.type === 'Email' || f.type === 'Post' || f.type === 'Comment');
+        } else if (this.feedTab === 'feedback') {
+            baseFeeds = [];
+        }
+        
+        // Filter by search key
+        if (this.feedSearchKey) {
+            baseFeeds = baseFeeds.filter(f =>
                 (f.text && f.text.toLowerCase().includes(this.feedSearchKey)) ||
-                (f.author && f.author.toLowerCase().includes(this.feedSearchKey))
+                (f.description && f.description.toLowerCase().includes(this.feedSearchKey)) ||
+                (f.author && f.author.toLowerCase().includes(this.feedSearchKey)) ||
+                (f.type && f.type.toLowerCase().includes(this.feedSearchKey))
             );
         }
+        
+        this.filteredFeeds = baseFeeds;
     }
 
     // Post update
@@ -527,12 +679,20 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
                 const item = {
                     ...newFeedItem,
                     commentInput: '',
-                    likeClass: 'like-icon',
+                    createdDate: this.formatFeedDate(newFeedItem.sortDate),
+                    sortDate: new Date().toISOString(),
+                    description: newFeedItem.text || '',
                     comments: [],
-                    authorInitial: newFeedItem.author ? newFeedItem.author.charAt(0).toUpperCase() : 'U'
+                    authorInitial: newFeedItem.author ? newFeedItem.author.charAt(0).toUpperCase() : 'U',
+                    type: 'Post',
+                    typeClass: 'interaction-type-badge type-post'
                 };
                 this.feeds.unshift(item);
                 this.newPostText = '';
+                const textarea = this.template.querySelector('.post-textarea');
+                if (textarea) {
+                    textarea.value = '';
+                }
                 this.applyFeedFilter();
                 this.isSavingPost = false;
                 this.dispatchEvent(new ShowToastEvent({
@@ -569,12 +729,14 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
         this.isSavingComment = true;
         postCaseComment({ feedItemId: feedId, text: feedItem.commentInput })
             .then(newComment => {
+                // Format the returned comment date before inserting
+                const formattedComment = { ...newComment, createdDate: this.formatFeedDate(newComment.createdDate) };
                 this.feeds = this.feeds.map(f => {
                     if (f.id === feedId) {
                         return {
                             ...f,
                             commentInput: '',
-                            comments: [...(f.comments || []), newComment]
+                            comments: [...(f.comments || []), formattedComment]
                         };
                     }
                     return f;
@@ -595,18 +757,48 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
     }
 
     // Likes toggler
-    handleLike(event) {
+    // Focuses the inline comment input for a feed item
+    handleFocusComment(event) {
         const feedId = event.currentTarget.dataset.id;
-        this.feeds = this.feeds.map(f => {
-            if (f.id === feedId) {
-                const isLiked = !f.isLiked;
-                const likesCount = isLiked ? (f.likesCount + 1) : Math.max(0, f.likesCount - 1);
-                const likeClass = isLiked ? 'like-icon active' : 'like-icon';
-                return { ...f, isLiked, likesCount, likeClass };
+        const input = this.template.querySelector(`input[data-id="${feedId}"]`);
+        if (input) {
+            input.focus();
+        }
+    }
+
+    formatFeedDate(dateString) {
+        if (!dateString) return '';
+        try {
+            const d = new Date(dateString);
+            const now = new Date();
+            const diffMs = now - d;
+            
+            // Only use relative time if the date is in the past and within 24 hours
+            if (diffMs > 0) {
+                const diffMins = Math.floor(diffMs / 60000);
+                if (diffMins < 60) {
+                    return `${diffMins || 1}m ago`;
+                }
+                const diffHours = Math.floor(diffMins / 60);
+                if (diffHours < 24) {
+                    return `${diffHours}h ago`;
+                }
             }
-            return f;
-        });
-        this.applyFeedFilter();
+            
+            // Otherwise absolute format: e.g. June 24, 2026 at 7:15 AM
+            const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            const month = months[d.getMonth()];
+            const day = d.getDate();
+            const year = d.getFullYear();
+            let hours = d.getHours();
+            const minutes = d.getMinutes().toString().padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // the hour '0' should be '12'
+            return `${month} ${day}, ${year} at ${hours}:${minutes} ${ampm}`;
+        } catch (e) {
+            return dateString;
+        }
     }
 
     injectPrintStyles() {
@@ -755,7 +947,7 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
         event.stopPropagation();
         const dropzone = event.currentTarget;
         dropzone.classList.remove('drag-over');
-        
+
         const files = event.dataTransfer.files;
         if (files && files.length > 0) {
             this.processFiles(files);
@@ -772,7 +964,7 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
     processFiles(files) {
         for (let i = 0; i < files.length; i++) {
             const file = files[i];
-            
+
             // Validate size (10MB)
             if (file.size > 10 * 1024 * 1024) {
                 this.dispatchEvent(new ShowToastEvent({
@@ -789,7 +981,7 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
             }
 
             const friendlySize = this.formatBytes(file.size);
-            
+
             this.readFileAsBase64(file)
                 .then(base64Data => {
                     this.selectedFiles.push({
@@ -841,7 +1033,7 @@ export default class CaseDetail extends NavigationMixin(LightningElement) {
     handleDirectUpload(event) {
         const files = event.target.files;
         if (!files || files.length === 0) return;
-        
+
         const file = files[0];
         if (file.size > 10 * 1024 * 1024) {
             this.dispatchEvent(new ShowToastEvent({

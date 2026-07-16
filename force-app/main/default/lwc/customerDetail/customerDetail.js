@@ -4,7 +4,7 @@ import getCustomerDetailData from '@salesforce/apex/PartnerPortalController.getC
 import createContact from '@salesforce/apex/PartnerPortalController.createContact';
 import createServer from '@salesforce/apex/PartnerPortalController.createServer';
 import assignDevices from '@salesforce/apex/PartnerPortalController.assignDevices';
-import getUnassignedDevices from '@salesforce/apex/PartnerPortalController.getUnassignedDevices';
+import getUnassignedDevices from '@salesforce/apex/PartnerPortalDeviceController.getUnassignedDevices';
 import validateServerMachineCode from '@salesforce/apex/PartnerPortalDeviceController.validateServerMachineCode';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { refreshApex } from '@salesforce/apex';
@@ -12,6 +12,21 @@ import { getPicklistValues, getObjectInfo } from 'lightning/uiObjectInfoApi';
 import SERVER_OBJECT from '@salesforce/schema/Server__c';
 import OS_FIELD from '@salesforce/schema/Server__c.OperatingSystem__c';
 import ENV_FIELD from '@salesforce/schema/Server__c.ServerEnvironment__c';
+
+import cmTotalServerIcon from '@salesforce/resourceUrl/cmTotalServerIcon';
+import activelicenses_icon from '@salesforce/resourceUrl/activelicenses_icon';
+import cmOpenTicketIcon from '@salesforce/resourceUrl/cmOpenTicketIcon';
+import resolvedCase from '@salesforce/resourceUrl/resolvedCase';
+import customerBuildingIcon from '@salesforce/resourceUrl/customerBuildingIcon';
+import customerLocationIcon from '@salesforce/resourceUrl/customerLocationIcon';
+import customerUserIcon from '@salesforce/resourceUrl/customerUserIcon';
+import customerCallIcon from '@salesforce/resourceUrl/customerCallIcon';
+import customerEmailIcon from '@salesforce/resourceUrl/customerEmailIcon';
+import addIcon from '@salesforce/resourceUrl/addIcon';
+import licenseModalKeyIcon from '@salesforce/resourceUrl/licenseModalKeyIcon';
+import licenseModalCalendarIcon from '@salesforce/resourceUrl/licenseModalCalendarIcon';
+import licenseModalPulseIcon from '@salesforce/resourceUrl/licenseModalPulseIcon';
+
 const OS_LABELS = {
     '1': 'Windows Server 2022',
     '2': 'Windows Server 2019',
@@ -29,10 +44,37 @@ const ENV_LABELS = {
 };
 
 export default class CustomerDetail extends NavigationMixin(LightningElement) {
-    @api recordId; // To be used for real backend integration
+    cmTotalServerIcon = cmTotalServerIcon;
+    activelicenses_icon = activelicenses_icon;
+    cmOpenTicketIcon = cmOpenTicketIcon;
+    resolvedCase = resolvedCase;
+    customerBuildingIcon = customerBuildingIcon;
+    customerLocationIcon = customerLocationIcon;
+    customerUserIcon = customerUserIcon;
+    customerCallIcon = customerCallIcon;
+    customerEmailIcon = customerEmailIcon;
+    addIcon = addIcon;
+    licenseModalKeyIcon = licenseModalKeyIcon;
+    licenseModalCalendarIcon = licenseModalCalendarIcon;
+    licenseModalPulseIcon = licenseModalPulseIcon;
+
+    _recordId;
+
+    @api
+    get recordId() {
+        return this._recordId;
+    }
+    set recordId(value) {
+        this._recordId = value;
+        if (value) {
+            this.loadCustomerDetail();
+        }
+    }
 
     @track activeTab = 'details';
     @track isLoading = true;
+    @track successMessage = '';
+    @track errorMessage = '';
     @track isContactModalOpen = false;
 
     // Contact modal inputs
@@ -43,7 +85,10 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
     @track modalErrors = {};
 
     @track isServerModalOpen = false;
+    @track isServerSaving = false; // Separate flag so global loader doesn't hide the modal
     @track isDeviceModalOpen = false;
+    @track isServerDetailModalOpen = false;
+    @track selectedServer = {};
 
     // Server modal inputs
     @track serverName = '';
@@ -61,49 +106,12 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
 
     wiredUnassignedDevicesResult;
 
-    @track customer = {
-        name: 'TechCorp Industries',
-        custId: 'CUST-001',
-        serverCount: 3,
-        licenseCount: '10/12',
-        licenseTotal: 5,
-        ticketCount: 1,
-        status: 'Active',
-        contactCount: 2,
-        deviceCount: 3,
-        totalCases: 1,
-        location: 'San Francisco, CA',
-        address: '123 Main Street, San Francisco, CA 94102',
-        lastActivity: '2 hours ago',
-        addedDate: '2025-01-15'
-    };
-
-    @track contacts = [
-        { id: '1', name: 'Michael Johnson', role: 'IT Manager', email: 'michael.j@techcorp.com', phone: '+1 (415) 555-0123' },
-        { id: '2', name: 'Sarah Williams', role: 'Operations Director', email: 'sarah.w@techcorp.com', phone: '+1 (415) 555-0124' }
-    ];
-
-    @track servers = [
-        { id: '1', name: 'Production Server 1', code: 'SERVER-001', licenseCount: 2, status: 'Active' },
-        { id: '2', name: 'Production Server 2', code: 'SERVER-002', licenseCount: 2, status: 'Active' },
-        { id: '3', name: 'Staging Server', code: 'SERVER-003', licenseCount: 1, status: 'Active' }
-    ];
-
-    @track licenses = [
-        { id: '1', name: 'LIC-001', server: 'SERVER-001', type: 'Enterprise', activated: '2025-06-15', expires: '2026-12-31', status: 'Active' },
-        { id: '2', name: 'LIC-002', server: 'SERVER-001', type: 'Enterprise', activated: '2025-07-20', expires: '2026-12-31', status: 'Active' },
-        { id: '3', name: 'LIC-003', server: 'SERVER-002', type: 'Enterprise', activated: '2025-08-10', expires: '2026-12-31', status: 'Active' }
-    ];
-
-    @track devices = [
-        { id: '1', name: 'TITAN', serial: 'b3d587dc89', type: 'TITAN FV5', lastModified: '2026-05-05', version: '2.1.4' },
-        { id: '2', name: 'ROSTO', serial: 'a7f293bd21', type: 'ROSTO F2', lastModified: '2026-05-03', version: '1.8.2' },
-        { id: '3', name: 'TFACE', serial: 'c9e482fa55', type: 'TFACE FP2', lastModified: '2026-05-01', version: '3.0.1' }
-    ];
-
-    @track cases = [
-        { id: '1', ticketId: 'TKT-456', title: 'License activation issue', status: 'Open', priority: 'High', created: '2026-05-03' }
-    ];
+    @track customer = {};
+    @track contacts = [];
+    @track servers = [];
+    @track licenses = [];
+    @track devices = [];
+    @track cases = [];
 
     @wire(getUnassignedDevices)
     wiredUnassignedDevices(result) {
@@ -158,9 +166,15 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
     @wire(CurrentPageReference)
     getStateParameters(pageRef) {
         if (pageRef && pageRef.state) {
-            this.recordId = pageRef.state.id || '';
-            if (this.recordId) {
-                this.loadCustomerDetail();
+            if (pageRef.state.id) {
+                this.recordId = pageRef.state.id;
+            }
+            if (pageRef.state.c__tab) {
+                this.activeTab = pageRef.state.c__tab;
+            }
+        } else {
+            if (!this.recordId) {
+                this.isLoading = false;
             }
         }
     }
@@ -179,15 +193,29 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
 
     computeServerLabels() {
         if (this.servers && this.servers.length > 0) {
-            this.servers = this.servers.map(s => ({
-                ...s,
-                osLabel: this.getOSLabel(s.operatingSystem),
-                envLabel: this.getEnvLabel(s.serverEnvironment)
-            }));
+            this.servers = this.servers.map(s => {
+                let badge = 'status-badge-active';
+                const status = (s.status || '').toLowerCase();
+                if (status === 'approved' || status === 'active') {
+                    badge = 'status-badge-active';
+                } else if (status === 'pending review' || status === 'pending') {
+                    badge = 'status-badge-pending';
+                } else if (status === 'rejected' || status === 'inactive') {
+                    badge = 'status-badge-inactive';
+                }
+                return {
+                    ...s,
+                    osLabel: this.getOSLabel(s.operatingSystem) || 'Unassigned OS',
+                    envLabel: this.getEnvLabel(s.serverEnvironment) || 'Unassigned Environment',
+                    badgeClass: badge
+                };
+            });
         }
     }
 
-    loadCustomerDetail() {
+    // successMsg is optional — if provided it is shown after the reload finishes
+    // so the banner is always visible to the user (not hidden behind the page loader)
+    loadCustomerDetail(successMsg = '') {
         this.isLoading = true;
         getCustomerDetailData({ accountId: this.recordId })
             .then(data => {
@@ -198,7 +226,32 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
                     this.computeServerLabels();
                     this.licenses = data.licenses;
                     this.devices = data.devices;
-                    this.cases = data.cases;
+                    
+                    // Map cases to dynamic priority labels and classes
+                    this.cases = (data.cases || []).map(c => {
+                        let p = c.priority || 'Medium';
+                        
+                        const num = parseInt(p, 10);
+                        if (!isNaN(num)) {
+                            if (num >= 1 && num <= 3) p = 'Low';
+                            else if (num >= 4 && num <= 6) p = 'Medium';
+                            else if (num >= 7 && num <= 10) p = 'High';
+                        }
+                        
+                        const priorityLower = p.toLowerCase();
+                        let badgeClass = 'priority-badge priority-medium';
+                        if (priorityLower === 'high' || priorityLower === 'critical') {
+                            badgeClass = 'priority-badge priority-high';
+                        } else if (priorityLower === 'low') {
+                            badgeClass = 'priority-badge priority-low';
+                        }
+                        
+                        return {
+                            ...c,
+                            priority: p,
+                            priorityClass: badgeClass
+                        };
+                    });
                 }
             })
             .catch(error => {
@@ -206,6 +259,12 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
             })
             .finally(() => {
                 this.isLoading = false;
+                // Show the success banner after the page is visible again
+                if (successMsg) {
+                    this.successMessage = successMsg;
+                    this.errorMessage = '';
+                    this.clearMessagesAfterDelay();
+                }
             });
     }
 
@@ -223,11 +282,49 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
     }
 
     get isDetailsActive() { return this.activeTab === 'details'; }
+
+    get statusClass() {
+        const status = (this.customer.status || '').toLowerCase();
+        if (status === 'approved' || status === 'active') {
+            return 'status-badge-inline status-approved slds-m-bottom_xx-small';
+        } else if (status === 'pending' || status === 'pending review') {
+            return 'status-badge-inline status-pending slds-m-bottom_xx-small';
+        } else if (status === 'rejected') {
+            return 'status-badge-inline status-rejected slds-m-bottom_xx-small';
+        }
+        return 'status-badge-inline status-approved slds-m-bottom_xx-small';
+    }
+
+    get isApproved() {
+        const status = (this.customer.status || '').toLowerCase();
+        return status === 'approved' || status === 'active';
+    }
+
+    get isActive() {
+        const status = (this.customer.status || '').toLowerCase();
+        return status === 'approved' || status === 'active';
+    }
     get isContactsActive() { return this.activeTab === 'contacts'; }
     get isServersActive() { return this.activeTab === 'servers'; }
     get isLicensesActive() { return this.activeTab === 'licenses'; }
     get isDevicesActive() { return this.activeTab === 'devices'; }
     get isCasesActive() { return this.activeTab === 'cases'; }
+
+    get selectedServerLicenses() {
+        if (!this.selectedServer || !this.selectedServer.id || !this.licenses) {
+            return [];
+        }
+        return this.licenses.filter(lic => lic.serverId === this.selectedServer.id);
+    }
+
+    get selectedServerLicensesCount() {
+        return this.selectedServerLicenses.length;
+    }
+
+    get hasSelectedServerLicenses() {
+        return this.selectedServerLicenses.length > 0;
+    }
+
 
     get detailsTabClass() { return this.activeTab === 'details' ? 'tab-pill active' : 'tab-pill'; }
     get contactsTabClass() { return this.activeTab === 'contacts' ? 'tab-pill active' : 'tab-pill'; }
@@ -247,6 +344,9 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
             type: 'comm__namedPage',
             attributes: {
                 name: 'Create_Case__c'
+            },
+            state: {
+                c__customerId: this.recordId
             }
         });
     }
@@ -258,7 +358,8 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
                 name: 'Add_Customer__c'
             },
             state: {
-                recordId: this.recordId
+                recordId: this.recordId,
+                c__source: 'Customer_Detail__c'
             }
         });
     }
@@ -313,6 +414,9 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
             phone: this.contactPhone
         })
         .then(() => {
+            this.successMessage = 'Contact created successfully';
+            this.errorMessage = '';
+            this.clearMessagesAfterDelay();
             this.dispatchEvent(
                 new ShowToastEvent({
                     title: 'Success',
@@ -325,6 +429,8 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
         })
         .catch(error => {
             console.error('Error creating contact:', error);
+            this.errorMessage = 'Error creating contact: ' + (error.body ? error.body.message : error.message);
+            this.successMessage = '';
             this.dispatchEvent(
                 new ShowToastEvent({
                     title: 'Error creating contact',
@@ -353,6 +459,20 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
         this.serverModalErrors = {};
     }
 
+    handleServerCardClick(event) {
+        const serverId = event.currentTarget.dataset.id;
+        const match = this.servers.find(s => s.id === serverId);
+        if (match) {
+            this.selectedServer = match;
+            this.isServerDetailModalOpen = true;
+        }
+    }
+
+    handleCloseServerDetailModal() {
+        this.isServerDetailModalOpen = false;
+        this.selectedServer = {};
+    }
+
     handleServerNameChange(event) { this.serverName = event.target.value; }
     handleServerMachineCodeChange(event) { this.serverMachineCode = event.target.value; }
     handleServerDescriptionChange(event) { this.serverDescription = event.target.value; }
@@ -375,7 +495,8 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
             return;
         }
 
-        this.isLoading = true;
+        // Use isServerSaving (not isLoading) so the modal stays visible during the API call
+        this.isServerSaving = true;
         try {
             const isValid = await validateServerMachineCode({ machineCode: this.serverMachineCode });
             if (isValid) {
@@ -388,6 +509,7 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
                     operatingSystem: this.serverOS,
                     serverEnvironment: this.serverEnv
                 });
+                // Toast for internal Salesforce users (no-op in Experience Cloud)
                 this.dispatchEvent(
                     new ShowToastEvent({
                         title: 'Success',
@@ -396,12 +518,14 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
                     })
                 );
                 this.isServerModalOpen = false;
-                this.loadCustomerDetail();
+                this.isServerSaving = false;
+                // Pass the message to loadCustomerDetail so it shows AFTER the reload (not before)
+                this.loadCustomerDetail('Server added successfully');
             } else {
                 this.serverModalErrors = {
                     machineCode: 'Invalid Machine Code in LMS.'
                 };
-                this.isLoading = false;
+                this.isServerSaving = false;
             }
         } catch (error) {
             console.error('Error creating/validating server:', error);
@@ -409,7 +533,9 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
             this.serverModalErrors = {
                 machineCode: errMsg || 'Error validating machine code in LMS.'
             };
-            this.isLoading = false;
+            this.errorMessage = 'Error adding server: ' + (errMsg || 'Error validating machine code in LMS.');
+            this.successMessage = '';
+            this.isServerSaving = false;
         }
     }
 
@@ -448,6 +574,9 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
             deviceIds: [this.selectedDeviceId]
         })
         .then(() => {
+            this.successMessage = 'Device assigned successfully';
+            this.errorMessage = '';
+            this.clearMessagesAfterDelay();
             this.dispatchEvent(
                 new ShowToastEvent({
                     title: 'Success',
@@ -463,6 +592,8 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
         })
         .catch(error => {
             console.error('Error assigning device:', error);
+            this.errorMessage = 'Error assigning device: ' + (error.body ? error.body.message : error.message);
+            this.successMessage = '';
             this.dispatchEvent(
                 new ShowToastEvent({
                     title: 'Error assigning device',
@@ -474,5 +605,53 @@ export default class CustomerDetail extends NavigationMixin(LightningElement) {
         .finally(() => {
             this.isLoading = false;
         });
+    }
+
+    handleCloseErrorBanner() {
+        this.errorMessage = '';
+    }
+
+    handleCloseSuccessBanner() {
+        this.successMessage = '';
+    }
+
+    clearMessagesAfterDelay() {
+        // eslint-disable-next-line @lwc/lwc/no-async-operation
+        setTimeout(() => {
+            this.successMessage = '';
+        }, 5000);
+    }
+
+    handleDownloadLicense(event) {
+        try {
+            const licenseId = event.currentTarget.dataset.id;
+            if (!this.licenses) {
+                console.error('Licenses array is not loaded.');
+                return;
+            }
+            const lic = this.licenses.find(l => l.id === licenseId);
+            if (lic) {
+                const licenseName = lic.name || '';
+                const licenseKey = lic.licenseKey || '';
+                const fileContent = `Name: ${licenseName}\nLicense Key: ${licenseKey}`;
+                
+                const element = document.createElement('a');
+                element.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(fileContent);
+                element.download = `${licenseName}_License.txt`;
+                element.style.display = 'none';
+                element.click();
+            } else {
+                console.error('License not found with ID:', licenseId);
+            }
+        } catch (error) {
+            console.error('Error downloading license:', error);
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Error downloading license',
+                    message: error.message || error,
+                    variant: 'error'
+                })
+            );
+        }
     }
 }

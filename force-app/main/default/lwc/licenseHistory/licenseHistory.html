@@ -1,0 +1,108 @@
+<template>
+    <section class="slds-p-around_large">
+    <div class="slds-container_x-large slds-container_center content-center-1440">
+        <!-- Page Header -->
+        <div class="page-header slds-m-bottom_large subtitle-bottom">
+            <h1 class="page-title">License History</h1>
+            <p class="page-subtitle">View and manage your software licenses</p>
+        </div>
+
+        <!-- Main Card Section -->
+        <div class="main-card">
+            <!-- Tabs Filter Bar -->
+            <div class="tabs-container slds-m-bottom_large">
+                <div class="tab-list">
+                    <button class={allTabClass} data-tab="All" onclick={handleTabClick}>All</button>
+                    <button class={activeTabClass} data-tab="Active" onclick={handleTabClick}>Active</button>
+                    <button class={expiringTabClass} data-tab="Expiring" onclick={handleTabClick}>Expiring</button>
+                    <button class={expiredTabClass} data-tab="Expired" onclick={handleTabClick}>Expired</button>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="loading-container slds-p-around_large slds-align_absolute-center">
+                    <lightning-spinner alternative-text="Loading Licenses..." size="medium" variant="brand"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Cards Grid -->
+            <template if:false={isLoading}>
+                <template if:true={hasLicenses}>
+                    <div class="cards-grid">
+                        <template for:each={filteredLicenses} for:item="lic">
+                            <div key={lic.id} class="license-card">
+                                <!-- Card Header -->
+                                <div class="card-header slds-m-bottom_medium">
+                                    <div class="header-left">
+                                        <div class="icon-wrapper">
+                                            <svg class="key-icon-svg" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3M15.5 7.5L18 5"/>
+                                            </svg>
+                                        </div>
+                                        <div class="header-text">
+                                            <h2 class="license-name">{lic.name}</h2>
+                                            <p class="product-name">{lic.licenseType}</p>
+                                        </div>
+                                    </div>
+                                    <div class="header-right">
+                                        <span class={lic.statusClass}>{lic.statusLabel}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Server Row -->
+                                <div class="server-row slds-m-bottom_medium">
+                                    <svg class="server-icon-svg" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                                        <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                                        <line x1="6" y1="6" x2="6.01" y2="6"/>
+                                        <line x1="6" y1="18" x2="6.01" y2="18"/>
+                                    </svg>
+                                    <span class="server-text">Server: <strong class="bold-text">{lic.serverName} ({lic.serverId})</strong></span>
+                                </div>
+
+                                <!-- Attributes List / Key-Value Details -->
+                                <div class="details-list slds-m-bottom_medium">
+                                    <div class="detail-item">
+                                        <span class="detail-label">Devices:</span>
+                                        <span class="detail-value">{lic.deviceCount}/{lic.volume}</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Activated:</span>
+                                        <span class="detail-value">{lic.activatedDate}</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Expires:</span>
+                                        <span class="detail-value">{lic.expiryDate}</span>
+                                    </div>
+                                    <template if:true={lic.isActiveOrExpiring}>
+                                        <div class="detail-item">
+                                            <span class="detail-label">Days Remaining:</span>
+                                            <span class={lic.daysClass}>{lic.daysRemaining} days</span>
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <!-- Bottom Auto-Renewal Pill -->
+                                <template if:true={lic.autoRenewalEnabled}>
+                                    <div class="card-footer">
+                                        <span class="auto-renewal-badge">Auto-Renewal Enabled</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Empty State -->
+                <template if:false={hasLicenses}>
+                    <div class="empty-state slds-p-vertical_xx-large slds-text-align_center">
+                        <h3 class="empty-title">No Licenses Found</h3>
+                        <p class="empty-subtitle">We couldn't find any licenses matching the "{activeTab}" filter.</p>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </div>
+    </section>
+</template>

@@ -3,4 +3,5 @@
     <fullName>TotalOpportunityQuantity</fullName>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
 </CustomField>

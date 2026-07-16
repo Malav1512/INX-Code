@@ -160,7 +160,12 @@
         <type>Text</type>
     </nameField>
     <pluralLabel>Servers</pluralLabel>
-    <searchLayouts></searchLayouts>
+    <searchLayouts>
+        <customTabListAdditionalFields>MachineKey__c</customTabListAdditionalFields>
+        <lookupDialogsAdditionalFields>MachineKey__c</lookupDialogsAdditionalFields>
+        <lookupPhoneDialogsAdditionalFields>MachineKey__c</lookupPhoneDialogsAdditionalFields>
+        <searchResultsAdditionalFields>MachineKey__c</searchResultsAdditionalFields>
+    </searchLayouts>
     <sharingModel>ReadWrite</sharingModel>
     <visibility>Public</visibility>
 </CustomObject>

@@ -3,222 +3,246 @@
         <c-portal-guest-home></c-portal-guest-home>
     </template>
     <template if:false={isGuestUser}>
+
+        <!-- Auto Case Feedback Modal (rendered at top level so position:fixed covers header) -->
+        <template if:true={showFeedbackModal}>
+            <c-case-feedback
+                case-number={pendingFeedbackCaseNumber}
+                onclose={handleFeedbackClose}>
+            </c-case-feedback>
+        </template>
+
         <div class="dashboard-wrapper">
             <template if:true={isLoaded}>
-            <main class="slds-p-around_large main-content">
-                <div class="slds-container_x-large slds-container_center content-center-1440">
-                    
-                    <!-- ==================== PARTNER USER VIEW ==================== -->
-                    <template if:false={isEndUser}>
-                        <!-- 2. Hero / Welcome Section -->
-                        <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_large">
-                            <div class="slds-col">
-                                <h1 class="page-title">Dashboard</h1>
-                                <p class="page-subtitle">Welcome back, {userName}</p>
-                            </div>
-                            <div class="slds-col">
-                                <button class="figma-add-customer-btn" onclick={handleAddCustomer}>
-                                    <div class="figma-add-customer-icon">
-                                        <div class="figma-icon-line-h"></div>
-                                        <div class="figma-icon-line-v"></div>
-                                    </div>
-                                    <span class="figma-add-customer-text">Add New Customer</span>
-                                </button>
-                            </div>
-                        </div>
+                <main class="slds-p-around_large main-content">
+                    <div class="slds-container_x-large slds-container_center content-center-1440">
 
-                        <!-- 3. Alerts Section -->
-                        <c-dashboard-alerts></c-dashboard-alerts>
-
-                        <!-- 4. Stats Metrics Grid -->
-                        <c-dashboard-stats stats={stats}></c-dashboard-stats>
-
-                        <!-- 5. Customer List Section -->
-                        <c-dashboard-customer-list></c-dashboard-customer-list>
-
-                        <!-- 6. Renewals Section -->
-                        <c-dashboard-renewals class="slds-m-top_large"></c-dashboard-renewals>
-
-                        <!-- 7. Charts Section -->
-                        <c-dashboard-charts class="slds-m-top_large"></c-dashboard-charts>
-                    </template>
-
-                    <!-- ==================== END USER (CUSTOMER) VIEW ==================== -->
-                    <template if:true={isEndUser}>
-                        <!-- 1. Hero / Welcome Section -->
-                        <div class="slds-m-bottom_large">
-                            <p class="welcome-title-small">Welcome to the</p>
-                            <h1 class="welcome-title-large">IXM WEB PORTAL</h1>
-                        </div>
-
-                        <!-- 2. Stats Metrics Grid -->
-                        <div class="slds-grid slds-wrap slds-gutters_medium slds-m-bottom_large">
-                            <!-- My Servers -->
-                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_medium">
-                                <div class="stat-card slds-p-around_medium">
-                                    <div class="slds-grid slds-grid_vertical-align-center">
-                                        <div class="icon-box-container icon-orange slds-m-right_medium">
-                                            <lightning-icon icon-name="standard:server" size="small" class="stat-icon"></lightning-icon>
-                                        </div>
-                                        <div>
-                                            <div class="stat-value">{endUserData.serverCount}</div>
-                                            <div class="stat-label">My Servers</div>
-                                        </div>
-                                    </div>
+                        <!-- ==================== PARTNER USER VIEW ==================== -->
+                        <template if:false={isEndUser}>
+                            <!-- 2. Hero / Welcome Section -->
+                            <div
+                                class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread subtitle-bottom">
+                                <div class="slds-col">
+                                    <h1 class="page-title">Dashboard</h1>
+                                    <p class="page-subtitle">Welcome back, {userName}</p>
                                 </div>
-                            </div>
-                            <!-- Active Licenses -->
-                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_medium">
-                                <div class="stat-card slds-p-around_medium">
-                                    <div class="slds-grid slds-grid_vertical-align-center">
-                                        <div class="icon-box-container icon-green slds-m-right_medium">
-                                            <lightning-icon icon-name="standard:key" size="small" class="stat-icon"></lightning-icon>
-                                        </div>
-                                        <div>
-                                            <div class="stat-value">{endUserData.activeLicenseCount}</div>
-                                            <div class="stat-label">Active Licenses</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Open Tickets -->
-                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_medium">
-                                <div class="stat-card slds-p-around_medium">
-                                    <div class="slds-grid slds-grid_vertical-align-center">
-                                        <div class="icon-box-container icon-yellow slds-m-right_medium">
-                                            <lightning-icon icon-name="standard:case" size="small" class="stat-icon"></lightning-icon>
-                                        </div>
-                                        <div>
-                                            <div class="stat-value">{endUserData.openTicketCount}</div>
-                                            <div class="stat-label">Open Tickets</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Resolved Issues -->
-                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_medium">
-                                <div class="stat-card slds-p-around_medium">
-                                    <div class="slds-grid slds-grid_vertical-align-center">
-                                        <div class="icon-box-container icon-blue slds-m-right_medium">
-                                            <lightning-icon icon-name="standard:task2" size="small" class="stat-icon"></lightning-icon>
-                                        </div>
-                                        <div>
-                                            <div class="stat-value">{endUserData.resolvedTicketCount}</div>
-                                            <div class="stat-label">Resolved Issues</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 3. Support & Licensing Main Section -->
-                        <div class="content-panel slds-p-around_large">
-                            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
-                                <h2 class="panel-title">Support & Licensing</h2>
-                                <button class="btn-new-ticket" onclick={handleNewTicket}>
-                                    <lightning-icon icon-name="utility:add" size="x-small" class="btn-icon slds-m-right_xx-small"></lightning-icon>
-                                    New Ticket
-                                </button>
-                            </div>
-
-                            <!-- Sub-navigation Tabs Wrapper -->
-                            <div class="tabs-wrapper slds-m-bottom_large">
-                                <div class="slds-grid">
-                                    <button class={ticketsClass} onclick={handleTabClick} data-tab="tickets">
-                                        <lightning-icon icon-name="utility:case" size="xx-small" class="tab-icon slds-m-right_xx-small"></lightning-icon>
-                                        My Tickets
-                                    </button>
-                                    <button class={serversClass} onclick={handleTabClick} data-tab="servers">
-                                        <lightning-icon icon-name="utility:server" size="xx-small" class="tab-icon slds-m-right_xx-small"></lightning-icon>
-                                        My Servers
+                                <div class="slds-col">
+                                    <button class="figma-add-customer-btn" onclick={handleAddCustomer}>
+                                         <img class="add-icon" src="/resource/addIcon" alt="Edit Customer Icon"
+                                    style="width:16px; height:16px; margin-right:0.5rem; vertical-align:middle;" />
+                                        <span class="figma-add-customer-text">Add New Customer</span>
                                     </button>
                                 </div>
                             </div>
 
-                            <!-- Tab Contents -->
-                            <div class="tab-contents">
-                                <!-- 3a. My Tickets Tab -->
-                                <template if:true={showTicketsTab}>
-                                    <template if:true={endUserData.tickets.length}>
-                                        <template for:each={endUserData.tickets} for:item="tkt">
-                                            <div key={tkt.id} class="list-item-card slds-p-around_medium slds-m-bottom_small">
-                                                <div class="slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
-                                                    <div>
-                                                        <div class="slds-grid slds-grid_vertical-align-center slds-wrap">
-                                                            <span class="item-title">{tkt.caseNumber}</span>
-                                                            <span class={tkt.priorityBadgeClass} style="margin-left: 8px;">{tkt.priority}</span>
-                                                            <span class={tkt.statusBadgeClass} style="margin-left: 8px;">{tkt.status}</span>
-                                                        </div>
-                                                        <p class="item-subject slds-m-top_small">{tkt.subject}</p>
-                                                        <div class="item-footer slds-m-top_x-small">
-                                                            <span>Created: {tkt.dateCreated}</span>
-                                                            <span style="margin-left: 16px;">Assigned: {tkt.assignedTo}</span>
-                                                        </div>
-                                                    </div>
-                                                    <div>
-                                                        <button class="action-btn" onclick={handleViewTicket} data-id={tkt.id} title="View Case">
-                                                            <lightning-icon icon-name="utility:preview" size="x-small" class="action-icon"></lightning-icon>
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </template>
-                                    </template>
-                                    <template if:false={endUserData.tickets.length}>
-                                        <div class="slds-align_absolute-center slds-p-around_x-large empty-state-panel">
-                                            <div class="slds-text-align_center">
-                                                <lightning-icon icon-name="utility:case" size="large" class="empty-icon"></lightning-icon>
-                                                <p class="empty-title">No Tickets Found</p>
-                                                <p class="empty-subtitle">You have not submitted any support tickets yet.</p>
-                                            </div>
-                                        </div>
-                                    </template>
-                                </template>
+                            <!-- 3. Alerts Section -->
+                            <c-dashboard-alerts></c-dashboard-alerts>
 
+                            <!-- 4. Stats Metrics Grid -->
+                            <c-dashboard-stats stats={stats}></c-dashboard-stats>
 
+                            <!-- 5. Customer List Section -->
+                            <c-dashboard-customer-list></c-dashboard-customer-list>
 
-                                <!-- 3c. My Servers Tab -->
-                                <template if:true={showServersTab}>
-                                    <template if:true={endUserData.servers.length}>
-                                        <template for:each={endUserData.servers} for:item="srv">
-                                            <div key={srv.id} class="list-item-card slds-p-around_medium slds-m-bottom_small">
-                                                <div class="slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
-                                                    <div>
-                                                        <div class="slds-grid slds-grid_vertical-align-center">
-                                                            <span class="item-title">{srv.name}</span>
-                                                            <span class={srv.statusBadgeClass} style="margin-left: 8px;">{srv.statusLabel}</span>
-                                                        </div>
-                                                        <p class="item-subject slds-m-top_small">Server ID: {srv.serverId}</p>
-                                                        <div class="item-footer slds-m-top_x-small">
-                                                            <span>Environment: {srv.environment}</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </template>
-                                    </template>
-                                    <template if:false={endUserData.servers.length}>
-                                        <div class="slds-align_absolute-center slds-p-around_x-large empty-state-panel">
-                                            <div class="slds-text-align_center">
-                                                <lightning-icon icon-name="utility:server" size="large" class="empty-icon"></lightning-icon>
-                                                <p class="empty-title">No Servers Found</p>
-                                                <p class="empty-subtitle">There are no servers registered under your account.</p>
-                                            </div>
-                                        </div>
-                                    </template>
-                                </template>
+                            <!-- 6. Renewals Section -->
+                            <c-dashboard-renewals class="slds-m-top_large"></c-dashboard-renewals>
+
+                            <!-- 7. Charts Section -->
+                            <c-dashboard-charts class="slds-m-top_large"></c-dashboard-charts>
+                        </template>
+
+                        <!-- ==================== END USER (CUSTOMER) VIEW ==================== -->
+                        <template if:true={isEndUser}>
+                            <!-- 1. Hero / Welcome Section -->
+                            <div class="slds-m-bottom_large">
+                                <p class="welcome-title-small">Welcome to the</p>
+                                <h1 class="welcome-title-large">IXM WEB PORTAL</h1>
                             </div>
-                        </div>
-                    </template>
 
+                            <!-- 2. Stats Metrics Grid -->
+                            <div class="stats-metrics-grid">
+                                <!-- My Servers -->
+                                <div>
+                                    <div class="stat-card slds-p-around_medium">
+                                        <div class="slds-grid slds-grid_vertical-align-center">
+                                            <div class="icon-box-container icon-orange slds-m-right_medium">
+                                                <img src={cmTotalServerIcon} alt="Servers" class="stat-icon-img" />
+                                            </div>
+                                            <div>
+                                                <div class="stat-value">{endUserData.serverCount}</div>
+                                                <div class="stat-label">My Servers</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Active Licenses -->
+                                <div>
+                                    <div class="stat-card slds-p-around_medium">
+                                        <div class="slds-grid slds-grid_vertical-align-center">
+                                            <div class="icon-box-container icon-blue slds-m-right_medium">
+                                                <img src={activelicenses_icon} alt="Licenses" class="stat-icon-img" />
+                                            </div>
+                                            <div>
+                                                <div class="stat-value">{endUserData.activeLicenseCount}</div>
+                                                <div class="stat-label">Active Licenses</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Open Tickets -->
+                                <div>
+                                    <div class="stat-card slds-p-around_medium">
+                                        <div class="slds-grid slds-grid_vertical-align-center">
+                                            <div class="icon-box-container icon-yellow slds-m-right_medium">
+                                                <img src={cmOpenTicketIcon} alt="Open Tickets" class="stat-icon-img" />
+                                            </div>
+                                            <div>
+                                                <div class="stat-value">{endUserData.openTicketCount}</div>
+                                                <div class="stat-label">Open Tickets</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Resolved Issues -->
+                                <div>
+                                    <div class="stat-card slds-p-around_medium">
+                                        <div class="slds-grid slds-grid_vertical-align-center">
+                                            <div class="icon-box-container icon-green slds-m-right_medium">
+                                                <img src={resolvedCase} alt="Resolved Issues" class="stat-icon-img" />
+                                            </div>
+                                            <div>
+                                                <div class="stat-value">{endUserData.resolvedTicketCount}</div>
+                                                <div class="stat-label">Resolved Issues</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3. Support & Licensing Main Section -->
+                            <div class="content-panel slds-p-around_large">
+                                <div
+                                    class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
+                                    <h2 class="panel-title">Support & Licensing</h2>
+                                    <button class="btn-new-ticket" onclick={handleNewTicket}>
+                                        <img src={addIcon} alt="Add" class="btn-icon-img" />
+                                        New Ticket
+                                    </button>
+                                </div>
+
+                                <!-- Sub-navigation Tabs Wrapper -->
+                                <div class="tabs-wrapper slds-m-bottom_large">
+                                    <div class="slds-grid">
+                                        <button class={ticketsClass} onclick={handleTabClick} data-tab="tickets">
+                                            <img src={ticketIcon} alt="Tickets" class="tab-icon-img slds-m-right_xx-small" />
+                                            My Tickets
+                                        </button>
+                                        <button class={serversClass} onclick={handleTabClick} data-tab="servers">
+                                            <img src={serverIcon} alt="Servers" class="tab-icon-img slds-m-right_xx-small" />
+                                            My Servers
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Tab Contents -->
+                                <div class="tab-contents">
+                                    <!-- 3a. My Tickets Tab -->
+                                    <template if:true={showTicketsTab}>
+                                        <template if:true={endUserData.tickets.length}>
+                                            <template for:each={endUserData.tickets} for:item="tkt">
+                                                <div key={tkt.id}
+                                                    class="list-item-card slds-p-around_medium slds-m-bottom_small">
+                                                    <div
+                                                        class="slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
+                                                        <div>
+                                                            <div
+                                                                class="slds-grid slds-grid_vertical-align-center slds-wrap">
+                                                                <span class="item-title">{tkt.caseNumber}</span>
+                                                                <span class={tkt.priorityBadgeClass}
+                                                                    style="margin-left: 8px;">{tkt.priority}</span>
+                                                                <span class={tkt.statusBadgeClass}
+                                                                    style="margin-left: 8px;">{tkt.status}</span>
+                                                            </div>
+                                                            <p class="item-subject slds-m-top_small">{tkt.subject}</p>
+                                                            <div class="item-footer slds-m-top_x-small">
+                                                                <span>Created: {tkt.dateCreated}</span>
+                                                                <span style="margin-left: 16px;">Assigned:
+                                                                    {tkt.assignedTo}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div>
+                                                            <button class="action-btn" onclick={handleViewTicket}
+                                                                data-id={tkt.id} title="View Case">
+                                                                <lightning-icon icon-name="utility:preview"
+                                                                    size="x-small" class="action-icon"></lightning-icon>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </template>
+                                        <template if:false={endUserData.tickets.length}>
+                                            <div
+                                                class="slds-align_absolute-center slds-p-around_x-large empty-state-panel">
+                                                <div class="slds-text-align_center">
+                                                    <p class="empty-title">No Tickets Found</p>
+                                                    <p class="empty-subtitle">You have not submitted any support tickets
+                                                        yet.</p>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </template>
+
+
+
+                                    <!-- 3c. My Servers Tab -->
+                                    <template if:true={showServersTab}>
+                                        <template if:true={endUserData.servers.length}>
+                                            <template for:each={endUserData.servers} for:item="srv">
+                                                <div key={srv.id}
+                                                    class="list-item-card slds-p-around_medium slds-m-bottom_small">
+                                                    <div
+                                                        class="slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
+                                                        <div>
+                                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                                <span class="item-title">{srv.name}</span>
+                                                                <span class={srv.statusBadgeClass}
+                                                                    style="margin-left: 8px;">{srv.statusLabel}</span>
+                                                            </div>
+                                                            <p class="item-subject slds-m-top_small">Server ID:
+                                                                {srv.serverId}</p>
+                                                            <div class="item-footer slds-m-top_x-small">
+                                                                <span>Environment: {srv.environment}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </template>
+                                        <template if:false={endUserData.servers.length}>
+                                            <div
+                                                class="slds-align_absolute-center slds-p-around_x-large empty-state-panel">
+                                                <div class="slds-text-align_center">
+                                                    <p class="empty-title">No Servers Found</p>
+                                                    <p class="empty-subtitle">There are no servers registered under your
+                                                        account.</p>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+
+                    </div>
+                </main>
+            </template>
+            <template if:false={isLoaded}>
+                <div class="slds-align_absolute-center"
+                    style="min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;">
+                    <c-page-loader alternative-text="Loading Portal..."></c-page-loader>
                 </div>
-            </main>
-        </template>
-        <template if:false={isLoaded}>
-            <div class="slds-align_absolute-center" style="min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0b0f19;">
-                <lightning-spinner alternative-text="Loading Portal..." size="medium" variant="brand"></lightning-spinner>
-            </div>
-        </template>
-    </div>
+            </template>
+        </div>
     </template>
 </template>

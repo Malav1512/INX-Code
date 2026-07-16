@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Calls the ASCRenewalOpportunityBatch InvocableMethod which creates Renewal Opportunities for all ASC licenses expiring within their configured window.</description>
+        <name>Run_ASC_Renewal_Batch</name>
+        <label>Run ASC Renewal Opportunity Batch</label>
+        <locationX>56</locationX>
+        <locationY>120</locationY>
+        <actionName>ASCRenewalOpportunityBatch</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>unused</name>
+            <value>
+                <stringValue>scheduled</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>ASCRenewalOpportunityBatch</nameSegment>
+    </actionCalls>
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Scheduled Flow — runs daily at 1:00 AM UTC to automatically execute the ASCRenewalOpportunityBatch. The batch creates Renewal Opportunities in Salesforce for any ASC (License__c) expiring within the window configured on the license (default: 3 months). No manual action required.</description>
+    <environments>Default</environments>
+    <interviewLabel>ASC Renewal Opportunity Scheduler {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>ASC Renewal Opportunity Scheduler</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Run_ASC_Renewal_Batch</targetReference>
+        </connector>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2026-06-17</startDate>
+            <startTime>01:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,10 @@
+<apex:component controller="TextFormatterController" access="global">
+    
+    <apex:attribute name="text" 
+        type="String" 
+        assignTo="{!rawText}" 
+        description="Long text area value to format with line breaks" />
+    
+    <apex:outputText escape="false" value="{!formattedText}" />
+    
+</apex:component>

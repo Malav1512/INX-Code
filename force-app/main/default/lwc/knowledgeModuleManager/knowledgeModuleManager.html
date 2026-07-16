@@ -86,13 +86,14 @@
         <template if:true={isModalOpen}>
             <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small">
                 <div class="slds-modal__container">
-                    <header class="slds-modal__header modal-header">
+                    <header class="slds-modal__header modal-header" style="position: relative;">
                         <lightning-button-icon 
                             icon-name="utility:close" 
-                            class="slds-modal__close" 
-                            variant="bare-inverse" 
+                            variant="bare" 
                             onclick={closeModal} 
-                            alternative-text="Close">
+                            size="large"
+                            alternative-text="Close"
+                            style="position: absolute; top: 1rem; right: 1rem;">
                         </lightning-button-icon>
                         <h2 class="slds-modal__title slds-hyphenate modal-title">{modalTitle}</h2>
                     </header>
@@ -160,25 +161,12 @@
                                     <div class="slds-grid slds-grid_vertical-align-center">
                                         <span class="preview-label slds-m-right_medium">Icon Preview:</span>
                                         <div class="icon-preview-circle">
-                                            <template if:true={modalIsCustomIcon}>
-                                                <img src={modalCustomIconUrl} class="custom-tab-icon" alt="Icon Preview" />
-                                            </template>
-                                            <template if:false={modalIsCustomIcon}>
-                                                <lightning-icon icon-name={modalData.Icon__c} size="small"></lightning-icon>
-                                            </template>
+                                            <img src={selectedIconUrl} class="custom-tab-icon" alt="Icon Preview" style="width: 24px; height: 24px;" />
                                         </div>
-                                        <span class="preview-text slds-m-left_small">
-                                            <template if:true={modalIsCustomIcon}>
-                                                Custom static resource icon is active for layout '{modalData.Layout_Type__c}' (overrides standard icon)
-                                            </template>
-                                            <template if:false={modalIsCustomIcon}>
-                                                Standard Lightning icon will be used
-                                            </template>
-                                        </span>
                                     </div>
                                 </div>
                             </div>
-                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                            <!-- <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
                                 <lightning-combobox
                                     label="Theme Color" 
                                     value={modalData.Theme_Color__c} 
@@ -187,7 +175,7 @@
                                     data-field="Theme_Color__c"
                                     required>
                                 </lightning-combobox>
-                            </div>
+                            </div> -->
                             <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
                                 <lightning-combobox
                                     label="Layout Type (Routing Style)" 
@@ -199,14 +187,16 @@
                                 </lightning-combobox>
                             </div>
                             <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
-                                <lightning-combobox
+                                <lightning-dual-listbox
+                                    name="Visibility_Role__c"
                                     label="Visibility Role" 
-                                    value={modalData.Visibility_Role__c} 
+                                    source-label="Available" 
+                                    selected-label="Selected" 
                                     options={visibilityRoleOptions}
-                                    onchange={handleInputChange} 
-                                    data-field="Visibility_Role__c"
+                                    value={selectedVisibilityRoles}
+                                    onchange={handleVisibilityRoleChange} 
                                     required>
-                                </lightning-combobox>
+                                </lightning-dual-listbox>
                             </div>
                         </div>
                     </div>

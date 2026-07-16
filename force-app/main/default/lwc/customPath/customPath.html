@@ -1,0 +1,29 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 03-23-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="IPQ Progress">
+        <div class="path-container">
+            <ul class="slds-path__nav" role="listbox">
+                <template for:each={computedStages} for:item="stage">
+                    <li key={stage.value} class={stage.className} role="presentation">
+                        <a href="javascript:void(0);" 
+                           class="slds-path__link"
+                           data-value={stage.value}
+                           onclick={handleStepClick}
+                           style={stage.style}>
+                            <span class="slds-path__stage">
+                                <lightning-icon icon-name="utility:check" size="x-small"></lightning-icon>
+                            </span>
+                            <span class="slds-path__title">{stage.label}</span>
+                        </a>
+                    </li>
+                </template>
+            </ul>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,419 @@
+/* Styling for lightning-quick-action-panel (updated for no double scroll) */
+lightning-quick-action-panel {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 95vh;
+    border-radius: 0.25rem;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    overflow: hidden;
+}
+
+:host lightning-quick-action-panel .slds-modal__container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 480px;
+    padding: 1rem;
+    overflow: hidden;
+}
+
+.slds-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    overflow: hidden;
+}
+
+:host lightning-quick-action-panel {
+    width: 90%;
+    max-width: 100rem;
+    height: 90vh;
+    max-height: 95vh;
+    border-radius: 0.25rem;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    overflow: hidden;
+}
+
+/* Header styling for lightning-quick-action-panel */
+:host lightning-quick-action-panel .slds-modal__header {
+    background-color: #4a4a4a;
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ececec;
+}
+
+:host lightning-quick-action-panel .slds-modal__title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+/* Close button styling */
+:host lightning-quick-action-panel .slds-button_icon-bare {
+    color: #ffffff;
+}
+
+/* Content area styling */
+:host lightning-quick-action-panel .slds-modal__content {
+    max-height: calc(90vh - 120px);
+    padding: 1rem;
+    /* overflow: hidden; */
+}
+
+/* Footer styling */
+:host lightning-quick-action-panel .slds-modal__footer {
+    background-color: #ffffff;
+    padding: 0.75rem 1rem;
+    text-align: right;
+    border-top: 1px solid #d8dde6;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.no-click lightning-progress-step {
+    pointer-events: none;
+}
+
+.no-click lightning-progress-step:hover {
+    cursor: default;
+    background: none;
+}
+
+/* Section box styling */
+.custom-section-box {
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    background-color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+/* Section title styling */
+.custom-section-title {
+    background-color: #e0e5ee;
+    padding: 0.5rem;
+    font-weight: bold;
+    margin: -0.5rem -0.5rem 0.5rem -0.5rem;
+    font-size: 1rem;
+}
+
+/* Required field indicator */
+.custom-required {
+    color: #c23934;
+    font-size: 0.75rem;
+    margin-left: 0.5rem;
+}
+
+/* Subheader styling */
+.custom-subheader {
+    font-size: 0.875rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+/* Note text styling */
+.custom-note {
+    color: #706e6b;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+/* Input field styling */
+.slds-input {
+    border-radius: 0;
+    border-color: #d8dde6;
+}
+
+/* Button styling */
+.slds-button_neutral {
+    background-color: #e0e0e0;
+    color: #000000;
+}
+
+/* Form row spacing */
+.form-row {
+    margin-bottom: 0;
+}
+
+/* Lightning-input-field padding adjustment */
+.form-row .slds-p-around_x-small {
+    padding-top: 0.125rem;
+    padding-bottom: 0.125rem;
+}
+
+/* Address fields city and state in one row */
+.slds-gutters {
+    margin-left: -8px;
+    margin-right: -8px;
+}
+
+.slds-gutters .slds-col {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+/* Label and static text styling */
+.slds-col label {
+    display: block;
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin-bottom: 0.25rem;
+}
+
+.slds-col p {
+    min-height: 32px;
+    padding-top: 0.25rem;
+}
+
+:host {
+    --sticky-z-index: 100;
+}
+
+.sticky-container {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: var(--sticky-z-index);
+    background: #fff;
+}
+
+/* Ensure header and progress indicator stack correctly */
+.sticky-header,
+.sticky-path {
+    width: 100%;
+}
+
+.quick-actions-panel {
+    overflow-y: hidden !important;
+}
+
+.slds-modal__header .slds-modal__content {
+    max-height: none !important;
+}
+
+/* Step 2 & 3 Wrappers for Child / Content */
+.ipq-step-wrapper, .customization-step-wrapper {
+    height: calc(90vh - 120px); 
+    overflow-y: auto;
+    padding: 0 1rem;
+    scrollbar-width: thin;
+    -ms-overflow-style: auto;
+}
+
+/* ============================================= */
+/* MAIN CARD - Beautiful Gradient Header */
+/* ============================================= */
+.custom-line-items-card {
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15) !important;
+    overflow: hidden;
+    border: 1px solid #e0e7ff;
+}
+
+.custom-line-items-card .slds-card__header {
+    background: linear-gradient(135deg, #1e40af, #3b82f6) !important;
+    color: white !important;
+    border-radius: 16px 16px 0 0 !important;
+    padding: 18px 24px !important;
+}
+
+.custom-line-items-card .slds-card__body {
+    padding: 0 !important;
+}
+
+/* Top-right buttons - Proper spacing */
+.slds-card__header-actions {
+    display: flex !important;
+    gap: 20px !important; /* Increased gap for more space between buttons */
+    align-items: center;
+}
+
+/* ============================================= */
+/* PROPOSAL SECTIONS - Modern Card Style */
+/* ============================================= */
+.proposal-section {
+    margin-bottom: 28px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+}
+
+.proposal-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #f0f9ff, #e0f2fe);
+    border-bottom: 1px solid #bae6fd;
+}
+
+.proposal-header {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1e40af;
+    margin: 0;
+    padding: 18px 24px;
+}
+
+/* Actions inside proposal */
+.actions-group {
+    display: flex;
+    gap: 12px;
+    padding-right: 24px;
+}
+
+/* ============================================= */
+/* DATATABLE - Full Width + Perfect Headers + No Scroll */
+/* ============================================= */
+.datatable-wrapper {
+    width: 100%;
+    overflow-x: auto;           /* allow scroll only if really needed */
+    min-width: 100%;            /* important */
+}
+
+.datatable-wrapper .slds-table {
+    width: 100% !important;
+    table-layout: auto !important;   /* Allows dynamic widths */
+    min-width: 100%;
+}
+
+/* Give description more space naturally */
+.slds-table th[data-label="Description"] {
+    min-width: 220px;   /* minimum comfort size; adjust as needed */
+}
+
+/* Prevent gray space by making sure last column can grow */
+.slds-table th:last-child,
+.slds-table td:last-child {
+    width: auto !important;
+}
+
+/* Header Styling - Enhanced wrapping with auto-break to second line if truncated/hidden */
+.slds-table thead th {
+    min-height: 64px !important;  /* Enough for 2-3 lines */
+    padding: 12px 10px !important;
+    vertical-align: bottom !important;
+    background: linear-gradient(#f8fafc, #f1f5f9);
+    border-bottom: 3px solid #64748b;
+    text-align: center;
+    overflow: visible !important;  /* Allow text to expand vertically */
+    word-wrap: break-word !important;  /* Fallback for older browsers */
+}
+
+.slds-table .slds-th__action {
+    height: 100% !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding-bottom: 10px !important;
+    overflow-wrap: break-word !important;  /* Break long words */
+    max-width: 100% !important;
+}
+
+.slds-table .slds-th__action .slds-truncate {
+    white-space: pre-line !important;  /* Preserves \n from labels, collapses spaces, allows multi-line wrapping */
+    word-break: break-word !important;  /* Break long words to prevent hiding/truncation */
+    hyphens: auto !important;  /* Auto-hyphenation for readability */
+    overflow: visible !important;  /* Prevent clipping */
+    text-overflow: clip !important;  /* No ellipsis; let it wrap */
+    line-height: 1.25 !important;
+    text-align: center !important;
+    font-size: 12.8px !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+    max-width: 100% !important;  /* Fit to cell */
+    display: inline-block !important;  /* Proper block-level wrapping */
+}
+
+.slds-truncate {
+    white-space: pre-line !important;  /* Preserves \n from labels, collapses spaces, allows multi-line wrapping */
+    word-break: break-word !important;  /* Break long words to prevent hiding/truncation */
+    hyphens: auto !important;  /* Auto-hyphenation for readability */
+    overflow: visible !important;  /* Prevent clipping */
+    text-overflow: clip !important;  /* No ellipsis; let it wrap */
+    line-height: 1.25 !important;
+    text-align: center !important;
+    font-size: 12.8px !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+    max-width: 100% !important;  /* Fit to cell */
+    display: inline-block !important;  /* Proper block-level wrapping */
+}
+
+/* Strengthen for specific effort columns (e.g., those with \n in labels) - No content override needed */
+.slds-table th[data-label^="Dev Efforts"],
+.slds-table th[data-label^="QA Efforts"],
+.slds-table th[data-label^="Documentation Efforts"],
+.slds-table th[data-label^="Other Efforts"],
+.slds-table th[data-label^="Total Efforts"] {
+    min-width: 110px !important;  /* Minimum to avoid immediate wrap; auto-adjusts */
+}
+
+/* First line (main text) - Bigger & Bolder; works with multi-line */
+.slds-table .slds-th__action .slds-truncate::first-line {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    color: #1e40af !important;
+}
+
+/* Center number columns */
+.slds-table thead th[scope="col"] {
+    text-align: center !important;
+}
+
+/* Modern table look */
+.slds-table tbody tr:hover {
+    background-color: #f0f9ff !important;
+}
+.slds-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* NEW: Gray-out styling for converted rows - applied to each <td> */
+.slds-table tbody td.grayed-out-row {
+    opacity: 0.5 !important;
+    background-color: #f3f4f6 !important;
+    color: #6b7280 !important;
+}
+
+.slds-table tbody tr:hover td.grayed-out-row {
+    background-color: #e5e7eb !important;
+    opacity: 0.6 !important;
+}
+
+/* ============================================= */
+/* GRAND TOTAL - Eye-catching Gradient */
+/* ============================================= */
+.grand-total {
+    background: none;
+    color: #10b981;
+    padding: 16px 28px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    box-shadow: 0 6px 15px rgba(16, 185, 129, 0.3);
+    margin: 20px 0 10px 0;
+}
+
+.grand-total strong {
+    color: #10b981;
+}
+
+/* ============================================= */
+/* MODAL - Minor polish */
+/* ============================================= */
+.slds-modal__content {
+    padding: 1.8rem 2.2rem !important;
+}

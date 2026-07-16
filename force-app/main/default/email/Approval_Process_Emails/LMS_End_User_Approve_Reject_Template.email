@@ -1,0 +1,140 @@
+<messaging:emailTemplate renderUsingSystemContextWithoutSharing="True"
+subject="{!IF(relatedTo.LMS_Status__c='Pending Review', 'New Customer Request - Pending Review', IF(relatedTo.LMS_Status__c='Approved', 'Customer Approved', 'Customer Rejected'))}"
+recipientType="User"
+relatedToType="Account">
+<messaging:htmlEmailBody >
+
+    <html>
+    <body style="font-family: Arial, sans-serif; margin: 0 auto">
+
+        <!-- ================= HEADER ================= -->
+        <div style="background-color:#000; color:white; padding:15px;
+                    border-radius:8px 8px 0 0; overflow:hidden;">
+
+            <div style="float:left;">
+                <h2 style="margin:0; font-size:20px;">
+                    Customer Request
+                </h2>
+
+                <p style="margin:5px 0 0; font-size:14px;">
+                    <strong>End User ID:</strong>
+                    {!relatedTo.Name}
+                </p>
+            </div>
+
+            <div style="float:right;">
+                <apex:image url="https://www.invixium.com/ixm-web/invixium-logo.png"
+                    width="50"
+                    height="50"
+                    style="display:block;" />
+            </div>
+
+        </div>
+
+        <!-- ================= BODY ================= -->
+
+        <div style="padding:15px; background-color:#ffffff">
+
+            <table style="width:100%; border-collapse:separate;
+                          border-spacing:0; margin:10px 0 25px 0;
+                          border-radius:8px;
+                          box-shadow:0 0 10px rgba(0,0,0,0.1);
+                          border:4px solid #f2f2f2;">
+
+                <tr style="background-color:#f9f9f9">
+                    <td style="padding:12px">
+                        <strong>New Account Name</strong>
+                    </td>
+                    <td style="padding:12px">
+                        {!relatedTo.Name}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:12px">
+                        <strong>Requested By Partner Name</strong>
+                    </td>
+                    <td style="padding:12px">
+                        {!relatedTo.CreatedBy.Account.Name}
+                    </td>
+                </tr>
+                
+                <!-- Status -->
+
+                <tr style="background-color:#f9f9f9">
+                    <td style="padding:12px">
+                        <strong>Status</strong>
+                    </td>
+                    <td style="padding:12px">
+                        {!relatedTo.LMS_Status__c}
+                    </td>
+                </tr>
+                
+                <!-- Rejection Comments -->
+                
+                <apex:outputPanel rendered="{!relatedTo.LMS_Status__c='Rejected'}">
+                    <tr>
+                        <td style="padding:12px">
+                            <strong>Rejection Comments</strong>
+                        </td>
+                        <td style="padding:12px">
+                            {!relatedTo.Rejection_Comments__c}
+                        </td>
+                    </tr>
+                </apex:outputPanel>
+
+
+            </table>
+            
+            <apex:outputPanel rendered="{!relatedTo.LMS_Status__c='Pending Review'}">
+                <p style="font-size:13px; color:#555;">
+                    New customer addition request submitted successfully. The request is pending review and approval by the internal team.
+                </p>          
+            </apex:outputPanel>
+    
+            <apex:outputPanel rendered="{!relatedTo.LMS_Status__c='Approved'}">
+                <p style="font-size:13px; color:#555;">
+                    Your new customer addition request has been approved by the internal team and the customer has been successfully added.
+                </p>          
+            </apex:outputPanel>
+            
+            <apex:outputPanel rendered="{!relatedTo.LMS_Status__c='Rejected'}">
+                <p style="font-size:13px; color:#555;">
+                    Your new customer addition request has been reviewed and rejected by the internal team.
+                    Please contact support for further assistance if needed.
+                </p>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!recipient.UserType != 'PowerPartner'}">
+                <div style="text-align:center; margin:25px 0;">
+                    <a href="{!SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(LEFT($Api.Enterprise_Server_URL_260, FIND('/services', $Api.Enterprise_Server_URL_260)), 'my.site.com', 'lightning.force.com'), 'my.salesforce.com', 'lightning.force.com'), 'my.salesforce-sites.com', 'lightning.force.com')}/lightning/r/Account/{!relatedTo.Id}/view"
+                       style="display:inline-block;
+                              padding:12px 24px;
+                              background-color:#0070d2;
+                              color:white;
+                              text-decoration:none;
+                              border-radius:6px;
+                              font-weight:bold;">
+                        View Account
+                    </a>
+                </div>
+            </apex:outputPanel>
+
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+
+        <div style="text-align:center;
+                    background-color:#f1f1f1;
+                    font-size:12px;
+                    padding:10px;
+                    border-radius:0 0 8px 8px;">
+
+            © 2026 Invixium. All rights reserved.
+        </div>
+
+    </body>
+    </html>
+
+</messaging:htmlEmailBody>
+</messaging:emailTemplate>

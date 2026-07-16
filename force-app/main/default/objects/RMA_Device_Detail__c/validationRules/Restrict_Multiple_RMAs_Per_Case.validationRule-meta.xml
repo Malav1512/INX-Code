@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Multiple_RMAs_Per_Case</fullName>
+    <active>true</active>
+    <description>To restritct Multiple RMA inside one Case Record</description>
+    <errorConditionFormula>(ISNEW() || ISCHANGED(Case__c)) &amp;&amp; 
+(Case__r.Total_Number_of_devices_RMA__c &gt; 0)</errorConditionFormula>
+    <errorMessage>This Case already has an associated RMA record. You cannot create or move multiple RMAs under a single Case.</errorMessage>
+</ValidationRule>

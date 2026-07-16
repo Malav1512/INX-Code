@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Reason --></label>
+    <name>Reason__c</name>
+    <picklistValues>
+        <masterLabel>ANTIPAS</masterLabel>
+        <translation><!-- ANTIPAS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>BROKEN</masterLabel>
+        <translation><!-- BROKEN --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DAC</masterLabel>
+        <translation><!-- DAC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DEAD</masterLabel>
+        <translation><!-- DEAD --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DELCORN</masterLabel>
+        <translation><!-- DELCORN --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DISLCD</masterLabel>
+        <translation><!-- DISLCD --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DOSNTL</masterLabel>
+        <translation><!-- DOSNTL --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>INCOMP</masterLabel>
+        <translation><!-- INCOMP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LCD</masterLabel>
+        <translation><!-- LCD --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LINE</masterLabel>
+        <translation><!-- LINE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MAINB</masterLabel>
+        <translation><!-- MAINB --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>MISCAL</masterLabel>
+        <translation><!-- MISCAL --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NAND</masterLabel>
+        <translation><!-- NAND --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NAPD</masterLabel>
+        <translation><!-- NAPD --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NOETH</masterLabel>
+        <translation><!-- NOETH --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NOPOW</masterLabel>
+        <translation><!-- NOPOW --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>NOSND</masterLabel>
+        <translation><!-- NOSND --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>OOBI</masterLabel>
+        <translation><!-- OOBI --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PFL</masterLabel>
+        <translation><!-- PFL --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PROX</masterLabel>
+        <translation><!-- PROX --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RELAY</masterLabel>
+        <translation><!-- RELAY --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RS485</masterLabel>
+        <translation><!-- RS485 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SCRATCH</masterLabel>
+        <translation><!-- SCRATCH --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SENS</masterLabel>
+        <translation><!-- SENS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SLED</masterLabel>
+        <translation><!-- SLED --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SPEAKR</masterLabel>
+        <translation><!-- SPEAKR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SPIO</masterLabel>
+        <translation><!-- SPIO --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>UNRESF</masterLabel>
+        <translation><!-- UNRESF --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>UNRESP</masterLabel>
+        <translation><!-- UNRESP --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>USBL</masterLabel>
+        <translation><!-- USBL --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>WHITELCD</masterLabel>
+        <translation><!-- WHITELCD --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>WIEGAND</masterLabel>
+        <translation><!-- WIEGAND --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

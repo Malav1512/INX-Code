@@ -4,13 +4,43 @@ import getFeedback from '@salesforce/apex/PartnerPortalCaseController.getFeedbac
 import dismissFeedback from '@salesforce/apex/PartnerPortalCaseController.dismissFeedback';
 
 export default class CaseFeedback extends LightningElement {
-    @api caseNumber = 'CASE-001';
-    @api isInline = false;
+    _caseNumber = '';
+    _isInline = false;
+    _lastLoadedCaseNumber = '';
+
+    @api
+    get caseNumber() {
+        return this._caseNumber;
+    }
+    set caseNumber(value) {
+        this._caseNumber = value;
+        if (value) {
+            this.loadExistingFeedback();
+        }
+    }
+
+    @api
+    get isInline() {
+        return this._isInline;
+    }
+    set isInline(value) {
+        this._isInline = value === true || value === 'true';
+        this.toggleInlineClass();
+    }
+
+    toggleInlineClass() {
+        if (this._isInline) {
+            this.classList.add('is-inline');
+        } else {
+            this.classList.remove('is-inline');
+        }
+    }
     @track isSubmitted = false;
     @track comment = '';
     @track errorMessage = '';
     @track isAlreadySubmitted = false;
     @track isLoading = true;
+    @track agentName = '';
 
     get backdropClass() {
         return this.isInline ? 'inline-backdrop-wrapper' : 'modal-backdrop';
@@ -83,35 +113,54 @@ export default class CaseFeedback extends LightningElement {
         return this.isAlreadySubmitted ? 'stars-row read-only' : 'stars-row';
     }
 
+    get showCommentBox() {
+        if (!this.isAlreadySubmitted) {
+            return true;
+        }
+        return this.comment && this.comment.trim() !== '';
+    }
+
     connectedCallback() {
         this.loadExistingFeedback();
+        this.toggleInlineClass();
     }
 
     loadExistingFeedback() {
+        if (!this.caseNumber || this._lastLoadedCaseNumber === this.caseNumber) {
+            return;
+        }
+        this._lastLoadedCaseNumber = this.caseNumber;
+        if (this.caseNumber === 'CASE-001') {
+            this.isLoading = false;
+            return;
+        }
         this.isLoading = true;
         getFeedback({ caseNumber: this.caseNumber })
             .then(result => {
-                if (result && result.exists) {
-                    this.comment = result.comments || '';
-                    this.isAlreadySubmitted = true;
-                    
-                    // Map ratings back to category stars
-                    this.categories = this.categories.map(category => {
-                        let score = 0;
-                        if (category.key === 'technical') score = result.technical;
-                        else if (category.key === 'communication') score = result.communication;
-                        else if (category.key === 'speed') score = result.speed;
-                        else if (category.key === 'overall') score = result.overall;
+                if (result) {
+                    this.agentName = result.agentName || '';
+                    if (result.exists) {
+                        this.comment = result.comments || '';
+                        this.isAlreadySubmitted = true;
+                        
+                        // Map ratings back to category stars
+                        this.categories = this.categories.map(category => {
+                            let score = 0;
+                            if (category.key === 'technical') score = result.technical;
+                            else if (category.key === 'communication') score = result.communication;
+                            else if (category.key === 'speed') score = result.speed;
+                            else if (category.key === 'overall') score = result.overall;
 
-                        return {
-                            ...category,
-                            rating: score,
-                            stars: category.stars.map(star => ({
-                                ...star,
-                                class: star.id <= score ? 'star-item active' : 'star-item'
-                            }))
-                        };
-                    });
+                            return {
+                                ...category,
+                                rating: score,
+                                stars: category.stars.map(star => ({
+                                    ...star,
+                                    class: star.id <= score ? 'star-item active' : 'star-item'
+                                }))
+                            };
+                        });
+                    }
                 }
             })
             .catch(error => {
@@ -233,6 +282,10 @@ export default class CaseFeedback extends LightningElement {
         })
         .then(() => {
             this.errorMessage = '';
+            if (!this.isInline) {
+                this.isSubmitted = true;
+            }
+            this._lastLoadedCaseNumber = ''; // Force loadExistingFeedback to reload
             this.loadExistingFeedback();
             // Automatically close the modal upon submission
             this.dispatchEvent(new CustomEvent('close'));

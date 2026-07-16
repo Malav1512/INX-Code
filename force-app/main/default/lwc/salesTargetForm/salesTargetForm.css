@@ -1,0 +1,41 @@
+.excel-form-container {
+    background-color: #f3f3f3;
+    border: 1px solid #d8dde6;
+    margin-bottom: 20px;
+    padding: 1rem;
+}
+
+.compact-field {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.excel-label {
+    width: 140px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+    margin-right: 10px;
+    color: #3e3e3c;
+    flex-shrink: 0;
+}
+
+lightning-input-field {
+    flex-grow: 1;
+    --sds-c-input-spacing-vertical-start: 0;
+    --sds-c-input-spacing-vertical-end: 0;
+    --lwc-heightInput: 28px;
+    /* Minimize padding inside input field to look like excel cell */
+}
+
+/* Override SLDS grid gutters for tighter layout */
+.slds-gutters {
+    margin-right: -0.25rem;
+    margin-left: -0.25rem;
+}
+
+.slds-gutters .slds-col {
+    padding-right: 0.25rem;
+    padding-left: 0.25rem;
+}

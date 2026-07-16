@@ -1,0 +1,231 @@
+<template>
+    <div class="eu-detail-container fade-in">
+        <template if:true={isLoading}>
+            <c-page-loader alternative-text="Loading case details..."></c-page-loader>
+        </template>
+
+        <template if:false={isLoading}>
+            <template if:true={caseData}>
+                <!-- If NOT in edit mode -->
+                <template if:false={isEditMode}>
+                    <!-- End User Header -->
+                    <div class="subtitle-bottom slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_large content-center-1440">
+                        <div class="slds-grid slds-grid_vertical-align-center">
+                            <button class="btn-back slds-m-right_medium" onclick={handleBack} title="Back to My Support Tickets">
+                                <svg class="icon-arrow" viewBox="0 0 24 24">
+                                    <path fill="currentColor" d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+                                </svg>
+                            </button>
+                            <div>
+                                <h1 class="eu-case-title">{caseData.subject}</h1>
+                                <p class="eu-case-subtitle">Ticket ID: {displayCaseNumber}</p>
+                            </div>
+                        </div>
+                        <div class="slds-grid slds-grid_vertical-align-center">
+                            <span class={endUserStatusClass}>{endUserStatus}</span>
+                        </div>
+                    </div>
+
+                    <div class="eu-details-card content-center-1440">
+                        <!-- End User Tab Navigation -->
+                        <section>
+                            <div class="eu-tabs-container slds-m-bottom_large">
+                                <div class="eu-tabs-header">
+                                    <button class={endUserDetailsTabClass} data-tab="details" onclick={handleEndUserTabClick}>Details</button>
+                                    <button class={endUserCommentsTabClass} data-tab="comments" onclick={handleEndUserTabClick}>Comments</button>
+                                    <button class={endUserHistoryTabClass} data-tab="history" onclick={handleEndUserTabClick}>History</button>
+                                </div>
+                            </div>
+                            
+                            <!-- End User Tab Contents -->
+                            <!-- DETAILS TAB -->
+                            <template if:true={isEndUserDetailsTab}>
+                                <div class="eu-tab-content fade-in">
+                                    <div class="eu-details-grid">
+                                        <div class="eu-detail-item">
+                                            <span class="eu-detail-label">Category</span>
+                                            <span class="eu-detail-value">{endUserCategory}</span>
+                                        </div>
+                                        <div class="eu-detail-item">
+                                            <span class="eu-detail-label">Priority</span>
+                                            <span class="eu-detail-value">{casePriority}</span>
+                                        </div>
+                                        <div class="eu-detail-item">
+                                            <span class="eu-detail-label">Status</span>
+                                            <span class="eu-detail-value">{endUserStatus}</span>
+                                        </div>
+                                        <div class="eu-detail-item">
+                                            <span class="eu-detail-label">Created Date</span>
+                                            <span class="eu-detail-value">{endUserCreatedDate}</span>
+                                        </div>
+                                        <div class="eu-detail-item eu-col-span-2">
+                                            <span class="eu-detail-label">Last Updated</span>
+                                            <span class="eu-detail-value">{endUserLastUpdated}</span>
+                                        </div>
+                                    </div>
+                                    <div class="eu-details-description slds-m-top_medium">
+                                        <span class="eu-detail-label">Description</span>
+                                        <div class="eu-description-box">{caseData.description}</div>
+                                    </div>
+
+                                    <!-- End User Attachments Section -->
+                                    <div class="eu-attachments-section slds-m-top_medium">
+                                        <span class="eu-detail-label">Attachments ({attachmentsCount})</span>
+                                        <template if:true={hasAttachments}>
+                                            <div class="eu-attachments-list slds-m-top_small">
+                                                <template for:each={caseData.attachments} for:item="att">
+                                                    <div key={att.id} class="eu-attachment-item slds-grid slds-grid_vertical-align-center slds-p-around_small slds-m-bottom_small">
+                                                        <lightning-icon icon-name="utility:attach" size="small" class="slds-m-right_small eu-attach-icon"></lightning-icon>
+                                                        <div class="slds-col slds-truncate">
+                                                            <span class="eu-attachment-name slds-truncate" title={att.title}>{att.title}.{att.extension}</span>
+                                                            <p class="eu-attachment-meta">Size: {att.size} | Uploaded: {att.createdDate}</p>
+                                                        </div>
+                                                        <a href={att.downloadUrl} target="_blank" class="eu-btn-download slds-m-left_auto">Download</a>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                        <template if:false={hasAttachments}>
+                                            <div class="eu-attachments-empty slds-m-top_small">
+                                                No files attached to this support ticket.
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                          
+                            <!-- COMMENTS TAB -->
+                            <template if:true={isEndUserCommentsTab}>
+                                <div class="eu-tab-content fade-in">
+                                    <!-- Comments List -->
+                                    <div class="eu-comments-list slds-m-bottom_large">
+                                        <template for:each={filteredFeeds} for:item="f">
+                                            <div key={f.id} class="eu-comment-item">
+                                                <div class="eu-comment-avatar">
+                                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="eu-comment-avatar-icon">
+                                                        <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="eu-comment-content">
+                                                    <span class="eu-comment-author">{f.author}</span>
+                                                    <p class="eu-comment-text">{f.description}</p>
+                                                    <span class="eu-comment-date">{f.createdDate}</span>
+                                                </div>
+                                            </div>
+                                        </template>
+                                        <template if:false={filteredFeeds.length}>
+                                            <div class="eu-comments-empty">
+                                                No comments yet. Be the first to add a comment!
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <!-- Comment Posting area -->
+                                    <div class="eu-comment-post-box">
+                                        <textarea class="eu-comment-textarea" placeholder="Add a comment..." value={euNewComment} oninput={handleEuCommentChange}></textarea>
+                                        <div class="slds-m-top_small">
+                                            <button class="eu-btn-post-comment" onclick={handleEuPostComment} disabled={isSavingPost}>Post Comment</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <!-- HISTORY TAB -->
+                            <template if:true={isEndUserHistoryTab}>
+                                <div class="eu-tab-content fade-in">
+                                    <div class="eu-history-list">
+                                        <template for:each={historyItems} for:item="h">
+                                            <div key={h.id} class="eu-history-item">
+                                                <div class={h.dotClass}></div>
+                                                <div class="eu-history-content">
+                                                    <span class="eu-history-title">{h.action}</span>
+                                                    <span class="eu-history-date">{h.date}</span>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </section>
+                    </div>
+                </template>
+
+                <!-- If IN edit mode -->
+                <template if:true={isEditMode}>
+                    <!-- End User Edit Header -->
+                    <div class="subtitle-bottom content-center-1440 slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_large">
+                        <div class="slds-grid slds-grid_vertical-align-center">
+                            <button class="btn-back slds-m-right_medium" onclick={handleCancelEdit} title="Cancel Editing">
+                                <svg class="icon-arrow" viewBox="0 0 24 24">
+                                    <path fill="currentColor" d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+                                </svg>
+                            </button>
+                            <div>
+                                <h1 class="eu-case-title">Edit Ticket: {caseData.subject}</h1>
+                                <p class="eu-case-subtitle">Modify ticket details and attachments</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Edit Form Card -->
+                    <div class="eu-edit-card">
+                        <div class="eu-edit-grid slds-m-bottom_large">
+                            <div class="eu-form-group">
+                                <label class="eu-form-label">Category *</label>
+                                <select class="eu-form-select" onchange={handleEditCategoryChange} value={editCategory}>
+                                    <template for:each={categoryOptions} for:item="opt">
+                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                    </template>
+                                </select>
+                            </div>
+                            <div class="eu-form-group">
+                                <label class="eu-form-label">Priority *</label>
+                                <select class="eu-form-select" onchange={handleEditPriorityChange} value={editPriority}>
+                                    <template for:each={priorityOptions} for:item="opt">
+                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                    </template>
+                                </select>
+                            </div>
+                            <div class="eu-form-group eu-col-span-2">
+                                <label class="eu-form-label">Description</label>
+                                <textarea class="eu-form-textarea" oninput={handleEditDescriptionChange} value={editDescription}></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Dropzone Placeholder -->
+                        <div class="eu-dropzone-container slds-m-bottom_large">
+                            <div class="eu-dropzone" onclick={triggerFileSelect} ondragover={handleDragOver} ondragenter={handleDragEnter} ondragleave={handleDragLeave} ondrop={handleDrop} style="cursor: pointer;">
+                                <lightning-icon icon-name="utility:upload" size="medium" class="eu-upload-icon slds-m-bottom_small"></lightning-icon>
+                                <p class="eu-dropzone-title">Upload Files</p>
+                                <p class="eu-dropzone-subtitle">Drag & Drop files here, or click to browse</p>
+                                <input type="file" class="slds-hide" multiple onchange={handleFileChange} accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.xls,.xlsx,.txt"></input>
+                            </div>
+
+                            <!-- Selected Files List -->
+                            <template if:true={selectedFiles.length}>
+                                <div class="selected-files-list slds-m-top_small">
+                                    <template for:each={selectedFiles} for:item="file">
+                                        <div key={file.name} class="selected-file-item slds-grid slds-grid_vertical-align-center slds-p-around_xx-small slds-m-bottom_xx-small">
+                                            <lightning-icon icon-name="utility:attach" size="xx-small" class="slds-m-right_x-small" style="--slds-c-icon-color-foreground: #6b7280;"></lightning-icon>
+                                            <span class="file-name slds-truncate">{file.name} ({file.friendlySize})</span>
+                                            <button class="btn-remove-file slds-m-left_auto" onclick={handleRemoveFile} data-name={file.name} title="Remove file">✕</button>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="eu-form-actions slds-grid slds-grid_align-end">
+                            <button class="eu-btn-cancel slds-m-right_small" onclick={handleCancelEdit} disabled={isSaving}>Cancel</button>
+                            <button class="eu-btn-save" onclick={handleSaveChanges} disabled={isSaving}>
+                                <template if:true={isSaving}>Saving...</template>
+                                <template if:false={isSaving}>Save Changes</template>
+                            </button>
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </template>
+    </div>
+</template>

@@ -1,50 +1,131 @@
 <template>
-    <div class="table-section slds-m-top_large" style="position: relative; min-height: 200px;">
+    <div class="table-section" style="position: relative; min-height: 200px;">
         <template if:true={isLoading}>
-            <lightning-spinner alternative-text="Loading Devices..." size="medium" variant="brand"></lightning-spinner>
+            <c-page-loader alternative-text="Loading Devices..."></c-page-loader>
         </template>
-        
+
         <template if:false={isLoading}>
-            <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-p-horizontal_medium slds-p-vertical_small filter-bar">
+            <div  class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-p-horizontal_medium slds-p-vertical_small filter-bar">
                 <div class="slds-col">
                     <h2 class="filter-header-title">All Devices</h2>
                 </div>
-                <div class="slds-col search-box">
-                    <lightning-icon icon-name="utility:search" size="x-small" class="search-icon"></lightning-icon>
-                    <input type="text" placeholder="Search devices..." class="custom-search-input" oninput={handleSearch}>
-                </div>
+                <div class="slds-col slds-grid slds-grid_vertical-align-center">
+                    <div class="slds-m-right_small filter-dropdown-wrapper">
+                        <c-custom-dropdown options={filterOptions} value={selectedFilter} name="deviceFilter"
+                            onchange={handleFilterChange} ></c-custom-dropdown>
+                    </div>
+                    <div class="slds-m-right_small">
+                        <div class="slds-col search-box">
+                            <lightning-icon icon-name="utility:search" size="x-small" class="search-icon"></lightning-icon>
+                            <input type="text" placeholder="Search devices..." class="custom-search-input"
+                                oninput={handleSearch}>
+                        </div>
+                    </div>
+                 </div>
             </div>
-
+         
             <template if:true={hasDevices}>
                 <div class="slds-scrollable_x table-container">
                     <table class="slds-table slds-table_cell-buffer slds-no-row-hover custom-table">
                         <thead>
                             <tr class="slds-line-height_reset">
-                                <th scope="col"><div class="slds-truncate">Serial Number</div></th>
-                                <th scope="col"><div class="slds-truncate">Type</div></th>
-                                <th scope="col"><div class="slds-truncate">Warranty End Date</div></th>
-                                <th scope="col"><div class="slds-truncate">Ship Date</div></th>
-                                <th scope="col"><div class="slds-truncate">Assigned To</div></th>
+                                <th scope="col">
+                                    <div class="slds-truncate">Serial Number</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate">Type</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate">Warranty End Date</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate">Warranty Start Date</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate">Assigned To</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate">Action</div>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
-                            <template for:each={filteredDevices} for:item="device">
+                            <template for:each={paginatedDevices} for:item="device">
                                 <tr key={device.serial} class="slds-hint-parent">
-                                    <td><div class="slds-truncate serial-text">{device.serial}</div></td>
+                                    <td>
+                                        <div class="slds-truncate serial-text">{device.serial}</div>
+                                    </td>
                                     <td><span class="type-badge">{device.type}</span></td>
-                                    <td><div class="slds-truncate date-text">{device.warrantyDate}</div></td>
-                                    <td><div class="slds-truncate date-text">{device.shipDate}</div></td>
-                                    <td><div class={device.assignedClass}>{device.assignedTo}</div></td>
+                                    <td>
+                                        <div class="slds-truncate date-text">{device.warrantyDate}</div>
+                                    </td>
+                                    <td>
+                                        <div class="slds-truncate date-text">{device.shipDate}</div>
+                                    </td>
+                                    <td>
+                                        <div class={device.assignedClass}>{device.assignedTo}</div>
+                                    </td>
+                                    <td>
+                                        <a href="javascript:void(0);" class="create-case-link"
+                                            data-id={device.id}
+                                            data-assignedid={device.assignedToId}
+                                            data-assignedname={device.assignedTo}
+                                            data-serial={device.serial}
+                                            onclick={createCaseCall}>
+                                            Create Case
+                                        </a>
+                                    </td>
                                 </tr>
                             </template>
                         </tbody>
                     </table>
                 </div>
+                <div class="pagination-footer slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-p-top_medium slds-m-top_small">
+                    <div class="showing-text">
+                        Showing {showingStart} to {showingEnd} of {totalDevicesCount} devices
+                    </div>
+                    <div class="pagination-controls slds-grid slds-grid_vertical-align-center">
+                        <div class="slds-m-right_small page-size-selector" style="display:flex; align-items:center; margin-right:0.75rem;">
+                            <span style="margin-right:0.5rem; font-size:0.9rem; color:#374151;">Items Per Page:</span>
+                            <div style="width:96px;">
+                                <div class="dropdown-container" onclick={handleDropdownClick}>
+                                    <template if:true={showDropdown}>
+                                        <div class="dropdown-menu dropdown-top">
+                                            <template for:each={pageSizeOptions} for:item="item">
+                                                <div
+                                                    key={item.value}
+                                                    class="dropdown-item"
+                                                    data-value={item.value}
+                                                    onclick={handlePageSizeChange}>
+                                                    {item.label}
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <div class="dropdown-selected" onclick={toggleDropdown}>
+                                        <span>{pageSize}</span>
+                                        <lightning-icon icon-name="utility:down" size="xx-small"></lightning-icon>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="pag-btn" disabled={isFirstPage} onclick={handlePrevious} title="Previous Page">
+                            <lightning-icon icon-name="utility:chevronleft" size="xx-small" class="pag-arrow-icon"></lightning-icon>
+                        </button>
+                        <template for:each={pageNumbers} for:item="pg">
+                            <button key={pg.number} data-page={pg.number} class={pg.className} onclick={handlePageClick}>
+                                {pg.number}
+                            </button>
+                        </template>
+                        <button class="pag-btn" disabled={isLastPage} onclick={handleNext} title="Next Page">
+                            <lightning-icon icon-name="utility:chevronright" size="xx-small" class="pag-arrow-icon"></lightning-icon>
+                        </button>
+                    </div>
+                </div>
             </template>
             <template if:false={hasDevices}>
                 <div class="slds-align_absolute-center slds-p-around_large empty-state-container">
                     <div class="slds-text-align_center">
-                        <lightning-icon icon-name="utility:tablet_portrait" size="large" class="slds-m-bottom_small empty-icon"></lightning-icon>
                         <p class="empty-state-title">No devices found</p>
                         <p class="empty-state-subtitle">There are no devices to display at this time</p>
                     </div>

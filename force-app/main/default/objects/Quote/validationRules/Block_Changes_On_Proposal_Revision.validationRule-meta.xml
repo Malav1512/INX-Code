@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Block_Changes_On_Proposal_Revision</fullName>
+    <active>false</active>
+    <description>Restrict user to update quote when ipq is Proposal Revision</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(PRIORVALUE(IPQ_Sub_Stage__c), &apos;Proposal Revision&apos;),
+  NOT(ISNEW())
+)</errorConditionFormula>
+    <errorMessage>Quote cannot be marked as Won or Lost during Proposal Revision stage.</errorMessage>
+</ValidationRule>

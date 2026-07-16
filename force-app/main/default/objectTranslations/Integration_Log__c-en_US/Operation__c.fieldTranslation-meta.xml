@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Operation --></label>
+    <name>Operation__c</name>
+    <picklistValues>
+        <masterLabel>CREATE</masterLabel>
+        <translation><!-- CREATE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DELETE</masterLabel>
+        <translation><!-- DELETE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SOFT_DELETE</masterLabel>
+        <translation><!-- SOFT_DELETE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>UPDATE</masterLabel>
+        <translation><!-- UPDATE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>UPSERT</masterLabel>
+        <translation><!-- UPSERT --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

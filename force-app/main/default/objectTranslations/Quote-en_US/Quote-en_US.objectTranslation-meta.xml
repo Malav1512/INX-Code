@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <layouts>
+        <layout>Quote Layout</layout>
+        <sections>
+            <label><!-- Automations --></label>
+            <section>Automations</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Bypass For CEO --></label>
+        <name>Bypass_For_CEO</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Clone Quote --></label>
+        <name>Clone_Quote</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- IPQ Revision --></label>
+        <name>Clone_With_IPQ_Re_Initiation</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Edit Quote --></label>
+        <name>EditQuote</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Edit Products --></label>
+        <name>Edit_Line_Items</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Generate PDF --></label>
+        <name>Generate_PDF</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Generate PDF RLM --></label>
+        <name>Generate_PDF_RLM</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Generate Proforma PDF --></label>
+        <name>Generate_Proforma_PDF</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- IPQ Reject --></label>
+        <name>IPQ_Reject</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Initiate IPQ --></label>
+        <name>Initiate_IPQ</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Multi SI Quote --></label>
+        <name>Multi_SI_IPQ_Clone</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- QuoteClone --></label>
+        <name>QuoteClone</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Reorder --></label>
+        <name>Reorder</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- SendEmail --></label>
+        <name>SendEmail</name>
+    </quickActions>
+    <recordTypes>
+        <label><!-- RLM Record Type --></label>
+        <name>RLM_Record_Type</name>
+    </recordTypes>
+    <validationRules>
+        <errorMessage><!-- Quote cannot be marked as Won or Lost during Proposal Revision stage. --></errorMessage>
+        <name>Block_Changes_On_Proposal_Revision</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please Mention the reason of Approval. e.g 10% Discount given, Lumpsum Discount given --></errorMessage>
+        <name>Conditional_review_requested_field</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please specify the reason for requesting approval in the &quot;Review Requested for&quot; field on the Quote detail page (e.g., 10% discount applied, Additional discount applied). --></errorMessage>
+        <name>Conditional_review_requested_field_RLM</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>
+            <!-- You cannot modify the Account on quotes which have quote line items.
+If you want than remove the line items. -->
+        </errorMessage>
+        <name>Has_Related_Quotelineitems</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- From Draft you can only move to In Review. From Approved or Rejected you can only move to Draft. --></errorMessage>
+        <name>In_review_must_be_selected</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Quote cannot be created or updated because the account&apos;s approval status is currently pending. --></errorMessage>
+        <name>Lock_Quote</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This Quote is in Proposal Revision stage so No modification Is Allowed on Quote and Quote line Item --></errorMessage>
+        <name>Lock_Quote_on_Proposal_Revision</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Expiry date can not be a date in Past --></errorMessage>
+        <name>Past_Date_Expiry</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please mention reason for review. Example: Incoterm update, Payment Term Update, New Customer, Offering Discount etc. --></errorMessage>
+        <name>Reason_of_Approval</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- IPQ in Progress so you can not make any changes related to Quote Award status --></errorMessage>
+        <name>Restrict_Quote_Award_Status_In_IPQ</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Create_QUote --></label>
+        <name>Create_QUote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Edit_Quotes --></label>
+        <name>Edit_Quotes</name>
+    </webLinks>
+</CustomObjectTranslation>

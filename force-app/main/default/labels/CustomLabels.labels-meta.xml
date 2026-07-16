@@ -309,4 +309,18 @@
         <shortDescription>Wisam Record Id</shortDescription>
         <value>0053m00000AfblBAAR</value>
     </labels>
+    <labels>
+        <fullName>IPQ_Approval_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>IPQ Approval URL</shortDescription>
+        <value>https://invixium--fullcopy.sandbox.my.salesforce-sites.com/services/apexrest/ipqApproval?quoteId</value>
+    </labels>
+    <labels>
+        <fullName>Standard_Rate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Standard Rate</shortDescription>
+        <value>900</value>
+    </labels>
 </CustomLabels>

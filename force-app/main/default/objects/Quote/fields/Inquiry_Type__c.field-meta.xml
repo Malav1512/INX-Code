@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inquiry_Type__c</fullName>
+    <label>Inquiry Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Direct Project</fullName>
+                <default>false</default>
+                <label>Direct Project</label>
+            </value>
+            <value>
+                <fullName>Tender Compliance</fullName>
+                <default>false</default>
+                <label>Tender Compliance</label>
+            </value>
+            <value>
+                <fullName>Request for POC (Proof of Concept)</fullName>
+                <default>false</default>
+                <label>Request for POC (Proof of Concept)</label>
+            </value>
+            <value>
+                <fullName>RFP - Request for Proposal</fullName>
+                <default>false</default>
+                <label>RFP - Request for Proposal</label>
+            </value>
+            <value>
+                <fullName>RFI - Request for information</fullName>
+                <default>false</default>
+                <label>RFI - Request for information</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,42 @@
+<template>
+    <article class="notes-card slds-card">
+        <div class="notes-card__header">
+            <div class="title-wrap">
+                <lightning-icon icon-name="standard:file" size="small" class="header-icon"></lightning-icon>
+                <h2 class="header-title">{cardTitle}</h2>
+            </div>
+            <div class="card-actions">
+                <lightning-file-upload label="Upload Files" title="Upload Files" record-id={recordId}
+                    accepted-formats={acceptedFormats} onuploadfinished={handleUploadFinished}
+                    multiple></lightning-file-upload>
+            </div>
+        </div>
+
+        <div class="notes-card__body">
+            <template if:true={hasFiles}>
+                <ul class="file-list" role="list">
+                    <template for:each={visibleFiles} for:item="file">
+                        <li key={file.id} class="file-item" data-id={file.id} onclick={handlePreview}>
+                            <div class="file-left">
+                                <lightning-icon icon-name={file.iconName} size="medium"
+                                    class="file-icon"></lightning-icon>
+                                <div class="file-info">
+                                    <span class="file-link" title={file.title}>
+                                        {file.title}
+                                    </span>
+                                    <div class="meta">
+                                        {file.formattedDate} &bull; {file.formattedSize} &bull; {file.displayType}
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+
+            <template if:false={hasFiles}>
+                <div class="empty-state">No IPQ files found</div>
+            </template>
+        </div>
+    </article>
+</template>

@@ -1,7 +1,7 @@
 import { LightningElement, track, wire } from 'lwc';
 import { NavigationMixin, CurrentPageReference } from 'lightning/navigation';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
-import getAllDevices from '@salesforce/apex/PartnerPortalDeviceController.getAllDevices';
+import getUnassignedDevices from '@salesforce/apex/PartnerPortalDeviceController.getUnassignedDevices';
 import saveCustomerWithServersAndDevices from '@salesforce/apex/PartnerPortalDeviceController.saveCustomerWithServersAndDevices';
 import getCustomerForEdit from '@salesforce/apex/PartnerPortalDeviceController.getCustomerForEdit';
 import updateCustomerWithServersAndDevices from '@salesforce/apex/PartnerPortalDeviceController.updateCustomerWithServersAndDevices';
@@ -38,6 +38,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
     // Edit mode
     @track recordId = '';
     @track isLoading = false;
+    @track errorMessage = '';
+    @track successMessage = '';
     @track modalErrors = {};
 
     // Removed IDs tracking for edit mode
@@ -73,22 +75,28 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
     @track servers = [];
     @track devices = [];
 
+    @track sourcePage = '';
+
     @wire(CurrentPageReference)
     handlePageRef(pageRef) {
         if (pageRef && pageRef.state) {
             this.recordId = pageRef.state.recordId || '';
+            this.sourcePage = pageRef.state.c__source || '';
             if (this.recordId) {
                 this.loadCustomerData();
             }
         }
     }
 
-    @wire(getAllDevices)
-    wiredDevices({ error, data }) {
-        if (data) {
-            this.unassignedDevices = data;
-        } else if (error) {
-            console.error('Error loading devices:', error);
+    wiredUnassignedDevicesResult;
+
+    @wire(getUnassignedDevices)
+    wiredDevices(result) {
+        this.wiredUnassignedDevicesResult = result;
+        if (result.data) {
+            this.unassignedDevices = result.data;
+        } else if (result.error) {
+            console.error('Error loading devices:', result.error);
         }
     }
 
@@ -96,6 +104,10 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
 
     get isEditMode() {
         return !!this.recordId;
+    }
+
+    get errorTitle() {
+        return this.isEditMode ? 'Error updating customer' : 'Error saving customer';
     }
 
     get pageTitle() {
@@ -227,8 +239,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
     handleServerNameChange(event) { this.modalServerName = event.target.value; }
     handleServerMachineCodeChange(event) { this.modalServerMachineCode = event.target.value; }
     handleServerDescriptionChange(event) { this.modalServerDescription = event.target.value; }
-    handleServerOSChange(event) { this.modalServerOS = event.target.value; }
-    handleServerEnvChange(event) { this.modalServerEnv = event.target.value; }
+    handleServerOSChange(event) { this.modalServerOS = event.detail.value; }
+    handleServerEnvChange(event) { this.modalServerEnv = event.detail.value; }
     handleServerStatusChange(event) { this.modalServerStatus = event.target.value; }
 
     // ─── Device Modal Change Handlers ───────────────────────────────
@@ -265,44 +277,72 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
     // ─── Navigation ─────────────────────────────────────────────────
 
     handleCancel() {
-        if (this.isEditMode) {
+        if (this.sourcePage) {
+            let statePayload = {};
+            if (this.sourcePage === 'Customer_Detail__c') {
+                statePayload = { id: this.recordId };
+            }
             this[NavigationMixin.Navigate]({
                 type: 'comm__namedPage',
                 attributes: {
-                    name: 'Customer_Detail__c'
+                    name: this.sourcePage
                 },
-                state: {
-                    id: this.recordId
-                }
+                state: statePayload
             });
         } else {
-            this[NavigationMixin.Navigate]({
-                type: 'comm__namedPage',
-                attributes: {
-                    name: 'Home'
-                }
-            });
+            if (this.isEditMode) {
+                this[NavigationMixin.Navigate]({
+                    type: 'comm__namedPage',
+                    attributes: {
+                        name: 'Customer_Detail__c'
+                    },
+                    state: {
+                        id: this.recordId
+                    }
+                });
+            } else {
+                this[NavigationMixin.Navigate]({
+                    type: 'comm__namedPage',
+                    attributes: {
+                        name: 'Home'
+                    }
+                });
+            }
         }
     }
 
     handleBack() {
-        if (this.isEditMode) {
+        if (this.sourcePage) {
+            let statePayload = {};
+            if (this.sourcePage === 'Customer_Detail__c') {
+                statePayload = { id: this.recordId };
+            }
             this[NavigationMixin.Navigate]({
                 type: 'comm__namedPage',
                 attributes: {
-                    name: 'Customer_Detail__c'
+                    name: this.sourcePage
                 },
-                state: {
-                    id: this.recordId
-                }
+                state: statePayload
             });
         } else {
-            this[NavigationMixin.Navigate]({
-                type: 'comm__namedPage',
-                attributes: {
-                    name: 'Home'
-                }
-            });
+            if (this.isEditMode) {
+                this[NavigationMixin.Navigate]({
+                    type: 'comm__namedPage',
+                    attributes: {
+                        name: 'Customer_Detail__c'
+                    },
+                    state: {
+                        id: this.recordId
+                    }
+                });
+            } else {
+                this[NavigationMixin.Navigate]({
+                    type: 'comm__namedPage',
+                    attributes: {
+                        name: 'Home'
+                    }
+                });
+            }
         }
     }
 
@@ -446,10 +486,31 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
         this.modalSelectedDeviceId = '';
     }
 
+    handleCloseErrorBanner() {
+        this.errorMessage = '';
+    }
+
+    handleCloseSuccessBanner() {
+        this.successMessage = '';
+    }
+
+    scrollErrorIntoView() {
+        // eslint-disable-next-line @lwc/lwc/no-async-operation
+        setTimeout(() => {
+            const container = this.template.querySelector('.add-customer-wrapper');
+            if (container) {
+                container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }, 100);
+    }
+
     // ─── Submit (Create or Update) ──────────────────────────────────
 
     handleSubmit() {
+        this.errorMessage = '';
         if (!this.customerName) {
+            this.errorMessage = 'Customer Name is required';
+            this.scrollErrorIntoView();
             this.dispatchEvent(
                 new ShowToastEvent({
                     title: 'Error',
@@ -497,6 +558,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
             contacts: contactsList
         })
         .then((accountId) => {
+            this.successMessage = 'Customer added successfully! Redirecting...';
+            this.errorMessage = '';
             this.dispatchEvent(
                 new ShowToastEvent({
                     title: 'Success',
@@ -510,21 +573,34 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
                 console.warn('Could not dispatch refreshnotifications event:', e);
             }
             this.isLoading = false;
-            this[NavigationMixin.Navigate]({
-                type: 'comm__namedPage',
-                attributes: { name: 'Home' }
-            });
+            // eslint-disable-next-line @lwc/lwc/no-async-operation
+            setTimeout(() => {
+                if (this.sourcePage) {
+                    this[NavigationMixin.Navigate]({
+                        type: 'comm__namedPage',
+                        attributes: { name: this.sourcePage }
+                    });
+                } else {
+                    this[NavigationMixin.Navigate]({
+                        type: 'comm__namedPage',
+                        attributes: { name: 'Home' }
+                    });
+                }
+            }, 2000);
         })
         .catch(error => {
             console.error('Error saving customer:', error);
+            this.errorMessage = error.body ? error.body.message : error.message;
+            this.successMessage = '';
             this.dispatchEvent(
                 new ShowToastEvent({
                     title: 'Error saving customer',
-                    message: error.body ? error.body.message : error.message,
+                    message: this.errorMessage,
                     variant: 'error'
                 })
             );
             this.isLoading = false;
+            this.scrollErrorIntoView();
         });
     }
 
@@ -565,6 +641,8 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
             removedDeviceIds: this.removedDeviceIds
         })
         .then(() => {
+            this.successMessage = 'Customer updated successfully! Redirecting...';
+            this.errorMessage = '';
             this.dispatchEvent(
                 new ShowToastEvent({
                     title: 'Success',
@@ -578,22 +656,40 @@ export default class AddCustomer extends NavigationMixin(LightningElement) {
                 console.warn('Could not dispatch refreshnotifications event:', e);
             }
             this.isLoading = false;
-            this[NavigationMixin.Navigate]({
-                type: 'comm__namedPage',
-                attributes: { name: 'Customer_Detail__c' },
-                state: { id: this.recordId }
-            });
+            // eslint-disable-next-line @lwc/lwc/no-async-operation
+            setTimeout(() => {
+                if (this.sourcePage) {
+                    let statePayload = {};
+                    if (this.sourcePage === 'Customer_Detail__c') {
+                        statePayload = { id: this.recordId };
+                    }
+                    this[NavigationMixin.Navigate]({
+                        type: 'comm__namedPage',
+                        attributes: { name: this.sourcePage },
+                        state: statePayload
+                    });
+                } else {
+                    this[NavigationMixin.Navigate]({
+                        type: 'comm__namedPage',
+                        attributes: { name: 'Customer_Detail__c' },
+                        state: { id: this.recordId }
+                    });
+                }
+            }, 2000);
         })
         .catch(error => {
             console.error('Error updating customer:', error);
+            this.errorMessage = error.body ? error.body.message : error.message;
+            this.successMessage = '';
             this.dispatchEvent(
                 new ShowToastEvent({
                     title: 'Error updating customer',
-                    message: error.body ? error.body.message : error.message,
+                    message: this.errorMessage,
                     variant: 'error'
                 })
             );
             this.isLoading = false;
+            this.scrollErrorIntoView();
         });
     }
 }

@@ -1,0 +1,90 @@
+<template>
+    <template if:true={isVisible}>
+        <div class="slds-p-horizontal_medium slds-p-vertical_small">
+            <template if:true={isLoading}>
+                <div class="slds-p-around_medium slds-align_absolute-center">
+                    <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+                <!-- Section Header -->
+                <div class="slds-section slds-is-open slds-m-bottom_medium">
+                    <h3 class="slds-section__title slds-theme_shade">
+                        <span class="slds-truncate slds-p-horizontal_small" title="IPQ Details">IPQ Details</span>
+                    </h3>
+                </div>
+
+                <template if:true={hasFields}>
+                    <!-- Standard Record Detail Layout with row separators -->
+                    <template for:each={fieldRows} for:item="row">
+                        <div key={row.key} class="field-row">
+                            <div class="slds-grid">
+                                <!-- Left Column -->
+                                <div class="slds-col slds-size_1-of-2 field-col field-col-left">
+                                    <template if:true={row.left}>
+                                        <div
+                                            class="slds-form-element slds-form-element_readonly slds-form-element_stacked slds-p-vertical_xx-small">
+                                            <span class="slds-form-element__label">{row.left.label}</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static field-value">
+                                                    <template if:true={row.left.isLookup}>
+                                                        <template if:true={row.left.recordId}>
+                                                            <a href={row.left.recordUrl}
+                                                                class="slds-text-link">{row.left.value}</a>
+                                                        </template>
+                                                    </template>
+                                                    <template if:true={row.left.isBoolean}>
+                                                        <lightning-icon icon-name={row.left.booleanIcon} size="x-small"
+                                                            class={row.left.booleanClass}
+                                                            alternative-text={row.left.value}></lightning-icon>
+                                                    </template>
+                                                    <template if:true={row.left.isText}>
+                                                        {row.left.value}
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                                <!-- Right Column -->
+                                <div class="slds-col slds-size_1-of-2 field-col field-col-right">
+                                    <template if:true={row.right}>
+                                        <div
+                                            class="slds-form-element slds-form-element_readonly slds-form-element_stacked slds-p-vertical_xx-small">
+                                            <span class="slds-form-element__label">{row.right.label}</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static field-value">
+                                                    <template if:true={row.right.isLookup}>
+                                                        <template if:true={row.right.recordId}>
+                                                            <a href={row.right.recordUrl}
+                                                                class="slds-text-link">{row.right.value}</a>
+                                                        </template>
+                                                    </template>
+                                                    <template if:true={row.right.isBoolean}>
+                                                        <lightning-icon icon-name={row.right.booleanIcon} size="x-small"
+                                                            class={row.right.booleanClass}
+                                                            alternative-text={row.right.value}></lightning-icon>
+                                                    </template>
+                                                    <template if:true={row.right.isText}>
+                                                        {row.right.value}
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+
+                <template if:false={hasFields}>
+                    <div class="slds-p-around_medium slds-text-align_center">
+                        <p class="slds-text-color_weak">No IPQ fields configured.</p>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </template>
+</template>

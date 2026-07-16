@@ -1,0 +1,885 @@
+/* ============================================= */
+/* MAIN CARD - Beautiful Gradient Header */
+/* ============================================= */
+.custom-line-items-card {
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15) !important;
+    overflow: hidden;
+    border: 1px solid #e0e7ff;
+}
+
+.custom-line-items-card .slds-card__header {
+    background: linear-gradient(135deg, #1e40af, #3b82f6) !important;
+    color: white !important;
+    border-radius: 16px 16px 0 0 !important;
+    padding: 18px 24px !important;
+}
+
+.custom-line-items-card .slds-card__body {
+    padding: 0 !important;
+}
+
+/* Top-right buttons - Proper spacing */
+.slds-card__header-actions {
+    display: flex !important;
+    gap: 20px !important; /* Increased gap for more space between buttons */
+    align-items: center;
+}
+
+/* ============================================= */
+/* PROPOSAL SECTIONS - Modern Card Style */
+/* ============================================= */
+.proposal-section {
+    margin-bottom: 28px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: visible;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+}
+
+.proposal-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #f0f9ff, #e0f2fe);
+    border-bottom: 1px solid #bae6fd;
+    border-radius: 12px 12px 0 0;
+}
+
+.proposal-header {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1e40af;
+    margin: 0;
+    padding: 18px 24px;
+}
+
+/* Actions inside proposal */
+.actions-group {
+    display: flex;
+    gap: 12px;
+    padding-right: 24px;
+}
+
+/* ============================================= */
+/* DATATABLE - Full Width + Perfect Headers + No Scroll */
+/* ============================================= */
+.datatable-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Premium sleek scrollbar for datatable wrapper */
+.datatable-wrapper::-webkit-scrollbar {
+    height: 8px;
+    background: #f1f5f9;
+}
+
+.datatable-wrapper::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.datatable-wrapper::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+    border: 2px solid #f1f5f9;
+}
+
+.datatable-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Remove the gray space — don't force 100% table width when columns are narrower */
+.datatable-wrapper .slds-table {
+    table-layout: fixed !important;
+    min-width: 100% !important;   /* KEY CHANGE: keeps full width on large screens */
+    width: auto !important;      /* lets columns expand/overflow naturally */
+}
+
+
+/* Give description more space naturally */
+.slds-table th[data-label="Description"] {
+    min-width: 320px;   /* minimum comfort size; adjust as needed */
+}
+
+
+/* Last column should not stretch to fill */
+.slds-table th:last-child,
+.slds-table td:last-child {
+    width: auto !important;
+}
+
+/* Header Styling - Enhanced wrapping with auto-break to second line if truncated/hidden */
+.slds-table thead th {
+    min-height: 64px !important;  /* Enough for 2-3 lines */
+    padding: 12px 10px !important;
+    vertical-align: bottom !important;
+    background: linear-gradient(#f8fafc, #f1f5f9);
+    border-bottom: 3px solid #64748b;
+    text-align: center;
+    overflow: visible !important;  /* Allow text to expand vertically */
+    word-wrap: break-word !important;  /* Fallback for older browsers */
+}
+
+.comment-history-body {
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+.slds-table .slds-th__action {
+    height: 100% !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding-bottom: 10px !important;
+    overflow-wrap: break-word !important;  /* Break long words */
+    max-width: 100% !important;
+}
+
+.slds-table .slds-th__action .slds-truncate {
+    white-space: pre-line !important;  /* Preserves \n from labels, collapses spaces, allows multi-line wrapping */
+    word-break: break-word !important;  /* Break long words to prevent hiding/truncation */
+    hyphens: auto !important;  /* Auto-hyphenation for readability */
+    overflow: visible !important;  /* Prevent clipping */
+    text-overflow: clip !important;  /* No ellipsis; let it wrap */
+    line-height: 1.25 !important;
+    text-align: center !important;
+    font-size: 12.8px !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+    max-width: 100% !important;  /* Fit to cell */
+    display: inline-block !important;  /* Proper block-level wrapping */
+}
+
+/* Scoped ONLY to datatable header cells — does not break LTA body cells */
+.datatable-wrapper .slds-table thead .slds-truncate {
+    white-space: pre-line !important;
+    word-break: break-word !important;
+    hyphens: auto !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    font-size: 12.8px !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+    max-width: 100% !important;
+    display: block !important;
+}
+
+/* Body cells — allow wrap but don't overflow */
+.datatable-wrapper .slds-table tbody td .slds-truncate {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+    max-width: 100% !important;
+}
+
+/* Strengthen for specific effort columns (e.g., those with \n in labels) - No content override needed */
+.slds-table th[data-label^="Dev Efforts"],
+.slds-table th[data-label^="QA Efforts"],
+.slds-table th[data-label^="Documentation Efforts"],
+.slds-table th[data-label^="Other Efforts"],
+.slds-table th[data-label^="Total Efforts"] {
+    min-width: 110px !important;  /* Minimum to avoid immediate wrap; auto-adjusts */
+}
+
+/* First line (main text) - Bigger & Bolder; works with multi-line */
+.slds-table .slds-th__action .slds-truncate::first-line {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    color: #1e40af !important;
+}
+
+/* Center number columns */
+.slds-table thead th[scope="col"] {
+    text-align: center !important;
+}
+
+/* Modern table look */
+.slds-table tbody tr:hover {
+    background-color: #f0f9ff !important;
+}
+.slds-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* ============================================= */
+/* GRAND TOTAL - Eye-catching Gradient */
+/* ============================================= */
+.grand-total {
+    background: none;
+    color: #10b981;
+    padding: 16px 28px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    box-shadow: 0 6px 15px rgba(16, 185, 129, 0.3);
+    margin: 20px 0 10px 0;
+}
+
+.grand-total strong {
+    color: #10b981;
+}
+
+/* ============================================= */
+/* MODAL - Minor polish */
+/* ============================================= */
+.slds-modal__content {
+    padding: 1.8rem 2.2rem !important;
+}
+/* ============================================= */
+/* GRAY-OUT CONVERTED ROWS - WORKING SOLUTION 2026 */
+/* ============================================= */
+
+/* Targets any row that has at least one cell with our class */
+lightning-datatable .slds-table tbody tr:has(td.grayed-out-row) {
+    opacity: 0.5 !important;
+    background-color: #f3f4f6 !important;
+    pointer-events: none !important;           /* prevents clicks/selection */
+}
+
+/* Make text gray in those rows */
+lightning-datatable .slds-table tbody tr:has(td.grayed-out-row) td {
+    color: #6b7280 !important;
+    background-color: #f3f4f6 !important;
+}
+
+/* Hover effect (still looks disabled but visible) */
+lightning-datatable .slds-table tbody tr:has(td.grayed-out-row):hover {
+    background-color: #e5e7eb !important;
+    opacity: 0.6 !important;
+}
+
+/* Extra safety - force on every cell */
+lightning-datatable .slds-table td.grayed-out-row {
+    opacity: 0.5 !important;
+    color: #6b7280 !important;
+}
+.proposal-details-box {
+    background-color: #f8faff;
+    border: 1px solid #d8edff;
+}
+
+.proposal-details-box p {
+    margin: 0.25rem 0;
+}
+
+.proposal-details-box strong {
+    color: #0066cc;
+}
+/* ============================================= */
+/* PROPOSAL DETAIL STRIP - Redesigned           */
+/* ============================================= */
+.proposal-detail-strip {
+    position: relative;
+    z-index: 5;
+    border-top: 2px solid #bae6fd;
+    background: linear-gradient(135deg, #f8fbff 0%, #eef6ff 100%);
+    padding: 16px 24px 18px 24px;
+}
+
+.proposal-detail-strip:last-child {
+    border-radius: 0 0 12px 12px;
+}
+
+.detail-strip-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: stretch;
+}
+
+/* ── Individual chip ── */
+.detail-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #ffffff;
+    border: 1.5px solid #dbeafe;
+    border-radius: 10px;
+    padding: 10px 16px;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.10),
+                0 1px 2px rgba(0,0,0,0.04);
+    flex-shrink: 0;
+    min-width: 140px;
+    position: relative;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Timeline, Additional License — equal large width */
+.detail-chip:nth-child(1),
+.detail-chip:nth-child(2) {
+    flex: 1 1 280px;
+    min-width: 260px;
+    max-width: 400px;
+}
+
+.detail-chip:hover {
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.18);
+    border-color: #93c5fd;
+}
+
+/* Accent top border per chip */
+.detail-chip::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    border-radius: 10px 10px 0 0;
+}
+
+/* Notes chip - equal width with timeline and license */
+.detail-chip--notes {
+    flex: 1 1 280px;
+    min-width: 260px;
+    max-width: 400px;
+}
+
+/* ── Icon + label row ── */
+.chip-header {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.chip-icon {
+    --lwc-colorTextIconDefault: #3b82f6;
+}
+
+.detail-chip__label {
+    font-size: 10px;
+    font-weight: 800;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+}
+
+/* ── Value ── */
+.detail-chip__value {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1e293b;
+    white-space: pre-line;
+    overflow: visible;
+    text-overflow: unset;
+    max-width: 200px;
+    padding-left: 2px;
+    word-break: break-word;
+}
+
+.detail-chip__value--notes {
+    max-width: 100%;
+    white-space: pre-line;
+    font-size: 13px;
+    font-weight: 400;
+    color: #374151;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+/* ── Yes / No badge ── */
+.detail-chip__value--badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-top: 2px;
+}
+
+.detail-chip__value--badge[data-value="Yes"] {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.detail-chip__value--badge[data-value="No"] {
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+/* ============================================= */
+/* OPTION D — Compact Chip + Popover            */
+/* ============================================= */
+
+/* Single-line truncated value */
+.detail-chip__value--single {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1e293b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    padding-left: 2px;
+    display: block;
+}
+
+/* Line count badge in chip header */
+.detail-chip__count {
+    margin-left: auto;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 10px;
+    border: 1px solid #bfdbfe;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Click hint text */
+.detail-chip__hint {
+    font-size: 10px;
+    color: #2563eb;
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1.2;
+}
+
+/* Clickable chip cursor + hover */
+.detail-chip--clickable {
+    cursor: pointer;
+}
+.detail-chip--clickable:hover {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.22) !important;
+}
+.detail-chip--clickable:hover .detail-chip__hint {
+    color: #3b82f6;
+}
+
+/* ── Popover overlay ── */
+.chip-popover-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.35);
+    z-index: 8000;
+    backdrop-filter: blur(1px);
+}
+
+/* ── Popover box ── */
+.chip-popover {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ffffff;
+    border-radius: 14px;
+    min-width: 300px;
+    max-width: 460px;
+    width: 90%;
+    max-height: 70vh;
+    z-index: 8001;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.22),
+                0 4px 16px rgba(59, 130, 246, 0.12);
+    border: 1.5px solid #dbeafe;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Popover header */
+.chip-popover__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px 12px;
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    flex-shrink: 0;
+}
+
+.chip-popover__title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.chip-popover__close {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 13px;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+    flex-shrink: 0;
+}
+.chip-popover__close:hover {
+    background: rgba(255,255,255,0.28);
+}
+
+/* Popover body — scrollable */
+.chip-popover__body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Full multiline text — each \n becomes a new line */
+.chip-popover__text {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #0614dd;
+    white-space: pre-line;
+    word-break: break-word;
+    line-height: 1.75;
+}
+/* ============================================= */
+/* HOVER TOOLTIP - Real DOM element             */
+/* ============================================= */
+.detail-chip {
+    position: relative; /* ensure this is set — tooltip positions from here */
+}
+
+.chip-tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    border-radius: 10px;
+    padding: 12px 16px;
+    min-width: 200px;
+    max-width: 320px;
+    z-index: 7000;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35),
+                0 2px 8px rgba(30, 64, 175, 0.2);
+    pointer-events: none;
+    border: 1px solid rgba(147, 197, 253, 0.3);
+}
+
+
+/* Arrow pointing down */
+.chip-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 7px solid transparent;
+    border-top-color: #2563eb;
+}
+
+.chip-tooltip__text {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #f1f5f9;
+    white-space: pre-line;
+    word-break: break-word;
+    line-height: 1.75;
+    margin: 0;
+}
+/* ============================================= */
+/* NEW / EDIT LINE ITEM MODAL (custom, no shadow) */
+/* ============================================= */
+.new-line-item-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.new-line-item-dialog {
+    background: #ffffff;
+    border-radius: 14px;
+    max-width: 580px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: none;
+    border: 1px solid #cbd5e1;
+}
+
+.new-line-item-dialog__header {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    padding: 18px 24px;
+    border-bottom: none;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.new-line-item-dialog__title {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin: 0;
+    padding-right: 2rem;
+}
+
+.new-line-item-dialog__close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 0;
+}
+
+.new-line-item-dialog__body {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.new-line-item-dialog__footer {
+    flex-shrink: 0;
+}
+
+/* Modal body */
+.new-line-item-modal-body {
+    background: #f8fbff;
+    padding: 20px 24px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ── Description field ── */
+.new-li-description {
+    width: 100%;
+}
+
+.new-li-description .slds-form-element__label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 6px;
+}
+
+.new-li-description .slds-textarea {
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
+    border: 1.5px solid #dbeafe;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #1e293b;
+    background: #ffffff;
+    padding: 10px 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    line-height: 1.5;
+}
+
+.new-li-description .slds-textarea:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+    outline: none;
+}
+
+/* ── Efforts section ── */
+.new-li-efforts-section {
+    width: 100%;
+}
+
+.new-li-section-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #1e40af;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin: 0 0 10px 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #dbeafe;
+    display: block;
+}
+
+/* 5-column grid */
+.new-li-efforts-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    background: #ffffff;
+    border: 1.5px solid #dbeafe;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+.new-li-effort-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 1px solid #e2e8f0;
+    padding: 0;
+}
+
+.new-li-effort-cell:last-child {
+    border-right: none;
+}
+
+/* Column header row */
+.new-li-effort-label {
+    width: 100%;
+    font-size: 10px;
+    font-weight: 800;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: center;
+    padding: 8px 6px 6px 6px;
+    background: linear-gradient(#f8fafc, #f1f5f9);
+    border-bottom: 1px solid #e2e8f0;
+    line-height: 1.3;
+}
+
+/* Input cell */
+.new-li-effort-input-wrap {
+    width: 100%;
+    padding: 8px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hide LWC default label */
+.new-li-effort-input .slds-form-element__label {
+    display: none !important;
+}
+
+.new-li-effort-input {
+    width: 100%;
+}
+
+.new-li-effort-input .slds-form-element {
+    margin: 0;
+}
+
+.new-li-effort-input .slds-input {
+    text-align: center;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    padding: 5px 4px;
+    width: 100%;
+    transition: border-color 0.2s ease;
+    background: #fff;
+}
+
+.new-li-effort-input .slds-input:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Total column — highlighted */
+.new-li-effort-cell--total {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+}
+
+.new-li-effort-cell--total .new-li-effort-label {
+    background: linear-gradient(#dbeafe, #bfdbfe);
+    color: #1e40af;
+    border-bottom: 1px solid #93c5fd;
+}
+
+.new-li-total-value {
+    font-size: 16px;
+    font-weight: 800;
+    color: #1e40af;
+    text-align: center;
+    padding: 12px 6px;
+    width: 100%;
+    letter-spacing: 0.02em;
+}
+
+/* ── Remarks textareas ── */
+.new-line-item-dialog .slds-form-element__label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+.new-line-item-dialog .slds-textarea {
+    border: 1.5px solid #dbeafe;
+    border-radius: 8px;
+    min-height: 75px;
+    resize: vertical;
+    font-size: 13px;
+    color: #1e293b;
+    padding: 10px 12px;
+    background: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    line-height: 1.5;
+}
+
+.new-line-item-dialog .slds-textarea:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+    outline: none;
+}
+
+/* Disabled field style */
+.new-line-item-dialog .slds-input[disabled],
+.new-line-item-dialog .slds-textarea[disabled] {
+    background: #f1f5f9 !important;
+    color: #94a3b8 !important;
+    cursor: not-allowed;
+    border-color: #e2e8f0 !important;
+}
+
+/* ── Modal footer ── */
+.new-li-modal-footer {
+    background: #f1f5f9 !important;
+    border-top: 1.5px solid #e2e8f0 !important;
+    padding: 14px 22px !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+}
+
+/* ── Actual Rate input styling ── */
+.new-li-rate-input .slds-input {
+    border: 1.5px solid #dbeafe;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #1e293b;
+    padding: 10px 12px;
+    background: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.new-li-rate-input .slds-input:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+    outline: none;
+}
+
+.proposal-total {
+    padding-right: 20px;
+}

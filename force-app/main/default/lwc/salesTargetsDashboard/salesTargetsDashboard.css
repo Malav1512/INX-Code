@@ -1,0 +1,270 @@
+:host {
+    display: block;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+    background: #ffffff;
+}
+
+.wrapper {
+    background: #ffffff;
+    border: 1px solid #dddbda;
+    border-radius: 4px;
+}
+
+.report-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #dddbda;
+    background: #ffffff;
+}
+
+.report-icon {
+    background: #2e7d32;
+    color: #ffffff;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.report-sub {
+    font-size: 11px;
+    color: #706e6b;
+}
+
+.report-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #181818;
+}
+
+.total-records {
+    padding: 8px 16px;
+    font-size: 12px;
+    color: #444444;
+    font-weight: 600;
+    border-bottom: 1px solid #dddbda;
+    line-height: 1.4;
+}
+
+.scroll-container {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 560px;
+}
+
+.sf-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: #181818;
+}
+
+.sf-table thead tr {
+    background: #fafaf9;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.th-first {
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 12px;
+    color: #444444;
+    border-bottom: 2px solid #dddbda;
+    border-right: 1px solid #dddbda;
+    white-space: nowrap;
+    min-width: 160px;
+    background: #fafaf9;
+    position: sticky;
+    left: 0;
+    z-index: 3;
+}
+
+/* Sub-header row: empty first cell in filtered view */
+.th-sub {
+    border-bottom: 2px solid #dddbda;
+}
+
+/* Rep name spanning 3 columns in filtered view header */
+.th-rep-name {
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 13px;
+    color: #181818;
+    border-bottom: 1px solid #dddbda;
+    border-right: 1px solid #dddbda;
+    background: #fafaf9;
+}
+
+.th-cell {
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 12px;
+    color: #444444;
+    border-bottom: 2px solid #dddbda;
+    border-right: 1px solid #dddbda;
+    white-space: nowrap;
+    min-width: 150px;
+    background: #fafaf9;
+}
+
+/* Achievement % column header */
+.th-pct {
+    background: #f0f4f0;
+    color: #2e7d32;
+    min-width: 80px;
+}
+
+.tr-row:hover td {
+    background: #f3f3f3;
+}
+
+.td-metric {
+    padding: 8px 12px;
+    font-weight: 600;
+    font-size: 12px;
+    color: #444444;
+    border-bottom: 1px solid #dddbda;
+    border-right: 1px solid #dddbda;
+    white-space: nowrap;
+    background: #ffffff;
+    position: sticky;
+    left: 0;
+    z-index: 1;
+}
+
+.td-data {
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #181818;
+    border-bottom: 1px solid #dddbda;
+    border-right: 1px solid #dddbda;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.state-box {
+    padding: 32px;
+    text-align: center;
+}
+
+.state-text {
+    font-size: 13px;
+    color: #706e6b;
+}
+
+/* Filter Bar */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-bottom: 1px solid #dddbda;
+    background: #f3f3f3;
+}
+
+.filter-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #444444;
+    white-space: nowrap;
+}
+
+.filter-select-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.filter-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: #ffffff;
+    border: 1px solid #2196c4;
+    border-radius: 4px;
+    padding: 5px 28px 5px 10px;
+    font-size: 13px;
+    color: #181818;
+    cursor: pointer;
+    min-width: 200px;
+    outline: none;
+}
+
+.filter-select:focus {
+    border-color: #1b96cc;
+    box-shadow: 0 0 0 2px rgba(27, 150, 204, 0.25);
+}
+
+.filter-select-wrapper::after {
+    content: '';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid #444444;
+    pointer-events: none;
+}
+
+/* Annual summary row in filtered view */
+.tr-annual-row {
+    border-top: 2px solid #dddbda;
+}
+
+.td-annual-label {
+    font-weight: 700;
+    color: #181818;
+    background: #f3f3f3;
+}
+
+.td-annual {
+    font-weight: 700;
+    color: #181818;
+    background: #fafaf9;
+}
+
+/* Annual Target Achievement % row (default / all-reps view) */
+.tr-pct-row {
+    border-top: 2px solid #dddbda;
+}
+
+.td-pct-label {
+    font-weight: 700;
+    color: #181818;
+    background: #f3f3f3;
+}
+
+/* Shared percentage cell — used in both the annual row and the % column */
+.td-pct {
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 1px solid #dddbda;
+    border-right: 1px solid #dddbda;
+    white-space: nowrap;
+}
+
+.td-pct-full {
+    color: #2e7d32;
+}
+
+.td-pct-partial {
+    color: #c23934;
+}
+
+.td-pct-zero {
+    color: #706e6b;
+}

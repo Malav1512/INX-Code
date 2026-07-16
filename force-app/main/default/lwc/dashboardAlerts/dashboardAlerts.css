@@ -1,3 +1,21 @@
+/* Small screen: 2 cards per row, wraps to multiple rows */
+.alerts-grid {
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Large screen: all cards in a single row */
+@media (min-width: 1024px) {
+    .alerts-grid {
+        flex-wrap: nowrap;
+    }
+    .alerts-grid .slds-col {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+    }
+}
+
 .alert-banner-red {
     background: #fff;
     padding: 1.25rem;
@@ -28,6 +46,9 @@
     font-weight: 500;
     color: #101828;
     line-height: 18.67px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .alert-time {
@@ -47,6 +68,18 @@
 
 .badge-red { background: #FEE2E2; color: #DC2626; }
 .badge-orange { background: #FEF3C7; color: #D97706; }
+
+/* Ensure the inner flex row can shrink so ellipsis works */
+.alert-content-row {
+    min-width: 0;
+    overflow: hidden;
+    flex: 1;
+}
+
+.alert-text-wrap {
+    min-width: 0;
+    overflow: hidden;
+}
 
 .alert-icon {
     --slds-c-icon-color-foreground: #DC2626;

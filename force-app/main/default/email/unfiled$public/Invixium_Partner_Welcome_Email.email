@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Welcome to the INVIXIUM Partner Portal</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f5f5f5; -webkit-font-smoothing: antialiased;">
+    <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: hidden; border: 1px solid #e1e1e1;">
+        
+        <!-- HEADER -->
+        <div style="background-color: #000000; color: #ffffff; padding: 20px 25px; overflow: hidden; display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <h1 style="margin: 0; font-size: 22px; font-weight: bold; letter-spacing: 0.5px;">Welcome to the Partner Portal</h1>
+            </div>
+            <div>
+                <img src="https://www.invixium.com/ixm-web/invixium-logo.png" alt="INVIXIUM Logo" width="45" height="45" style="display: block; border: 0;" />
+            </div>
+        </div>
+        
+        <!-- BODY CONTENT -->
+        <div style="padding: 30px 25px; color: #333333; line-height: 1.6; font-size: 15px;">
+            <p style="margin-top: 0; font-size: 16px;">Dear {!Receiving_User.Name},</p>
+            
+            <p>Welcome! You have been registered as a partner on the <strong>{!Community_Name}</strong>.</p>
+            
+            <p>Your account is ready. Please use the credentials below to access the portal and set up your password.</p>
+            
+            <div style="background-color: #f9f9f9; border-left: 4px solid #F37021; padding: 15px; margin: 20px 0; border-radius: 0 4px 4px 0;">
+                <p style="margin: 0 0 8px 0; font-size: 14px; color: #666666;"><strong>Your Username:</strong></p>
+                <p style="margin: 0; font-size: 16px; font-weight: bold; color: #000000; word-break: break-all;">{!Receiving_User.Username}</p>
+            </div>
+            
+            <p>To verify your email address and set your password, click the button below:</p>
+            
+            <div style="text-align: center; margin: 30px 0 20px 0;">
+                <a href="{!NewUserWelcomeEmailLink}" style="background-color: #F37021; color: #ffffff; text-decoration: none; padding: 12px 30px; border-radius: 4px; font-weight: bold; font-size: 15px; display: inline-block; box-shadow: 0 2px 5px rgba(243, 112, 33, 0.3);">
+                    Verify Account &amp; Set Password
+                </a>
+            </div>
+            
+            <p style="font-size: 13px; color: #666666; text-align: center; margin-top: 10px;">
+                If the button above does not work, copy and paste this URL into your browser:<br/>
+                <a href="{!NewUserWelcomeEmailLink}" style="color: #F37021; text-decoration: underline; word-break: break-all;">{!NewUserWelcomeEmailLink}</a>
+            </p>
+            
+            <hr style="border: 0; border-top: 1px solid #eeeeee; margin: 30px 0;" />
+            
+            <p style="margin-bottom: 0;">Best regards,<br/><strong>The INVIXIUM Team</strong></p>
+        </div>
+        
+        <!-- FOOTER -->
+        <div style="background-color: #f9f9f9; color: #777777; padding: 20px; text-align: center; font-size: 12px; border-top: 1px solid #eeeeee;">
+            <p style="margin: 0 0 5px 0;">This is an automated message. Please do not reply directly to this email.</p>
+            <p style="margin: 0;">&copy; 2026 INVIXIUM. All rights reserved.</p>
+        </div>
+        
+    </div>
+</body>
+</html>

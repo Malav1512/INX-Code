@@ -61,4 +61,130 @@
     color: var(--slds-c-icon-color-foreground, currentColor);
 }
 
+.dashboard-stats-grid {
+    gap: 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
 
+.stat-column {
+    min-width: 180px;
+    flex: 1 1 0;
+}
+
+/* Grouped Case Stats Layout Styles */
+.case-stats-container {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.case-stats-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+    height: 96px;
+}
+
+.card-left {
+    flex: 4 4 0%;
+}
+
+.card-right {
+    flex: 3 3 0%;
+}
+
+.card-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+
+.box-blue {
+    background: #EFF6FF;
+    color: #3B82F6;
+}
+
+.box-green {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+.blue-icon {
+    color: #3B82F6;
+}
+
+.green-icon {
+    color: #2E7D32;
+}
+
+.card-values-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.stat-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.stat-group.first-group {
+    padding-left: 0;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 32px;
+    background-color: #E5E7EB;
+    flex-shrink: 0;
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+    .case-stats-container {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .case-stats-card {
+        height: auto;
+        padding: 16px;
+        flex: 1 1 auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .card-values-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .stat-divider {
+        display: none;
+    }
+    .stat-group {
+        padding: 8px 0;
+        border-bottom: 1px solid #F3F4F6;
+        width: 100%;
+    }
+    .stat-group.first-group {
+        padding-left: 0;
+    }
+    .stat-group:last-child {
+        border-bottom: none;
+    }
+}

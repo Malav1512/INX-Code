@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Default</label>
+    <protected>false</protected>
+    <values>
+        <field>Client_Id__c</field>
+        <value xsi:type="xsd:string">3MVG9gtjsZa8aaSVwhRq33ql8WKMKDzWPJzugtJ57_X85TpXkCPhJZOi7fx5rfHrZBPiOuAA.Tl11wQ6IWbom</value>
+    </values>
+    <values>
+        <field>Client_Secret__c</field>
+        <value xsi:type="xsd:string">16513E2447828ED9F9AD4B6DAC9CD5DB8024A9CD0121A34D09832AF019543EC0</value>
+    </values>
+    <values>
+        <field>Token_Endpoint__c</field>
+        <value xsi:type="xsd:string">https://invixium--fullcopy.sandbox.my.salesforce.com/services/oauth2/token</value>
+    </values>
+</CustomMetadata>

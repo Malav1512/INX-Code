@@ -48,10 +48,13 @@ export default class PartnerModuleAccessManager extends LightningElement {
                 rowClass: isExpanded ? 'partner-row partner-row-expanded' : 'partner-row',
                 accessPercentage: pct,
                 accessBarStyle: `width: ${pct}%;`,
-                modules: p.modules ? p.modules.map(mod => ({
+                modules: p.modules || [],
+                standardModules: p.modules ? p.modules.filter(m => m.apiName !== 'auto_approval').map(mod => ({
                     ...mod,
                     cardClass: mod.enabled ? 'module-item module-item-enabled' : 'module-item module-item-disabled'
-                })) : []
+                })) : [],
+                showAutoApproval: p.accountType !== 'End User' && p.modules && p.modules.some(m => m.apiName === 'auto_approval'),
+                autoApprovalModule: p.modules ? p.modules.find(m => m.apiName === 'auto_approval') : null
             };
         });
     }
@@ -160,11 +163,13 @@ export default class PartnerModuleAccessManager extends LightningElement {
     _batchToggle(accountId, enabled) {
         this.allPartners = this.allPartners.map(p => {
             if (p.accountId === accountId && p.modules) {
-                const updatedModules = p.modules.map(m => ({ ...m, enabled }));
+                const updatedModules = p.modules.map(m => 
+                    m.apiName === 'auto_approval' ? m : { ...m, enabled }
+                );
                 return {
                     ...p,
                     modules: updatedModules,
-                    enabledModuleCount: enabled ? updatedModules.length : 0
+                    enabledModuleCount: updatedModules.filter(m => m.enabled).length
                 };
             }
             return p;

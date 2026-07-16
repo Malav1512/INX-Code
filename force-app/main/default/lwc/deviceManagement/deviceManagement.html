@@ -7,18 +7,19 @@
             <div class="slds-container_x-large slds-container_center content-center-1440">
 
                 <!-- 2. Header Section -->
-                <div class="slds-m-bottom_large">
+                <div class="subtitle-bottom">
                     <h1 class="page-title">Device Management</h1>
                     <p class="page-subtitle">Manage and monitor all devices</p>
                 </div>
 
                 <!-- 3. Device Statistics Row -->
-                <div class="slds-grid slds-wrap slds-gutters_medium slds-m-bottom_large stats-row">
+                <div class="slds-grid slds-wrap slds-m-bottom_large stats-row">
                     <!-- Total Devices -->
-                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_small">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
                         <div class="stat-card slds-p-around_medium">
                             <div class="stat-icon-box stat-orange-bg">
-                                <lightning-icon icon-name="utility:tablet_portrait" size="small" class="icon-orange-svg"></lightning-icon>
+                                <img src="/resource/totaldevicesIcon" alt="Total Devices Icon"
+                                    style="width:24px; height:24px;" />
                             </div>
                             <div class="slds-m-left_medium">
                                 <p class="stat-value">{totalDevicesCount}</p>
@@ -27,10 +28,11 @@
                         </div>
                     </div>
                     <!-- Active -->
-                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_small">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
                         <div class="stat-card slds-p-around_medium">
                             <div class="stat-icon-box stat-green-bg">
-                                <lightning-icon icon-name="utility:tablet_portrait" size="small" class="icon-green-svg"></lightning-icon>
+                                <img src="/resource/activedevicesIcon" alt="Active Devices Icon"
+                                    style="width:24px; height:24px;" />
                             </div>
                             <div class="slds-m-left_medium">
                                 <p class="stat-value">{activeCount}</p>
@@ -39,10 +41,11 @@
                         </div>
                     </div>
                     <!-- Unassigned -->
-                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_small">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
                         <div class="stat-card slds-p-around_medium">
                             <div class="stat-icon-box stat-yellow-bg">
-                                <lightning-icon icon-name="utility:tablet_portrait" size="small" class="icon-yellow-svg"></lightning-icon>
+                                <img src="/resource/unassigneddevicesIcon" alt="Unassigned Devices Icon"
+                                    style="width:24px; height:24px;" />
                             </div>
                             <div class="slds-m-left_medium">
                                 <p class="stat-value">{unassignedCount}</p>

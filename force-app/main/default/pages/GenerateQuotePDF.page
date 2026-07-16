@@ -1,3 +1,10 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 07-08-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
 <apex:page Controller="GenerateQuotePDFCtrl"  readOnly="advanced_pdf" applyHtmlTag="false" applyBodyTag="false" standardStylesheets="false"
            sidebar="false" showHeader="false" cache="false" renderAs="advanced_pdf" docType="html-5.0" >
            <!-- <apex:page Controller="GenerateQuotePDFCtrl"  readOnly="advanced_pdf" applyHtmlTag="false" applyBodyTag="false" standardStylesheets="false"
@@ -63,7 +70,12 @@
                 }
                 .containerTd{
                     vertical-align: top;
-                    padding-top: 10px;
+                    padding-top: 1px;
+                    padding-bottom: 1px;
+                    line-height: 1.15;
+                }
+                .quoteLineItem tbody tr:first-child .containerTd {
+                    padding-top: 12px;
                 }
                 @page second-page {
                     size: A4 landscape;
@@ -100,10 +112,33 @@
             text-align: left;
             vertical-align: top;
         }
-        p span { 
+        /* p span { 
             display: block; 
             margin: 0px;
-        } 
+        } */
+        .description-cell {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .notes-section p {
+            margin: 0 0 6px 0 !important;
+            padding: 0 !important;
+            font-size: 12px !important;
+            line-height: 14px !important;
+            color: #a09999 !important;
+        }
+
+        /* Handle line breaks */
+        .notes-section br {
+            line-height: 14px;
+        }
+
+        /* Sometimes Salesforce wraps content in div */
+        .notes-section div {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
             </style>
             
         </head>
@@ -310,7 +345,8 @@
             <br></br>
             <br></br>
             <div class="quoteLineItem" style="align: left;">
-                <apex:outputPanel rendered="{!showDiscountColumn}">
+                <!-- Show discount percentage column -->
+                <apex:outputPanel rendered="{!AND(quote.DiscountDisplayType == 'Show discount in percentage', NOT(hideDiscountColumn))}">
                 <table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;  -fs-table-paginate: paginate; ">
                     <thead>
                         <tr style="font-size:14px;">
@@ -321,51 +357,51 @@
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="width:130px; text-align:center;">
+                            <th class="qtlHeader" style="width:120px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Part
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="max-width:480px !important; min-width: 480px ; text-align:center;">
-                                <div style="margin: 0 10px 0 10px;">
+                            <th class="qtlHeader" style="max-width:400px !important; min-width: 400px ; text-align:center;">
+                                <div style="margin: 0 10px 0 4px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Description
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="width:90px; text-align:center;">
+                            <th class="qtlHeader" style="width:80px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Quantity
                                     </span>
                                 </div>    
                             </th>
-                            <th class="qtlHeader" style="width:80px; text-align:center;">
+                            <th class="qtlHeader" style="width:90px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Price
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="width:95px; text-align:center;">
+                            <th class="qtlHeader" style="width:90px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
-                                    <span style="border-bottom: 1px solid  #a09999;; display:block;">
+                                    <span style="border-bottom: 1px solid  #a09999; display:block; white-space: nowrap;">
                                         Discount
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="width:100px; text-align:center;">
+                            <th class="qtlHeader" style="width:110px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
-                                    <span style="border-bottom: 1px solid  #a09999;; display:block;">
+                                    <span style="border-bottom: 1px solid  #a09999; display:block; white-space: nowrap;">
                                         Sale Price
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="width:100px; text-align:center;">
+                            <th class="qtlHeader" style="width:135px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
-                                    <span style="border-bottom: 1px solid  #a09999;; display:block;">
+                                    <span style="border-bottom: 1px solid  #a09999; display:block; white-space: nowrap;">
                                         Total Price
                                     </span>
                                 </div>
@@ -378,13 +414,98 @@
                             <apex:variable var="serialNumber" value="{!serialNumber + 1}" />
                             <tr style="font-size:14px; color: #a09999;">
                                 <td class="containerTd" style="width:30px; text-align:center;">{!serialNumber}</td> <!-- Display quote line item Id -->
-                                <td class="containerTd" style="width:130px; text-align:left; padding-left:2px;">{!item.ProductName}</td> <!-- Display product name -->
-                                <td class="containerTd" style="max-width:480px !important; text-align:left; padding-left:4px; white-space: normal; visibility: visible; word-wrap:break-word; overflow-wrap: break-word; ">{!item.Description}</td>
-                                <td class="containerTd" style="width:90px; text-align:center;">&nbsp;&nbsp;{!item.Quantity}&nbsp;&nbsp;</td> <!-- Display quantity -->
-                                <td class="containerTd" style="width:80px; text-align:right;">&nbsp;&nbsp;{!item.UnitPrice}&nbsp;&nbsp;</td> <!-- Display unit price -->
-                                <td class="containerTd" style="width:95px; text-align:center;">&nbsp;&nbsp; {!item.Discount}&nbsp;&nbsp;</td>
-                                <td class="containerTd" style="width:100px; text-align:right;">&nbsp;&nbsp;{!item.ListPrice}&nbsp;&nbsp;</td> <!-- Display sale price -->
-                                <td class="containerTd" style="width:100px; text-align:right;">&nbsp;&nbsp;{!item.TotalPrice}&nbsp;&nbsp;</td> <!-- Display total price -->
+                                <td class="containerTd" style="width:120px; text-align:left; padding-left:10px; padding-right:10px;">{!item.ProductName}</td> <!-- Display product name -->
+                                <td class="containerTd" style="max-width:400px !important; text-align:left; padding-left:4px; padding-right:10px; word-wrap: break-word; overflow-wrap: break-word; white-space: pre-wrap; line-height: 1.15;">
+                                    <apex:outputText value="{!item.Description}"/>
+                                </td>
+                                <td class="containerTd" style="width:80px; text-align:center; white-space: nowrap;">&nbsp;&nbsp;{!item.Quantity}&nbsp;&nbsp;</td> <!-- Display quantity -->
+                                <td class="containerTd" style="width:90px; text-align:right; white-space: nowrap;">&nbsp;&nbsp;{!item.UnitPrice}&nbsp;&nbsp;</td> <!-- Display unit price -->
+                                <td class="containerTd" style="width:90px; text-align:center; white-space: nowrap;">&nbsp;&nbsp; {!item.Discount}&nbsp;&nbsp;</td>
+                                <td class="containerTd" style="width:110px; text-align:right; white-space: nowrap;">&nbsp;&nbsp;{!item.ListPrice}&nbsp;&nbsp;</td> <!-- Display sale price -->
+                                <td class="containerTd" style="width:135px; text-align:right; white-space: nowrap;">&nbsp;&nbsp;{!item.TotalPrice}&nbsp;&nbsp;</td> <!-- Display total price -->
+                            </tr>
+                        </apex:repeat>
+                    </tbody>
+                </table>
+            </apex:outputPanel>
+            <!-- Show discount amount column -->
+            <apex:outputPanel rendered="{!AND(quote.DiscountDisplayType == 'Show discount in amount', NOT(hideDiscountColumn))}">
+                <table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;  -fs-table-paginate: paginate; ">
+                    <thead>
+                        <tr style="font-size:14px;">
+                            <th class="qtlHeader" style="width:30px; text-align:center;">
+                                <div style="margin: 0 10px 0 10px;">
+                                    <span style="border-bottom: 1px solid  #a09999;; display:block;">
+                                        #
+                                    </span>
+                                </div>
+                            </th>
+                            <th class="qtlHeader" style="width:120px; text-align:center;">
+                                <div style="margin: 0 10px 0 10px;">
+                                    <span style="border-bottom: 1px solid  #a09999;; display:block;">
+                                        Part
+                                    </span>
+                                </div>
+                            </th>
+                            <th class="qtlHeader" style="max-width:400px !important; min-width: 400px ; text-align:center;">
+                                <div style="margin: 0 10px 0 4px;">
+                                    <span style="border-bottom: 1px solid  #a09999;; display:block;">
+                                        Description
+                                    </span>
+                                </div>
+                            </th>
+                            <th class="qtlHeader" style="width:80px; text-align:center;">
+                                <div style="margin: 0 10px 0 10px;">
+                                    <span style="border-bottom: 1px solid  #a09999;; display:block;">
+                                        Quantity
+                                    </span>
+                                </div>    
+                            </th>
+                            <th class="qtlHeader" style="width:90px; text-align:center;">
+                                <div style="margin: 0 10px 0 10px;">
+                                    <span style="border-bottom: 1px solid  #a09999;; display:block;">
+                                        Price
+                                    </span>
+                                </div>
+                            </th>
+                            <th class="qtlHeader" style="width:90px; text-align:center;">
+                                <div style="margin: 0 10px 0 10px;">
+                                    <span style="border-bottom: 1px solid  #a09999; display:block; white-space: nowrap;">
+                                        Discount
+                                    </span>
+                                </div>
+                            </th>
+                            <th class="qtlHeader" style="width:110px; text-align:center;">
+                                <div style="margin: 0 10px 0 10px;">
+                                    <span style="border-bottom: 1px solid  #a09999; display:block; white-space: nowrap;">
+                                        Sale Price
+                                    </span>
+                                </div>
+                            </th>
+                            <th class="qtlHeader" style="width:135px; text-align:center;">
+                                <div style="margin: 0 10px 0 10px;">
+                                    <span style="border-bottom: 1px solid  #a09999; display:block; white-space: nowrap;">
+                                        Total Price
+                                    </span>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <apex:variable var="serialNumber" value="{!0}" />
+                        <apex:repeat value="{!quote.QuoteLineItems}" var="item">
+                            <apex:variable var="serialNumber" value="{!serialNumber + 1}" />
+                            <tr style="font-size:14px; color: #a09999;">
+                                <td class="containerTd" style="width:30px; text-align:center;">{!serialNumber}</td>
+                                <td class="containerTd" style="width:120px; text-align:left; padding-left:10px; padding-right:10px;">{!item.ProductName}</td>
+                                <td class="containerTd" style="max-width:400px !important; text-align:left; padding-left:4px; padding-right:10px; word-wrap: break-word; overflow-wrap: break-word; white-space: pre-wrap; line-height: 1.15;">
+                                    <apex:outputText value="{!item.Description}"/>
+                                </td>
+                                <td class="containerTd" style="width:80px; text-align:center; white-space: nowrap;">&nbsp;&nbsp;{!item.Quantity}&nbsp;&nbsp;</td>
+                                <td class="containerTd" style="width:90px; text-align:right; white-space: nowrap;">&nbsp;&nbsp;{!item.UnitPrice}&nbsp;&nbsp;</td>
+                                <td class="containerTd" style="width:90px; text-align:center; white-space: nowrap;">&nbsp;&nbsp;{!item.DiscountAmount}&nbsp;&nbsp;</td>
+                                <td class="containerTd" style="width:110px; text-align:right; white-space: nowrap;">&nbsp;&nbsp;{!item.ListPrice}&nbsp;&nbsp;</td>
+                                <td class="containerTd" style="width:135px; text-align:right; white-space: nowrap;">&nbsp;&nbsp;{!item.TotalPrice}&nbsp;&nbsp;</td>
                             </tr>
                         </apex:repeat>
                     </tbody>
@@ -402,14 +523,14 @@
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="min-width:160px; text-align:center;">
+                            <th class="qtlHeader" style="min-width:200px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Item
                                     </span>
                                 </div>    
                             </th>
-                            <th class="qtlHeader" style="max-width:480px !important; min-width: 480px; text-align:center;">
+                            <th class="qtlHeader" style="max-width:440px !important; min-width: 440px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Description
@@ -445,8 +566,11 @@
                             <apex:variable var="serialNumber" value="{!serialNumber + 1}" />
                             <tr style="font-size:14px; color: #a09999;">
                                 <td class="containerTd" style="width:50px; text-align:center;">{!serialNumber}</td> <!-- Display quote line item Id -->
-                                <td class="containerTd" style="width:160px; text-align:left; padding:10px 7px 0 9px;">{!item.ProductName}</td> <!-- Display product name -->
-                                <td class="containerTd" style="max-width:480px !important; text-align:left; padding:10px 0 0 9px; word-break: break-word;">{!item.Description}</td>
+                                <td class="containerTd" style="width:200px; text-align:left; padding-left:10px; padding-right:10px; padding-bottom:0px;">{!item.ProductName}</td> <!-- Display product name -->
+                                <!--<td class="containerTd" style="max-width:480px !important; text-align:left; padding:10px 0 0 9px; word-break: break-word;">{!item.Description}</td> -->
+                                <td class="containerTd" style="max-width:440px; text-align:left; padding-left:10px; padding-right:10px; word-wrap: break-word; overflow-wrap: break-word; white-space: pre-wrap; line-height: 1.15;">
+                                    <apex:outputText value="{!item.Description}"/>
+                                </td>
                                 <td class="containerTd" style="width:100px; text-align:center;">&nbsp;&nbsp;{!item.Quantity}&nbsp;&nbsp;</td> <!-- Display quantity -->
                                 <td class="containerTd" style="width:100px; text-align:right;">&nbsp;&nbsp;{!item.UnitPrice}&nbsp;&nbsp;</td> <!-- Display unit price -->
                                 <td class="containerTd" style="width:100px; text-align:right;">&nbsp;&nbsp;{!item.TotalPrice}&nbsp;&nbsp;</td> <!-- Display total price -->
@@ -459,15 +583,16 @@
             <div class="second-page">
                 
                 <div class="content" style="text-align:right; margin-top:40px; font-size:14px">
-                    
-                    <div style="display:inline;">
-                        <p style="display: inline;">Total&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </p>
-                        <p style="display: inline; color: #a09999;">{!quote.TotalPrice}</p>
-                    </div><br/>
-                    <div style="display:inline;">
-                        <p style="display: inline;">Currency&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
-                        <p style="display: inline; color: #a09999;">{!quote.CurrencyIsoCode}</p>
-                    </div><br/>
+                    <table border="0" cellpadding="0" cellspacing="0" style="margin-left: auto; margin-right: 0; border-collapse: collapse; margin-bottom: 5px;">
+                        <tr>
+                            <td style="text-align: left; padding-right: 40px; font-weight: bold;">Total</td>
+                            <td style="text-align: right; color: #a09999;">{!quote.TotalPrice}</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; padding-right: 40px; font-weight: bold;">Currency</td>
+                            <td style="text-align: right; color: #a09999;">{!quote.CurrencyIsoCode}</td>
+                        </tr>
+                    </table>
                     <div style="display:inline;">
                         <p style="display: inline; font-style:italic; color: #a09999;">All applicable taxes will be charged at prevailing rates.</p>
                     </div><br/>
@@ -483,21 +608,17 @@
                     </apex:outputPanel>
                 </div>
                 <div style="margin-top:10px;">
-                    <p style="font-weight:bold; font-size:12px; margin: -5px 0px -10px 0px;">Notes</p>
-                    <p style="color:#a09999; font-size:12px;">- Payment terms: 100% advance with PO or as agreed by our Commercial &amp; Finance Department.<br/>
-                        - Prices quoted are Incoterm: Ex-works Canada or selected port as determined by INVIXIUM, and are exclusive of all taxes, import/customs
-                        duty, brokerage fee and any other fees or charges. <br/>
-                        &nbsp;&nbsp;Where required by applicable law, these will be charged at prevailing rates at the time
-                        of invoicing and must also be paid.<br/>
-                        - This quotation is subject to the terms and conditions of sale available on request.<br/>
-                        - If tax exempt, please provide exemption number &amp; certificate of exemption.<br/>
-                        - If your organization does not issue Purchase Orders, please sign below as acceptance of this quotation, and return to confirm order.<br/>
-                        - Handling Fee: If there is a requirement for certification of documents, a US$500 charge will apply for each instance.<br/>
-                        - For support and updates on IXM WEB software from 2nd year ASC must be purchased; ASC is not hardware extended warranty it is the
-                        phone and online support for IXM WEB software.<br/>
-                        {!quote.AdditionalComments}
+                    <p style="font-weight:bold; font-size:12px; margin: 5px 0px 5px 0px;">Notes</p>
+                    
+                    <!-- Rich Text Notes -->
+                    <div class="notes-section">
+                        <apex:outputText value="{!quote.Notes}" escape="false"/>
+                    </div>
+                    
+                    <!-- Additional comments (plain text) -->
+                    <p style="color:#a09999; font-size:12px; margin-top:4px; white-space: pre-wrap;">
+                        <apex:outputText value="{!quote.AdditionalComments}"/>
                     </p>
-                        
                 </div>
                 <div style="margin-top:25px;">
                     <p style="font-size:14px;">Per: _______________________________________<br/>

@@ -17,10 +17,5 @@
         <operation>notEqual</operation>
         <value>Qualified</value>
     </filters>
-    <filters>
-        <field>CORE.USERS.ALIAS</field>
-        <operation>contains</operation>
-        <value>ksa</value>
-    </filters>
     <label>All Open Leads</label>
 </ListView>

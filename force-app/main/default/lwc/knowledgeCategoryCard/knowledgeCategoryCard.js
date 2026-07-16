@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { resolveFeatureIconUrl } from 'c/featureIcons';
 
 export default class KnowledgeCategoryCard extends LightningElement {
     @api category = {
@@ -11,6 +12,14 @@ export default class KnowledgeCategoryCard extends LightningElement {
 
     get iconClass() {
         return `icon-circle icon-${this.category.theme}`;
+    }
+
+    get isCustomIcon() {
+        return this.category.icon && !this.category.icon.startsWith('utility:');
+    }
+
+    get customIconUrl() {
+        return resolveFeatureIconUrl(this.category.icon);
     }
 
     get cardClass() {

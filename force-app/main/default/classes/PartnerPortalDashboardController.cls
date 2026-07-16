@@ -2,11 +2,62 @@ public without sharing class PartnerPortalDashboardController {
 
     private static Id getLoggedInUserAccountId() {
         try {
-            User u = [SELECT Contact.AccountId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
-            return u.Contact.AccountId;
+            User u = [SELECT ContactId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+            if (u.ContactId != null) {
+                List<Contact> contacts = [SELECT AccountId FROM Contact WHERE Id = :u.ContactId LIMIT 1];
+                if (!contacts.isEmpty()) {
+                    return contacts[0].AccountId;
+                }
+            }
+            return null;
         } catch (Exception e) {
             return null;
         }
+    }
+
+    private static Integer getOpenRmaCount(Id accountId, Id userId) {
+        Set<String> openRmaStatuses = new Set<String>{
+            'Initiated',
+            'Device Received',
+            'Under Reapir',
+            'Under Repaired',
+            'Under Burning',
+            'Replacement',
+            'RMA On Hold'
+        };
+
+        if (accountId != null) {
+            return [
+                SELECT Count()
+                FROM Case
+                WHERE IsClosed = false
+                AND CreatedById = :userId
+                AND (AccountId = :accountId OR Account.ParentId = :accountId)
+                AND (
+                    RMA_Number__c != null
+                    OR custom_rma_number__c != null
+                )
+                AND (
+                    RMA_Status__c IN :openRmaStatuses
+                    OR custom_rma_status__c IN :openRmaStatuses
+                )
+            ];
+        }
+
+        return [
+            SELECT Count()
+            FROM Case
+            WHERE IsClosed = false
+            AND CreatedById = :userId
+            AND (
+                RMA_Number__c != null
+                OR custom_rma_number__c != null
+            )
+            AND (
+                RMA_Status__c IN :openRmaStatuses
+                OR custom_rma_status__c IN :openRmaStatuses
+            )
+        ];
     }
 
     public class StatWrapper {
@@ -36,8 +87,8 @@ public without sharing class PartnerPortalDashboardController {
     public static List<StatWrapper> getPortalDashboardStats() {
         List<StatWrapper> stats = new List<StatWrapper>();
         if (UserInfo.getUserType() == 'Guest') {
-            stats.add(new StatWrapper('Total Servers', '0', 'standard:server', 'icon-box icon-box-orange'));
             stats.add(new StatWrapper('Total Customers', '0', 'standard:groups', 'icon-box icon-box-green'));
+            stats.add(new StatWrapper('Total Servers', '0', 'standard:server', 'icon-box icon-box-orange'));
             stats.add(new StatWrapper('Active Licenses', '0', 'standard:key', 'icon-box icon-box-blue'));
             stats.add(new StatWrapper('Expiring Soon', '0', 'standard:error', 'icon-box icon-box-red'));
             stats.add(new StatWrapper('Open Cases', '0', 'standard:case', 'icon-box icon-box-yellow'));
@@ -51,38 +102,49 @@ public without sharing class PartnerPortalDashboardController {
             Integer totalCustomers = 0;
             Integer activeLicenses = 0;
             Integer openCases = 0;
-            Integer openTasks = 0;
+            Integer openRmaCount = 0;
             Integer expiringSoon = 0;
             
             Id userId = UserInfo.getUserId();
             if (accountId != null) {
-                totalServers = [SELECT Count() FROM Server__c WHERE Account__c = :accountId OR Account__r.ParentId = :accountId];
-                totalCustomers = [SELECT Count() FROM Account WHERE ParentId = :accountId OR OwnerId = :userId];
-                activeLicenses = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND (Server__r.Account__c = :accountId OR Server__r.Account__r.ParentId = :accountId)];
-                openCases = [SELECT Count() FROM Case WHERE IsClosed = false AND AccountId = :accountId AND CreatedById = :userId];
-                expiringSoon = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND DateExpires__c <= :DateTime.now().addDays(30) AND (Server__r.Account__c = :accountId OR Server__r.Account__r.ParentId = :accountId)];
-                openTasks = [SELECT Count() FROM Task WHERE IsClosed = false AND (AccountId = :accountId OR Account.ParentId = :accountId)];
+                // Count customers using Partner_Enduser_Relationship__c (same source as Customers list page)
+                Set<Id> relatedEndUserIds = new Set<Id>();
+                for (Partner_Enduser_Relationship__c rel : [
+                    SELECT End_User_Account__c
+                    FROM Partner_Enduser_Relationship__c
+                    WHERE Partner_Account__c = :accountId AND End_User_Account__c != null
+                ]) {
+                    relatedEndUserIds.add(rel.End_User_Account__c);
+                }
+                totalCustomers = relatedEndUserIds.size();
+                
+                totalServers = [SELECT Count() FROM Server__c WHERE Account__c = :accountId OR Account__c IN :relatedEndUserIds];
+                activeLicenses = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND (Server__r.Account__c = :accountId OR Server__r.Account__c IN :relatedEndUserIds)];
+                openCases = [SELECT Count() FROM Case WHERE Status = 'Open' AND AccountId = :accountId AND CreatedById = :userId];
+                expiringSoon = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND DateExpires__c <= :DateTime.now().addDays(30) AND (Server__r.Account__c = :accountId OR Server__r.Account__c IN :relatedEndUserIds)];
+                openRmaCount = getOpenRmaCount(accountId, userId);
             } else {
                 totalServers = [SELECT Count() FROM Server__c];
-                totalCustomers = [SELECT Count() FROM Account WHERE Type != 'Partner'];
+                // Fallback for internal/admin users: count all end-user accounts
+                totalCustomers = [SELECT Count() FROM Account WHERE Type != 'Partner' AND ParentId != null];
                 activeLicenses = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now()];
-                openCases = [SELECT Count() FROM Case WHERE IsClosed = false AND CreatedById = :userId];
+                openCases = [SELECT Count() FROM Case WHERE Status = 'Open' AND CreatedById = :userId];
                 expiringSoon = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND DateExpires__c <= :DateTime.now().addDays(30)];
-                openTasks = [SELECT Count() FROM Task WHERE IsClosed = false];
+                openRmaCount = getOpenRmaCount(null, userId);
             }
             
-            stats.add(new StatWrapper('Total Servers', String.valueOf(totalServers), 'standard:server', 'icon-box icon-box-orange'));
             stats.add(new StatWrapper('Total Customers', String.valueOf(totalCustomers), 'standard:groups', 'icon-box icon-box-green'));
+            stats.add(new StatWrapper('Total Servers', String.valueOf(totalServers), 'standard:server', 'icon-box icon-box-orange'));
             stats.add(new StatWrapper('Active Licenses', String.valueOf(activeLicenses), 'standard:key', 'icon-box icon-box-blue'));
             stats.add(new StatWrapper('Expiring Soon', String.valueOf(expiringSoon), 'standard:error', 'icon-box icon-box-red'));
             stats.add(new StatWrapper('Open Cases', String.valueOf(openCases), 'standard:case', 'icon-box icon-box-yellow'));
-            stats.add(new StatWrapper('Open RMA', String.valueOf(openTasks), 'standard:task2', 'icon-box icon-box-purple'));
+            stats.add(new StatWrapper('Open RMA', String.valueOf(openRmaCount), 'standard:task2', 'icon-box icon-box-purple'));
             
         } catch (Exception e) {
             System.debug('Error: ' + e.getMessage());
             // Fallback stats (0 values if there is no data/error)
-            stats.add(new StatWrapper('Total Servers', '0', 'standard:server', 'icon-box icon-box-orange'));
             stats.add(new StatWrapper('Total Customers', '0', 'standard:groups', 'icon-box icon-box-green'));
+            stats.add(new StatWrapper('Total Servers', '0', 'standard:server', 'icon-box icon-box-orange'));
             stats.add(new StatWrapper('Active Licenses', '0', 'standard:key', 'icon-box icon-box-blue'));
             stats.add(new StatWrapper('Expiring Soon', '0', 'standard:error', 'icon-box icon-box-red'));
             stats.add(new StatWrapper('Open Cases', '0', 'standard:case', 'icon-box icon-box-yellow'));
@@ -175,11 +237,20 @@ public without sharing class PartnerPortalDashboardController {
             
             List<AggregateResult> licenseExpirations;
             if (accountId != null) {
+                Set<Id> relatedEndUserIds = new Set<Id>();
+                for (Partner_Enduser_Relationship__c rel : [
+                    SELECT End_User_Account__c
+                    FROM Partner_Enduser_Relationship__c
+                    WHERE Partner_Account__c = :accountId AND End_User_Account__c != null
+                ]) {
+                    relatedEndUserIds.add(rel.End_User_Account__c);
+                }
+                
                 licenseExpirations = [
                     SELECT CALENDAR_MONTH(DateExpires__c) mth, Count(Id) cnt 
                     FROM License__c 
                     WHERE CALENDAR_YEAR(DateExpires__c) = :year 
-                    AND (Server__r.Account__c = :accountId OR Server__r.Account__r.ParentId = :accountId)
+                    AND (Server__r.Account__c = :accountId OR Server__r.Account__c IN :relatedEndUserIds)
                     GROUP BY CALENDAR_MONTH(DateExpires__c)
                 ];
             } else {
@@ -436,6 +507,7 @@ public without sharing class PartnerPortalDashboardController {
         @AuraEnabled public List<LicenseWrapper> licenses {get;set;}
         @AuraEnabled public List<ServerWrapper> servers {get;set;}
         @AuraEnabled public Boolean isEndUser {get;set;}
+        @AuraEnabled public String errorMessage {get;set;}
     }
 
     @AuraEnabled(cacheable=true)
@@ -455,16 +527,28 @@ public without sharing class PartnerPortalDashboardController {
         }
         
         try {
-            User u = [SELECT Contact.AccountId, Contact.Account.ParentId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
-            Id accountId = u.Contact.AccountId;
-            data.isEndUser = (accountId != null && u.Contact.Account.ParentId != null);
-            
+            User u = [SELECT ContactId FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
+            Id contactId = u.ContactId;
+            Id accountId = null;
+            Id parentAccountId = null;
+
+            if (contactId != null) {
+                List<Contact> contacts = [SELECT AccountId, Account.ParentId FROM Contact WHERE Id = :contactId LIMIT 1];
+                if (!contacts.isEmpty()) {
+                    accountId = contacts[0].AccountId;
+                    parentAccountId = contacts[0].Account.ParentId;
+                }
+            }
+
+            data.isEndUser = (accountId != null && parentAccountId != null);
+            data.errorMessage = 'AccountId: ' + accountId + ' | ParentId: ' + parentAccountId + ' | UserType: ' + UserInfo.getUserType() + ' | UserId: ' + UserInfo.getUserId();
+
             if (accountId != null) {
                 // Query counts
                 data.serverCount = [SELECT Count() FROM Server__c WHERE Account__c = :accountId];
                 data.activeLicenseCount = [SELECT Count() FROM License__c WHERE DateExpires__c >= :DateTime.now() AND Server__r.Account__c = :accountId];
-                data.openTicketCount = [SELECT Count() FROM Case WHERE IsClosed = false AND AccountId = :accountId AND CreatedById = :UserInfo.getUserId()];
-                data.resolvedTicketCount = [SELECT Count() FROM Case WHERE IsClosed = true AND AccountId = :accountId AND CreatedById = :UserInfo.getUserId()];
+                data.openTicketCount = [SELECT Count() FROM Case WHERE Status = 'Open' AND AccountId = :accountId AND CreatedById = :UserInfo.getUserId()];
+                data.resolvedTicketCount = [SELECT Count() FROM Case WHERE (IsClosed = true OR Status = 'Resolved') AND AccountId = :accountId AND CreatedById = :UserInfo.getUserId()];
                 
                 // Query lists
                 // 1. Cases
@@ -480,15 +564,38 @@ public without sharing class PartnerPortalDashboardController {
                     cw.assignedTo = c.Owner.Name;
                     
                     // Map priority
-                    if (c.Priority == '1' || c.Priority == 'High') {
-                        cw.priority = 'High';
-                        cw.priorityBadgeClass = 'badge badge-red';
-                    } else if (c.Priority == '2' || c.Priority == 'Medium') {
+                    String p = c.Priority;
+                    if (String.isNotBlank(p)) {
+                        if (p == 'High' || p == 'Critical') {
+                            cw.priority = 'High';
+                            cw.priorityBadgeClass = 'badge badge-red';
+                        } else if (p == 'Medium') {
+                            cw.priority = 'Medium';
+                            cw.priorityBadgeClass = 'badge badge-orange';
+                        } else if (p == 'Low') {
+                            cw.priority = 'Low';
+                            cw.priorityBadgeClass = 'badge badge-blue';
+                        } else {
+                            try {
+                                Integer pNum = Integer.valueOf(p);
+                                if (pNum >= 7 && pNum <= 10) {
+                                    cw.priority = 'High';
+                                    cw.priorityBadgeClass = 'badge badge-red';
+                                } else if (pNum >= 4 && pNum <= 6) {
+                                    cw.priority = 'Medium';
+                                    cw.priorityBadgeClass = 'badge badge-orange';
+                                } else {
+                                    cw.priority = 'Low';
+                                    cw.priorityBadgeClass = 'badge badge-blue';
+                                }
+                            } catch (Exception ex) {
+                                cw.priority = p;
+                                cw.priorityBadgeClass = 'badge badge-blue';
+                            }
+                        }
+                    } else {
                         cw.priority = 'Medium';
                         cw.priorityBadgeClass = 'badge badge-orange';
-                    } else {
-                        cw.priority = 'Low';
-                        cw.priorityBadgeClass = 'badge badge-blue';
                     }
                     
                     // Map status badge class
@@ -568,6 +675,7 @@ public without sharing class PartnerPortalDashboardController {
             }
         } catch (Exception e) {
             System.debug('Error: ' + e.getMessage());
+            data.errorMessage = e.getMessage() + ' - ' + e.getStackTraceString();
             data.serverCount = 0;
             data.activeLicenseCount = 0;
             data.openTicketCount = 0;
@@ -577,12 +685,22 @@ public without sharing class PartnerPortalDashboardController {
         return data;
     }
     
+    @TestVisible
     private static void fillMockEndUserData(EndUserDashboardData data) {
         data.isEndUser = true;
         data.serverCount = 3;
         data.activeLicenseCount = 5;
         data.openTicketCount = 2;
         data.resolvedTicketCount = 12;
+        if (data.tickets == null) {
+            data.tickets = new List<CaseWrapper>();
+        }
+        if (data.licenses == null) {
+            data.licenses = new List<LicenseWrapper>();
+        }
+        if (data.servers == null) {
+            data.servers = new List<ServerWrapper>();
+        }
         
         // Mock Cases
         String[] mockSubjects = new String[]{

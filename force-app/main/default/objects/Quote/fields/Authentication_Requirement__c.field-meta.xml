@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Authentication_Requirement__c</fullName>
+    <label>Authentication Requirement</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Face</fullName>
+                <default>false</default>
+                <label>Face</label>
+            </value>
+            <value>
+                <fullName>Fingerprint</fullName>
+                <default>false</default>
+                <label>Fingerprint</label>
+            </value>
+            <value>
+                <fullName>Finger vain</fullName>
+                <default>false</default>
+                <label>Finger vain</label>
+            </value>
+            <value>
+                <fullName>Card</fullName>
+                <default>false</default>
+                <label>Card</label>
+            </value>
+            <value>
+                <fullName>Pin</fullName>
+                <default>false</default>
+                <label>Pin</label>
+            </value>
+            <value>
+                <fullName>Static QR code</fullName>
+                <default>false</default>
+                <label>Static QR code</label>
+            </value>
+            <value>
+                <fullName>Digital Card</fullName>
+                <default>false</default>
+                <label>Digital Card</label>
+            </value>
+            <value>
+                <fullName>Dynamic QR code</fullName>
+                <default>false</default>
+                <label>Dynamic QR code</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

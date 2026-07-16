@@ -1,12 +1,21 @@
+/**
+ * @description       : 
+ * @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+ * @group             : 
+ * @last modified on  : 07-13-2026
+ * @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+**/
 public with sharing class LMSServerAPIService {
     
     @AuraEnabled
     public static Boolean validateMachineKey(String machineCode) {
+        String requestBody = '';
         try {
             String accessToken = LMSAuthService.getAccessToken();
             
             Map<String, Object> payload = new Map<String, Object>();
             payload.put('machineKey', machineCode);
+            requestBody = JSON.serialize(payload);
             
             HttpRequest req = new HttpRequest();
             String endpoint = Label.LMS_URL + '/api/v1/machinekeys/validateMachineKey';
@@ -14,7 +23,7 @@ public with sharing class LMSServerAPIService {
             req.setMethod('POST');
             req.setHeader('Authorization', 'Bearer ' + accessToken);
             req.setHeader('Content-Type', 'application/json');
-            req.setBody(JSON.serialize(payload));
+            req.setBody(requestBody);
             
             HttpResponse response = new Http().send(req);
             System.debug('LMS Server Validation Response: ' + response.getBody());
@@ -26,10 +35,13 @@ public with sharing class LMSServerAPIService {
                     Boolean success = (Boolean) result.get('success');
                     if (!success) {
                         String errMsg = result.containsKey('message') ? (String) result.get('message') : 'Invalid Machine Code in LMS.';
+                        LMSServerApi.createPayload(requestBody, 'ERROR', 'LMSServerValidation', errMsg);
                         throw new AuraHandledException(errMsg);
                     }
+                    LMSServerApi.createPayload(requestBody, 'SUCCESS', 'LMSServerValidation', null);
                     return true;
                 }
+                LMSServerApi.createPayload(requestBody, 'SUCCESS', 'LMSServerValidation', null);
                 return true; // fallback if successful status code but no explicit success flag
             } else {
                 System.debug('LMS Error Status: ' + response.getStatusCode());
@@ -46,12 +58,14 @@ public with sharing class LMSServerAPIService {
                         errMsg = responseBody;
                     }
                 }
+                LMSServerApi.createPayload(requestBody, 'ERROR', 'LMSServerValidation', errMsg);
                 throw new AuraHandledException(errMsg);
             }
         } catch (AuraHandledException ae) {
             throw ae;
         } catch (Exception e) {
             System.debug('Error validating machine key: ' + e.getMessage());
+            LMSServerApi.createPayload(requestBody, 'ERROR', 'LMSServerValidation', e.getMessage());
             throw new AuraHandledException('Error connecting to LMS for validation: ' + e.getMessage());
         }
     }

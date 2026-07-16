@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Map Region Based Technical Sales User</description>
+    <label>Region Based Technical Sales User</label>
+    <pluralLabel>Region Based Technical Sales Users</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

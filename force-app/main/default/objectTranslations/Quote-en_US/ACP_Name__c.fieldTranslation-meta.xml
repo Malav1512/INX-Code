@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- ACP Name --></label>
+    <name>ACP_Name__c</name>
+    <picklistValues>
+        <masterLabel>CEM</masterLabel>
+        <translation><!-- CEM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Galaxy</masterLabel>
+        <translation><!-- Galaxy --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Gallager</masterLabel>
+        <translation><!-- Gallager --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Genetec</masterLabel>
+        <translation><!-- Genetec --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Honeywell Prowatch</masterLabel>
+        <translation><!-- Honeywell Prowatch --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Honeywell Winpak</masterLabel>
+        <translation><!-- Honeywell Winpak --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LenelS2 Netbox</masterLabel>
+        <translation><!-- LenelS2 Netbox --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LenelS2 OnGuard</masterLabel>
+        <translation><!-- LenelS2 OnGuard --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Nedap AEOS</masterLabel>
+        <translation><!-- Nedap AEOS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Other</masterLabel>
+        <translation><!-- Other --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Paxton</masterLabel>
+        <translation><!-- Paxton --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>RS2</masterLabel>
+        <translation><!-- RS2 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Schneider</masterLabel>
+        <translation><!-- Schneider --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Siemens Fusion</masterLabel>
+        <translation><!-- Siemens Fusion --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Siemens SiPass</masterLabel>
+        <translation><!-- Siemens SiPass --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Siemens SiPort</masterLabel>
+        <translation><!-- Siemens SiPort --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Software House C Cure</masterLabel>
+        <translation><!-- Software House C Cure --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

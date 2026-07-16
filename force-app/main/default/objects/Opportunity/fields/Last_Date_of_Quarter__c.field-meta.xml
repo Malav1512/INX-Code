@@ -14,5 +14,6 @@ null))))</formula>
     <label>Last Date of Quarter</label>
     <required>false</required>
     <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
     <type>Date</type>
 </CustomField>

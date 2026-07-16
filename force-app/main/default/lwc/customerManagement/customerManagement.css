@@ -6,7 +6,8 @@
 }
 
 .content-center-1440 {
-    max-width: 1440px;
+    /* max-width: 1440px; */
+    max-width: 1585px;
     margin: 0 auto;
 }
 
@@ -15,26 +16,32 @@
     margin-bottom: 2rem;
 }
 
-.page-title {
-    font-size: 18px;
-    font-weight: 500;
-    line-height: 27px;
-    color: #111827;
-    margin: 0;
+.back-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.page-subtitle {
-    font-size: 12px;
-    color: #6b7280;
-    line-height: 16px;
-    margin: 0;
+.back-icon-svg {
+    --slds-c-icon-color-foreground: #6b7280;
+    transition: all 0.2s;
 }
+
+.back-btn:hover .back-icon-svg {
+    --slds-c-icon-color-foreground: #111827;
+    transform: translateX(-2px);
+}
+
 
 .btn-primary-orange {
     background: #fd6533;
-    color: #fff;
-    height: 36px;
+    color: #ffffff;
     padding: 0 16px;
+    height: 36px;
     border-radius: 6px;
     font-weight: 500;
     font-size: 14px;
@@ -42,15 +49,12 @@
     cursor: pointer;
     display: flex;
     align-items: center;
-    justify-content: center;
     transition: all 0.2s;
-    box-shadow: 0 4px 6px -1px rgba(253, 101, 51, 0.2);
-    --slds-c-icon-color-foreground: #fff;
 }
 
 .btn-primary-orange:hover {
-    background: #e04f1e;
-    box-shadow: 0 6px 8px -1px rgba(253, 101, 51, 0.3);
+    background: #e04f20 !important;
+    box-shadow: 0 4px 12px -1px rgba(253, 101, 51, 0.3) !important;
 }
 
 /* Stat Cards */
@@ -127,13 +131,18 @@
 }
 
 /* All Customers Card Container */
-.customer-card-parent {
+.customer-card-parent-cl {
     background: #fff;
-    border-radius: 12px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    padding: 1.5rem;
+    padding: 1rem;
     margin-top: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
     height: 100%;
+}
+
+.customer-card-padding {
+    padding-right: 8px;
+    padding-left: 8px;
 }
 
 .filter-bar {
@@ -180,9 +189,9 @@
 }
 
 .custom-search-input:focus {
-    border-color: #fd6533;
+    border-color: #000000;
     background: #fff;
-    box-shadow: 0 0 0 2px rgba(253, 101, 51, 0.15);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
 }
 
 /* Customer Card */
@@ -245,6 +254,10 @@
     align-self: flex-start;
 }
 
+.approved-icon {
+    --slds-c-icon-color-foreground: currentColor;
+}
+
 .status-pending {
     background: #fef3c7;
     color: #92400e;
@@ -257,9 +270,21 @@
     align-self: flex-start;
 }
 
+.status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+}
+
 /* Card Meta Section */
 .card-meta-section {
-    margin-top: 1rem;
+    margin-top: 12px;
 }
 
 .meta-icon {
@@ -290,7 +315,7 @@
 .card-metrics {
     border-top: 1px solid rgba(0, 0, 0, 0.1);
     background: transparent;
-    padding: 12px 16px;
+    padding: 16px 16px 6px 16px;
 }
 
 .metric-item {
@@ -330,7 +355,7 @@
 /* Card Actions */
 .card-actions {
     background: #fff;
-    padding: 16px;
+    padding: 6px 16px 16px 16px;
     border-top: none;
 }
 
@@ -378,4 +403,80 @@
 .empty-state-subtitle {
     font-size: 0.85rem;
     color: #64748b;
+}
+
+.stat-icon-img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.btn-icon-img {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+}
+
+.card-icon-img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.meta-icon-img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.metric-icon-img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* --- Customer Cards Grid and Spacing --- */
+.customer-cards-grid {
+    gap: 16px;
+}
+
+.customer-cards-grid .customer-card-col {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+@media (min-width: 48rem) {
+    .customer-cards-grid .customer-card-col {
+        width: calc(33.333% - 10.667px);
+    }
+}
+
+/* --- Stats Row Spacing --- */
+.stats-row {
+    gap: 16px;
+}
+
+.stats-row .slds-col {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+@media (min-width: 48rem) {
+    .stats-row .slds-col {
+        width: calc(25% - 12px);
+    }
+}
+
+.active-dot {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #22c55e;
+    border: 2px solid #ffffff;
 }

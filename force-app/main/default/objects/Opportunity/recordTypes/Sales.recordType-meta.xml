@@ -1008,6 +1008,10 @@
     <picklistValues>
         <picklist>Payment_Terms__c</picklist>
         <values>
+            <fullName>100%25 ADVANCE</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>50%2F50</fullName>
             <default>false</default>
         </values>

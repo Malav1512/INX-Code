@@ -15,8 +15,9 @@ implements Queueable {
             SELECT Id,
                    Name,
                    Rejection_Comments__c,
+                   CreatedById,
                    CreatedBy.Email,
-                   CreatedBy.UserType
+                   CreatedBy.AccountId,Type
             FROM Account
             WHERE Id IN :accountIds
         ];
@@ -26,17 +27,23 @@ implements Queueable {
         for(Account acc : accounts){
 
             if(
-                acc.CreatedBy.UserType == 'PowerPartner'
+                acc.Type == 'End User'
             ){
                 List<Id> recipients = new List<Id>();
                 // Partner User
                 recipients.add(acc.CreatedById);
-                // Technical Service Team Public Group
-                recipients.addAll(
-                    LMSEmailService.getPublicGroupUsers(
-                        'Technical_Service_Team'
-                    )
-                );  
+                if (acc.CreatedBy.AccountId != null) {
+                    for (User u : [
+                        SELECT Id 
+                        FROM User 
+                        WHERE AccountId = :acc.CreatedBy.AccountId 
+                        AND IsActive = true
+                    ]) {
+                        if (u.Id != acc.CreatedById) {
+                            recipients.add(u.Id);
+                        }
+                    }
+                }
 
                 LMSEmailService.sendEmailUsingTemplate(
                     'LMS_End_User_Approve_Reject_Template',

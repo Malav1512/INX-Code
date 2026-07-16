@@ -2,17 +2,19 @@ public class LMSServerSyncQueueable
 implements Queueable, Database.AllowsCallouts {
 
     private Set<Id> serverIds;
+    private Boolean isManualApproval;
 
-    public LMSServerSyncQueueable(
-        Set<Id> serverIds
-    ){
+    public LMSServerSyncQueueable(Set<Id> serverIds) {
         this.serverIds = serverIds;
+        this.isManualApproval = false; // default: no toast
     }
 
-    public void execute(
-        QueueableContext context
-    ){
+    public LMSServerSyncQueueable(Set<Id> serverIds, Boolean isManualApproval) {
+        this.serverIds = serverIds;
+        this.isManualApproval = isManualApproval;
+    }
 
+    public void execute(QueueableContext context) {
         List<Server__c> servers = [
             SELECT Id,
                    Name,
@@ -23,17 +25,8 @@ implements Queueable, Database.AllowsCallouts {
             WHERE Id IN :serverIds
         ];
 
-        for(Server__c acc : servers){
-
-         /*   if(acc.CreatedBy.UserType == 'PowerPartner'){
-
-                System.debug(
-                    'Partner Account Found: ' +
-                    acc.Name
-                );
-                
-            }*/
-            LMSServerApi.createServer(acc.Account__c);
+        for (Server__c srv : servers) {
+            LMSServerApi.createServer(srv.Id, isManualApproval);
         }
     }
 }

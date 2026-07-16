@@ -1,0 +1,362 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 07-13-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <div class="rma-modal-container">
+
+        <!-- Full-screen spinner while saving -->
+        <template lwc:if={isSaving}>
+            <div class="saving-overlay">
+                <lightning-spinner alternative-text={spinnerAlternativeText} size="medium">
+                </lightning-spinner>
+                <p class="saving-text">{spinnerLoadingText}</p>
+            </div>
+        </template>
+
+        <!-- ── HEADER ──────────────────────────────────────────────── -->
+        <template lwc:if={showHeader}>
+            <div class="rma-modal-header">
+                <div class="header-left">
+                    <div class="header-icon">R</div>
+                    <div>
+                        <p class="header-subtitle">RMA Device Detail</p>
+                        <p class="header-title">{formHeaderTitle}</p>
+                    </div>
+                </div>
+                <lightning-button-icon icon-name="utility:close" variant="bare" alternative-text="Close"
+                    onclick={handleCancel}>
+                </lightning-button-icon>
+            </div>
+        </template>
+
+        <!-- ── BODY (scrollable) ───────────────────────────────────── -->
+        <div class="rma-modal-body">
+
+            <!-- Full-screen spinner while saving -->
+            <!-- <template lwc:if={isSaving}>
+                <div class="saving-overlay">
+                    <lightning-spinner
+                        alternative-text="Creating RMA..."
+                        size="medium">
+                    </lightning-spinner>
+                    <p class="saving-text">Creating RMA, please wait...</p>
+                </div>
+            </template> -->
+
+            <lightning-record-edit-form object-api-name="RMA_Device_Detail__c" record-id={recordIdForEditForm}
+                onsubmit={handleSubmit} onsuccess={handleSuccess} onerror={handleError}>
+
+                <lightning-messages></lightning-messages>
+
+                <!-- ═══ SECTION: Device Information ═══════════════════ -->
+                <p class="section-header">Device Information</p>
+
+                <div class="form-grid">
+
+                    <!-- Serial Numbers (full width) -->
+                    <div class="grid-full">
+                        <label class="field-label">
+                            <abbr class="required" title="required">*</abbr>
+                            Device Serial Numbers
+                        </label>
+                        <div class="serial-input-row">
+                            <lightning-input variant="label-hidden" value={serialNumberInput}
+                                onchange={handleSerialInputChange} placeholder="Enter comma-separated serial numbers"
+                                disabled={serialConfirmed} class="serial-input-field">
+                            </lightning-input>
+
+                            <template lwc:if={serialConfirmed}>
+                                <lightning-button label="Edit" variant="neutral" onclick={handleSerialEdit}>
+                                </lightning-button>
+                            </template>
+                            <template lwc:else>
+                                <lightning-button label="Confirm" variant="brand" onclick={handleSerialConfirm}
+                                    disabled={isLookingUp}>
+                                </lightning-button>
+                            </template>
+                        </div>
+                        <template lwc:if={showHelpMessage}>
+                            <p class="field-help">
+                                Comma-separated. Click Confirm to fetch order details and Warranty Details.
+                            </p>
+                        </template>
+                        <template lwc:if={serialError}>
+                            <p class="field-error">{serialError}</p>
+                        </template>
+                        <template lwc:if={isLookingUp}>
+                            <div class="lookup-spinner">
+                                <lightning-spinner alternative-text="Looking up..." size="x-small">
+                                </lightning-spinner>
+                                <span>Fetching order details...</span>
+                            </div>
+                        </template>
+                        <template lwc:if={lookupError}>
+                            <p class="field-error">{lookupError}</p>
+                        </template>
+                        <!-- ═══ SECTION: Warranty Details ═══════════ -->
+                        <template if:true={showWarrantyTable}>
+
+                            <div class="slds-m-top_medium">
+
+                                <p class="section-header">
+                                    Warranty Details
+                                </p>
+
+                                <div class="slds-scrollable_x">
+
+                                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+
+                                        <thead>
+                                            <tr>
+                                                <th>Serial Number</th>
+                                                <th>Warranty Start Date</th>
+                                                <th>Warranty End Date</th>
+                                                <th>Under Warranty</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+
+                                            <template for:each={serialWarrantyDetails} for:item="item">
+
+                                                <tr key={item.serialNumber}>
+                                                    <td>{item.serialNumber}</td>
+                                                    <td>{item.warrantyStartDate}</td>
+                                                    <td>{item.warrantyEndDate}</td>
+                                                    <td>
+                                                        <lightning-input type="checkbox" checked={item.underWarranty}
+                                                            disabled variant="label-hidden">
+                                                        </lightning-input>
+                                                    </td>
+                                                </tr>
+
+                                            </template>
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                            </div>
+
+                        </template>
+                    </div>
+
+                    <!-- Case field — disabled when from Case, editable when from list view -->
+                    <!-- <template lwc:if={isCaseContext}> -->
+                    <div>
+                        <lightning-input-field field-name="Case__c" value={caseId} disabled={isCaseContext}
+                            onchange={handleCaseChange}>
+                        </lightning-input-field>
+                    </div>
+                    <!-- </template> -->
+
+                </div>
+
+                <!-- ═══ SECTION: Order Information (after confirm) ═══ -->
+                <template lwc:if={serialConfirmed}>
+
+                    <p class="section-header">
+                        Order Information
+                        <span class="section-hint">(auto-populated)</span>
+                    </p>
+
+                    <div class="form-grid">
+                        <div>
+                            <lightning-input-field field-name="Original_SO_Number__c" value={orderDetails.erpOrderId}
+                                disabled>
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Customer_ID__c" value={orderDetails.accountCid} disabled>
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Site_ID__c" value={orderDetails.siteId} disabled>
+                            </lightning-input-field>
+                        </div>
+
+                        <!-- Under Warranty — custom checkbox with warning -->
+                        <!-- <div>
+                            <label class="field-label">Under Warranty</label>
+                            <lightning-input
+                                type="checkbox"
+                                variant="label-hidden"
+                                checked={underWarrantyValue}
+                                onchange={handleWarrantyChange}>
+                            </lightning-input>
+                            <template lwc:if={showWarrantyOverrideWarn}>
+                                <p class="field-warning">
+                                    This device is under warranty per system records.
+                                    Are you sure you want to uncheck this?
+                                </p>
+                            </template>
+                        </div> -->
+
+                        <lightning-input-field field-name="Device_Serial_Number__c" value={serialNumberInput}
+                            class="slds-hide">
+                        </lightning-input-field>
+                    </div>
+
+                    <!-- ═══ SECTION: RMA Details ══════════════════════ -->
+                    <p class="section-header">RMA Details</p>
+
+                    <div class="form-grid">
+                        <div>
+                            <lightning-input-field field-name="Type__c" value={defaultType} disabled required>
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Status__c" value={defaultStatus} required>
+                            </lightning-input-field>
+                        </div>
+                        <div class="grid-full">
+                            <lightning-input-field field-name="Reason__c">
+                            </lightning-input-field>
+                        </div>
+
+                        <div>
+                            <template lwc:if={renderWarrantyStatus}>
+                                <lightning-input-field field-name="Warranty_Status__c" value={warrantyStatusValue}
+                                    onchange={handleWarrantyStatusChange} required>
+                                </lightning-input-field>
+                            </template>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="of_Devices__c" value={totalDevicesRma} disabled>
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Shipping_Date__c" value={shippingDateValue} disabled>
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Warranty_Date__c" value={warrantyDateValue} disabled>
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Device_Family__c" required>
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Device_Type__c" required>
+                            </lightning-input-field>
+                        </div>
+                        <div class="grid-full">
+                            <lightning-input-field field-name="Hardware_Issue__c" required>
+                            </lightning-input-field>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div>
+                            <lightning-input-field field-name="Use_Quote_Pricing__c">
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Return_to_Original_Order__c">
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Ship_From_Original_Order__c">
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Ship_Before_Return_Receipt__c">
+                            </lightning-input-field>
+                        </div>
+                    </div>
+
+                    <!-- ═══ SECTION: Contact Information ═══════════════ -->
+                    <p class="section-header">Contact Information</p>
+
+                    <div class="form-grid">
+                        <!-- Contact lookup — drives auto-population of name/mobile/email -->
+                        <div class="grid-full">
+                            <lightning-input-field field-name="Contact__c" value={selectedContactId}
+                                onchange={handleContactChange}>
+                            </lightning-input-field>
+                        </div>
+
+                        <!-- Auto-populated from selected Contact, but editable -->
+                        <div>
+                            <lightning-input-field field-name="Contact_Name__c" value={contactName}>
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Contact_Mobile__c" value={contactMobile}>
+                            </lightning-input-field>
+                        </div>
+                        <div class="grid-full">
+                            <lightning-input-field field-name="Contact_Email__c" value={contactEmail}>
+                            </lightning-input-field>
+                        </div>
+
+                        <!-- Additional contact fields — plain editable -->
+                        <div>
+                            <lightning-input-field field-name="Salutation__c" value={formattedSalutation}>
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Honorific__c">
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="FirstName__c" value={contactFirstName}>
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="LastName__c" value={contactLastName}>
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Initial__c">
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Position__c">
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Phone__c">
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="PhoneExt__c">
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="Fax__c">
+                            </lightning-input-field>
+                        </div>
+                        <div>
+                            <lightning-input-field field-name="ERP_ContactId__c" value={contactErpId} disabled>
+                            </lightning-input-field>
+                        </div>
+                    </div>
+
+                </template>
+
+                <!-- Submit button hidden — triggered programmatically -->
+                <button type="submit" style="display:none;" lwc:ref="submitBtn">
+                </button>
+
+            </lightning-record-edit-form>
+
+        </div>
+
+        <!-- ── STICKY FOOTER ───────────────────────────────────────── -->
+        <div class="rma-modal-footer">
+            <lightning-button label="Cancel" onclick={handleCancel} disabled={isSaving}>
+            </lightning-button>
+            <lightning-button label="Save" variant="brand" onclick={handleSave} disabled={isSaveDisabled}
+                class="slds-m-left_x-small">
+            </lightning-button>
+        </div>
+
+    </div>
+</template>

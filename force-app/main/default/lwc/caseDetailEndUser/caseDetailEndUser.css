@@ -1,0 +1,658 @@
+.eu-header {
+    padding-bottom: 32px;
+}
+
+.eu-case-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.eu-case-subtitle {
+    font-size: 14px;
+    color: #6B7280;
+    margin: 4px 0 0 0;
+}
+
+.eu-btn-back {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #4B5563;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s, color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.eu-btn-back:hover {
+    background-color: #F3F4F6;
+    color: #111827;
+}
+
+.eu-icon-arrow {
+    width: 20px;
+    height: 20px;
+}
+
+/* Badges styling */
+.eu-status-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-transform: capitalize;
+    display: inline-block;
+}
+
+.eu-status-new, .eu-status-open {
+    background-color: #EFF6FF;
+    color: #1E40AF;
+    border: 1px solid #BFDBFE;
+}
+
+.eu-status-working, .eu-status-in-progress {
+    background-color: #FFF7ED;
+    color: #C2410C;
+    border: 1px solid #FFD8A8;
+}
+
+.eu-status-resolved, .eu-status-closed {
+    background-color: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+}
+
+.eu-status-escalated, .eu-status-escalated-to-engineering {
+    background-color: #FEF2F2;
+    color: #B91C1C;
+    border: 1px solid #FCA5A5;
+}
+
+.eu-btn-edit {
+    background-color: #000000;
+    color: #FFFFFF;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.eu-btn-edit:hover {
+    background-color: #1F2937;
+    transform: translateY(-1px);
+}
+
+/* Tabs */
+.eu-tabs-container {
+    width: fit-content;
+    height: 36px;
+    opacity: 1;
+    border-radius: 9999px;
+    padding: 3px;
+    background: #ECECF0;
+    box-sizing: border-box;
+}
+
+.eu-tabs-header {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    gap: 4px;
+}
+
+.eu-tab-pill {
+    flex: none;
+    height: 29px;
+    padding: 0 16px;
+    background: none;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4B5563;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.eu-tab-pill:hover {
+    color: #111827;
+}
+
+.eu-tab-pill.eu-tab-active {
+    flex: none;
+    height: 29px;
+    border-radius: 9999px;
+    gap: 6px;
+    opacity: 1;
+    border-width: 1px;
+    padding: 0 16px;
+    background: #000000;
+    border: 1px solid #000000;
+    box-shadow: 0px 1px 2px -1px #0000001A, 0px 1px 3px 0px #0000001A;
+    color: #FFFFFF;
+}
+
+.eu-details-card, .eu-comments-card, .eu-history-card, .eu-edit-card {
+    border-radius: 12px;
+    opacity: 1;
+    border-width: 1px;
+    background: #FFFFFF;
+    border: 1px solid #0000001A;
+    padding: 24px;
+}
+
+.eu-details-grid, .eu-edit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .eu-details-grid, .eu-edit-grid {
+        grid-template-columns: 1fr;
+    }
+    .eu-col-span-2 {
+        grid-column: span 1 !important;
+    }
+}
+
+.eu-detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.eu-detail-label {
+   font-weight: 500;
+   font-style: Medium;
+   font-size: 12px;
+   line-height: 14px;
+   letter-spacing: 0px;
+   color: #6B7280;
+}
+
+.eu-detail-value {
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 12px;
+    line-height: 16px;
+    color: #111827;
+    letter-spacing: 0px;
+}
+
+.eu-col-span-2 {
+    grid-column: span 2;
+}
+
+.eu-description-box {
+   border-radius: 8px;
+   opacity: 1;
+   padding-top: 12px;
+   padding-right: 12px;
+   padding-left: 12px;
+   background: #F9FAFB;
+}
+
+/* Comment tab styles */
+.eu-comment-post-box {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-top: 24px;
+}
+
+.eu-comment-textarea {
+    width: 100%;
+    height: 48px;
+    background: #F9FAFB;
+    border: 1px solid #ECECF0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #1F2937;
+    outline: none;
+    resize: none;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.eu-comment-textarea::placeholder {
+    color: #9CA3AF;
+}
+
+.eu-comment-textarea:focus {
+    background: #FFFFFF;
+    border-color: #9CA3AF;
+}
+
+.eu-btn-post-comment {
+    background-color: #000000;
+    color: #FFFFFF;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.eu-btn-post-comment:hover {
+    background-color: #1F2937;
+}
+
+.eu-comments-list {
+    margin-top: 0px;
+}
+
+.eu-comment-item {
+    background: #F9FAFB;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.eu-comment-item:last-child {
+    margin-bottom: 0;
+}
+
+.eu-comment-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #111827;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.eu-comment-avatar-icon {
+    width: 14px;
+    height: 14px;
+    color: #FFFFFF;
+}
+
+.eu-comment-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.eu-comment-author {
+    color: #111827;
+    margin-right: 8px;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+}
+
+.eu-comment-text {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: #4B5563;
+    margin-top: 4px;
+    white-space: pre-wrap;
+}
+
+.eu-comment-date {
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 14px;
+    color: #9CA3AF;
+    margin-top: 4px;
+}
+
+.eu-comments-empty {
+    text-align: center;
+    color: #9CA3AF;
+    font-size: 14px;
+    padding: 32px 0;
+}
+
+/* History tab styles */
+.eu-history-list {
+    margin: 0;
+    padding: 0;
+}
+
+.eu-history-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.eu-history-item:last-child {
+    margin-bottom: 0;
+}
+
+.eu-dot-black, .eu-dot-orange, .eu-dot-green {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 5px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.eu-dot-black {
+    background-color: #000000;
+}
+
+.eu-dot-orange {
+    background-color: #F59E0B;
+}
+
+.eu-dot-green {
+    background-color: #10B981;
+}
+
+.eu-history-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.eu-history-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: #1F2937;
+    line-height: 1.4;
+}
+
+.eu-history-date {
+    font-size: 11px;
+    color: #9CA3AF;
+    margin-top: 4px;
+}
+
+/* Edit Mode styles */
+.eu-form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.eu-form-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.eu-form-select {
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #1F2937;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+}
+
+.eu-form-select:focus {
+    border-color: #000000;
+}
+
+.eu-form-textarea {
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #1F2937;
+    outline: none;
+    height: 120px;
+    resize: vertical;
+    transition: border-color 0.2s;
+    width: 100%;
+    font-family: inherit;
+}
+
+.eu-form-textarea:focus {
+    border-color: #000000;
+}
+
+/* Attachment Dropzone styling */
+.eu-dropzone-container {
+    width: 100%;
+}
+
+.eu-dropzone {
+    border: 2px dashed #D1D5DB;
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    background-color: #F9FAFB;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.eu-dropzone:hover, .eu-dropzone.drag-over {
+    border-color: #000000;
+    background-color: #F3F4F6;
+}
+
+.eu-dropzone.drag-over .eu-upload-icon {
+    transform: translateY(-4px);
+    transition: transform 0.2s ease;
+}
+
+.eu-upload-icon {
+    --role-primary: #6B7280;
+}
+
+.eu-dropzone:hover .eu-upload-icon {
+    --role-primary: #000000;
+}
+
+.eu-dropzone-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin: 8px 0 2px 0;
+}
+
+.eu-dropzone-subtitle {
+    font-size: 12px;
+    color: #9CA3AF;
+    margin: 0;
+}
+
+/* Actions */
+.eu-form-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.eu-btn-cancel {
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.eu-btn-cancel:hover {
+    background-color: #F6F6F6;
+}
+
+.eu-btn-save {
+    background-color: #000000;
+    color: #FFFFFF;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.eu-btn-save:hover {
+    background-color: #1F2937;
+}
+
+/* Micro spinner for save button */
+.eu-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #FFFFFF;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Selected Files list styling */
+.selected-files-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.selected-file-item {
+    background-color: #F3F4F6;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    transition: background-color 0.2s;
+}
+
+.selected-file-item:hover {
+    background-color: #E5E7EB;
+}
+
+.file-name {
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 8px;
+    font-weight: 500;
+}
+
+.btn-remove-file {
+    background: none;
+    border: none;
+    color: #9CA3AF;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 4px;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.btn-remove-file:hover {
+    color: #EF4444;
+}
+
+/* End User Attachments View Styles */
+.eu-attachments-section {
+    border-top: 1px solid #F3F4F6;
+    padding-top: 20px;
+    width: 100%;
+}
+
+.eu-attachments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.eu-attachment-item {
+    background-color: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    transition: background-color 0.2s;
+}
+
+.eu-attachment-item:hover {
+    background-color: #F3F4F6;
+}
+
+.eu-attachment-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    display: block;
+}
+
+.eu-attachment-meta {
+    font-size: 11px;
+    color: #6B7280;
+    margin: 2px 0 0 0;
+}
+
+.eu-attach-icon {
+    --slds-c-icon-color-foreground: #4B5563;
+}
+
+.eu-btn-download {
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.eu-btn-download:hover {
+    background-color: #000000;
+    color: #FFFFFF;
+    border-color: #000000;
+}
+
+.eu-attachments-empty {
+    padding: 14px;
+    background-color: #F9FAFB;
+    border: 1px dashed #E5E7EB;
+    border-radius: 8px;
+    text-align: center;
+    color: #6B7280;
+    font-size: 13px;
+}

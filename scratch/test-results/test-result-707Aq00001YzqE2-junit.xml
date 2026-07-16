@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="force.apex" timestamp="2026-07-09T06:04:30.000Z" hostname="https://invixium--fullcopy.sandbox.my.salesforce.com" tests="12" failures="0"  errors="0"  time="10.12">
+        <properties>
+            <property name="outcome" value="Successful"/>
+            <property name="testsRan" value="12"/>
+            <property name="passing" value="12"/>
+            <property name="failing" value="0"/>
+            <property name="skipped" value="0"/>
+            <property name="passRate" value="100%"/>
+            <property name="failRate" value="0%"/>
+            <property name="testStartTime" value="Thu Jul 09 2026 11:34:30 am"/>
+            <property name="testSetupTimeInMs" value="2243"/>
+            <property name="testExecutionTime" value="10.12 s"/>
+            <property name="testTotalTime" value="12.36 s"/>
+            <property name="commandTime" value="0.34 s"/>
+            <property name="hostname" value="https://invixium--fullcopy.sandbox.my.salesforce.com"/>
+            <property name="orgId" value="00DAq00000BbGsHMAV"/>
+            <property name="username" value="jay.sorathia@getoncrm.com.fullcopy"/>
+            <property name="testRunId" value="707Aq00001YzqE2"/>
+            <property name="userId" value="005Aq00000ZFpEAIA1"/>
+            <property name="coveredLines" value="1247"/>
+            <property name="testRunCoverage" value="59%"/>
+            <property name="orgWideCoverage" value="54%"/>
+        </properties>
+        <testcase name="testCheckSessionVariations" classname="CustomLoginControllerTest" time="0.37">
+        </testcase>
+        <testcase name="testCustomLogin" classname="CustomLoginControllerTest" time="0.02">
+        </testcase>
+        <testcase name="testGuestSession" classname="CustomLoginControllerTest" time="0.07">
+        </testcase>
+        <testcase name="testMFAFlow" classname="CustomLoginControllerTest" time="2.05">
+        </testcase>
+        <testcase name="testGetDeviceAndLicenseReportDataAsPartner" classname="ReportsControllerTest" time="0.59">
+        </testcase>
+        <testcase name="testGetPartnerAccountIdAndCaseReportDataAsPartner" classname="ReportsControllerTest" time="0.56">
+        </testcase>
+        <testcase name="testGetReports" classname="ReportsControllerTest" time="0.04">
+        </testcase>
+        <testcase name="testGetReportsAndDataAsAdmin" classname="ReportsControllerTest" time="0.12">
+        </testcase>
+        <testcase name="testDeviceOperations" classname="PartnerPortalDeviceControllerTest" time="3.09">
+        </testcase>
+        <testcase name="testDevicePortalOperations" classname="PartnerPortalDeviceControllerTest" time="2.67">
+        </testcase>
+        <testcase name="testExtraCoverages" classname="PartnerPortalDeviceControllerTest" time="0.54">
+        </testcase>
+    </testsuite>
+</testsuites>

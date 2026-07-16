@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACP_Name__c</fullName>
+    <label>ACP Name</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Genetec</fullName>
+                <default>false</default>
+                <label>Genetec</label>
+            </value>
+            <value>
+                <fullName>Nedap AEOS</fullName>
+                <default>false</default>
+                <label>Nedap AEOS</label>
+            </value>
+            <value>
+                <fullName>LenelS2 OnGuard</fullName>
+                <default>false</default>
+                <label>LenelS2 OnGuard</label>
+            </value>
+            <value>
+                <fullName>LenelS2 Netbox</fullName>
+                <default>false</default>
+                <label>LenelS2 Netbox</label>
+            </value>
+            <value>
+                <fullName>Honeywell Prowatch</fullName>
+                <default>false</default>
+                <label>Honeywell Prowatch</label>
+            </value>
+            <value>
+                <fullName>Honeywell Winpak</fullName>
+                <default>false</default>
+                <label>Honeywell Winpak</label>
+            </value>
+            <value>
+                <fullName>Gallager</fullName>
+                <default>false</default>
+                <label>Gallager</label>
+            </value>
+            <value>
+                <fullName>Galaxy</fullName>
+                <default>false</default>
+                <label>Galaxy</label>
+            </value>
+            <value>
+                <fullName>Software House C Cure</fullName>
+                <default>false</default>
+                <label>Software House C Cure</label>
+            </value>
+            <value>
+                <fullName>CEM</fullName>
+                <default>false</default>
+                <label>CEM</label>
+            </value>
+            <value>
+                <fullName>Siemens SiPass</fullName>
+                <default>false</default>
+                <label>Siemens SiPass</label>
+            </value>
+            <value>
+                <fullName>Siemens Fusion</fullName>
+                <default>false</default>
+                <label>Siemens Fusion</label>
+            </value>
+            <value>
+                <fullName>Siemens SiPort</fullName>
+                <default>false</default>
+                <label>Siemens SiPort</label>
+            </value>
+            <value>
+                <fullName>Paxton</fullName>
+                <default>false</default>
+                <label>Paxton</label>
+            </value>
+            <value>
+                <fullName>Schneider</fullName>
+                <default>false</default>
+                <label>Schneider</label>
+            </value>
+            <value>
+                <fullName>RS2</fullName>
+                <default>false</default>
+                <label>RS2</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

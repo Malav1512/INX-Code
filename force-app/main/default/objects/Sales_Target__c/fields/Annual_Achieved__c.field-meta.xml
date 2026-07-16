@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Annual_Achieved__c</fullName>
+    <formula>Q1_Achievement__c +  Q2_Achievement__c  +  Q3_Achievement__c  +  Q4_Achievement__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Annual Achieved</label>
     <precision>18</precision>
     <required>false</required>

@@ -1,0 +1,4 @@
+<apex:component controller="LMSEmailTemplateController" access="global">
+    <apex:attribute name="recordId" type="Id" description="The ID of the record" assignTo="{!targetRecordId}" />
+    {!approvalLink}
+</apex:component>

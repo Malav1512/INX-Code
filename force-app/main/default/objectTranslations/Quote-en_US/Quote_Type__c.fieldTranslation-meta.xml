@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Quote Type --></label>
+    <name>Quote_Type__c</name>
+    <picklistValues>
+        <masterLabel>Direct Quote</masterLabel>
+        <translation><!-- Direct Quote --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Partner Quote</masterLabel>
+        <translation><!-- Partner Quote --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

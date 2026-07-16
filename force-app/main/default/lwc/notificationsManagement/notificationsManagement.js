@@ -1,8 +1,12 @@
-import { LightningElement, track } from 'lwc';
+import { LightningElement, track, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import getNotifications from '@salesforce/apex/PartnerPortalController.getNotifications';
 import markNotificationAsRead from '@salesforce/apex/PartnerPortalController.markNotificationAsRead';
 import markAllNotificationsAsRead from '@salesforce/apex/PartnerPortalController.markAllNotificationsAsRead';
+import getArticleModuleName from '@salesforce/apex/PartnerPortalController.getArticleModuleName';
+import getCustomerIdFromLicense from '@salesforce/apex/PartnerPortalController.getCustomerIdFromLicense';
+import getCustomerIdFromServer from '@salesforce/apex/PartnerPortalController.getCustomerIdFromServer';
+import getEndUserDashboardData from '@salesforce/apex/PartnerPortalDashboardController.getEndUserDashboardData';
 
 export default class NotificationsManagement extends NavigationMixin(LightningElement) {
     @track searchKey = '';
@@ -10,6 +14,16 @@ export default class NotificationsManagement extends NavigationMixin(LightningEl
     @track notifications = [];
     @track showModal = false;
     @track selectedNotif = {};
+    @track isEndUser = false;
+
+    @wire(getEndUserDashboardData)
+    wiredEndUserData({ error, data }) {
+        if (data) {
+            this.isEndUser = data.isEndUser;
+        } else if (error) {
+            console.error('Error checking end user:', error);
+        }
+    }
 
     connectedCallback() {
         this.loadNotifications();
@@ -207,35 +221,166 @@ export default class NotificationsManagement extends NavigationMixin(LightningEl
     }
 
     get redirectButtonLabel() {
-        const type = this.selectedNotif.type;
-        if (type === 'License') return 'View License Details';
-        if (type === 'Case') return 'View Case Details';
-        if (type === 'ASC') return 'View Renewal Details';
-        if (type === 'Server') return 'View Server Details';
+        const type = this.selectedNotif.type || '';
+        const typeLower = type.toLowerCase();
+        const title = this.selectedNotif.title || '';
+        const titleLower = title.toLowerCase();
+        if (typeLower === 'license') return 'View License Details';
+        if (typeLower === 'case') return 'View Case Details';
+        if (typeLower === 'asc') return 'View Renewal Details';
+        if (typeLower === 'server') return 'View Server Details';
+        if (typeLower === 'device') return 'View Device Details';
+        if (typeLower === 'customer' || (typeLower === 'general' && titleLower === 'new customer created')) return 'View Customer Details';
         return 'View Details';
     }
 
     handleRedirect() {
-        const type = this.selectedNotif.type;
+        const type = this.selectedNotif.type || '';
+        const typeLower = type.toLowerCase();
+        const title = this.selectedNotif.title || '';
+        const titleLower = title.toLowerCase();
         this.showModal = false;
 
         let pageName = 'Home';
         let statePayload = {};
         const targetId = this.selectedNotif.targetId;
 
-        if (type === 'License' || type === 'ASC') {
+        if (typeLower === 'license') {
+            if (this.isEndUser) {
+                this[NavigationMixin.Navigate]({
+                    type: 'comm__namedPage',
+                    attributes: {
+                        name: 'License_History__c'
+                    }
+                });
+            } else {
+                if (targetId) {
+                    getCustomerIdFromLicense({ licenseId: targetId })
+                        .then(customerId => {
+                            if (customerId) {
+                                this[NavigationMixin.Navigate]({
+                                    type: 'comm__namedPage',
+                                    attributes: {
+                                        name: 'Customer_Detail__c'
+                                    },
+                                    state: {
+                                        id: customerId,
+                                        c__tab: 'licenses'
+                                    }
+                                });
+                            } else {
+                                this[NavigationMixin.Navigate]({
+                                    type: 'comm__namedPage',
+                                    attributes: {
+                                        name: 'Customer_Management__c'
+                                    }
+                                });
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error fetching customer ID:', error);
+                            this[NavigationMixin.Navigate]({
+                                type: 'comm__namedPage',
+                                attributes: {
+                                    name: 'Customer_Management__c'
+                                }
+                            });
+                        });
+                } else {
+                    this[NavigationMixin.Navigate]({
+                        type: 'comm__namedPage',
+                        attributes: {
+                            name: 'Customer_Management__c'
+                        }
+                    });
+                }
+            }
+            return;
+        } else if (typeLower === 'customer' || (typeLower === 'general' && titleLower === 'new customer created')) {
+            if (targetId) {
+                pageName = 'Customer_Detail__c';
+                statePayload = { id: targetId };
+            } else {
+                pageName = 'Customer_Management__c';
+            }
+        } else if (typeLower === 'server') {
+            if (targetId) {
+                getCustomerIdFromServer({ serverId: targetId })
+                    .then(customerId => {
+                        if (customerId) {
+                            this[NavigationMixin.Navigate]({
+                                type: 'comm__namedPage',
+                                attributes: {
+                                    name: 'Customer_Detail__c'
+                                },
+                                state: {
+                                    id: customerId,
+                                    c__tab: 'servers'
+                                }
+                            });
+                        } else {
+                            this[NavigationMixin.Navigate]({
+                                type: 'comm__namedPage',
+                                attributes: {
+                                    name: 'Device_Management__c'
+                                }
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error fetching customer ID for server:', error);
+                        this[NavigationMixin.Navigate]({
+                            type: 'comm__namedPage',
+                            attributes: {
+                                name: 'Device_Management__c'
+                            }
+                        });
+                    });
+            } else {
+                this[NavigationMixin.Navigate]({
+                    type: 'comm__namedPage',
+                    attributes: {
+                        name: 'Device_Management__c'
+                    }
+                });
+            }
+            return;
+        } else if (typeLower === 'device') {
+            pageName = 'Device_Management__c';
+        } else if (typeLower === 'asc') {
             pageName = 'ASC_Renewals__c';
-        } else if (type === 'Case') {
-            if (targetId && targetId.startsWith('500')) {
+        } else if (typeLower === 'case') {
+            if (targetId) {
                 pageName = 'Case_Detail__c';
                 statePayload = { c__caseId: targetId };
             } else {
                 pageName = 'Case_Management__c';
             }
-        } else if (type === 'Server') {
-            pageName = 'Device_Management__c';
-        } else if (type === 'Documentation') {
+        } else if (typeLower === 'documentation') {
             pageName = 'Knowledge_Management__c';
+            if (targetId) {
+                getArticleModuleName({ articleId: targetId })
+                    .then(moduleName => {
+                        this[NavigationMixin.Navigate]({
+                            type: 'comm__namedPage',
+                            attributes: {
+                                name: 'Knowledge_Management__c'
+                            },
+                            state: {
+                                c__tab: moduleName || 'policies'
+                            }
+                        });
+                    })
+                    .catch(() => {
+                        this[NavigationMixin.Navigate]({
+                            type: 'comm__namedPage',
+                            attributes: {
+                                name: 'Knowledge_Management__c'
+                            }
+                        });
+                    });
+                return;
+            }
         }
 
         this[NavigationMixin.Navigate]({

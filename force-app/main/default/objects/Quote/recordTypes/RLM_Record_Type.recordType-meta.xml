@@ -5,6 +5,504 @@
     <compactLayoutAssignment>RLM_Compact_Layout</compactLayoutAssignment>
     <label>RLM Record Type</label>
     <picklistValues>
+        <picklist>ACP_Integration_IXM_Link_required__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ACP_Name__c</picklist>
+        <values>
+            <fullName>CEM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Galaxy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gallager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Genetec</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Honeywell Prowatch</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Honeywell Winpak</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LenelS2 Netbox</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LenelS2 OnGuard</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nedap AEOS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paxton</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RS2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Schneider</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Siemens Fusion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Siemens SiPass</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Siemens SiPort</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Software House C Cure</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Application__c</picklist>
+        <values>
+            <fullName>Access Control</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Biometric Registration and Verification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Integration with Panel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Smart Home Automation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Time Attendance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Time Attendance %2B Access Control</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Visitor Management</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Authentication_Requirement__c</picklist>
+        <values>
+            <fullName>Card</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Digital Card</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dynamic QR code</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Face</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finger vain</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fingerprint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pin</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Static QR code</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Card_Support__c</picklist>
+        <values>
+            <fullName>EM Prox</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HID Prox</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HID SEOS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HID iclass</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mifare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mifare DESfire EV1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mifare DESfire EV2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mifare DESfire EV3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Competitor_Name__c</picklist>
+        <values>
+            <fullName>HID</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Idemian%2FMorpho</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Matrix</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nitgen</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Suprema</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Virdi</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZK Techo</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Competitors_Involved__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Customization_Opportunity__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Devices_will_be_installed_in__c</picklist>
+        <values>
+            <fullName>Both</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indoor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outdoor</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Discount_Display_Type__c</picklist>
+        <values>
+            <fullName>Show discount in amount</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Show discount in percentage</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Existing_fingerprint_DB_templates_avail__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Extended_Warranty_Requirement__c</picklist>
+        <values>
+            <fullName>1 year</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 year</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 year</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 year</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5 year</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Fingerprint_sensor_requirement__c</picklist>
+        <values>
+            <fullName>Finger vein</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lumidigm</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>None</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secugen</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Fingerprint_template_format__c</picklist>
+        <values>
+            <fullName>ANSI 378</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bioscrypt ANSI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bioscrypt proprietary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ISO 19794-2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Raw Images</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>IPQ_Award_Status__c</picklist>
+        <values>
+            <fullName>Closed-Lost</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed-Won</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>IPQ_Sub_Stage__c</picklist>
+        <values>
+            <fullName>Closed-Lost</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed-Won</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engineering Estimation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Executive Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IPQ Draft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IPQ Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IPQ Submitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Proposal Finalization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Proposal Revision</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Proposal Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scoping %26 Discovery</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>IPQ_Urgent__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Inquiry_Type__c</picklist>
+        <values>
+            <fullName>Direct Project</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RFI - Request for information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RFP - Request for Proposal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request for POC %28Proof of Concept%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tender Compliance</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>No_of_locations__c</picklist>
+        <values>
+            <fullName>Multi Location</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Single Location</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>POC_required__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Product_Demonstration_Required__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Project_Estimated_Close_Date__c</picklist>
+        <values>
+            <fullName>1-3 months</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Less than 1 month</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>More than 3 months</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Quote_Award_Status__c</picklist>
         <values>
             <fullName>Closed-Lost</fullName>
@@ -23,6 +521,75 @@
         </values>
         <values>
             <fullName>Partner Quote</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Region__c</picklist>
+        <values>
+            <fullName>Africa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Asia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Europe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>India</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Latin America</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Middle East</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>North_America</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Request_received_from__c</picklist>
+        <values>
+            <fullName>Direct Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>More than one partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One partner</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Smart_Home_Contoller__c</picklist>
+        <values>
+            <fullName>Control 4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Creston</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RTI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Savant</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -58,6 +625,21 @@
         </values>
         <values>
             <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type_of_Installation__c</picklist>
+        <values>
+            <fullName>Expansion of existing project %28 IXM %29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Installation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replacement of existing system</fullName>
             <default>false</default>
         </values>
     </picklistValues>

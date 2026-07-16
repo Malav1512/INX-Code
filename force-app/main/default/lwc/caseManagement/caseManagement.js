@@ -4,10 +4,11 @@ import { refreshApex } from '@salesforce/apex';
 import getPortalCases from '@salesforce/apex/PartnerPortalCaseController.getPortalCases';
 import getPortalCaseStats from '@salesforce/apex/PartnerPortalCaseController.getPortalCaseStats';
 import closePortalCase from '@salesforce/apex/PartnerPortalCaseController.closePortalCase';
-
 import getEndUserDashboardData from '@salesforce/apex/PartnerPortalDashboardController.getEndUserDashboardData';
+import caseTicketIcon from '@salesforce/resourceUrl/caseTicketIcon';
 
 export default class CaseManagement extends NavigationMixin(LightningElement) {
+    ticketIcon = caseTicketIcon;
     @track cases = [];
     @track caseStats = [];
     @track filteredCases = [];
@@ -34,7 +35,7 @@ export default class CaseManagement extends NavigationMixin(LightningElement) {
     }
 
     handleCloseReasonChange(event) {
-        this.closeReason = event.target.value;
+        this.closeReason = event.detail.value || event.target.value;
     }
 
     handleCloseCommentChange(event) {
@@ -48,18 +49,42 @@ export default class CaseManagement extends NavigationMixin(LightningElement) {
             this.isEndUser = data.isEndUser;
             if (this.isEndUser) {
                 this.statusFilter = 'All Statuses';
-                this.priorityFilter = 'All Severities';
+                this.priorityFilter = 'All Priority';
             }
         } else if (error) {
             console.error('Error loading end user info:', error);
         }
     }
+    
+    @track showDropdown = false;
+    @track pageSize = '10';
+    _documentClickListenerAdded = false;
+    _documentClickHandler = event => {
+        const container = this.template.querySelector('.dropdown-container');
+        if (!container) return;
 
-    pageSize = 10;
+        const path = event.composedPath ? event.composedPath() : null;
+        const clickedInside = path
+            ? path.includes(container)
+            : (event.target && event.target.closest && event.target.closest('.dropdown-container'));
+
+        if (!clickedInside) {
+            this.showDropdown = false;
+            this._removeDocumentClickListener();
+        }
+    };
+
+    options = [
+        { label: '10', value: '10' },
+        { label: '15', value: '15' },
+        { label: '20', value: '20' },
+        { label: '25', value: '25' },
+        { label: '50', value: '50' }
+    ];
     statusOptions = ['All Status', 'New', 'Working', 'Escalated', 'Closed', 'Resolved', 'In Progress', 'Open'];
     priorityOptions = ['All Priority', 'High', 'Medium', 'Low'];
     severityOptions = ['All Severities', 'Critical', 'High', 'Medium', 'Low'];
-    statusOptionsEndUser = ['All Statuses', 'Open', 'In Progress', 'Resolved', 'Closed', 'Escalated to Engineering'];
+    statusOptionsEndUser = ['All Statuses', 'New', 'Working', 'Escalated', 'Closed', 'Resolved', 'In Progress', 'Open', 'Escalated to Engineering'];
 
     getRelativeTime(dateString) {
         if (!dateString) return 'Updated recently';
@@ -109,25 +134,34 @@ export default class CaseManagement extends NavigationMixin(LightningElement) {
         if (data) {
             this.cases = data.map(c => {
                 let displayPriority = c.priority || 'Medium';
-                if (displayPriority === '1') displayPriority = 'Low';
-                else if (displayPriority === '2') displayPriority = 'Medium';
-                else if (displayPriority === '3') displayPriority = 'High';
+                if (displayPriority === '3' || displayPriority === '1') displayPriority = 'Low';
+                else if (displayPriority === '6' || displayPriority === '2') displayPriority = 'Medium';
+                else if (displayPriority === '10' || displayPriority === '3') displayPriority = 'High';
                 
                 const priorityLower = displayPriority.toLowerCase();
                 const statusLower = c.status?.toLowerCase().replace(/\s+/g, '-') || '';
                 const slaLower = c.slaStatus?.toLowerCase().replace(/\s+/g, '-') || '';
 
                 let displayNum = c.caseNumber;
-                if (displayNum && displayNum.length >= 3) {
+                if (displayNum) {
                     const matches = displayNum.match(/\d+$/);
                     if (matches) {
-                        displayNum = 'TKT-' + matches[0].padStart(3, '0').slice(-3);
+                        const numStr = parseInt(matches[0], 10).toString();
+                        displayNum = 'TKT-' + (numStr.length < 3 ? numStr.padStart(3, '0') : numStr);
                     }
                 }
+
+                let displayCategory = c.category;
+                if (displayCategory === 'Problem') displayCategory = 'Technical Issue';
+                else if (displayCategory === 'Feature Request') displayCategory = 'Feature Request';
+                else if (displayCategory === 'Question') displayCategory = 'License Related';
+                else if (displayCategory === 'Billing') displayCategory = 'Billing';
+                else if (displayCategory === 'General' || displayCategory === 'General Inquiry') displayCategory = 'General Inquiry';
 
                 return {
                     ...c,
                     priority: displayPriority,
+                    category: displayCategory,
                     displayCaseNumber: displayNum,
                     priorityClass: `priority-badge priority-${priorityLower}`,
                     statusClass: `status-badge status-${statusLower}`,
@@ -193,6 +227,20 @@ export default class CaseManagement extends NavigationMixin(LightningElement) {
         this.searchKey = event.target.value.toLowerCase();
         this.currentPage = 1;
         this.applyFilters();
+    }
+
+    handlePageSizeChange(event) {
+        // event.detail.value comes as string from c-custom-dropdown
+        console.log('Page size change event:',  event.currentTarget.dataset.value);
+        const newSize = parseInt( event.currentTarget.dataset.value, 10);
+            this.pageSize = newSize;
+            this.currentPage = 1;
+        this.showDropdown = false;
+        this._removeDocumentClickListener();
+    }
+
+    get pageSizeValue() {
+        return String(this.pageSize);
     }
 
     applyFilters() {
@@ -328,5 +376,37 @@ export default class CaseManagement extends NavigationMixin(LightningElement) {
             .finally(() => {
                 this.isLoading = false;
             });
+    }
+
+
+    toggleDropdown() {
+        this.showDropdown = !this.showDropdown;
+        if (this.showDropdown) {
+            setTimeout(() => this._addDocumentClickListener(), 0);
+        } else {
+            this._removeDocumentClickListener();
+        }
+    }
+
+    handleDropdownClick(event) {
+        event.stopPropagation();
+    }
+
+    _addDocumentClickListener() {
+        if (!this._documentClickListenerAdded) {
+            document.addEventListener('click', this._documentClickHandler);
+            this._documentClickListenerAdded = true;
+        }
+    }
+
+    _removeDocumentClickListener() {
+        if (this._documentClickListenerAdded) {
+            document.removeEventListener('click', this._documentClickHandler);
+            this._documentClickListenerAdded = false;
+        }
+    }
+
+    disconnectedCallback() {
+        this._removeDocumentClickListener();
     }
 }

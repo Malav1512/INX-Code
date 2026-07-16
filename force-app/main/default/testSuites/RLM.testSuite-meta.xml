@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexTestSuite xmlns="http://soap.sforce.com/2006/04/metadata">
+    <testClassName>CreateQuoteHelperTest</testClassName>
+    <testClassName>CurrencyRateManagerControllerTest</testClassName>
+    <testClassName>CurrencyRateUpdater_Test</testClassName>
+    <testClassName>CustomPermissionUtilTest</testClassName>
+    <testClassName>PricebookCurrencySyncTest</testClassName>
+    <testClassName>ProductCreatorTest</testClassName>
+    <testClassName>QuoteControllerTest</testClassName>
+    <testClassName>QuoteHelperTest</testClassName>
+    <testClassName>QuoteInfoServiceTest</testClassName>
+    <testClassName>QuoteLineItemHelperTest</testClassName>
+    <testClassName>QuoteLineItemSorterTest</testClassName>
+    <testClassName>QuoteLineItemTriggerHandlerTest</testClassName>
+    <testClassName>QuoteNumberGeneratorTest</testClassName>
+    <testClassName>QuotePDFVersionHandlerTest</testClassName>
+    <testClassName>QuotesRelatedListControllerTest</testClassName>
+    <testClassName>QuoteTriggerHandlerTest</testClassName>
+    <testClassName>readOnlyQuoteLineItemsTest</testClassName>
+    <testClassName>RevenueCloudTransactionServiceTest</testClassName>
+</ApexTestSuite>

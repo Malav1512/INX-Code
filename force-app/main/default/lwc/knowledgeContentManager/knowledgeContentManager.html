@@ -149,14 +149,14 @@
         <template if:true={isModalOpen}>
             <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium">
                 <div class="slds-modal__container">
-                    <header class="slds-modal__header modal-header">
+                    <header class="slds-modal__header modal-header" style="position: relative;">
                         <lightning-button-icon 
                             icon-name="utility:close" 
-                            class="slds-modal__close" 
                             variant="bare" 
                             onclick={closeModal} 
                             size="large"
-                            alternative-text="Close">
+                            alternative-text="Close"
+                            style="position: absolute; top: 1rem; right: 1rem;">
                         </lightning-button-icon>
                         <h2 class="slds-modal__title modal-title">{modalTitle}</h2>
                     </header>
@@ -171,17 +171,18 @@
                                             value={modalData.Title__c} 
                                             onchange={handleInputChange} 
                                             data-field="Title__c" 
+                                            maxlength="255"
                                             required>
                                         </lightning-input>
                                     </div>
                                     <template if:true={showSubtitleField}>
                                         <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
-                                            <lightning-input 
+                                            <lightning-textarea 
                                                 label="Subtitle / Short Description" 
                                                 value={modalData.Subtitle__c} 
                                                 onchange={handleInputChange} 
                                                 data-field="Subtitle__c">
-                                            </lightning-input>
+                                            </lightning-textarea>
                                         </div>
                                     </template>
                                     <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
@@ -237,13 +238,36 @@
                                     </template>
                                     <template if:true={showFeatureIconField}>
                                         <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                            <lightning-combobox
-                                                label="Feature Icon"
-                                                value={selectedIconValue}
-                                                options={iconOptions}
-                                                onchange={handleInputChange}
-                                                data-field="Icon__c">
-                                            </lightning-combobox>
+                                            <div class="slds-grid slds-grid_vertical-align-end slds-gutters_x-small">
+                                                <div class="slds-col slds-grow">
+                                                    <lightning-combobox
+                                                        label="Feature Icon"
+                                                        value={selectedIconValue}
+                                                        options={iconOptions}
+                                                        onchange={handleInputChange}
+                                                        data-field="Icon__c">
+                                                    </lightning-combobox>
+                                                </div>
+                                                <div class="slds-col slds-shrink-none" style="padding-bottom: 2px;">
+                                                    <lightning-file-upload
+                                                        label=""
+                                                        name="iconUpload"
+                                                        accept=".jpg,.jpeg,.png,.gif,.svg"
+                                                        record-id={currentUserId}
+                                                        onuploadfinished={handleIconUploadFinished}
+                                                        variant="label-hidden">
+                                                    </lightning-file-upload>
+                                                </div>
+                                            </div>
+                                            <div class="slds-m-top_x-small">
+                                                <lightning-input 
+                                                    label="Custom Icon URL" 
+                                                    value={modalData.Icon__c} 
+                                                    onchange={handleInputChange} 
+                                                    data-field="Icon__c"
+                                                    placeholder="Or paste custom icon URL...">
+                                                </lightning-input>
+                                            </div>
                                         </div>
                                         <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
                                             <div class="icon-preview-card">
@@ -253,6 +277,18 @@
                                                     <span class="icon-preview-name">{selectedIconLabel}</span>
                                                 </div>
                                             </div>
+                                        </div>
+                                    </template>
+                                    <template if:true={showAddSubSubcategoryToggle}>
+                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                            <lightning-input 
+                                                type="toggle" 
+                                                label="Add Sub-subcategory" 
+                                                checked={modalData.Is_Quick_Link__c} 
+                                                onchange={handleCheckboxChange} 
+                                                data-field="Is_Quick_Link__c"
+                                                disabled={isAddSubSubcategoryDisabled}>
+                                            </lightning-input>
                                         </div>
                                     </template>
                                 </div>
@@ -370,22 +406,16 @@
                                                 data-field="Release_Date__c">
                                             </lightning-input>
                                         </div>
-                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                            <lightning-input 
-                                                label="File Size (e.g. 15.4 MB)" 
-                                                value={modalData.File_Size__c} 
-                                                onchange={handleInputChange} 
-                                                data-field="File_Size__c">
-                                            </lightning-input>
-                                        </div>
-                                        <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                            <lightning-input 
-                                                label="File Type (e.g. ZIP, PDF)" 
-                                                value={modalData.File_Type__c} 
-                                                onchange={handleInputChange} 
-                                                data-field="File_Type__c">
-                                            </lightning-input>
-                                        </div>
+                                        <!-- <template if:true={showFileSizeField}> -->
+                                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                                <lightning-input 
+                                                    label="File Size (e.g. 15.4 MB)" 
+                                                    value={modalData.File_Size__c} 
+                                                    onchange={handleInputChange} 
+                                                    data-field="File_Size__c">
+                                                </lightning-input>
+                                            </div>
+                                        <!-- </template> -->
                                         <template if:true={showDownloadButtonLabelField}>
                                             <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
                                                 <lightning-input 
@@ -444,40 +474,111 @@
                                         </div>
                                     </template>
                                     <div class={publishToggleClass}>
-                                        <lightning-input 
-                                            type="toggle" 
-                                            label="Published / Visible" 
-                                            checked={modalData.Published__c} 
-                                            onchange={handleCheckboxChange} 
-                                            data-field="Published__c"
-                                            message-toggle-active="Published" 
-                                            message-toggle-inactive="Draft">
-                                        </lightning-input>
+                                        <div class="toggle-horizontal-wrapper">
+                                            <span class="toggle-label">Published / Visible</span>
+                                            <lightning-input 
+                                                type="toggle" 
+                                                variant="label-hidden"
+                                                checked={modalData.Published__c} 
+                                                onchange={handleCheckboxChange} 
+                                                data-field="Published__c"
+                                                message-toggle-active="Published" 
+                                                message-toggle-inactive="Draft">
+                                            </lightning-input>
+                                        </div>
                                     </div>
                                     <template if:true={showFeaturedToggle}>
                                         <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                            <lightning-input 
-                                                type="toggle" 
-                                                label="Featured" 
-                                                checked={modalData.Featured__c} 
-                                                onchange={handleCheckboxChange} 
-                                                data-field="Featured__c">
-                                            </lightning-input>
+                                            <div class="toggle-horizontal-wrapper">
+                                                <span class="toggle-label">Featured</span>
+                                                <lightning-input 
+                                                    type="toggle" 
+                                                    variant="label-hidden"
+                                                    checked={modalData.Featured__c} 
+                                                    onchange={handleCheckboxChange} 
+                                                    data-field="Featured__c">
+                                                </lightning-input>
+                                            </div>
                                         </div>
                                     </template>
                                     <template if:true={showIsQuickLinkField}>
                                         <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
-                                            <lightning-input 
-                                                type="toggle" 
-                                                label="Is Quick Link" 
-                                                checked={modalData.Is_Quick_Link__c} 
-                                                onchange={handleCheckboxChange} 
-                                                data-field="Is_Quick_Link__c">
-                                            </lightning-input>
+                                            <div class="toggle-horizontal-wrapper">
+                                                <span class="toggle-label">Is Quick Link</span>
+                                                <lightning-input 
+                                                    type="toggle" 
+                                                    variant="label-hidden"
+                                                    checked={modalData.Is_Quick_Link__c} 
+                                                    onchange={handleCheckboxChange} 
+                                                    data-field="Is_Quick_Link__c">
+                                                </lightning-input>
+                                            </div>
                                         </div>
                                     </template>
                                 </div>
                             </lightning-tab>
+
+                            <!-- Tab: Media & Links (for multiple videos) -->
+                            <template if:true={showSubVideosTab}>
+                                <lightning-tab label="Media & Links">
+                                    <div class="slds-p-around_small">
+                                        <p class="slds-m-bottom_small">Manage multiple videos under this article.</p>
+                                        
+                                        <!-- Table of videos -->
+                                        <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-m-bottom_medium">
+                                            <thead>
+                                                <tr class="slds-line-height_reset">
+                                                    <th scope="col" style="width: 35%;"><div class="slds-truncate" title="Video Title">Video Title</div></th>
+                                                    <th scope="col" style="width: 30%;"><div class="slds-truncate" title="Thumbnail URL / Upload">Thumbnail URL / Upload</div></th>
+                                                    <th scope="col" style="width: 30%;"><div class="slds-truncate" title="Video URL / Upload">Video URL / Upload</div></th>
+                                                    <th scope="col" style="width: 5%;"><div class="slds-truncate" title="Action">Action</div></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template for:each={subDocuments} for:item="doc" for:index="index">
+                                                    <tr key={doc.id} class="slds-hint-parent">
+                                                        <td data-label="Video Title">
+                                                            <lightning-input variant="label-hidden" value={doc.title} onchange={handleSubDocChange} data-index={index} data-field="title" placeholder="Video Title..."></lightning-input>
+                                                        </td>
+                                                        <td data-label="Thumbnail URL / Upload">
+                                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                                <lightning-input class="slds-grow" variant="label-hidden" value={doc.thumbnail} onchange={handleSubDocChange} data-index={index} data-field="thumbnail" placeholder="Paste Thumbnail URL..."></lightning-input>
+                                                                <lightning-file-upload
+                                                                    class="slds-m-left_xx-small"
+                                                                    name="subVideoThumbnailUpload"
+                                                                    accept=".jpg,.jpeg,.png,.gif"
+                                                                    record-id={currentUserId}
+                                                                    onuploadfinished={handleSubDocThumbnailUploadFinished}
+                                                                    data-index={index}
+                                                                    variant="label-hidden">
+                                                                </lightning-file-upload>
+                                                            </div>
+                                                        </td>
+                                                        <td data-label="Video URL / Upload">
+                                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                                <lightning-input class="slds-grow" variant="label-hidden" value={doc.url} onchange={handleSubDocChange} data-index={index} data-field="url" placeholder="Paste Video URL..."></lightning-input>
+                                                                <lightning-file-upload
+                                                                    class="slds-m-left_xx-small"
+                                                                    name="subVideoUpload"
+                                                                    accept=".mp4,.avi,.mov,.mkv,.webm"
+                                                                    record-id={currentUserId}
+                                                                    onuploadfinished={handleSubDocUploadFinished}
+                                                                    data-index={index}
+                                                                    variant="label-hidden">
+                                                                </lightning-file-upload>
+                                                            </div>
+                                                        </td>
+                                                        <td data-label="Action">
+                                                            <lightning-button-icon icon-name="utility:delete" variant="border-filled" onclick={handleDeleteSubDoc} data-index={index} alternative-text="Delete"></lightning-button-icon>
+                                                        </td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                        <lightning-button label="Add Video" icon-name="utility:add" onclick={handleAddSubDoc}></lightning-button>
+                                    </div>
+                                </lightning-tab>
+                            </template>
 
                             <!-- Tab: Sub Documents -->
                             <template if:true={showSubDocumentsTab}>

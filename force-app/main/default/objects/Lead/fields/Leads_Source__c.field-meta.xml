@@ -37,7 +37,7 @@
             </value>
             <value>
                 <fullName>Direct Email</fullName>
-                <default>false</default>
+                <default>true</default>
                 <label>Direct Email</label>
             </value>
             <value>

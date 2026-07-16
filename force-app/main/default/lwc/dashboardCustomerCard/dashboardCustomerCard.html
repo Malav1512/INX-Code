@@ -1,18 +1,17 @@
 <template>
     <div class="customer-card clickable-card" onclick={handleCardClick}>
         <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
-            <div class="icon-box-grey">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="custom-building-icon">
-                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/>
-                    <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
-                    <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/>
-                    <path d="M10 6h4"/>
-                    <path d="M10 10h4"/>
-                    <path d="M10 14h4"/>
-                    <path d="M10 18h4"/>
-                </svg>
+            <div class="icon-box-grey" style="position: relative;">
+                <img src={customerBuildingIcon} alt="Customer Building Icon" class="card-icon-img" />
+                <template if:true={isActive}>
+                    <span class="active-dot"></span>
+                </template>
             </div>
-            <span class="status-badge">Active</span>
+            <div class="slds-grid slds-grid_vertical-align-center">
+                <template if:true={isApproved}>
+                    <span class="status-badge status-approved">Approved</span>
+                </template>
+            </div>
         </div>
 
         <div class="customer-info slds-m-bottom_medium">
@@ -22,35 +21,22 @@
 
         <div class="contact-details slds-m-bottom_medium">
             <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_xx-small">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="detail-icon slds-m-right_x-small">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                </svg>
+                <img src={customerLocationIcon} alt="Location" class="detail-icon-img slds-m-right_x-small" />
                 <span class="detail-text">{customer.location}</span>
             </div>
             <div class="slds-grid slds-grid_vertical-align-center">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="detail-icon slds-m-right_x-small">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
+                <img src={customerEmailIcon} alt="Email" class="detail-icon-img slds-m-right_x-small" />
                 <span class="detail-text">{customer.email}</span>
             </div>
         </div>
 
         <div class="slds-grid card-footer">
             <div class="slds-grid slds-grid_vertical-align-center slds-m-right_medium">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="footer-icon slds-m-right_xx-small">
-                    <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
-                    <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
-                    <line x1="6" x2="6.01" y1="6" y2="6"></line>
-                    <line x1="6" x2="6.01" y1="18" y2="18"></line>
-                </svg>
+                <img src={customerServerIcon} alt="Servers" class="footer-icon-img slds-m-right_xx-small" />
                 <span class="footer-text">{customer.servers}</span>
             </div>
             <div class="slds-grid slds-grid_vertical-align-center slds-m-right_medium">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="footer-icon slds-m-right_xx-small">
-                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
-                </svg>
+                <img src={customerLicenseIcon} alt="Licenses" class="footer-icon-img slds-m-right_xx-small" />
                 <span class="footer-text">{customer.licenses}</span>
             </div>
             <template if:true={hasCases}>

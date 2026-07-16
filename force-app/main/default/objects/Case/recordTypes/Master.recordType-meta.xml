@@ -24,6 +24,25 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Close_Reason__c</picklist>
+        <values>
+            <fullName>Duplicate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No longer an issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Resolved</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Current_Case_Owner__c</picklist>
         <values>
             <fullName>Engineering</fullName>
@@ -2269,6 +2288,21 @@
         </values>
         <values>
             <fullName>Under Repaired</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>custom_warranty_status__c</picklist>
+        <values>
+            <fullName>Mixed Warranty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Out of Warranty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Warranty</fullName>
             <default>false</default>
         </values>
     </picklistValues>

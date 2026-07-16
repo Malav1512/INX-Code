@@ -8,32 +8,26 @@ public with sharing class LMSCreateServerHandler {
         Set<Id> approvedServerIds = new Set<Id>();
         Set<Id> rejectedServerIds = new Set<Id>();
 
-        for(Server__c acc : newServers){
+        for(Server__c srv : newServers){
 
-            Server__c oldAcc = oldMap.get(acc.Id);
+            Server__c oldSrv = oldMap.get(srv.Id);
 
-            if(
-                oldAcc.LMS_Status__c != 'Approved' &&
-                acc.LMS_Status__c == 'Approved'
-            ){
-                approvedServerIds.add(acc.Id);
+            if(srv.LMS_Status__c == 'Approved'){
+                if(oldSrv.LMS_Status__c != 'Approved' || hasServerFieldChanged(srv, oldSrv)){
+                    approvedServerIds.add(srv.Id);
+                }
             }
             if(
-                oldAcc.LMS_Status__c != 'Rejected' &&
-                acc.LMS_Status__c == 'Rejected'
+                oldSrv.LMS_Status__c != 'Rejected' &&
+                srv.LMS_Status__c == 'Rejected'
             ){
-                rejectedServerIds.add(acc.Id);
+                rejectedServerIds.add(srv.Id);
             }
         }
 
-        // Call LMS API
+        // Call LMS API — admin manually approved
         if(!approvedServerIds.isEmpty()){
-
-            System.enqueueJob(
-                new LMSServerSyncQueueable(
-                    approvedServerIds
-                )
-            );
+            System.enqueueJob(new LMSServerSyncQueueable(approvedServerIds, true));
         }
 
         // Send rejection email + delete account
@@ -45,5 +39,13 @@ public with sharing class LMSCreateServerHandler {
                 )
             );
         }
+    }
+
+    private static Boolean hasServerFieldChanged(Server__c newSrv, Server__c oldSrv) {
+        return newSrv.Name != oldSrv.Name ||
+               newSrv.MachineKey__c != oldSrv.MachineKey__c ||
+               newSrv.Description__c != oldSrv.Description__c ||
+               newSrv.ServerEnvironment__c != oldSrv.ServerEnvironment__c ||
+               newSrv.OperatingSystem__c != oldSrv.OperatingSystem__c;
     }
 }

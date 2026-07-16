@@ -3,13 +3,11 @@
     <!-- 1. LOGIN VIEW -->
     <template if:false={isForgotPasswordView}>
         <div class="login-wrapper slds-grid slds-grid_vertical slds-grid_vertical-align-center slds-grid_align-center">
-            <div class="login-card slds-p-around_xx-large">
-                <!-- Icon Header -->
-                <div class="slds-grid slds-grid_vertical slds-grid_vertical-align-center slds-m-bottom_large">
-                    <div class="user-icon-circle slds-m-bottom_medium">
-                        <lightning-icon icon-name="utility:user" size="medium" class="icon-white"></lightning-icon>
-                    </div>
-                    <h1 class="portal-title">Invixium Portal</h1>
+            <div class="login-card">
+                <!-- Brand Header -->
+                <div class="login-header slds-grid slds-grid_vertical slds-grid_vertical-align-center">
+                    <img src={logoUrl} alt="Invixium" class="brand-logo">
+                    <h1 class="portal-title">Welcome Back</h1>
                     <p class="portal-subtitle">Sign in to access your account</p>
                 </div>
 
@@ -56,12 +54,10 @@
     <!-- 2. FORGOT PASSWORD VIEW -->
     <template if:true={isForgotPasswordView}>
         <div class="login-wrapper slds-grid slds-grid_vertical slds-grid_vertical-align-center slds-grid_align-center">
-            <div class="login-card slds-p-around_xx-large">
-                <!-- Icon Header -->
-                <div class="slds-grid slds-grid_vertical slds-grid_vertical-align-center slds-m-bottom_large">
-                    <div class="user-icon-circle slds-m-bottom_medium">
-                        <lightning-icon icon-name="utility:email" size="medium" class="icon-white"></lightning-icon>
-                    </div>
+            <div class="login-card">
+                <!-- Brand Header -->
+                <div class="login-header slds-grid slds-grid_vertical slds-grid_vertical-align-center">
+                    <img src={logoUrl} alt="Invixium" class="brand-logo">
                     <h1 class="portal-title">Forgot Password</h1>
                     <p class="portal-subtitle">
                         <template if:false={isResetLinkSent}>

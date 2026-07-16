@@ -1,0 +1,28 @@
+<template>
+    <lightning-quick-action-panel header="Sync Account with LMS">
+        <div class="slds-p-around_medium slds-align_absolute-center slds-flex slds-grid_vertical" style="min-height: 150px; position: relative;">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Syncing..." size="medium"></lightning-spinner>
+                <div class="slds-m-top_large slds-text-align_center slds-text-color_weak">
+                    <p class="slds-text-heading_small">Syncing Account data with LMS...</p>
+                    <p class="slds-m-top_xx-small">Please do not close this window</p>
+                </div>
+            </template>
+            <template if:false={isLoading}>
+                <div class="slds-text-align_center">
+                    <lightning-icon icon-name={iconName} alternative-text={status} size="large" variant={iconVariant}></lightning-icon>
+                    <h3 class="slds-text-heading_medium slds-m-top_medium">{messageTitle}</h3>
+                    <p class="slds-m-top_small slds-text-color_weak">{messageBody}</p>
+                </div>
+            </template>
+        </div>
+        <div slot="footer">
+            <template if:false={isLoading}>
+                <lightning-button variant="brand" label="Close" onclick={handleClose}></lightning-button>
+            </template>
+            <template if:true={isLoading}>
+                <lightning-button variant="neutral" label="Cancel" onclick={handleClose} disabled></lightning-button>
+            </template>
+        </div>
+    </lightning-quick-action-panel>
+</template>

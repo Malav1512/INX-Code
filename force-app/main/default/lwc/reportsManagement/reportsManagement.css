@@ -237,4 +237,51 @@
     font-weight: 400;
 }
 
+/* ─── Back to Reports Button ──────────────────────────────────── */
+.back-to-reports-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #111827;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    transition: all 0.2s;
+}
 
+.btn-back {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #4B5563;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s, color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-back:hover {
+    background-color: #F3F4F6;
+}
+
+.back-to-reports-btn:hover {
+    background: #f9fafb;
+    border-color: #d1d5db;
+    text-decoration: none;
+}
+
+.back-icon {
+    --slds-c-icon-color-foreground: #111827;
+}
+
+
+/* ─── Detail Report Container ─────────────────────────────────── */
+.detail-report-container {
+    margin-top: 16px;
+}

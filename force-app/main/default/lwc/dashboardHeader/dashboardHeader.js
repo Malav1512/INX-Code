@@ -14,6 +14,8 @@ import TITLE_FIELD from '@salesforce/schema/User.Title';
 import PORTAL_GLOBAL_STYLES from '@salesforce/resourceUrl/portalGlobalStyles';
 import INV_LOGO_PARTNER from '@salesforce/resourceUrl/inv_logo_partner_prtal';
 import INV_LOGO_STICKY from '@salesforce/resourceUrl/inv_logo_sticky';
+import PROFILE_USER_ICON from '@salesforce/resourceUrl/profileUserIcon';
+import PROFILE_SIGNOUT_ICON from '@salesforce/resourceUrl/profileSignoutIcon';
 
 import isGuest from '@salesforce/user/isGuest';
 import communityBasePath from '@salesforce/community/basePath';
@@ -24,12 +26,17 @@ import getNotifications from '@salesforce/apex/PartnerPortalController.getNotifi
 import markNotificationAsRead from '@salesforce/apex/PartnerPortalController.markNotificationAsRead';
 import markAllNotificationsAsRead from '@salesforce/apex/PartnerPortalController.markAllNotificationsAsRead';
 import searchPortal from '@salesforce/apex/PartnerPortalController.searchPortal';
+import getArticleModuleName from '@salesforce/apex/PartnerPortalController.getArticleModuleName';
+import getCustomerIdFromLicense from '@salesforce/apex/PartnerPortalController.getCustomerIdFromLicense';
+import getCustomerIdFromServer from '@salesforce/apex/PartnerPortalController.getCustomerIdFromServer';
 import getEndUserDashboardData from '@salesforce/apex/PartnerPortalDashboardController.getEndUserDashboardData';
 import getEnabledModules from '@salesforce/apex/FeatureAccessService.getEnabledModules';
+import checkSession from '@salesforce/apex/CustomLoginController.checkSession';
 
 export default class DashboardHeader extends NavigationMixin(LightningElement) {
     @track activeTab = 'home';
     @track isLoginPage = false;
+    @track isMfaPage = false;
     @track isEndUser = false;
     isGuestUser = isGuest;
     isSticky = false;
@@ -110,6 +117,10 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
         return this.moduleAccessMap && this.moduleAccessMap.reports !== undefined ? this.moduleAccessMap.reports : true;
     }
 
+    get showLicenses() {
+        return this.moduleAccessMap && this.moduleAccessMap.licenses !== undefined ? this.moduleAccessMap.licenses : true;
+    }
+
     get showOpenCasesCount() {
         return Number(this.openCasesCount) > 0;
     }
@@ -134,17 +145,7 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
     }
 
     get userInitials() {
-        if (this.userFirstName && this.userLastName) {
-            return (this.userFirstName[0] + this.userLastName[0]).toUpperCase();
-        }
-        if (this.userName) {
-            const parts = this.userName.split(' ');
-            if (parts.length > 1) {
-                return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-            }
-            return parts[0][0].toUpperCase();
-        }
-        return '?';
+        return this.userFirstInitial;
     }
 
     get userFirstInitial() {
@@ -155,6 +156,25 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
             return this.userName.charAt(0).toUpperCase();
         }
         return '?';
+    }
+
+    get showUserPhoto() {
+        if (!this.userPhotoUrl) {
+            return false;
+        }
+        const urlStr = this.userPhotoUrl.toLowerCase();
+        if (urlStr.includes('/profilephoto/005/m') || 
+            urlStr.includes('/profilephoto/005/f') || 
+            urlStr.includes('/profilephoto/005/t') ||
+            urlStr.includes('default_profile') ||
+            urlStr.includes('/services/images/photo/005') ||
+            urlStr.includes('/services/images/photo/default') ||
+            urlStr.endsWith('/005/m') ||
+            urlStr.endsWith('/005/f') ||
+            urlStr.endsWith('/005/t')) {
+            return false;
+        }
+        return true;
     }
 
     toggleProfileMenu() {
@@ -291,8 +311,9 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
     }
 
     handleLogout() {
-        const basePath = communityBasePath ? communityBasePath.replace(/\/$/, '') : '/partner';
-        const logoutUrl = `${basePath}/secur/logout.jsp?retUrl=${encodeURIComponent(basePath + '/login')}`;
+        sessionStorage.clear();
+        const basePath = communityBasePath ? communityBasePath.replace(/\/$/, '') : ' ';
+        const logoutUrl = `${basePath}/secur/logout.jsp?retUrl=${encodeURIComponent('/login')}`;
         window.location.replace(logoutUrl);
     }
 
@@ -423,6 +444,10 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
         }
     }
 
+    closeNotifications() {
+        this.showNotifications = false;
+    }
+
     navigateToAllNotifications() {
         this.showNotifications = false;
         this[NavigationMixin.Navigate]({
@@ -461,16 +486,24 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
     }
 
     get redirectButtonLabel() {
-        const type = this.selectedNotif.type;
-        if (type === 'License') return 'View License Details';
-        if (type === 'Case') return 'View Case Details';
-        if (type === 'ASC') return 'View Renewal Details';
-        if (type === 'Server') return 'View Server Details';
+        const type = this.selectedNotif.type || '';
+        const typeLower = type.toLowerCase();
+        const title = this.selectedNotif.title || '';
+        const titleLower = title.toLowerCase();
+        if (typeLower === 'license') return 'View License Details';
+        if (typeLower === 'case') return 'View Case Details';
+        if (typeLower === 'asc') return 'View Renewal Details';
+        if (typeLower === 'server') return 'View Server Details';
+        if (typeLower === 'device') return 'View Device Details';
+        if (typeLower === 'customer' || (typeLower === 'general' && titleLower === 'new customer created')) return 'View Customer Details';
         return 'View Details';
     }
 
     handleRedirect() {
-        const type = this.selectedNotif.type;
+        const type = this.selectedNotif.type || '';
+        const typeLower = type.toLowerCase();
+        const title = this.selectedNotif.title || '';
+        const titleLower = title.toLowerCase();
         this.showModal = false;
         this.showNotifications = false;
 
@@ -478,19 +511,142 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
         let statePayload = {};
         const targetId = this.selectedNotif.targetId;
 
-        if (type === 'License' || type === 'ASC') {
+        if (typeLower === 'license') {
+            if (this.isEndUser) {
+                this[NavigationMixin.Navigate]({
+                    type: 'comm__namedPage',
+                    attributes: {
+                        name: 'License_History__c'
+                    }
+                });
+            } else {
+                if (targetId) {
+                    getCustomerIdFromLicense({ licenseId: targetId })
+                        .then(customerId => {
+                            if (customerId) {
+                                this[NavigationMixin.Navigate]({
+                                    type: 'comm__namedPage',
+                                    attributes: {
+                                        name: 'Customer_Detail__c'
+                                    },
+                                    state: {
+                                        id: customerId,
+                                        c__tab: 'licenses'
+                                    }
+                                });
+                            } else {
+                                this[NavigationMixin.Navigate]({
+                                    type: 'comm__namedPage',
+                                    attributes: {
+                                        name: 'Customer_Management__c'
+                                    }
+                                });
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error fetching customer ID:', error);
+                            this[NavigationMixin.Navigate]({
+                                type: 'comm__namedPage',
+                                attributes: {
+                                    name: 'Customer_Management__c'
+                                }
+                            });
+                        });
+                } else {
+                    this[NavigationMixin.Navigate]({
+                        type: 'comm__namedPage',
+                        attributes: {
+                            name: 'Customer_Management__c'
+                        }
+                    });
+                }
+            }
+            return;
+        } else if (typeLower === 'customer' || (typeLower === 'general' && titleLower === 'new customer created')) {
+            if (targetId) {
+                pageName = 'Customer_Detail__c';
+                statePayload = { id: targetId };
+            } else {
+                pageName = 'Customer_Management__c';
+            }
+        } else if (typeLower === 'server') {
+            if (targetId) {
+                getCustomerIdFromServer({ serverId: targetId })
+                    .then(customerId => {
+                        if (customerId) {
+                            this[NavigationMixin.Navigate]({
+                                type: 'comm__namedPage',
+                                attributes: {
+                                    name: 'Customer_Detail__c'
+                                },
+                                state: {
+                                    id: customerId,
+                                    c__tab: 'servers'
+                                }
+                            });
+                        } else {
+                            this[NavigationMixin.Navigate]({
+                                type: 'comm__namedPage',
+                                attributes: {
+                                    name: 'Device_Management__c'
+                                }
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error fetching customer ID for server:', error);
+                        this[NavigationMixin.Navigate]({
+                            type: 'comm__namedPage',
+                            attributes: {
+                                name: 'Device_Management__c'
+                            }
+                        });
+                    });
+            } else {
+                this[NavigationMixin.Navigate]({
+                    type: 'comm__namedPage',
+                    attributes: {
+                        name: 'Device_Management__c'
+                    }
+                });
+            }
+            return;
+        } else if (typeLower === 'device') {
+            pageName = 'Device_Management__c';
+        } else if (typeLower === 'asc') {
             pageName = 'ASC_Renewals__c';
-        } else if (type === 'Case') {
-            if (targetId && targetId.startsWith('500')) {
+        } else if (typeLower === 'case') {
+            if (targetId) {
                 pageName = 'Case_Detail__c';
                 statePayload = { c__caseId: targetId };
             } else {
                 pageName = 'Case_Management__c';
             }
-        } else if (type === 'Server') {
-            pageName = 'Device_Management__c';
-        } else if (type === 'Documentation') {
+        } else if (typeLower === 'documentation') {
             pageName = 'Knowledge_Management__c';
+            if (targetId) {
+                getArticleModuleName({ articleId: targetId })
+                    .then(moduleName => {
+                        this[NavigationMixin.Navigate]({
+                            type: 'comm__namedPage',
+                            attributes: {
+                                name: 'Knowledge_Management__c'
+                            },
+                            state: {
+                                c__tab: moduleName || 'policies'
+                            }
+                        });
+                    })
+                    .catch(() => {
+                        this[NavigationMixin.Navigate]({
+                            type: 'comm__namedPage',
+                            attributes: {
+                                name: 'Knowledge_Management__c'
+                            }
+                        });
+                    });
+                return;
+            }
         }
 
         this[NavigationMixin.Navigate]({
@@ -509,6 +665,7 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
             const lowerPageName = pageName.toLowerCase();
 
             this.isLoginPage = (lowerPageName === 'login' || lowerPageName.includes('login'));
+            this.isMfaPage = (lowerPageName.includes('mfa') || lowerPageName.includes('custom-mfa'));
 
             if (lowerPageName.includes('case')) {
                 this.activeTab = 'cases';
@@ -547,7 +704,12 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
             loadStyle(this, PORTAL_GLOBAL_STYLES);
         } catch(e) { console.warn(e); }
         
-        if (!this.isGuestUser) {
+        const currentPath = (window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '';
+        const isOnMfaPage = currentPath.includes('/custom-mfa');
+        const isOnLoginPage = currentPath.includes('/login');
+        
+        if (!this.isGuestUser && !this.checkIsBuilder && !isOnMfaPage && !isOnLoginPage) {
+            this._checkSessionOnReturn();
             this.loadNotifications();
             this.checkPendingFeedback();
 
@@ -561,6 +723,14 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
             this.pollingInterval = setInterval(() => {
                 this.loadNotifications();
             }, 8000);
+
+            // When user returns to the tab, verify the session is still alive
+            this._visibilityHandler = () => {
+                if (document.visibilityState === 'visible') {
+                    this._checkSessionOnReturn();
+                }
+            };
+            document.addEventListener('visibilitychange', this._visibilityHandler);
         }
 
         try {
@@ -572,6 +742,9 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
             const path = (window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '';
             if (path.includes('/login')) {
                 this.isLoginPage = true;
+            }
+            if (path.includes('/custom-mfa')) {
+                this.isMfaPage = true;
             }
 
             if (path.includes('/case')) {
@@ -602,11 +775,23 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
         if (this.pollingInterval) {
             clearInterval(this.pollingInterval);
         }
+        if (this._visibilityHandler) {
+            document.removeEventListener('visibilitychange', this._visibilityHandler);
+        }
     }
 
     handleScroll() {
         const scrollValue = window.scrollY;
-        this.isSticky = scrollValue > 144;
+        const threshold = 90;
+        
+        this.isSticky = scrollValue > threshold;
+        
+        const primaryLogo = this.template.querySelector('.logo-primary');
+        if (primaryLogo) {
+            // Keep the logo visually attached to the page by translating it up exactly as much as the scroll
+            const translateVal = Math.min(scrollValue, threshold);
+            primaryLogo.style.transform = `translateY(-${translateVal}px)`;
+        }
     }
 
     get partnerLogoUrl() {
@@ -615,6 +800,14 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
 
     get stickyLogoUrl() {
         return INV_LOGO_STICKY;
+    }
+
+    get profileUserIcon() {
+        return PROFILE_USER_ICON;
+    }
+
+    get profileSignoutIcon() {
+        return PROFILE_SIGNOUT_ICON;
     }
 
     get logoContainerClass() {
@@ -642,7 +835,7 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
         this[NavigationMixin.Navigate]({
             type: 'comm__namedPage',
             attributes: {
-                name: 'ASC_Renewals__c'
+                name: 'License_History__c'
             }
         });
     }
@@ -713,7 +906,7 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
     }
 
     get showHeader() {
-        return !this.isLoginPage;
+        return !this.isLoginPage && !this.isMfaPage;
     }
 
     handleLogoError(event) {
@@ -735,7 +928,7 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
             } else if (res.type === 'Customer') {
                 iconName = 'standard:account';
                 iconClass += ' icon-customer';
-            } else if (res.type === 'Device') {
+            } else if (res.type === 'Device' || res.type === 'Server') {
                 iconName = 'standard:asset_relationship';
                 iconClass += ' icon-device';
             } else if (res.type === 'Knowledge') {
@@ -803,6 +996,7 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
     handleResultClick(event) {
         const id = event.currentTarget.dataset.id;
         const type = event.currentTarget.dataset.type;
+        const customerId = event.currentTarget.dataset.customerId || '';
         
         this.showSearchResults = false;
         this.searchQuery = '';
@@ -816,13 +1010,27 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
         } else if (type === 'Customer') {
             pageName = 'Customer_Detail__c';
             statePayload = { id: id };
-        } else if (type === 'Device') {
-            pageName = 'Device_Management__c';
+        } else if (type === 'Server' || type === 'Device') {
+            if (customerId) {
+                pageName = 'Customer_Detail__c';
+                statePayload = { id: customerId, c__tab: 'servers' };
+            } else {
+                // Fallback: look up customerId from the cached search results
+                const resultItem = this.rawSearchResults.find(r => r.id === id);
+                if (resultItem && resultItem.customerId) {
+                    pageName = 'Customer_Detail__c';
+                    statePayload = { id: resultItem.customerId, c__tab: 'servers' };
+                } else {
+                    console.warn('Server/Device result has no associated customer account:', id);
+                    pageName = 'Customer_Management__c';
+                }
+            }
         } else if (type === 'Knowledge') {
+            const kbItem = this.rawSearchResults.find(k => k.id === id);
             pageName = 'Knowledge_Management__c';
-            statePayload = { articleId: id };
+            statePayload = { c__tab: kbItem && kbItem.secondaryInfo ? kbItem.secondaryInfo : 'policies' };
         } else if (type === 'License') {
-            pageName = 'ASC_Renewals__c';
+            pageName = 'License_History__c';
         }
         
         this[NavigationMixin.Navigate]({
@@ -844,6 +1052,10 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
                 if (caseNumber) {
                     this.pendingFeedbackCaseNumber = caseNumber;
                     this.showFeedbackModal = true;
+                    // Use document-level event so sibling components (e.g. invixiumDashboard) can hear it
+                    document.dispatchEvent(new CustomEvent('showfeedbackmodal', {
+                        detail: { caseNumber: caseNumber }
+                    }));
                 }
             })
             .catch(error => {
@@ -855,5 +1067,48 @@ export default class DashboardHeader extends NavigationMixin(LightningElement) {
         sessionStorage.setItem('feedbackModalDismissed', 'true');
         this.showFeedbackModal = false;
         this.pendingFeedbackCaseNumber = null;
+    }
+
+    // ── Session Check on Tab Return ──────────────────────────────────────
+
+    /**
+     * Called whenever the user makes the browser tab visible again.
+     * Asks Apex if the Salesforce session is still alive.
+     * If it is not (or any error occurs), the user is immediately
+     * redirected to the community login page.
+     */
+    get checkIsBuilder() {
+        return window.location.hostname.includes('live-preview') || 
+               window.location.hostname.includes('commeditor') ||
+               window.location.href.includes('commeditor');
+    }
+
+    _checkSessionOnReturn() {
+        const currentPath = window.location.pathname.toLowerCase();
+        if (currentPath.includes('/login') || currentPath.includes('/custom-mfa')) {
+            return;
+        }
+        checkSession()
+            .then(status => {
+                const basePath = communityBasePath ? communityBasePath.replace(/\/$/, '') : '';
+                const currentUrl = window.location.pathname + window.location.search;
+                if (status === 'VERIFIED') {
+                    sessionStorage.setItem('mfa_verified', 'true');
+                } else if (status === 'GUEST') {
+                    window.location.replace(`${basePath}/login?startURL=${encodeURIComponent(currentUrl)}`);
+                } else if (status === 'MFA_REQUIRED') {
+                    if (sessionStorage.getItem('mfa_verified') === 'true') {
+                        window.location.replace(`${basePath}/login?startURL=${encodeURIComponent(currentUrl)}`);
+                    } else {
+                        // Redirect to the custom 2FA page and pass the current page URL as startURL
+                        window.location.replace(`${basePath}/custom-mfa?startURL=${encodeURIComponent(currentUrl)}`);
+                    }
+                }
+            })
+            .catch(() => {
+                const basePath = communityBasePath ? communityBasePath.replace(/\/$/, '') : '';
+                const currentUrl = window.location.pathname + window.location.search;
+                window.location.replace(`${basePath}/login?startURL=${encodeURIComponent(currentUrl)}`);
+            });
     }
 }

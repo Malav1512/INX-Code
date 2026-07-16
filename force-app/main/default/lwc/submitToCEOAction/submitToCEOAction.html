@@ -1,0 +1,32 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 03-24-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-quick-action-panel header="Submit to CEO">
+        <div class="slds-m-around_medium">
+            <p class="slds-text-heading_small">Are you sure you want to Submit the current stage and send this directly to the CEO for review?</p>
+            <p class="slds-m-top_small slds-text-color_weak">This Step will submit completed estimations to CEO.</p>
+            <!-- NEW: Comment Section -->
+                <lightning-textarea 
+                    label="Comment for CEO" 
+                    name="submitComment" 
+                    value={comment} 
+                    onchange={handleCommentChange} 
+                    placeholder="Enter comment / changes summary for CEO..."
+                    required>
+                </lightning-textarea>
+
+                <p class="slds-text-color_weak slds-m-top_small" if:true={isBackToEngineering}>
+                    This proposal was previously sent back by CEO. Please explain the changes made.
+                </p>
+        </div>
+        <div slot="footer">
+            <lightning-button label="No, Cancel" onclick={handleCancel}></lightning-button>
+            <lightning-button label="Yes, Continue" variant="brand" onclick={handleSubmit} class="slds-m-left_x-small"></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

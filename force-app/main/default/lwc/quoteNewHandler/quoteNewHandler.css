@@ -1,0 +1,35 @@
+.custom-container{
+	color : black;
+}
+.modal-width {
+    max-width: 60rem !important; /* Matches standard modal width */
+    width: 60% !important;
+}
+
+.modal_content {
+    padding: 1rem 1.5rem;
+}
+
+/* Customizing column spacing for form elements */
+
+/* Target the container that holds the two columns */
+.form-row .slds-col {
+    /* Remove the default x-small padding you applied in HTML */
+    padding: 0;
+}
+
+/* Add a very small margin/padding to separate the columns */
+/* Target the left column's right side */
+.form-row .slds-size_1-of-2:first-child {
+    padding-right: 0.5rem; /* Adjust this value for desired gap */
+}
+
+/* Target the right column's left side */
+.form-row .slds-size_1-of-2:last-child {
+    padding-left: 0.5rem; /* Adjust this value for desired gap */
+}
+
+/* If you need to make the space between the label and the input smaller: */
+.slds-form-element__label {
+    margin-bottom: 0.1rem; /* Reduce standard label spacing */
+}

@@ -1,0 +1,196 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 01-23-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card>
+
+        <div class="position-relative">
+        <!--div class="slds-grid slds-wrap slds-gutters_x-small"-->
+
+            <!-- LOCAL LOADER - Shows only during Save Quote -->
+            <template if:true={isSaving}>
+                <div class="local-spinner-backdrop">
+                    <div class="local-spinner-container">
+                        <lightning-spinner alternative-text="Creating Quote" size="medium">
+                        </lightning-spinner>
+                        <div class="spinner-text">
+                            Creating quote, please wait...
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={step1}>
+                <lightning-record-edit-form object-api-name="Quote">
+
+                    <div class="slds-form slds-form_stacked">
+
+                        <h3 class="slds-section-title_divider">Quote Information</h3>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Name" value={quoteData.Name}
+                                    onchange={handleFieldChange} required>
+                                </lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="ExpirationDate" value={quoteData.ExpirationDate}
+                                    onchange={handleFieldChange}>
+                                </lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="OpportunityId" value={quoteData.OpportunityId}
+                                    onchange={handleFieldChange}>
+                                </lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <!-- <lightning-input-field field-name="Status" value={quoteData.Status} onchange={handleFieldChange} restricted="true">
+                    </lightning-input-field> -->
+                                <lightning-input type="text" label="Status" value="Draft" variant="label-stacked"
+                                    read-only disabled>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="QuoteAccountId" value={quoteData.QuoteAccountId}
+                                    onchange={handleFieldChange} required>
+                                </lightning-input-field>
+                            </div>
+                            <!-- <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Review_Requested_for__c"
+                                    value={quoteData.Review_Requested_for__c}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                            </div> -->
+                            <template if:true={showSellingModal}>
+                                <!-- Keep Selling Model Section -->
+                                <div class="slds-col slds-size_1-of-2">
+
+                                    <lightning-combobox name="ProductSellingModelSelect"
+                                        label="Select Product Selling Model"
+                                        placeholder="Choose a Product Selling Model" options={productSellingModels}
+                                        onchange={handleProductSellingModelChange} value={ProductSellingModelId}
+                                        class="slds-m-top_medium" required></lightning-combobox>
+                                </div>
+                            </template>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="End_Customer__c" value={quoteData.End_Customer__c}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                            </div>
+                            <!-- <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Additional__c" value={quoteData.Additional__c}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                            </div> -->
+                            <!-- <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Quote_Status_Date__c"
+                                    value={quoteData.Quote_Status_Date__c}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                            </div> -->
+                            <!-- <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="CurrencyIsoCode" value={quoteData.CurrencyIsoCode}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                            </div> -->
+                        </div>
+
+                        <!-- <h3 class="slds-section-title_divider slds-m-top_medium">Totals</h3>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Tax" value={quoteData.Tax}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="LumpsumDiscount__c"
+                                    value={quoteData.LumpsumDiscount__c}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="ShippingHandling" value={quoteData.ShippingHandling}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                            </div>
+                        </div> -->
+
+                        <!-- <h3 class="slds-section-title_divider slds-m-top_medium">Prepared For</h3>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="ContactId" value={quoteData.ContactId}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Phone" value={quoteData.Phone}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Email" value={quoteData.Email}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="Fax" value={quoteData.Fax}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                            </div>
+                        </div> -->
+
+                        <h3 class="slds-section-title_divider slds-m-top_medium">Address Information</h3>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-2">
+                                <h4 class="slds-text-heading_small">Billing Address</h4>
+                                <lightning-input-field field-name="BillingName" value={quoteData.BillingName}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                                <lightning-input-field field-name="BillingStreet" value={quoteData.BillingStreet}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                                <lightning-input-field field-name="BillingCity" value={quoteData.BillingCity}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                                <lightning-input-field field-name="BillingState" value={quoteData.BillingState}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                                <lightning-input-field field-name="BillingPostalCode"
+                                    value={quoteData.BillingPostalCode}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                                <lightning-input-field field-name="BillingCountry" value={quoteData.BillingCountry}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <h4 class="slds-text-heading_small">Shipping Address</h4>
+                                <lightning-input-field field-name="ShippingName" value={quoteData.ShippingName}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                                <lightning-input-field field-name="ShippingStreet" value={quoteData.ShippingStreet}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                                <lightning-input-field field-name="ShippingCity" value={quoteData.ShippingCity}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                                <lightning-input-field field-name="ShippingState" value={quoteData.ShippingState}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                                <lightning-input-field field-name="ShippingPostalCode"
+                                    value={quoteData.ShippingPostalCode}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                                <lightning-input-field field-name="ShippingCountry" value={quoteData.ShippingCountry}
+                                    onchange={handleFieldChange}></lightning-input-field>
+                            </div>
+                        </div>
+
+
+
+                        <div>
+                            <lightning-button variant="brand" label="Save (Create Quote)" onclick={handleSave}
+                                disabled={isSaving} class="slds-m-left_small">
+                            </lightning-button>
+                            <!-- <lightning-button variant="brand" label="Next - Review Line Items" onclick={goToStep2}></lightning-button> -->
+                        </div>
+                    </div>
+                </lightning-record-edit-form>
+            </template>
+
+            <template if:true={step2}>
+                <div class="slds-m-bottom_medium">
+                    <lightning-button variant="neutral" label="Back" onclick={goToStep1}></lightning-button>
+                    <lightning-button variant="brand" label="Save (Create Quote)" onclick={handleSave}
+                        disabled={isSaving} class="slds-m-left_small">
+                    </lightning-button>
+                </div>
+
+                <lightning-datatable key-field="Id" data={lineItems} columns={columns} draft-values={draftValues}
+                    onsave={handleTableSave} hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

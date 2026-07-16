@@ -99,7 +99,7 @@
                     </template>
 
                     <template if:false={isGuestUser}>
-                        <div class="header-search slds-m-right_large">
+                        <div class="header-search slds-m-right_medium">
                         <lightning-icon icon-name="utility:search" size="xx-small"
                             class="search-icon-nav"></lightning-icon>
                         <input type="text" placeholder="Search Cases, Customers, Devices..." class="nav-search-input"
@@ -125,7 +125,7 @@
                                         <template if:true={hasSearchResults}>
                                             <div class="results-list">
                                                 <template for:each={searchResults} for:item="res">
-                                                    <div key={res.id} class="result-item" data-id={res.id} data-type={res.type} onclick={handleResultClick}>
+                                                    <div key={res.id} class="result-item" data-id={res.id} data-type={res.type} data-customer-id={res.customerId} onclick={handleResultClick}>
                                                         <div class="slds-grid slds-grid_vertical-align-center">
                                                             <div class={res.iconClass}>
                                                                 <lightning-icon icon-name={res.iconName} size="small" class="result-icon"></lightning-icon>
@@ -154,18 +154,13 @@
                         </template>
                     </div>
 
-                    <div class="notification-wrapper slds-m-right_medium">
+                    <div class="notification-wrapper slds-m-right_small">
                         <div class="icon-trigger" onclick={toggleNotifications}>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="custom-bell-svg">
-                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-                            </svg>
-                            <template if:true={unreadCount}>
-                                <span class="notification-badge">{unreadCount}</span>
-                            </template>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="custom-bell-svg"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><template if:true={unreadCount}><span class="notification-badge">{unreadCount}</span></template>
                         </div>
 
                         <template if:true={showNotifications}>
+                            <div class="notification-dropdown-overlay" onclick={closeNotifications}></div>
                             <div class="notification-dropdown">
                                 <div class="dropdown-header slds-p-around_medium">
                                     <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
@@ -206,7 +201,6 @@
                                     </template>
                                     <template if:false={hasNotifications}>
                                         <div class="empty-state-dropdown slds-p-around_medium slds-text-align_center">
-                                            <lightning-icon icon-name="utility:notification_settings" size="small" class="empty-icon"></lightning-icon>
                                             <p class="empty-title slds-m-top_small">No notifications</p>
                                             <p class="empty-desc">You are all caught up!</p>
                                         </div>
@@ -333,11 +327,11 @@
                                     <div class="profile-photo-section slds-m-bottom_medium">
                                         <div class="profile-photo-container">
                                             <div class="profile-photo-wrapper">
-                                                <template if:true={userPhotoUrl}>
+                                                <template if:true={showUserPhoto}>
                                                     <img src={userPhotoUrl} alt="Profile Photo" class="modal-avatar-img">
                                                 </template>
-                                                <template if:false={userPhotoUrl}>
-                                                    <div class="modal-avatar-initials">{userInitials}</div>
+                                                <template if:false={showUserPhoto}>
+                                                    <div class="modal-avatar-initials">{userFirstInitial}</div>
                                                 </template>
                                                 <!-- Hover Overlay -->
                                                 <div class="photo-overlay" onclick={triggerPhotoUpload}>
@@ -347,7 +341,7 @@
                                             <div class="profile-photo-info">
                                                 <p class="profile-photo-subtitle">PNG, JPG or GIF (max 2MB)</p>
                                                 <div class="upload-btn-container">
-                                                    <button class="profile-photo-upload-btn" onclick={triggerPhotoUpload} disabled={isSavingProfile}>
+                                                    <button class="btn-secondary" onclick={triggerPhotoUpload} disabled={isSavingProfile}>
                                                         Upload New
                                                     </button>
                                                     <template if:true={isUploadingPhoto}>
@@ -375,7 +369,7 @@
 
                                 <!-- Modal Footer -->
                                 <div class="profile-modal-footer slds-p-around_medium slds-grid slds-grid_align-end">
-                                    <button class="profile-modal-btn profile-outline-btn slds-m-right_small" onclick={closeProfileModal} disabled={isSavingProfile}>Cancel</button>
+                                    <button class="btn-secondary slds-m-right_small" onclick={closeProfileModal} disabled={isSavingProfile}>Cancel</button>
                                     <button class="profile-modal-btn profile-solid-btn" onclick={handleUpdateProfile} disabled={isSavingProfile}>
                                         <template if:true={isSavingProfile}>Updating...</template>
                                         <template if:false={isSavingProfile}>Update Profile</template>
@@ -388,11 +382,11 @@
                     <div class="profile-wrapper">
                         <div class="profile-container slds-grid slds-grid_vertical-align-center"
                             onclick={toggleProfileMenu}>
-                            <template if:true={userPhotoUrl}>
+                            <template if:true={showUserPhoto}>
                                 <img src={userPhotoUrl} alt="User Profile" class="avatar-img slds-m-right_small">
                             </template>
-                            <template if:false={userPhotoUrl}>
-                                <div class="avatar slds-m-right_small">{userInitials}</div>
+                            <template if:false={showUserPhoto}>
+                                <div class="avatar slds-m-right_small">{userFirstInitial}</div>
                             </template>
                             <span class="user-name">{userName}</span>
                         </div>
@@ -414,10 +408,10 @@
                                 
                                 <!-- User Info Area -->
                                 <div class="profile-user-info-row slds-p-around_medium slds-grid slds-grid_vertical-align-center">
-                                    <template if:true={userPhotoUrl}>
+                                    <template if:true={showUserPhoto}>
                                         <img src={userPhotoUrl} alt="User Profile" class="avatar-img-large slds-m-right_medium">
                                     </template>
-                                    <template if:false={userPhotoUrl}>
+                                    <template if:false={showUserPhoto}>
                                         <div class="profile-avatar-large slds-m-right_medium">
                                             {userFirstInitial}
                                         </div>
@@ -431,12 +425,12 @@
 
                                 <!-- Action Buttons -->
                                 <div class="profile-menu-actions slds-p-horizontal_medium slds-p-bottom_medium">
-                                    <button class="profile-action-capsule slds-m-bottom_small" onclick={openProfileModal}>
-                                        <lightning-icon icon-name="utility:user" size="x-small" class="action-icon-svg"></lightning-icon>
+                                    <button class="btn-secondary slds-m-bottom_small" onclick={openProfileModal}>
+                                        <img src={profileUserIcon} class="action-icon-img" alt="Update Profile">
                                         <span>Update Profile</span>
                                     </button>
-                                    <button class="profile-action-capsule signout-action-capsule" onclick={handleLogout}>
-                                        <lightning-icon icon-name="utility:logout" size="x-small" class="action-icon-svg signout-icon-svg"></lightning-icon>
+                                    <button class="btn-secondary signout-action-capsule" onclick={handleLogout}>
+                                        <img src={profileSignoutIcon} class="action-icon-img signout-icon-img" alt="Sign Out">
                                         <span>Sign Out</span>
                                     </button>
                                 </div>
@@ -448,11 +442,5 @@
         </div>
     </header>
     </template>
-    <!-- Automatic Case Feedback Modal on Login -->
-    <template if:true={showFeedbackModal}>
-        <c-case-feedback 
-            case-number={pendingFeedbackCaseNumber}
-            onclose={handleFeedbackClose}>
-        </c-case-feedback>
-    </template>
+
 </template>

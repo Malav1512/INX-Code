@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Specify Exact Panel Details-model --></label>
+    <name>Specify_Exact_Panel_Details_model__c</name>
+</CustomFieldTranslation>

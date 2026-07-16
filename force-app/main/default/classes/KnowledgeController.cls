@@ -44,7 +44,7 @@ public without sharing class KnowledgeController {
             // Filter modules by visibility role
             Set<Id> allowedModuleIds = new Set<Id>();
             for (Knowledge_Module__c mod : rawModules) {
-                if (hasVisibility(mod.Visibility_Role__c, profileName, roleName)) {
+                if (hasVisibility(mod.Visibility_Role__c, profileName, roleName, userId)) {
                     wrapper.modules.add(mod);
                     allowedModuleIds.add(mod.Id);
                 }
@@ -76,7 +76,7 @@ public without sharing class KnowledgeController {
                 ];
 
                 for (Knowledge_kav__c art : rawArticles) {
-                    if (hasVisibility(art.Visibility_Role__c, profileName, roleName) && checkAudienceVisibility(art, userId)) {
+                    if (hasVisibility(art.Visibility_Role__c, profileName, roleName, userId) && checkAudienceVisibility(art, userId)) {
                         wrapper.articles.add(art);
                     }
                 }
@@ -128,7 +128,6 @@ public without sharing class KnowledgeController {
                 FROM Knowledge_kav__c
                 WHERE Published__c = true
                   AND (Title__c LIKE :key 
-                       OR Subtitle__c LIKE :key 
                        OR Tags__c LIKE :key 
                        OR Module__r.Name LIKE :key
                        OR Category__r.Name LIKE :key)
@@ -137,7 +136,7 @@ public without sharing class KnowledgeController {
 
             List<Knowledge_kav__c> results = new List<Knowledge_kav__c>();
             for (Knowledge_kav__c art : rawArticles) {
-                if (hasVisibility(art.Visibility_Role__c, profileName, roleName) && checkAudienceVisibility(art, userId)) {
+                if (hasVisibility(art.Visibility_Role__c, profileName, roleName, userId) && checkAudienceVisibility(art, userId)) {
                     results.add(art);
                 }
             }
@@ -147,15 +146,27 @@ public without sharing class KnowledgeController {
         }
     }
 
-    private static Boolean hasVisibility(String visibilityRole, String profileName, String roleName) {
+    private static Boolean hasVisibility(String visibilityRole, String profileName, String roleName, Id userId) {
+        if (profileName != null && profileName.equalsIgnoreCase('System Administrator')) {
+            return true;
+        }
+
         if (String.isBlank(visibilityRole)) {
             return true; // Publicly visible if blank
         }
         
         List<String> roles = visibilityRole.split(',');
+        String userIdStr = String.valueOf(userId);
+        String userId15 = (userIdStr != null && userIdStr.length() >= 15) ? userIdStr.substring(0, 15) : '';
+        
         for (String r : roles) {
             String trimmed = r.trim();
-            if (trimmed.equalsIgnoreCase(profileName) || trimmed.equalsIgnoreCase(roleName) || trimmed.equalsIgnoreCase('All')) {
+            if (trimmed.equalsIgnoreCase(profileName) || 
+                trimmed.equalsIgnoreCase(roleName) || 
+                trimmed.equalsIgnoreCase('All') || 
+                trimmed.equalsIgnoreCase('Admin') && profileName != null && profileName.equalsIgnoreCase('System Administrator') ||
+                (userIdStr != null && trimmed.equalsIgnoreCase(userIdStr)) || 
+                (String.isNotBlank(userId15) && trimmed.equalsIgnoreCase(userId15))) {
                 return true;
             }
         }

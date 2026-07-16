@@ -1,9 +1,20 @@
 <template>
     <section class="slds-m-top_large">
+        <!-- Inline Notification Banner (Experience Cloud compatible) -->
+        <template if:true={showNotification}>
+            <div class={notificationClass} role="alert">
+                <div class="slds-grid slds-grid_vertical-align-center">
+                    <lightning-icon icon-name={notificationIcon} size="small" class="notification-icon slds-m-right_small"></lightning-icon>
+                    <span class="notification-message">{notificationMessage}</span>
+                </div>
+                <button class="notification-close" onclick={handleDismissNotification} title="Dismiss">&#x2715;</button>
+            </div>
+        </template>
+
         <div class="customer-card-parent" style="position: relative; min-height: 120px;">
-            <template if:true={isLoading}>
-                <lightning-spinner alternative-text="Loading Renewals..." size="medium" variant="brand"></lightning-spinner>
-            </template>
+            <!-- <template if:true={isLoading}>
+                <c-page-loader alternative-text="Loading Renewals..."></c-page-loader>
+            </template> -->
             <template if:false={isLoading}>
                 <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_medium">
                     <div class="slds-col">
@@ -11,33 +22,26 @@
                         <p class="section-subtitle">Track your ASC expiration dates</p>
                     </div>
                     <div class="slds-col">
-                        <lightning-button-icon class="btn-chevron" icon-name="utility:chevronright" variant="border-filled" alternative-text="View All" onclick={handleViewAll}></lightning-button-icon>
+                        <lightning-button-icon class="btn-chevron" icon-name="utility:chevronright" variant="container"
+                            alternative-text="View All" onclick={handleViewAll}></lightning-button-icon>
                     </div>
                 </div>
 
                 <template if:true={hasRenewals}>
                     <template for:each={renewals} for:item="ren">
-                        <div key={ren.id} class="renewal-card slds-m-bottom_small" onclick={handleCardClick} data-id={ren.id}>
+                        <div key={ren.id} class="renewal-card slds-m-bottom_small" onclick={handleCardClick}
+                            data-id={ren.id}>
                             <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread">
                                 <div class="slds-grid slds-grid_vertical-align-center">
-                                    <div class="slds-m-right_medium">
-                                    <div class="slds-m-right_medium">
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="32"
-        height="32"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        class="footer-icon"
-    >
-        <circle cx="12" cy="12" r="10"></circle>
-        <polyline points="12 6 12 12 16 14"></polyline>
-    </svg>
-</div>
+                                    <div class="clock-icon-wrapper">
+                                       
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round" class="footer-icon">
+                                                <circle cx="12" cy="12" r="10"></circle>
+                                                <polyline points="12 6 12 12 16 14"></polyline>
+                                            </svg>
+                                     
                                     </div>
                                     <div>
                                         <div class="renewal-id">{ren.id}</div>
@@ -55,7 +59,6 @@
                 <template if:false={hasRenewals}>
                     <div class="slds-align_absolute-center slds-p-around_large empty-state-container">
                         <div class="slds-text-align_center">
-                            <lightning-icon icon-name="utility:clock" size="large" class="slds-m-bottom_small empty-icon"></lightning-icon>
                             <p class="empty-state-title">No upcoming renewals</p>
                             <p class="empty-state-subtitle">There are no ASC renewals to display at this time</p>
                         </div>
@@ -70,7 +73,7 @@
                 <section class="modal-card slds-p-around_large">
                     <!-- Close button in upper right -->
                     <button class="modal-close" onclick={handleCloseModal} title="Close Modal">×</button>
-                    
+
                     <!-- Modal Header -->
                     <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread slds-m-bottom_medium">
                         <div>
@@ -81,20 +84,22 @@
                             <span class={selectedRenewal.badgeClass}>{selectedRenewal.daysLeft} days left</span>
                         </div>
                     </div>
-                    
+
                     <!-- Alert Box (Critical Priority Level Warning) -->
                     <template if:true={selectedRenewal.isCritical}>
                         <div class="modal-alert-box slds-m-bottom_large">
                             <div class="slds-grid slds-grid_vertical-align-start">
-                                <lightning-icon icon-name="utility:error" size="small" class="modal-alert-icon slds-m-right_small"></lightning-icon>
+                                <lightning-icon icon-name="utility:error" size="small"
+                                    class="modal-alert-icon slds-m-right_small"></lightning-icon>
                                 <div>
                                     <div class="modal-alert-title">Immediate Action Required</div>
-                                    <div class="modal-alert-text">This ASC renewal expires in {selectedRenewal.daysLeft} days. Please contact the customer immediately.</div>
+                                    <div class="modal-alert-text">This ASC renewal expires in {selectedRenewal.daysLeft}
+                                        days. Please contact the customer immediately.</div>
                                 </div>
                             </div>
                         </div>
                     </template>
-                    
+
                     <!-- Modal Content Grid -->
                     <div class="modal-info-grid">
                         <!-- Section 1: Customer Information -->
@@ -109,11 +114,15 @@
                                 <div class="modal-field-value">{selectedRenewal.contact}</div>
                             </div>
                         </div>
-                        
+
                         <!-- Section 2: License Information -->
                         <div class="modal-section-title slds-m-bottom_small">License Information</div>
                         <div class="slds-grid slds-wrap slds-m-bottom_large">
-                            <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                <div class="modal-field-label">Module Name</div>
+                                <div class="modal-field-value">{selectedRenewal.moduleName}</div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
                                 <div class="modal-field-label">License Type</div>
                                 <div class="modal-field-value">{selectedRenewal.licenseType}</div>
                             </div>
@@ -121,8 +130,12 @@
                                 <div class="modal-field-label">Server</div>
                                 <div class="modal-field-value">{selectedRenewal.serverName}</div>
                             </div>
+                            <div class="slds-col slds-size_1-of-1 slds-m-top_small">
+                                <div class="modal-field-label">License Key</div>
+                                <div class="modal-field-value" style="word-break: break-all;">{selectedRenewal.licenseKey}</div>
+                            </div>
                         </div>
-                        
+
                         <!-- Section 3: Renewal Dates -->
                         <div class="modal-section-title slds-m-bottom_small">Renewal Dates</div>
                         <div class="slds-grid slds-wrap slds-m-bottom_large">
@@ -135,7 +148,7 @@
                                 <div class="modal-field-value">{selectedRenewal.lastRenewalDate}</div>
                             </div>
                         </div>
-                        
+
                         <!-- Section 4: Status -->
                         <div class="modal-section-title slds-m-bottom_small">Status</div>
                         <div class="slds-grid slds-wrap slds-m-bottom_large">
@@ -149,11 +162,16 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <!-- Modal Footer -->
                     <div class="modal-footer slds-m-top_large slds-grid slds-grid_align-end">
                         <button class="btn-secondary slds-m-right_small" onclick={handleCloseModal}>Close</button>
-                        <button class="btn-primary-orange" onclick={handleInitiateRenewal}>Initiate Renewal Process</button>
+                        <!-- <template if:true={selectedRenewal.canInitiateRenewal}> -->
+                            <button class="btn-primary-black" onclick={handleInitiateRenewal} disabled={isSaving}>
+                                <template if:true={isSaving}>Initiating...</template>
+                                <template if:false={isSaving}>Initiate Renewal Process</template>
+                            </button>
+                        <!-- </template> -->
                     </div>
                 </section>
             </div>

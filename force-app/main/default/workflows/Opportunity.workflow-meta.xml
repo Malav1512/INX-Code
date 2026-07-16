@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Email_Alert_For_Approved</fullName>
+        <description>Email Alert For Approved</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Approval_Process_Emails/Opportunity_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>Email_Alert_For_Approved_FocusOpportunity</fullName>
+        <description>Email Alert For Approved FocusOpportunity</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Approval_Process_Emails/Opportunity_Approved_Focus_List</template>
+    </alerts>
+    <alerts>
+        <fullName>Email_Alert_For_Recall</fullName>
+        <description>Email Alert For Recall</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Approval_Process_Emails/Opportunity_Recalled</template>
+    </alerts>
+    <alerts>
+        <fullName>Email_Alert_For_Recall_FocusOpportunity</fullName>
+        <description>Email Alert For Recall FocusOpportunity</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Approval_Process_Emails/Opportunity_Recall_Focus_List</template>
+    </alerts>
+    <alerts>
+        <fullName>Email_Alert_For_Rejected</fullName>
+        <description>Email Alert For Rejected</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Approval_Process_Emails/Opportunity_Rejected</template>
+    </alerts>
+    <alerts>
+        <fullName>Email_Alert_For_Rejected_FocusOpportunity</fullName>
+        <description>Email Alert For Rejected FocusOpportunity</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Approval_Process_Emails/Opportunity_Rejected_Focus_List</template>
+    </alerts>
+    <alerts>
+        <fullName>Email_alert_for_Submission</fullName>
+        <description>Email alert for Submission</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Approval_Process_Emails/Opportunity_Submitted</template>
+    </alerts>
+    <alerts>
+        <fullName>Opportunity_Request_for_Focus_List_Approval</fullName>
+        <description>Opportunity Request for Focus List Approval</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Approval_Process_Emails/Opportunity_Request_Focus_List</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>ApprovalApprovedTrue</fullName>
+        <field>Approval_Approved__c</field>
+        <literalValue>1</literalValue>
+        <name>ApprovalApprovedTrue</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Approval_Stage_to_Reject</fullName>
+        <field>Approval_Stage__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Approval Stage to Reject</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Approval_stage_to_Approved</fullName>
+        <field>Approval_Stage__c</field>
+        <literalValue>Approved</literalValue>
+        <name>Approval stage to Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>FocusChecked</fullName>
+        <description>Focus=Yes</description>
+        <field>Focus_List__c</field>
+        <literalValue>Yes</literalValue>
+        <name>FocusChecked</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>FocusListApproveCheck</fullName>
+        <description>Update Focust List Check box = true</description>
+        <field>Focus_List_Approved__c</field>
+        <literalValue>1</literalValue>
+        <name>FocusListApproveCheck</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>FocusListUncheck</fullName>
+        <description>Uncheck the Focus List Approval = False</description>
+        <field>Focus_List_Approved__c</field>
+        <literalValue>0</literalValue>
+        <name>FocusListUncheck</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>FocusUncheck</fullName>
+        <description>Focus Picklist = No</description>
+        <field>Focus_List__c</field>
+        <literalValue>No</literalValue>
+        <name>FocusUncheck</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>ScreenSubmitUnCheck_New</fullName>
+        <field>Screening_Submit__c</field>
+        <literalValue>0</literalValue>
+        <name>ScreenSubmitUnCheck_New</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Stage_Update</fullName>
+        <field>Approval_Stage__c</field>
+        <literalValue>Pending</literalValue>
+        <name>Stage Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Stage_Update_Recalled</fullName>
+        <field>Approval_Stage__c</field>
+        <literalValue>Recalled</literalValue>
+        <name>Stage Update Recalled</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Screening</fullName>
+        <field>Screening_Completed__c</field>
+        <literalValue>1</literalValue>
+        <name>Update Screening</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

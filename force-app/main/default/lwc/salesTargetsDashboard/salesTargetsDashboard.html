@@ -1,0 +1,135 @@
+<template>
+    <div class="wrapper">
+
+        <!-- Header -->
+        <div class="report-header">
+            <div class="report-icon">&#9632;</div>
+            <div>
+                <div class="report-sub">Report: Sales Targets</div>
+                <div class="report-title">Sales Targets Report 2026</div>
+            </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <label class="filter-label">Sales Reps</label>
+            <div class="filter-select-wrapper">
+                <select class="filter-select" onchange={handleRepFilter}>
+                    <option value="">equals All</option>
+                    <template for:each={repOptions} for:item="opt">
+                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                    </template>
+                </select>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <template lwc:if={isLoading}>
+            <div class="state-box">
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                <p class="state-text">Loading...</p>
+            </div>
+        </template>
+
+        <!-- Error -->
+        <template lwc:elseif={hasError}>
+            <div class="state-box">
+                <p class="state-text">{error}</p>
+            </div>
+        </template>
+
+        <!-- Table -->
+        <template lwc:elseif={hasData}>
+            <div class="total-records">
+                Total Records<br/>{filteredCount}
+            </div>
+            <div class="scroll-container">
+
+                <!-- ═══════════════════════════════════════════════════════
+                     FILTERED VIEW: single rep selected
+                     Shows: Sales Reps header | rep name
+                     Then: rows for Q1–Q4 with Target | Achievement | %
+                ════════════════════════════════════════════════════════ -->
+                <template lwc:if={showFilteredView}>
+                    <table class="sf-table">
+                        <thead>
+                            <!-- Row 1: "Sales Reps" label + rep name spanning 3 cols -->
+                            <tr>
+                                <th class="th-first">Sales Reps</th>
+                                <th class="th-rep-name" colspan="3">{selectedRepName}</th>
+                            </tr>
+                            <!-- Row 2: column headers -->
+                            <tr>
+                                <th class="th-first th-sub"></th>
+                                <th class="th-cell">Target</th>
+                                <th class="th-cell">Achievement</th>
+                                <th class="th-cell th-pct">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={quarterRows} for:item="row">
+                                <tr key={row.key} class="tr-row">
+                                    <td class="td-metric">{row.label}</td>
+                                    <td class="td-data">{row.target}</td>
+                                    <td class="td-data">{row.achievement}</td>
+                                    <td class={row.pctClass}>{row.pct}</td>
+                                </tr>
+                            </template>
+                            <!-- Annual summary row -->
+                            <tr class="tr-annual-row">
+                                <td class="td-metric td-annual-label">Annual</td>
+                                <td class="td-data td-annual">{annualRow.target}</td>
+                                <td class="td-data td-annual">{annualRow.achievement}</td>
+                                <td class={annualRow.pctClass}>{annualRow.pct}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </template>
+
+                <!-- ═══════════════════════════════════════════════════════
+                     DEFAULT VIEW: all reps (original transposed table)
+                ════════════════════════════════════════════════════════ -->
+                <template lwc:else>
+                    <table class="sf-table">
+                        <thead>
+                            <tr>
+                                <th class="th-first">Sales Reps</th>
+                                <template for:each={visibleColumns} for:item="rep">
+                                    <th key={rep.id} class="th-cell">{rep.name}</th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Metric rows -->
+                            <template for:each={metricRows} for:item="row">
+                                <tr key={row.key} class="tr-row">
+                                    <td class="td-metric">{row.label}</td>
+                                    <template for:each={row.visibleCells} for:item="cell">
+                                        <td key={cell.key} class="td-data">{cell.formatted}</td>
+                                    </template>
+                                </tr>
+                            </template>
+
+                            <!-- Annual Target Achievement % row -->
+                            <tr class="tr-pct-row">
+                                <td class="td-metric td-pct-label">Target Achievement %</td>
+                                <template for:each={percentageRow} for:item="cell">
+                                    <td key={cell.key} class={cell.cellClass}>{cell.value}</td>
+                                </template>
+                            </tr>
+                        </tbody>
+                    </table>
+                </template>
+
+            </div>
+        </template>
+
+        <!-- Empty -->
+        <template lwc:else>
+            <div class="state-box">
+                <p class="state-text">No data found for 2026.</p>
+            </div>
+        </template>
+
+    </div>
+</template>

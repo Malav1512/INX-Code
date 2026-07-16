@@ -1,0 +1,71 @@
+/* Card styling to match standard related list */
+.slds-card {
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+}
+
+/* Header link styling */
+.slds-card__header-link {
+    color: #0070d2;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.slds-card__header-link:hover {
+    text-decoration: underline;
+    color: #005fb2;
+}
+
+/* Product item card styling */
+.product-item {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e5e5e5;
+    background-color: #ffffff;
+}
+
+.product-item:last-child {
+    border-bottom: none;
+}
+
+.product-item:hover {
+    background-color: #f3f3f3;
+}
+
+/* Title bold styling */
+.slds-text-title_bold {
+    font-weight: 600;
+    color: #0070d2;
+}
+
+/* Text color for labels */
+.slds-text-color_weak {
+    color: #706e6b;
+}
+
+/* View All link styling */
+.slds-text-link {
+    color: #0070d2;
+    text-decoration: none;
+    font-size: 0.875rem;
+}
+
+.slds-text-link:hover {
+    text-decoration: underline;
+}
+
+/* Button menu container styling */
+.slds-button-menu-container {
+    --sds-c-button-neutral-color-background: transparent;
+}
+
+/* Dim effect for background modal */
+.modal-blurred {
+    filter: brightness(0.6);
+    transition: filter 0.3s ease-in-out;
+}
+
+/* Edit Modal Content - Increased Height */
+.edit-modal-content {
+    min-height: 50vh;
+    /* Ensure taller modal */
+}

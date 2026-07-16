@@ -339,49 +339,49 @@
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="width:130px; text-align:center;">
+                            <th class="qtlHeader" style="width:120px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Part
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="max-width:480px !important; min-width: 480px ; text-align:center;">
+                            <th class="qtlHeader" style="max-width:340px !important; min-width: 340px ; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Description
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="width:90px; text-align:center;">
+                            <th class="qtlHeader" style="width:75px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Quantity
                                     </span>
                                 </div>    
                             </th>
-                            <th class="qtlHeader" style="width:80px; text-align:center;">
+                            <th class="qtlHeader" style="width:100px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Price
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="width:95px; text-align:center;">
+                            <th class="qtlHeader" style="width:85px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Discount
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="width:100px; text-align:center;">
+                            <th class="qtlHeader" style="width:110px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Sale Price
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="width:100px; text-align:center;">
+                            <th class="qtlHeader" style="width:120px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Total Price
@@ -396,13 +396,13 @@
                             <apex:variable var="serialNumber" value="{!serialNumber + 1}" />
                             <tr style="font-size:14px; color: #a09999;">
                                 <td class="containerTd" style="width:30px; text-align:center;">{!serialNumber}</td> <!-- Display quote line item Id -->
-                                <td class="containerTd" style="width:130px; text-align:left; padding-left:2px;">{!item.ProductName}</td> <!-- Display product name -->
-                                <td class="containerTd" style="max-width:480px !important; text-align:left; padding-left:4px; white-space: normal; visibility: visible; word-wrap:break-word; overflow-wrap: break-word; ">{!item.Description}</td>
-                                <td class="containerTd" style="width:90px; text-align:center;">&nbsp;&nbsp;{!item.Quantity}&nbsp;&nbsp;</td> <!-- Display quantity -->
-                                <td class="containerTd" style="width:80px; text-align:right;">&nbsp;&nbsp;{!item.UnitPrice}&nbsp;&nbsp;</td> <!-- Display unit price -->
-                                <td class="containerTd" style="width:95px; text-align:center;">&nbsp;&nbsp; {!item.Discount}&nbsp;&nbsp;</td>
-                                <td class="containerTd" style="width:100px; text-align:right;">&nbsp;&nbsp;{!item.ListPrice}&nbsp;&nbsp;</td> <!-- Display sale price -->
-                                <td class="containerTd" style="width:100px; text-align:right;">&nbsp;&nbsp;{!item.TotalPrice}&nbsp;&nbsp;</td> <!-- Display total price -->
+                                <td class="containerTd" style="width:120px; text-align:left; padding-left:2px;">{!item.ProductName}</td> <!-- Display product name -->
+                                <td class="containerTd" style="max-width:340px !important; text-align:left; padding-left:4px; white-space: normal; visibility: visible; word-wrap:break-word; overflow-wrap: break-word; ">{!item.Description}</td>
+                                <td class="containerTd" style="width:75px; text-align:center;">&nbsp;&nbsp;{!item.Quantity}&nbsp;&nbsp;</td> <!-- Display quantity -->
+                                <td class="containerTd" style="width:100px; text-align:right;">&nbsp;&nbsp;{!item.UnitPrice}&nbsp;&nbsp;</td> <!-- Display unit price -->
+                                <td class="containerTd" style="width:85px; text-align:center;">&nbsp;&nbsp; {!item.Discount}&nbsp;&nbsp;</td>
+                                <td class="containerTd" style="width:110px; text-align:right;">&nbsp;&nbsp;{!item.ListPrice}&nbsp;&nbsp;</td> <!-- Display sale price -->
+                                <td class="containerTd" style="width:120px; text-align:right;">&nbsp;&nbsp;{!item.TotalPrice}&nbsp;&nbsp;</td> <!-- Display total price -->
                             </tr>
                         </apex:repeat>
                     </tbody>
@@ -413,42 +413,42 @@
                     <thead>
                         <tr style="font-size:14px;">
                             
-                            <th class="qtlHeader" style="min-width:50px; text-align:center;">
+                            <th class="qtlHeader" style="width:40px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         #
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="min-width:160px; text-align:center;">
+                            <th class="qtlHeader" style="width:140px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Item
                                     </span>
                                 </div>    
                             </th>
-                            <th class="qtlHeader" style="max-width:480px !important; min-width: 480px; text-align:center;">
+                            <th class="qtlHeader" style="max-width:380px !important; min-width: 380px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Description
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="min-width:100px; text-align:center;">
+                            <th class="qtlHeader" style="width:80px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Quantity
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="min-width:100px; text-align:center;">
+                            <th class="qtlHeader" style="width:110px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Unit Price
                                     </span>
                                 </div>
                             </th>
-                            <th class="qtlHeader" style="min-width:100px; text-align:center;">
+                            <th class="qtlHeader" style="width:130px; text-align:center;">
                                 <div style="margin: 0 10px 0 10px;">
                                     <span style="border-bottom: 1px solid  #a09999;; display:block;">
                                         Amount
@@ -462,12 +462,13 @@
                         <apex:repeat value="{!quote.QuoteLineItems}" var="item">
                             <apex:variable var="serialNumber" value="{!serialNumber + 1}" />
                             <tr style="font-size:14px; color: #a09999;">
-                                <td class="containerTd" style="width:50px; text-align:center;">{!serialNumber}</td> <!-- Display quote line item Id -->
-                                <td class="containerTd" style="width:160px; text-align:left; padding:10px 7px 0 9px;">{!item.ProductName}</td> <!-- Display product name -->
-                                <td class="containerTd" style="max-width:480px !important; text-align:left; padding:10px 0 0 9px; word-break: break-word;">{!item.Description}</td>
-                                <td class="containerTd" style="width:100px; text-align:center;">&nbsp;&nbsp;{!item.Quantity}&nbsp;&nbsp;</td> <!-- Display quantity -->
-                                <td class="containerTd" style="width:100px; text-align:right;">&nbsp;&nbsp;{!item.UnitPrice}&nbsp;&nbsp;</td> <!-- Display unit price -->
-                                <td class="containerTd" style="width:100px; text-align:right;">&nbsp;&nbsp;{!item.TotalPrice}&nbsp;&nbsp;</td> <!-- Display total price -->
+                                <td class="containerTd" style="width:40px; text-align:center;">{!serialNumber}</td> <!-- Display quote line item Id -->
+                                <td class="containerTd" style="width:140px; text-align:left; padding:10px 7px 0 9px;">{!item.ProductName}</td> <!-- Display product name -->
+                                <!-- <td class="containerTd" style="max-width:480px !important; text-align:left; padding:10px 0 0 9px; word-break: break-word;">{!item.Description}</td>-->
+                                <td class="containerTd" style="max-width:380px !important; text-align:left; padding:10px 0 0 9px; word-break: break-word;" >{!item.Description}</td>
+                                <td class="containerTd" style="width:80px; text-align:center;">&nbsp;&nbsp;{!item.Quantity}&nbsp;&nbsp;</td> <!-- Display quantity -->
+                                <td class="containerTd" style="width:110px; text-align:right;">&nbsp;&nbsp;{!item.UnitPrice}&nbsp;&nbsp;</td> <!-- Display unit price -->
+                                <td class="containerTd" style="width:130px; text-align:right;">&nbsp;&nbsp;{!item.TotalPrice}&nbsp;&nbsp;</td> <!-- Display total price -->
                             </tr>
                         </apex:repeat>
                     </tbody>

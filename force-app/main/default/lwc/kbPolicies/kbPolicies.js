@@ -38,9 +38,20 @@ export default class KbPolicies extends LightningElement {
 
             const isOpen = this.expandedSections[art.Id];
 
+            let catName = 'Untitled Policy';
+            if (art.Category__c) {
+                const cat = this.categories.find(c => c.Id === art.Category__c);
+                if (cat) {
+                    catName = cat.Name;
+                }
+            }
+            if (catName === 'Untitled Policy' && art.Title__c) {
+                catName = art.Title__c;
+            }
+
             return {
                 id: art.Id,
-                title: art.Title__c || 'Untitled Policy',
+                title: catName,
                 content: art.Content__c || art.Summary__c || '',
                 isOpen: isOpen,
                 chevronIcon: isOpen ? 'utility:chevrondown' : 'utility:chevronright'

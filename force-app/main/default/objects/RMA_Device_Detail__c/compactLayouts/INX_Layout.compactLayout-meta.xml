@@ -4,6 +4,5 @@
     <fields>Name</fields>
     <fields>of_Devices__c</fields>
     <fields>Device_Family__c</fields>
-    <fields>Hardware_Issue__c</fields>
     <label>INX Layout</label>
 </CompactLayout>
