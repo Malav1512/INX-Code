@@ -35,8 +35,9 @@ const COLUMNS = [
     { label: 'Sales Price', fieldName: 'UnitPrice', type: 'currency', typeAttributes: { currencyCode: { fieldName: 'CurrencyIsoCode' }, currencyDisplayAs: 'code' }, sortable: true },
     { label: 'Quantity', fieldName: 'Quantity', type: 'number', sortable: true },
     { label: 'Subtotal', fieldName: 'Subtotal', type: 'currency', typeAttributes: { currencyCode: { fieldName: 'CurrencyIsoCode' }, currencyDisplayAs: 'code' }, sortable: true },
-    // { label: 'Discount', fieldName: 'DiscountDisplay', type: 'text', sortable: true },
-    // { label: 'Total Price', fieldName: 'TotalPrice', type: 'currency', typeAttributes: { currencyCode: { fieldName: 'CurrencyIsoCode' }, currencyDisplayAs: 'code' }, sortable: true },
+    { label: 'Discount', fieldName: 'DiscountDisplay', type: 'text', sortable: true },
+    { label: 'Net Unit Price', fieldName: 'NetUnitPrice', type: 'currency', typeAttributes: { currencyCode: { fieldName: 'CurrencyIsoCode' }, currencyDisplayAs: 'code' }, sortable: true },
+    { label: 'Total Price', fieldName: 'TotalPrice', type: 'currency', typeAttributes: { currencyCode: { fieldName: 'CurrencyIsoCode' }, currencyDisplayAs: 'code' }, sortable: true },
     
     {
         type: 'action',
@@ -261,6 +262,10 @@ export default class OpportunityProductsRelatedList extends NavigationMixin(Ligh
 
     get itemCurrencySubtotalLabel() {
         return `Subtotal (${this.editedItem.CurrencyIsoCode || 'USD'})`;
+    }
+
+    get itemCurrencyNetUnitPriceLabel() {
+        return `Net Unit Price (${this.editedItem.CurrencyIsoCode || 'USD'})`;
     }
 
     get itemCurrencyTotalPriceLabel() {

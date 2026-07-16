@@ -60,6 +60,7 @@ public with sharing class OpportunityProductsRelatedListController {
                     Quantity,
                     Subtotal,
                     Discount,
+                    NetUnitPrice,
                     TotalPrice,
                     CurrencyIsoCode
                 FROM QuoteLineItem
@@ -87,6 +88,7 @@ public with sharing class OpportunityProductsRelatedListController {
                 item.put('Quantity', qli.Quantity);
                 item.put('Subtotal', qli.Subtotal);
                 item.put('Discount', qli.Discount);
+                item.put('NetUnitPrice', qli.NetUnitPrice);
                 item.put('TotalPrice', qli.TotalPrice);
                 item.put('CurrencyIsoCode', qli.CurrencyIsoCode);
                 lineItems.add(item);

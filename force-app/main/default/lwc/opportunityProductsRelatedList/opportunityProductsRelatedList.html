@@ -234,6 +234,16 @@
                                 class="slds-m-bottom_small">
                             </lightning-input>
 
+                            <!-- Net Unit Price (Read Only) -->
+                            <div class="slds-m-bottom_small">
+                                <label class="slds-form-element__label">{itemCurrencyNetUnitPriceLabel}</label>
+                                <div class="slds-form-element__control slds-border_bottom slds-p-bottom_xx-small">
+                                    <lightning-formatted-number value={editedItem.NetUnitPrice} format-style="currency"
+                                        currency-code={editedItem.CurrencyIsoCode}
+                                        currency-display-as="code"></lightning-formatted-number>
+                                </div>
+                            </div>
+
                             <!-- Total Price (Read Only) -->
                             <div class="slds-m-bottom_small">
                                 <label class="slds-form-element__label">{itemCurrencyTotalPriceLabel}</label>
